@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="액체별 증기 압력 곡선과 정상 끓는점">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">액체별 증기 압력 곡선과 정상 끓는점 (외부 압력 = 1 atm)</text>
+  <g stroke="#E2E8F0" stroke-width="1.5">
+    <line x1="100" y1="130" x2="770" y2="130"/><line x1="100" y1="210" x2="770" y2="210"/>
+    <line x1="100" y1="290" x2="770" y2="290"/><line x1="100" y1="370" x2="770" y2="370"/>
+  </g>
+  <!-- 1 atm line -->
+  <line x1="100" y1="150" x2="770" y2="150" stroke="#DC2626" stroke-width="3" stroke-dasharray="10 6"/>
+  <rect x="108" y="114" width="218" height="30" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="217" y="135" text-anchor="middle" font-size="15" font-weight="900" fill="#B91C1C">외부 압력 = 1 atm (760 mmHg)</text>
+
+  <!-- Axes -->
+  <line x1="100" y1="430" x2="780" y2="430" stroke="#141414" stroke-width="3.5"/>
+  <line x1="100" y1="430" x2="100" y2="75" stroke="#141414" stroke-width="3.5"/>
+  <text x="808" y="420" text-anchor="end" font-size="16" font-weight="900" fill="#334155">온도 (℃) →</text>
+  <text x="46" y="255" text-anchor="middle" font-size="18" font-weight="900" transform="rotate(-90 46 255)">증기 압력 (atm)</text>
+
+  <!-- 4 curves: x = 100 + temp * 5.2 (0C=100, 34.6C=280, 78.3C=507, 100C=620, 118C=714) -->
+  <!-- Diethyl ether (bp 34.6C) -->
+  <path d="M 100 358 C 185 330, 245 245, 280 150 C 294 115, 304 95, 312 80" fill="none" stroke="#EA580C" stroke-width="5"/>
+  <circle cx="280" cy="150" r="7" fill="#EA580C" stroke="#141414" stroke-width="2"/>
+  <line x1="280" y1="150" x2="280" y2="430" stroke="#EA580C" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="280" y="454" text-anchor="middle" font-size="15" font-weight="900" fill="#EA580C">34.6℃</text>
+  <text x="324" y="102" font-size="16" font-weight="900" fill="#EA580C">다이에틸 에터</text>
+
+  <!-- Ethanol (bp 78.3C) -->
+  <path d="M 100 416 C 315 398, 440 285, 507 150 C 522 120, 534 98, 544 80" fill="none" stroke="#0F766E" stroke-width="5"/>
+  <circle cx="507" cy="150" r="7" fill="#0F766E" stroke="#141414" stroke-width="2"/>
+  <line x1="507" y1="150" x2="507" y2="430" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="507" y="454" text-anchor="middle" font-size="15" font-weight="900" fill="#0F766E">78.3℃</text>
+  <text x="488" y="110" text-anchor="end" font-size="16" font-weight="900" fill="#0F766E">에탄올</text>
+
+  <!-- Water (bp 100C) -->
+  <path d="M 100 424 C 390 414, 540 308, 620 150 C 635 120, 646 98, 656 80" fill="none" stroke="#1D4ED8" stroke-width="5.5"/>
+  <circle cx="620" cy="150" r="7" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+  <line x1="620" y1="150" x2="620" y2="430" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="620" y="454" text-anchor="middle" font-size="15" font-weight="900" fill="#1D4ED8">100℃</text>
+  <text x="614" y="110" text-anchor="end" font-size="16" font-weight="900" fill="#1D4ED8">물</text>
+
+  <!-- Acetic acid (bp 118C) -->
+  <path d="M 100 427 C 470 420, 630 322, 714 150 C 728 122, 740 98, 750 82" fill="none" stroke="#7C3AED" stroke-width="5"/>
+  <circle cx="714" cy="150" r="7" fill="#7C3AED" stroke="#141414" stroke-width="2"/>
+  <line x1="714" y1="150" x2="714" y2="430" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="714" y="454" text-anchor="middle" font-size="15" font-weight="900" fill="#7C3AED">118℃</text>
+  <text x="720" y="128" font-size="16" font-weight="900" fill="#7C3AED">아세트산</text>
+
+  <!-- Arrow indicating IMF strength -->
+  <rect x="130" y="476" width="590" height="34" rx="10" fill="#141414"/>
+  <text x="425" y="499" text-anchor="middle" font-size="16" font-weight="900" fill="#D9FF00">분자 간 인력 강할수록 → 같은 온도 증기 압력 ↓ · 정상 끓는점 ↑</text>
+
+</svg>

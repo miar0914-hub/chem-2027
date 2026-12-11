@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="진한 염화 나트륨 수용액 전기 분해 장치도">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">진한 염화 나트륨 수용액(NaCl) 전기 분해 — 전극 반응 핵심</text>
+  <!-- DC Power Supply Top -->
+  <rect x="316" y="64" width="208" height="68" rx="14" fill="#141414"/>
+  <text x="420" y="106" text-anchor="middle" font-size="22" font-weight="900" fill="#D9FF00">직류 전원 장치 (DC)</text>
+  <path d="M 316 98 L 210 98 L 210 184" fill="none" stroke="#DC2626" stroke-width="5"/>
+  <path d="M 524 98 L 630 98 L 630 184" fill="none" stroke="#1D4ED8" stroke-width="5"/>
+
+  <!-- Electrolytic tank -->
+  <rect x="110" y="180" width="620" height="224" rx="18" fill="#E0F2FE" stroke="#141414" stroke-width="4"/>
+  <!-- (+) Anode Left -->
+  <rect x="192" y="166" width="36" height="186" rx="6" fill="#475569" stroke="#141414" stroke-width="3"/>
+  <text x="150" y="166" text-anchor="middle" font-size="20" font-weight="900" fill="#DC2626">(+)극 산화</text>
+  <!-- Cl2 greenish bubbles -->
+  <g fill="#BEF264" stroke="#4D7C0F" stroke-width="2">
+    <circle cx="242" cy="240" r="8"/><circle cx="250" cy="212" r="7"/><circle cx="240" cy="272" r="6"/>
+  </g>
+  <rect x="130" y="294" width="256" height="90" rx="14" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="258" y="324" text-anchor="middle" font-size="18" font-weight="900" fill="#DC2626">2Cl⁻ → Cl₂(g)↑ + 2e⁻</text>
+  <text x="258" y="352" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">황록색 염소 기체 발생</text>
+  <text x="258" y="374" text-anchor="middle" font-size="14" font-weight="800" fill="#64748B">(진한 수용액에서 Cl⁻ 우선 산화)</text>
+
+  <!-- (-) Cathode Right -->
+  <rect x="612" y="166" width="36" height="186" rx="6" fill="#475569" stroke="#141414" stroke-width="3"/>
+  <text x="690" y="166" text-anchor="middle" font-size="20" font-weight="900" fill="#1D4ED8">(−)극 환원</text>
+  <!-- H2 bubbles + pink phenolphthalein halo -->
+  <ellipse cx="630" cy="248" rx="46" ry="52" fill="#FBCFE8" opacity="0.72"/>
+  <g fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2">
+    <circle cx="596" cy="236" r="8"/><circle cx="588" cy="208" r="7"/><circle cx="598" cy="268" r="6"/>
+  </g>
+  <rect x="454" y="294" width="256" height="90" rx="14" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5"/>
+  <text x="582" y="324" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">2H₂O + 2e⁻ → H₂(g)↑ + 2OH⁻</text>
+  <text x="582" y="352" text-anchor="middle" font-size="15" font-weight="800" fill="#BE185D">OH⁻ 생성 → 페놀프탈레인 붉게!</text>
+  <text x="582" y="374" text-anchor="middle" font-size="14" font-weight="800" fill="#64748B">(Na⁺ 대신 물이 환원됨!)</text>
+
+  <rect x="74" y="432" width="692" height="58" rx="14" fill="#141414"/>
+  <text x="420" y="458" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">전체 반응: 2NaCl(aq) + 2H₂O(l) → Cl₂(g) + H₂(g) + 2NaOH(aq)</text>
+  <text x="420" y="481" text-anchor="middle" font-size="14.5" font-weight="700" fill="#CBD5E1">Na⁺는 환원되기 매우 어려워 수용액에 남아 NaOH(수산화 나트륨)를 형성</text>
+
+</svg>

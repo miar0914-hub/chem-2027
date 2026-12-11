@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅱ-2-1 루이스 전자점식 · 2022 개정 화학</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ================= LESSON 2-3 LOCAL STYLES ================= */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.62;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Shared color tokens for electron roles */
+    :root {
+      --e-shared: #2563EB;
+      --e-shared-soft: #DBEAFE;
+      --e-lone: #EA580C;
+      --e-lone-soft: #FFEDD5;
+      --e-orig: #E11D48;
+      --e-gain: #2563EB;
+    }
+
+    /* Lewis SVG container slots */
+    .lewis-slot {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lewis-slot svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    /* Legend pills */
+    .legend-row {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .legend-chip {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 16px; border-radius: 999px;
+      background: #fff; border: 2.5px solid var(--ink);
+      font-size: 17px; font-weight: 900; color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .legend-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      display: inline-block; flex-shrink: 0; border: 2px solid var(--ink);
+    }
+    .legend-dot.shared { background: var(--e-shared); }
+    .legend-dot.lone { background: var(--e-lone); }
+    .legend-dot.orig { background: var(--e-orig); }
+    .legend-dot.teal { background: var(--unit-ac); }
+
+    /* 2x2 Grid for practice & examples */
+    .quad-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      gap: 24px; min-height: 0;
+    }
+    .quad-card {
+      padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; min-height: 0;
+    }
+    .quad-hd {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 10px; border-bottom: 2.5px solid var(--border-soft);
+    }
+    .quad-hd h3 { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; }
+    .quad-tag {
+      padding: 5px 13px; border-radius: 999px; background: var(--unit-soft);
+      border: 2px solid var(--ink); font-size: 16px; font-weight: 900; color: var(--unit-ac);
+    }
+    .quad-reveal {
+      flex: 1; min-height: 0; padding: 14px 18px;
+    }
+    .quad-reveal .rv-body {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .quad-svg { flex: 1; height: 150px; display: flex; align-items: center; justify-content: center; }
+    .quad-note {
+      width: 245px; font-size: 19px; font-weight: 800; line-height: 1.48;
+      color: var(--ink); text-align: left; flex-shrink: 0;
+    }
+    .quad-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 19px; font-weight: 800; color: var(--ink-2);
+    }
+
+    /* Periodic Table Grid (Slide 5) */
+    .pt-wrap {
+      flex: 1; display: flex; flex-direction: column; gap: 16px; min-height: 0;
+    }
+    .pt-grid {
+      flex: 1; display: grid;
+      grid-template-columns: 112px repeat(7, 1fr);
+      grid-template-rows: 62px 1fr 1fr 78px;
+      gap: 10px; min-height: 0;
+    }
+    .pt-hd, .pt-row-hd, .pt-foot-cell {
+      border-radius: 14px; border: 2.5px solid var(--ink);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 900; text-align: center;
+    }
+    .pt-hd { background: var(--ink); color: var(--lime); font-size: 20px; }
+    .pt-hd small { font-size: 13px; color: #CBD5E1; font-weight: 800; margin-top: 2px; }
+    .pt-row-hd { background: var(--unit-soft); color: var(--unit-ac); font-size: 22px; }
+    .pt-foot-hd { background: var(--bg-subtle); color: var(--ink); font-size: 17px; line-height: 1.25; }
+    .pt-foot-cell { background: #fff; font-size: 22px; padding: 6px; }
+    .pt-cell {
+      background: #fff; border: 3px solid var(--ink); border-radius: 16px;
+      box-shadow: 4px 4px 0 var(--ink); cursor: pointer; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.18s, background 0.2s, box-shadow 0.18s;
+      overflow: hidden;
+    }
+    .pt-cell:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--ink); }
+    .pt-cell .pt-dots { opacity: 0; transition: opacity 0.28s ease; }
+    .pt-cell.open { background: #F0FDFA; border-color: var(--unit-ac); }
+    .pt-cell.open .pt-dots { opacity: 1; }
+    .pt-cell::after {
+      content: '?'; position: absolute; right: 10px; top: 8px;
+      width: 24px; height: 24px; border-radius: 7px;
+      background: var(--ink); color: var(--lime);
+      font-size: 14px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.2s;
+    }
+    .pt-cell.open::after { opacity: 0; }
+    .pt-note-bar {
+      padding: 16px 26px; border-radius: 16px; background: var(--ink); color: #fff;
+      font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .pt-note-bar b { color: var(--lime); }
+
+    /* Interactive Atom Builder (Slide 6) */
+    .el-picker {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .el-period-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .el-period-tag {
+      width: 68px; font-size: 15px; font-weight: 900; color: var(--unit-ac);
+      background: var(--unit-soft); border: 2px solid var(--ink); border-radius: 10px;
+      padding: 6px 0; text-align: center; flex-shrink: 0;
+    }
+    .el-btn {
+      min-width: 62px; height: 48px; padding: 0 10px;
+      border-radius: 12px; border: 2.5px solid var(--ink); background: #fff;
+      font-size: 18px; font-weight: 900; color: var(--ink);
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      line-height: 1.05; transition: all 0.14s;
+    }
+    .el-btn small { font-size: 11px; font-weight: 800; color: var(--ink-muted); }
+    .el-btn:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+    .el-btn.on { background: var(--ink); color: var(--lime); box-shadow: 4px 4px 0 var(--unit-ac); }
+    .el-btn.on small { color: #CBD5E1; }
+
+    .builder-stage {
+      flex: 1; min-height: 410px; background: #F8FAFC;
+      border: 3px solid var(--ink); border-radius: 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 14px;
+    }
+    .builder-badge {
+      position: absolute; top: 16px; left: 18px;
+      padding: 7px 16px; border-radius: 999px; background: var(--ink); color: var(--lime);
+      font-size: 16px; font-weight: 900;
+    }
+    .builder-progress {
+      position: absolute; top: 16px; right: 18px;
+      padding: 7px 16px; border-radius: 999px; background: #fff;
+      border: 2.5px solid var(--ink); font-size: 16px; font-weight: 900; color: var(--unit-ac);
+      font-variant-numeric: tabular-nums;
+    }
+    .builder-note {
+      padding: 18px 22px; border-radius: 16px; background: var(--unit-soft);
+      border: 2.5px solid var(--ink); font-size: 20px; font-weight: 800; line-height: 1.5; color: var(--ink);
+    }
+
+    /* Interactive Molecule Lab (Slide 15) */
+    .mol-tabs {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .mol-btn {
+      height: 46px; padding: 0 16px; border-radius: 12px;
+      border: 2.5px solid var(--ink); background: #fff; color: var(--ink);
+      font-size: 19px; font-weight: 900; transition: all 0.14s;
+    }
+    .mol-btn:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+    .mol-btn.on { background: var(--ink); color: var(--lime); box-shadow: 4px 4px 0 var(--unit-ac); }
+
+    .stage-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .stage-btn {
+      height: 50px; border-radius: 14px; border: 2.5px solid var(--ink);
+      background: #fff; color: var(--ink); font-size: 18px; font-weight: 900;
+      transition: all 0.14s;
+    }
+    .stage-btn.on { background: var(--unit-ac); color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+
+    .hl-btn {
+      height: 44px; padding: 0 16px; border-radius: 12px;
+      border: 2.5px solid var(--ink); background: #fff; color: var(--ink);
+      font-size: 16px; font-weight: 900; display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.14s;
+    }
+    .hl-btn.on-shared { background: var(--e-shared); color: #fff; box-shadow: 3px 3px 0 var(--ink); }
+    .hl-btn.on-lone { background: var(--e-lone); color: #fff; box-shadow: 3px 3px 0 var(--ink); }
+    .hl-btn.on-octet { background: var(--ink); color: var(--lime); box-shadow: 3px 3px 0 var(--unit-ac); }
+
+    .lab-canvas-box {
+      flex: 1; min-height: 360px; background: #FFFFFF;
+      border: 3px solid var(--ink); border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 16px;
+    }
+    .lab-stage-pill {
+      position: absolute; top: 14px; left: 16px;
+      padding: 6px 14px; border-radius: 999px; background: var(--bg-subtle);
+      border: 2px solid var(--ink); font-size: 15px; font-weight: 900; color: var(--ink);
+    }
+    .lab-info-card {
+      padding: 18px 22px; border-radius: 16px; background: var(--bg-subtle);
+      border: 2.5px solid var(--ink); display: flex; flex-direction: column; gap: 10px;
+    }
+    .lab-info-card h4 { font-size: 20px; font-weight: 900; color: var(--unit-ac); }
+    .lab-info-card p { font-size: 19px; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
+    .octet-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .octet-chip {
+      padding: 6px 12px; border-radius: 10px; background: #fff;
+      border: 2px solid var(--ink); font-size: 16px; font-weight: 900; color: var(--ink);
+    }
+
+    /* Step list (Slide 14) */
+    .step-list { display: flex; flex-direction: column; gap: 14px; }
+    .step-row {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 16px 20px; border-radius: 16px; background: var(--bg-subtle);
+      border: 2.5px solid var(--ink);
+    }
+    .step-num {
+      width: 38px; height: 38px; border-radius: 11px; background: var(--unit-ac); color: #fff;
+      font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-row p { font-size: 21px; font-weight: 800; line-height: 1.45; color: var(--ink); }
+
+    /* Structure comparison table (Slide 13) */
+    .conv-table td { height: 158px; vertical-align: middle; }
+    .conv-reveal { width: 100%; height: 124px; padding: 8px 12px; }
+    .conv-reveal .rv-body { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+
+    /* Compact practice rows (Slide 17) */
+    .prac-col { padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .prac-col h3 { font-size: 28px; font-weight: 900; padding-bottom: 10px; border-bottom: 3px solid var(--ink); }
+    .prac-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-height: 0; }
+    .prac-card {
+      border: 2.5px solid var(--ink); border-radius: 16px; background: var(--bg-subtle);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .prac-card-hd { display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 900; }
+    .prac-card-hd span { font-size: 14px; font-weight: 800; color: var(--unit-ac); }
+    .prac-rev { flex: 1; padding: 10px; min-height: 120px; }
+    .prac-rev .rv-body { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+    .prac-rev small { font-size: 14px; font-weight: 800; color: var(--ink-2); }
+
+    /* Wrong vs Right box (Slide 8) */
+    .cmp-mini {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .cmp-box {
+      padding: 14px 16px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #fff; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .cmp-box.bad { background: var(--err-soft); border-color: var(--err); }
+    .cmp-box.good { background: var(--ok-soft); border-color: var(--ok); }
+    .cmp-badge {
+      padding: 4px 12px; border-radius: 999px; font-size: 15px; font-weight: 900;
+    }
+    .cmp-box.bad .cmp-badge { background: var(--err); color: #fff; }
+    .cmp-box.good .cmp-badge { background: var(--ok); color: #fff; }
+
+    /* Compact O/X for 5 items on Slide 19 */
+    .ox-list.compact { gap: 12px; }
+    .ox-list.compact .ox-item { padding: 14px 20px; gap: 8px; }
+    .ox-list.compact .ox-item p { font-size: 19px; }
+    .ox-list.compact .ox-btn { width: 58px; height: 40px; font-size: 19px; }
+    .ox-list.compact .ox-fb { font-size: 16px; }
+
+    /* Next lesson preview card */
+    .next-card {
+      padding: 28px 30px; display: flex; flex-direction: column; gap: 18px; justify-content: space-between;
+    }
+    .next-summary-item {
+      padding: 16px 20px; border-radius: 16px; background: var(--bg-subtle);
+      border: 2.5px solid var(--ink); font-size: 19px; font-weight: 800; line-height: 1.48;
+    }
+    .next-summary-item b { color: var(--unit-ac); }
+
+    /* Oxford Word of the Year Hook (Slide 2) */
+    .ox-hook-grid {
+      flex: 1; display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 34px;
+      min-height: 0; align-items: stretch;
+    }
+    .ox-timeline {
+      display: flex; flex-direction: column; gap: 18px; justify-content: center;
+    }
+    .ox-year-card {
+      padding: 20px 26px; display: flex; align-items: center; gap: 22px;
+      background: #FFFFFF;
+    }
+    .ox-year-card.featured {
+      background: #FEFCE8; border-color: var(--ink);
+      box-shadow: 8px 8px 0 var(--unit-ac);
+    }
+    .ox-year-badge {
+      min-width: 112px; padding: 12px 14px; border-radius: 16px;
+      border: 3px solid var(--ink); background: var(--ink); color: var(--lime);
+      text-align: center; flex-shrink: 0;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .ox-year-card.featured .ox-year-badge {
+      background: var(--unit-ac); color: #FFFFFF;
+    }
+    .ox-year-badge strong { font-size: 28px; font-weight: 900; line-height: 1.05; }
+    .ox-year-badge small { font-size: 13px; font-weight: 900; opacity: 0.9; }
+    .ox-year-body {
+      flex: 1; display: flex; flex-direction: column; gap: 6px;
+    }
+    .ox-word-row {
+      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    }
+    .ox-word-en {
+      font-size: 34px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink);
+    }
+    .ox-word-ko {
+      padding: 4px 12px; border-radius: 999px; background: var(--bg-subtle);
+      border: 2px solid var(--ink); font-size: 16px; font-weight: 900; color: var(--ink-2);
+    }
+    .ox-year-card.featured .ox-word-ko {
+      background: var(--lime); color: var(--ink);
+    }
+    .ox-year-body p {
+      font-size: 19px; font-weight: 700; line-height: 1.45; color: var(--ink-2);
+    }
+    .ox-pictogram-wrap {
+      width: 108px; height: 108px; flex-shrink: 0;
+      border-radius: 22px; background: #FFFFFF; border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex; align-items: center; justify-content: center; padding: 8px;
+    }
+    .ox-insight-col {
+      display: flex; flex-direction: column; gap: 16px; justify-content: center;
+    }
+    .ox-insight-card {
+      padding: 28px 32px; display: flex; flex-direction: column; gap: 14px;
+      background: #FFFFFF;
+    }
+    .ox-insight-card small, .ox-bridge-card small {
+      font-size: 16px; font-weight: 900; color: var(--unit-ac); letter-spacing: 0.03em;
+    }
+    .ox-insight-card h3 { font-size: 32px; font-weight: 900; line-height: 1.3; }
+    .ox-insight-card p { font-size: 24px; font-weight: 800; line-height: 1.56; color: var(--ink); }
+    .ox-bridge-arrow {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      font-size: 18px; font-weight: 900; color: var(--unit-ac);
+    }
+    .ox-bridge-card {
+      padding: 28px 32px; display: flex; flex-direction: column; gap: 14px;
+      background: var(--unit-soft);
+    }
+    .ox-bridge-card h3 { font-size: 32px; font-weight: 900; line-height: 1.3; }
+    .ox-bridge-card p { font-size: 22px; font-weight: 800; line-height: 1.55; color: var(--ink-2); }
+
+    /* Study Mode overrides */
+    body.study-mode #coverCanvas { display: none; }
+    body.study-mode .ox-hook-grid,
+    body.study-mode .quad-grid,
+    body.study-mode .prac-grid,
+    body.study-mode .cmp-mini,
+    body.study-mode .stage-tabs { grid-template-columns: 1fr; }
+    body.study-mode .ox-year-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+    body.study-mode .ox-pictogram-wrap { width: 84px; height: 84px; }
+    body.study-mode .pt-grid {
+      grid-template-columns: 76px repeat(7, minmax(74px, 1fr));
+      overflow-x: auto;
+    }
+    body.study-mode .quad-reveal .rv-body { flex-direction: column; }
+    body.study-mode .quad-note { width: 100%; }
+  </style>
+</head>
+<body data-lesson-id="2-3" data-unit="u2">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ==================== SLIDE 1: 표지 ==================== -->
+      <section class="slide active" data-title="표지 · 루이스 전자점식">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <div class="kicker-pill unit">Ⅱ-2-1 · 루이스 전자점식 · [12화학02-03]</div>
+          <h1 class="h-title" style="font-size:74px;margin-top:0">
+            전자 껍질을 다 그리지 않고,<br />
+            <span class="ac">결합의 본질만 점으로 찍는 법</span>
+          </h1>
+          <p class="h-sub" style="margin-top:0;font-weight:700">
+            원자 · 이온 · 공유 결합 분자를 가장 직관적인 화학 기호로 나타내기
+          </p>
+          <div class="cover-goals">
+            <div class="goal-pill"><i>1</i><span>원자, 이온, 이온 결합 물질과 공유 결합 분자를 루이스 전자점식으로 나타낼 수 있다.</span></div>
+            <div class="goal-pill"><i>2</i><span>공유 전자쌍과 비공유 전자쌍을 구별하고 단일·이중·삼중 결합을 루이스 구조식으로 표현할 수 있다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: 도입 훅 ① (옥스퍼드 올해의 단어) ==================== -->
+      <section class="slide" data-title="도입 ① · 문자를 뛰어넘는 직관성 (옥스퍼드 올해의 단어)">
+        <div class="slide-head" style="margin-bottom:22px">
+          <div>
+            <div class="kicker-pill">생각 열기 · 기호의 직관성</div>
+            <h2>문자를 뛰어넘는 직관성: 옥스퍼드 올해의 단어</h2>
+          </div>
+          <div class="legend-row">
+            <span class="legend-chip">Oxford Word of the Year</span>
+          </div>
+        </div>
+
+        <div class="ox-hook-grid">
+          <div class="ox-timeline">
+            <div class="ed-card ox-year-card">
+              <div class="ox-year-badge">
+                <strong>2025</strong>
+                <small>최신 선정</small>
+              </div>
+              <div class="ox-year-body">
+                <div class="ox-word-row">
+                  <span class="ox-word-en">rage bait</span>
+                  <span class="ox-word-ko">분노 유발 콘텐츠</span>
+                </div>
+                <p>조회수와 반응을 끌어내기 위해 의도적으로 화를 돋우는 온라인 게시물</p>
+              </div>
+            </div>
+
+            <div class="ed-card ox-year-card">
+              <div class="ox-year-badge">
+                <strong>2024</strong>
+                <small>디지털 세태</small>
+              </div>
+              <div class="ox-year-body">
+                <div class="ox-word-row">
+                  <span class="ox-word-en">brain rot</span>
+                  <span class="ox-word-ko">뇌 썩음</span>
+                </div>
+                <p>자극적인 짧은 영상의 과소비로 정신적·지적 기능이 둔화되는 상태</p>
+              </div>
+            </div>
+
+            <div class="ed-card ox-year-card featured">
+              <div class="ox-year-badge">
+                <strong>2015</strong>
+                <small>역사상 최초</small>
+              </div>
+              <div class="ox-year-body">
+                <div class="ox-word-row">
+                  <span class="ox-word-en" style="font-size:29px">문자가 아닌 '이모지' 선정!</span>
+                  <span class="ox-word-ko">기쁨의 눈물</span>
+                </div>
+                <p>옥스퍼드 사전 역사상 최초로 알파벳 단어가 아닌 <b>단 하나의 그림 기호</b>가 올해의 단어로 뽑혔다.</p>
+              </div>
+              <div class="ox-pictogram-wrap" aria-label="기쁨의 눈물 벡터 픽토그램">
+                <svg viewBox="0 0 120 120" width="90" height="90">
+                  <!-- Face base -->
+                  <circle cx="60" cy="60" r="46" fill="#FDE047" stroke="#141414" stroke-width="4.5" />
+                  <!-- Subtle cheek highlight -->
+                  <ellipse cx="34" cy="66" rx="7" ry="4.5" fill="#FB7185" opacity="0.45" />
+                  <ellipse cx="86" cy="66" rx="7" ry="4.5" fill="#FB7185" opacity="0.45" />
+                  <!-- Joyful upturned eyebrows -->
+                  <path d="M 30 37 Q 40 30 48 36" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round" />
+                  <path d="M 72 36 Q 80 30 90 37" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round" />
+                  <!-- Laughing closed eyes -->
+                  <path d="M 31 53 Q 41 42 50 53" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M 70 53 Q 79 42 89 53" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" />
+                  <!-- Wide open laughing mouth -->
+                  <path d="M 35 66 Q 60 72 85 66 Q 82 94 60 94 Q 38 94 35 66 Z" fill="#141414" stroke="#141414" stroke-width="3" stroke-linejoin="round" />
+                  <!-- Upper teeth strip -->
+                  <path d="M 39 68 Q 60 73 81 68 L 79 75 Q 60 79 41 75 Z" fill="#FFFFFF" />
+                  <!-- Tongue -->
+                  <path d="M 47 88 Q 60 80 73 88 Q 60 94 47 88 Z" fill="#F43F5E" />
+                  <!-- Left tear of joy -->
+                  <path d="M 28 57 C 14 58, 8 68, 12 77 C 16 84, 26 82, 28 73 C 30 66, 29 61, 28 57 Z" fill="#38BDF8" stroke="#141414" stroke-width="3.5" stroke-linejoin="round" />
+                  <circle cx="17" cy="72" r="2.6" fill="#FFFFFF" />
+                  <!-- Right tear of joy -->
+                  <path d="M 92 57 C 106 58, 112 68, 108 77 C 104 84, 94 82, 92 73 C 90 66, 91 61, 92 57 Z" fill="#38BDF8" stroke="#141414" stroke-width="3.5" stroke-linejoin="round" />
+                  <circle cx="103" cy="72" r="2.6" fill="#FFFFFF" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="ox-insight-col">
+            <div class="ed-card ox-insight-card">
+              <small>핵심 통찰 · 왜 단어 대신 기호일까?</small>
+              <h3>긴 설명을 단숨에 압축하는 힘</h3>
+              <p>
+                복잡한 감정이나 긴 문장보다 단 하나의 직관적인
+                <span class="blank-pill" data-blank>기호 (픽토그램)</span>가
+                본질을 훨씬 강력하게 전달한다!
+              </p>
+            </div>
+
+            <div class="ox-bridge-arrow" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32">
+                <circle cx="18" cy="18" r="16" fill="#141414" />
+                <path d="M 18 10 L 18 25 M 11 19 L 18 26 L 25 19" fill="none" stroke="#D9FF00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>화학 결합의 세계에서도 똑같은 혁명이 일어났다</span>
+            </div>
+
+            <div class="ed-card ox-bridge-card">
+              <small>화학 결합의 픽토그램</small>
+              <h3>화학 결합의 본질 = <span class="blank-pill" data-blank>루이스 전자점식</span></h3>
+              <p>
+                결합에 관여하지 않는 불필요한 안쪽 전자 껍질은 과감히 숨기고,
+                맨 바깥의 <span class="blank-pill" data-blank>원자가 전자</span>만 점으로 찍어 결합 구조를 즉각 파악한다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: 도입 훅 ② (보어 모형 vs 루이스 전자점식) ==================== -->
+      <section class="slide" data-title="도입 ② · 왜 원자가 전자만 그릴까?">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">도입 발문</div>
+            <h2>CO<sub>2</sub> 하나를 그릴 때, 전자 22개를 모두 그려야 할까?</h2>
+          </div>
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot orig"></span>탄소 전자</span>
+            <span class="legend-chip"><span class="legend-dot shared"></span>산소 전자</span>
+          </div>
+        </div>
+
+        <div class="two-grid" style="gap:34px">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:340px;background:#F8FAFC">
+              <span class="tri-origin">보어 전자 껍질 모형</span>
+              <div class="lewis-slot" data-render="hook-bohr-co2"></div>
+            </div>
+            <div class="tri-body">
+              <h3>모든 껍질 · 모든 전자 표시</h3>
+              <p>탄소(6개) + 산소(8개 × 2) = 총 <strong>22개의 전자</strong>와 겹친 전자 껍질을 모두 그려야 해 결합 상태가 한눈에 들어오지 않는다.</p>
+            </div>
+            <div class="tri-foot soft">안쪽 껍질 전자 6개는 결합에 직접 참여하지 않는다</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:340px;background:#F0FDFA">
+              <span class="tri-origin">루이스 전자점식 (1916)</span>
+              <div class="lewis-slot" data-render="hook-lewis-co2"></div>
+            </div>
+            <div class="tri-body">
+              <h3>원소 기호 + 원자가 전자 점(•)</h3>
+              <p>결합에 관여하지 않는 안쪽 전자와 원자핵은 <span class="blank-pill" data-blank>원소 기호</span> 안에 숨기고, 맨 바깥의 <span class="blank-pill" data-blank>원자가 전자</span>만 점으로 나타낸다.</p>
+            </div>
+            <div class="tri-foot">공유 전자쌍과 비공유 전자쌍의 배치를 즉각 파악</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: 루이스 전자점식의 핵심 원리 ==================== -->
+      <section class="slide" data-title="개념 · 루이스 전자점식의 3가지 약속">
+        <div class="center-stage">
+          <div class="kicker-pill unit">핵심 원리</div>
+          <div class="prompt-q">
+            원자의 구조에서 <span class="ac">무엇을 숨기고</span>, <span class="warm">무엇만 남길까?</span>
+          </div>
+
+          <div class="icon-trio">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="46" stroke-dasharray="6 6" stroke="#94A3B8" />
+                <circle cx="70" cy="70" r="24" fill="#D6F5F0" stroke="#141414" stroke-width="3" />
+                <text x="70" y="79" text-anchor="middle" font-size="28" font-weight="900" fill="#141414" stroke="none">C</text>
+                <circle cx="70" cy="24" r="5" fill="#94A3B8" stroke="none" />
+                <circle cx="70" cy="116" r="5" fill="#94A3B8" stroke="none" />
+              </svg>
+              <b>원소 기호로 축약</b>
+            </div>
+
+            <div class="icon-arrow">+</div>
+
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 140 140">
+                <text x="70" y="82" text-anchor="middle" font-size="38" font-weight="900" fill="#141414" stroke="none">C</text>
+                <circle cx="70" cy="28" r="8" fill="#0F766E" stroke="#141414" stroke-width="2.5" />
+                <circle cx="112" cy="70" r="8" fill="#0F766E" stroke="#141414" stroke-width="2.5" />
+                <circle cx="70" cy="112" r="8" fill="#0F766E" stroke="#141414" stroke-width="2.5" />
+                <circle cx="28" cy="70" r="8" fill="#0F766E" stroke="#141414" stroke-width="2.5" />
+              </svg>
+              <b>원자가 전자만 점</b>
+            </div>
+
+            <div class="icon-arrow">=</div>
+
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 140 140">
+                <text x="70" y="80" text-anchor="middle" font-size="34" font-weight="900" fill="#141414" stroke="none">C</text>
+                <line x1="70" y1="42" x2="70" y2="18" stroke="#2563EB" stroke-width="5" />
+                <line x1="98" y1="70" x2="122" y2="70" stroke="#2563EB" stroke-width="5" />
+                <line x1="70" y1="98" x2="70" y2="122" stroke="#2563EB" stroke-width="5" />
+                <line x1="42" y1="70" x2="18" y2="70" stroke="#2563EB" stroke-width="5" />
+              </svg>
+              <b>홀전자 = 결합 팔</b>
+            </div>
+          </div>
+
+          <div class="eq-banner unit">
+            <span>원자의</span>
+            <span class="blank-pill" data-blank>홀전자 수</span>
+            <span>= 다른 원자와 공유할 수 있는</span>
+            <span class="blank-pill" data-blank>결합 팔의 수</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: 원자의 루이스 전자점식 작도 규칙 ==================== -->
+      <section class="slide" data-title="원자 작도 규칙 · 4방위 우선 배치와 전자쌍">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">원자의 루이스 전자점식</div>
+            <h2>상 · 하 · 좌 · 우 4방위에 하나씩 먼저, 5번째부터 쌍으로</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#F8FAFC">
+              <span class="tri-origin">규칙 1 · 원자가 전자 1~4개</span>
+              <div class="lewis-slot" data-render="rule-atom-c"></div>
+            </div>
+            <div class="tri-body">
+              <h3>4방위에 1개씩 분산 배치</h3>
+              <p>전자는 음(-)전하를 띠어 서로 밀어내므로, 원소 기호 주위 상·하·좌·우 4곳에 먼저 <span class="blank-pill" data-blank>1개씩</span> 배치한다.</p>
+              <div class="tri-eq">탄소(C, 14족): 원자가 전자 4개 → 홀전자 <span class="blank-pill" data-blank>4개</span>, 전자쌍 0쌍</div>
+            </div>
+            <div class="tri-foot">짝짓지 않은 단독 전자 = 홀전자</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#FFF7ED">
+              <span class="tri-origin">규칙 2 · 원자가 전자 5~8개</span>
+              <div class="lewis-slot" data-render="rule-atom-o"></div>
+            </div>
+            <div class="tri-body">
+              <h3>5번째 전자부터 쌍을 이룸</h3>
+              <p>4방위가 모두 채워진 뒤 5번째 전자부터 기존 홀전자와 짝을 이루어 <span class="blank-pill" data-blank>전자쌍</span>을 형성한다.</p>
+              <div class="tri-eq">산소(O, 16족): 전자쌍 <span class="blank-pill" data-blank>2쌍</span> + 홀전자 <span class="blank-pill" data-blank>2개</span></div>
+            </div>
+            <div class="tri-foot soft">주의: 상·하·좌·우 시작 방향은 무관 — 홀전자 수와 전자쌍 수만 일치하면 정답</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: 2·3주기 원소 패턴 & 홀전자 수 ==================== -->
+      <section class="slide" data-title="탐구 · 2·3주기 원소의 루이스 전자점식">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">주기율표 규칙성</div>
+            <h2>같은 족 원소는 전자점식 모양이 같다</h2>
+          </div>
+          <button class="ed-btn" data-flip-all>14개 원소 전체 공개 / 숨기기</button>
+        </div>
+
+        <div class="pt-wrap">
+          <div class="pt-grid" id="ptGrid">
+            <div class="pt-hd" style="background:var(--unit-ac);color:#fff">주기 \ 족</div>
+            <div class="pt-hd">1족<small>원자가 1</small></div>
+            <div class="pt-hd">2족<small>원자가 2</small></div>
+            <div class="pt-hd">13족<small>원자가 3</small></div>
+            <div class="pt-hd">14족<small>원자가 4</small></div>
+            <div class="pt-hd">15족<small>원자가 5</small></div>
+            <div class="pt-hd">16족<small>원자가 6</small></div>
+            <div class="pt-hd">17족<small>원자가 7</small></div>
+
+            <div class="pt-row-hd">2주기</div>
+            <div class="pt-cell" data-flip-card data-pt-el="Li"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="Be"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="B"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="C"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="N"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="O"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="F"></div>
+
+            <div class="pt-row-hd">3주기</div>
+            <div class="pt-cell" data-flip-card data-pt-el="Na"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="Mg"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="Al"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="Si"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="P"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="S"></div>
+            <div class="pt-cell" data-flip-card data-pt-el="Cl"></div>
+
+            <div class="pt-row-hd pt-foot-hd">홀전자 수<br />(결합 팔)</div>
+            <div class="pt-foot-cell"><span class="blank-pill" data-blank style="min-width:74px">1</span></div>
+            <div class="pt-foot-cell"><span class="blank-pill" data-blank style="min-width:74px">2</span></div>
+            <div class="pt-foot-cell"><span class="blank-pill" data-blank style="min-width:74px">3</span></div>
+            <div class="pt-foot-cell"><span class="blank-pill" data-blank style="min-width:74px">4</span></div>
+            <div class="pt-foot-cell"><span class="blank-pill" data-blank style="min-width:74px">3</span></div>
+            <div class="pt-foot-cell"><span class="blank-pill" data-blank style="min-width:74px">2</span></div>
+            <div class="pt-foot-cell"><span class="blank-pill" data-blank style="min-width:74px">1</span></div>
+          </div>
+
+          <div class="pt-note-bar">
+            <span><b>핵심 패턴</b> · 같은 족(예: C와 Si, F와 Cl)은 원자가 전자 수가 같아 홀전자 수와 전자쌍 수가 일치한다.</span>
+            <span><b>14족(C, Si)</b>이 홀전자 4개로 최다</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: INTERACTIVE 1~3주기 원자 전자점식 빌더 ==================== -->
+      <section class="slide" data-title="실습 · 1~3주기 원자의 루이스 전자점식 빌더">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 실습 1</div>
+            <h2>1~3주기 원자의 루이스 전자점식 단계별 빌더</h2>
+          </div>
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot teal"></span>홀전자 (1~4번째)</span>
+            <span class="legend-chip"><span class="legend-dot lone"></span>쌍을 이룬 전자 (5~8번째)</span>
+          </div>
+        </div>
+
+        <div class="sim-split" style="grid-template-columns: 0.96fr 1.04fr; gap: 30px">
+          <div class="ed-card sim-panel">
+            <div class="builder-stage">
+              <span class="builder-badge" id="abBadge">2주기 16족 · 산소 (O)</span>
+              <span class="builder-progress" id="abProg">배치 0 / 6</span>
+              <svg id="abSvg" viewBox="0 0 420 340" style="width:100%;height:100%;max-height:360px"></svg>
+            </div>
+            <div class="ctrl-row" style="justify-content:space-between">
+              <div class="ctrl-row">
+                <button class="pill-btn" id="abPrev">-1 되돌리기</button>
+                <button class="ed-btn" id="abNext" style="height:48px">+1 전자 배치</button>
+              </div>
+              <div class="ctrl-row">
+                <button class="pill-btn" id="abAll">모두 배치</button>
+                <button class="pill-btn" id="abReset">초기화</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card sim-panel" style="justify-content:space-between">
+            <div class="el-picker" id="abPicker">
+              <div class="el-period-row">
+                <span class="el-period-tag">1주기</span>
+                <button class="el-btn" data-el="H">H<small>1족</small></button>
+              </div>
+              <div class="el-period-row">
+                <span class="el-period-tag">2주기</span>
+                <button class="el-btn" data-el="Li">Li<small>1족</small></button>
+                <button class="el-btn" data-el="Be">Be<small>2족</small></button>
+                <button class="el-btn" data-el="B">B<small>13족</small></button>
+                <button class="el-btn" data-el="C">C<small>14족</small></button>
+                <button class="el-btn" data-el="N">N<small>15족</small></button>
+                <button class="el-btn on" data-el="O">O<small>16족</small></button>
+                <button class="el-btn" data-el="F">F<small>17족</small></button>
+                <button class="el-btn" data-el="Ne">Ne<small>18족</small></button>
+              </div>
+              <div class="el-period-row">
+                <span class="el-period-tag">3주기</span>
+                <button class="el-btn" data-el="Na">Na<small>1족</small></button>
+                <button class="el-btn" data-el="Mg">Mg<small>2족</small></button>
+                <button class="el-btn" data-el="Al">Al<small>13족</small></button>
+                <button class="el-btn" data-el="Si">Si<small>14족</small></button>
+                <button class="el-btn" data-el="P">P<small>15족</small></button>
+                <button class="el-btn" data-el="S">S<small>16족</small></button>
+                <button class="el-btn" data-el="Cl">Cl<small>17족</small></button>
+                <button class="el-btn" data-el="Ar">Ar<small>18족</small></button>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-box">
+                <small>원자가 전자 수</small>
+                <b id="abValence">6</b>
+              </div>
+              <div class="stat-box">
+                <small>현재 홀전자 수</small>
+                <b id="abUnpaired" style="color:var(--e-shared)">0</b>
+              </div>
+              <div class="stat-box">
+                <small>쌍을 이룬 전자쌍 수</small>
+                <b id="abPairs" style="color:var(--e-lone)">0</b>
+              </div>
+            </div>
+
+            <div class="builder-note" id="abNote">
+              상 → 우 → 하 → 좌 순서로 1개씩 먼저 배치한 뒤, 5번째 전자부터 쌍을 이루는 과정을 확인해 보세요.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: 이온의 루이스 전자점식 ==================== -->
+      <section class="slide" data-title="이온 · 양이온과 음이온의 루이스 전자점식">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">이온의 루이스 전자점식</div>
+            <h2>전자를 잃은 양이온 vs 8전자를 채운 음이온</h2>
+          </div>
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot orig"></span>원래 전자</span>
+            <span class="legend-chip"><span class="legend-dot shared"></span>외부에서 얻은 전자</span>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#FFF7ED">
+              <span class="tri-origin">금속 양이온 · Na⁺, Mg²⁺</span>
+              <div class="lewis-slot" data-render="ion-cation"></div>
+            </div>
+            <div class="tri-body">
+              <h3>점을 그리지 않고 전하만 표시</h3>
+              <p>금속 원자는 바깥 껍질의 원자가 전자를 모두 잃어 안쪽 비활성 기체 배치가 되므로, 기호 주위에 점을 <span class="blank-pill" data-blank>그리지 않는다</span>.</p>
+              <div class="tri-eq">Na → Na<sup>+</sup> &nbsp;&nbsp;|&nbsp;&nbsp; Mg → <span class="blank-pill" data-blank>Mg²⁺</span> (대괄호 없음)</div>
+            </div>
+            <div class="tri-foot">원소 기호 우상단에 잃은 전자 수만큼 양전하 표기</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#EFF6FF">
+              <span class="tri-origin">비금속 음이온 · [Cl]⁻, [O]²⁻</span>
+              <div class="lewis-slot" data-render="ion-anion"></div>
+            </div>
+            <div class="tri-body">
+              <h3>8전자 + 대괄호 [ ] + 바깥 전하</h3>
+              <p>비금속 원자는 부족한 전자를 얻어 상·하·좌·우에 전자 <span class="blank-pill" data-blank>8개</span>를 모두 채우고, 반드시 <span class="blank-pill" data-blank>대괄호 [ ]</span>로 감싼다.</p>
+              <div class="tri-eq">Cl + e<sup>-</sup> → [ :Cl: ]<sup>-</sup> &nbsp;&nbsp;|&nbsp;&nbsp; O + 2e<sup>-</sup> → <span class="blank-pill" data-blank>[ :O: ]²⁻</span></div>
+            </div>
+            <div class="tri-foot">얻은 전자 수만큼 대괄호 우상단 바깥에 음전하 표기</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: 이온 결합 물질과 대칭 배치 ==================== -->
+      <section class="slide" data-title="이온 결합 물질 · 결합선 금지와 대칭 배치">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">이온 결합 물질</div>
+            <h2>이온 결합 물질은 결합선 없이 나란히, 대칭으로 배치한다</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:295px;background:#F8FAFC">
+              <span class="tri-origin">1 : 1 결합 · NaCl, MgO</span>
+              <div class="lewis-slot" data-render="ionic-1to1"></div>
+            </div>
+            <div class="tri-body">
+              <h3>공유 결합선(─) 절대 금지</h3>
+              <p>양이온과 음이온은 전자를 공유하지 않고 <span class="blank-pill" data-blank>정전기적 인력</span>으로 결합하므로 두 이온 사이에 선을 긋지 않는다.</p>
+              <div class="tri-eq">총 양전하량 + 총 음전하량 = <span class="blank-pill" data-blank>0 (전기적 중성)</span></div>
+            </div>
+            <div class="tri-foot">양이온 점식과 음이온 대괄호 점식을 이웃하여 나열</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:295px;background:#F0FDFA">
+              <span class="tri-origin">1 : 2 결합 · CaCl₂ 대칭 배치</span>
+              <div class="lewis-slot" data-render="ionic-cacl2"></div>
+            </div>
+            <div class="tri-body">
+              <h3>같은 전하끼리 멀리 떨어뜨리기</h3>
+              <p>개수비가 1:2나 2:1일 때는 같은 전하 이온 사이의 <span class="blank-pill" data-blank>반발력</span>을 줄이도록 1개인 이온을 가운데에 두고 양옆 대칭으로 배치한다.</p>
+              <div class="cmp-mini">
+                <div class="cmp-box bad">
+                  <span class="cmp-badge">오답 배치</span>
+                  <span style="font-size:19px;font-weight:900">Ca<sup>2+</sup> [:Cl:]<sup>-</sup> [:Cl:]<sup>-</sup></span>
+                </div>
+                <div class="cmp-box good">
+                  <span class="cmp-badge">정석 대칭 배치</span>
+                  <span style="font-size:19px;font-weight:900">[:Cl:]<sup>-</sup> Ca<sup>2+</sup> [:Cl:]<sup>-</sup></span>
+                </div>
+              </div>
+            </div>
+            <div class="tri-foot soft">Na₂O 역시 양이온을 양옆에 두어 Na⁺ [:O:]²⁻ Na⁺ 로 표기</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: 이온 결합 물질 실전 적용 ==================== -->
+      <section class="slide" data-title="실전 확인 · 이온 결합 물질 4종 작도">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill">선발문 확인</div>
+            <h2>다음 이온 결합 물질의 루이스 전자점식을 예측해 보자</h2>
+          </div>
+          <button class="ed-btn" data-flip-all>4종 전체 공개 / 숨기기</button>
+        </div>
+
+        <div class="quad-grid">
+          <div class="ed-card quad-card">
+            <div class="quad-hd">
+              <h3>(1) 염화 나트륨 (NaCl)</h3>
+              <span class="quad-tag">1 : 1 결합</span>
+            </div>
+            <div class="reveal-box quad-reveal" data-flip-card>
+              <div class="rv-body">
+                <div class="quad-svg"><div class="lewis-slot" data-render="ionic-card-nacl"></div></div>
+                <div class="quad-note">Na<sup>+</sup>은 점 0개,<br />Cl<sup>-</sup>은 8전자 + 대괄호</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-hd">
+              <h3>(2) 산화 마그네슘 (MgO)</h3>
+              <span class="quad-tag">1 : 1 결합 (2가)</span>
+            </div>
+            <div class="reveal-box quad-reveal" data-flip-card>
+              <div class="rv-body">
+                <div class="quad-svg"><div class="lewis-slot" data-render="ionic-card-mgo"></div></div>
+                <div class="quad-note">Mg<sup>2+</sup>(전자 2개 잃음) +<br />O<sup>2-</sup>(전자 2개 얻어 8전자)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-hd">
+              <h3>(3) 염화 칼슘 (CaCl<sub>2</sub>)</h3>
+              <span class="quad-tag">1 : 2 대칭</span>
+            </div>
+            <div class="reveal-box quad-reveal" data-flip-card>
+              <div class="rv-body">
+                <div class="quad-svg"><div class="lewis-slot" data-render="ionic-card-cacl2"></div></div>
+                <div class="quad-note">Ca<sup>2+</sup>을 중앙에 두고<br />[:Cl:]<sup>-</sup> 2개를 양옆 대칭 배치</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-hd">
+              <h3>(4) 산화 나트륨 (Na<sub>2</sub>O)</h3>
+              <span class="quad-tag">2 : 1 대칭</span>
+            </div>
+            <div class="reveal-box quad-reveal" data-flip-card>
+              <div class="rv-body">
+                <div class="quad-svg"><div class="lewis-slot" data-render="ionic-card-na2o"></div></div>
+                <div class="quad-note">[:O:]<sup>2-</sup>을 중앙에 두고<br />Na<sup>+</sup> 2개를 양옆 대칭 배치</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: 공유 결합 분자의 형성 ==================== -->
+      <section class="slide" data-title="공유 결합 · 공유 전자쌍과 비공유 전자쌍">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">공유 결합 분자</div>
+            <h2>전자를 주고받지 않고 함께 나누는 공유 결합</h2>
+          </div>
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot shared"></span>공유 전자쌍</span>
+            <span class="legend-chip"><span class="legend-dot lone"></span>비공유 전자쌍</span>
+          </div>
+        </div>
+
+        <div class="two-grid" style="grid-template-columns:1.08fr 0.92fr">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:410px;background:#FFFFFF">
+              <span class="tri-origin">HF 분자 형성과 옥텟 만족</span>
+              <div class="lewis-slot" data-render="cov-hf-form"></div>
+            </div>
+            <div class="tri-body" style="padding:22px 28px">
+              <p style="font-size:23px">수소(H)는 전자 <span class="blank-pill" data-blank>2개 (He 배치)</span>, 플루오린(F)은 전자 <span class="blank-pill" data-blank>8개 (Ne 배치)</span>를 만족하며 안정해진다.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:22px">
+            <div class="ed-card" style="padding:28px 30px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--e-shared-soft)">
+              <span class="kicker-pill" style="background:var(--e-shared);color:#fff">위치: 두 원소 기호 사이</span>
+              <h3 style="font-size:36px;font-weight:900">공유 전자쌍</h3>
+              <p style="font-size:23px;font-weight:800;line-height:1.5;color:var(--ink)">두 원자가 각각 홀전자를 내놓아 <span class="blank-pill" data-blank>함께 공유</span>하며 화학 결합을 이루는 전자쌍 (HF: 1쌍)</p>
+            </div>
+
+            <div class="ed-card" style="padding:28px 30px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--e-lone-soft)">
+              <span class="kicker-pill" style="background:var(--e-lone);color:#fff">위치: 각 원소 기호 바깥쪽</span>
+              <h3 style="font-size:36px;font-weight:900">비공유 전자쌍</h3>
+              <p style="font-size:23px;font-weight:800;line-height:1.5;color:var(--ink)">공유 결합에 참여하지 않고 <span class="blank-pill" data-blank>한 원자</span>에만 속해 있는 전자쌍 (HF: F 주위에 3쌍)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: 단일 결합 분자 4종 ==================== -->
+      <section class="slide" data-title="단일 결합 · F₂, H₂O, NH₃, CH₄">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">단일 결합 분자</div>
+            <h2>원자 사이에 전자쌍 1쌍씩 공유하는 대표 분자 4종</h2>
+          </div>
+          <button class="ed-btn" data-flip-all>4종 전체 공개 / 숨기기</button>
+        </div>
+
+        <div class="quad-grid">
+          <div class="ed-card quad-card">
+            <div class="quad-hd">
+              <h3>플루오린 (F<sub>2</sub>)</h3>
+              <span class="quad-tag">17족 · 홀전자 1</span>
+            </div>
+            <div class="reveal-box quad-reveal" data-flip-card>
+              <div class="rv-body">
+                <div class="quad-svg"><div class="lewis-slot" data-render="mol-dot-F2"></div></div>
+                <div class="quad-note">공유: 1쌍<br />비공유: 6쌍 (각 F 3쌍)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-hd">
+              <h3>물 (H<sub>2</sub>O)</h3>
+              <span class="quad-tag">중심 O · 홀전자 2</span>
+            </div>
+            <div class="reveal-box quad-reveal" data-flip-card>
+              <div class="rv-body">
+                <div class="quad-svg"><div class="lewis-slot" data-render="mol-dot-H2O"></div></div>
+                <div class="quad-note">공유: 2쌍<br />비공유: 2쌍 (중심 O)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-hd">
+              <h3>암모니아 (NH<sub>3</sub>)</h3>
+              <span class="quad-tag">중심 N · 홀전자 3</span>
+            </div>
+            <div class="reveal-box quad-reveal" data-flip-card>
+              <div class="rv-body">
+                <div class="quad-svg"><div class="lewis-slot" data-render="mol-dot-NH3"></div></div>
+                <div class="quad-note">공유: 3쌍<br />비공유: 1쌍 (중심 N)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-hd">
+              <h3>메테인 (CH<sub>4</sub>)</h3>
+              <span class="quad-tag">중심 C · 홀전자 4</span>
+            </div>
+            <div class="reveal-box quad-reveal" data-flip-card>
+              <div class="rv-body">
+                <div class="quad-svg"><div class="lewis-slot" data-render="mol-dot-CH4"></div></div>
+                <div class="quad-note">공유: 4쌍<br />비공유: 0쌍</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: 다중 결합 (단일 · 이중 · 삼중) ==================== -->
+      <section class="slide" data-title="다중 결합 · 단일, 이중, 삼중 결합 비교">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">다중 결합</div>
+            <h2>옥텟을 채우기 위해 2쌍, 3쌍을 함께 공유하기도 한다</h2>
+          </div>
+        </div>
+
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:275px;background:#FFFFFF">
+              <span class="tri-origin">단일 결합 · F₂</span>
+              <div class="lewis-slot" data-render="multi-F2"></div>
+            </div>
+            <div class="tri-body">
+              <h3>공유 전자쌍 1쌍</h3>
+              <p>두 원자 사이에 전자 <span class="blank-pill" data-blank>2개 (1쌍)</span>를 공유한다.</p>
+              <div class="tri-eq">예: F<sub>2</sub>, Cl<sub>2</sub>, H<sub>2</sub>O, NH<sub>3</sub>, CH<sub>4</sub></div>
+            </div>
+            <div class="tri-foot soft">결합선 1개 ( ─ )</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:275px;background:#FFFFFF">
+              <span class="tri-origin">이중 결합 · O₂, CO₂</span>
+              <div class="lewis-slot" data-render="multi-O2-CO2"></div>
+            </div>
+            <div class="tri-body">
+              <h3>공유 전자쌍 2쌍</h3>
+              <p>두 원자 사이에 전자 <span class="blank-pill" data-blank>4개 (2쌍)</span>를 공유한다.</p>
+              <div class="tri-eq">예: O<sub>2</sub>, CO<sub>2</sub>, CH<sub>2</sub>O, C<sub>2</sub>H<sub>4</sub></div>
+            </div>
+            <div class="tri-foot">결합선 2개 ( ＝ )</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:275px;background:#FFFFFF">
+              <span class="tri-origin">삼중 결합 · N₂, HCN</span>
+              <div class="lewis-slot" data-render="multi-N2-HCN"></div>
+            </div>
+            <div class="tri-body">
+              <h3>공유 전자쌍 3쌍</h3>
+              <p>두 원자 사이에 전자 <span class="blank-pill" data-blank>6개 (3쌍)</span>를 공유한다.</p>
+              <div class="tri-eq">예: N<sub>2</sub>, HCN, C<sub>2</sub>H<sub>2</sub></div>
+            </div>
+            <div class="tri-foot">결합선 3개 ( ≡ ) · 결합 세기 가장 강함</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: 루이스 구조식 변환 규칙 ==================== -->
+      <section class="slide" data-title="루이스 구조식 · 결합선 변환과 비공유 보존">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">루이스 구조식</div>
+            <h2>공유 전자쌍은 선(─, ＝, ≡)으로, 비공유 전자쌍은 점으로 보존</h2>
+          </div>
+          <button class="ed-btn" data-flip-all>전체 단계 공개 / 숨기기</button>
+        </div>
+
+        <table class="chem-table conv-table" style="flex:1">
+          <thead>
+            <tr>
+              <th style="width:18%">분자</th>
+              <th style="width:36%">1단계 · 루이스 전자점식</th>
+              <th style="width:30%">2단계 · 루이스 구조식</th>
+              <th style="width:16%">결합 종류</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>염소<br /><span style="font-size:28px;color:var(--unit-ac)">Cl<sub>2</sub></span></td>
+              <td>
+                <div class="reveal-box conv-reveal" data-flip-card>
+                  <div class="rv-body"><div class="lewis-slot" data-render="conv-dot-Cl2"></div></div>
+                </div>
+              </td>
+              <td>
+                <div class="reveal-box conv-reveal" data-flip-card>
+                  <div class="rv-body"><div class="lewis-slot" data-render="conv-str-Cl2"></div></div>
+                </div>
+              </td>
+              <td><span class="blank-pill" data-blank>단일 결합</span></td>
+            </tr>
+            <tr>
+              <td>산소<br /><span style="font-size:28px;color:var(--unit-ac)">O<sub>2</sub></span></td>
+              <td>
+                <div class="reveal-box conv-reveal" data-flip-card>
+                  <div class="rv-body"><div class="lewis-slot" data-render="conv-dot-O2"></div></div>
+                </div>
+              </td>
+              <td>
+                <div class="reveal-box conv-reveal" data-flip-card>
+                  <div class="rv-body"><div class="lewis-slot" data-render="conv-str-O2"></div></div>
+                </div>
+              </td>
+              <td><span class="blank-pill" data-blank>이중 결합</span></td>
+            </tr>
+            <tr>
+              <td>질소<br /><span style="font-size:28px;color:var(--unit-ac)">N<sub>2</sub></span></td>
+              <td>
+                <div class="reveal-box conv-reveal" data-flip-card>
+                  <div class="rv-body"><div class="lewis-slot" data-render="conv-dot-N2"></div></div>
+                </div>
+              </td>
+              <td>
+                <div class="reveal-box conv-reveal" data-flip-card>
+                  <div class="rv-body"><div class="lewis-slot" data-render="conv-str-N2"></div></div>
+                </div>
+              </td>
+              <td><span class="blank-pill" data-blank>삼중 결합</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== SLIDE 14: 중심 원자 선택법 & 다원자 분자 작도 ==================== -->
+      <section class="slide" data-title="작도 전략 · 중심 원자 선택과 4단계 절차">
+        <div class="slide-head" style="margin-bottom:22px">
+          <div>
+            <div class="kicker-pill unit">다원자 분자 작도법</div>
+            <h2>어느 원자를 가운데에 놓을까? 결합 팔이 많은 원자가 중심</h2>
+          </div>
+        </div>
+
+        <div class="two-grid" style="grid-template-columns:1.05fr 0.95fr">
+          <div class="ed-card" style="padding:28px 30px;display:flex;flex-direction:column;gap:18px;justify-content:space-between">
+            <div class="eq-banner lime" style="width:100%;font-size:28px;padding:18px 20px;box-shadow:5px 5px 0 var(--ink)">
+              <span>중심 원자 우선순위:</span>
+              <span>C(4) &gt; N(3) &gt; O(2) &gt; H, F, Cl(1)</span>
+            </div>
+
+            <div class="step-list">
+              <div class="step-row">
+                <div class="step-num">1</div>
+                <p><strong>중심 원자 배치</strong> · 홀전자(결합 팔)가 가장 많은 원자를 중앙에 둔다. (수소 H와 할로젠 F, Cl은 항상 바깥쪽)</p>
+              </div>
+              <div class="step-row">
+                <div class="step-num">2</div>
+                <p><strong>총 원자가 전자 수 계산</strong> · 분자 안 모든 원자의 원자가 전자 수를 합산한다.</p>
+              </div>
+              <div class="step-row">
+                <div class="step-num">3</div>
+                <p><strong>단일 결합 후 주변 옥텟 채우기</strong> · 먼저 선 1개씩 연결하고 바깥 원자의 비공유 전자쌍을 채운다.</p>
+              </div>
+              <div class="step-row">
+                <div class="step-num">4</div>
+                <p><strong>다중 결합 전환</strong> · 중심 원자가 8전자에 미달하면 주변 비공유 전자쌍을 안으로 옮겨 <span class="blank-pill" data-blank>이중·삼중 결합</span>을 만든다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card" style="padding:28px 30px;display:flex;flex-direction:column;gap:18px;justify-content:space-between">
+            <h3 style="font-size:30px;font-weight:900">대표 적용 예시 · CO<sub>2</sub> 와 HCN</h3>
+
+            <div style="padding:18px 20px;border-radius:16px;background:var(--bg-subtle);border:2.5px solid var(--ink);display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:900">
+                <span>이산화 탄소 (CO<sub>2</sub>)</span>
+                <span style="font-size:17px;color:var(--unit-ac)">총 원자가 전자 = 4 + 6×2 = 16개</span>
+              </div>
+              <p style="font-size:19px;font-weight:700;color:var(--ink-2)">중심 원자는 결합 팔 4개인 <span class="blank-pill" data-blank>탄소(C)</span>. 양쪽 O에서 비공유 전자쌍을 1쌍씩 이동시켜 이중 결합 2개 완성.</p>
+              <div class="reveal-box" data-flip-card style="height:122px;padding:10px">
+                <div class="rv-body" style="width:100%;height:100%"><div class="lewis-slot" data-render="step-str-CO2"></div></div>
+              </div>
+            </div>
+
+            <div style="padding:18px 20px;border-radius:16px;background:var(--bg-subtle);border:2.5px solid var(--ink);display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:900">
+                <span>사이안화 수소 (HCN)</span>
+                <span style="font-size:17px;color:var(--unit-ac)">총 원자가 전자 = 1 + 4 + 5 = 10개</span>
+              </div>
+              <p style="font-size:19px;font-weight:700;color:var(--ink-2)">중심 원자는 <span class="blank-pill" data-blank>탄소(C)</span>. C-H 단일 결합 1개와 C≡N <span class="blank-pill" data-blank>삼중 결합</span> 1개로 옥텟 완성.</p>
+              <div class="reveal-box" data-flip-card style="height:122px;padding:10px">
+                <div class="rv-body" style="width:100%;height:100%"><div class="lewis-slot" data-render="step-str-HCN"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: INTERACTIVE 분자 루이스 전자점식 ↔ 구조식 변환 실험실 ==================== -->
+      <section class="slide" data-title="실험실 · 분자 루이스 전자점식 ↔ 구조식 변환">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 실습 2</div>
+            <h2>분자 루이스 전자점식 ↔ 구조식 변환 실험실</h2>
+          </div>
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot shared"></span>공유 전자쌍</span>
+            <span class="legend-chip"><span class="legend-dot lone"></span>비공유 전자쌍</span>
+          </div>
+        </div>
+
+        <div class="sim-split" style="grid-template-columns:1.14fr 0.86fr;gap:28px">
+          <div class="ed-card sim-panel">
+            <div class="mol-tabs" id="molTabs">
+              <button class="mol-btn on" data-mol="H2O">H<sub>2</sub>O</button>
+              <button class="mol-btn" data-mol="NH3">NH<sub>3</sub></button>
+              <button class="mol-btn" data-mol="CH4">CH<sub>4</sub></button>
+              <button class="mol-btn" data-mol="CO2">CO<sub>2</sub></button>
+              <button class="mol-btn" data-mol="N2">N<sub>2</sub></button>
+              <button class="mol-btn" data-mol="HCN">HCN</button>
+              <button class="mol-btn" data-mol="CH2O">CH<sub>2</sub>O</button>
+              <button class="mol-btn" data-mol="OF2">OF<sub>2</sub></button>
+              <button class="mol-btn" data-mol="C2H4">C<sub>2</sub>H<sub>4</sub></button>
+            </div>
+
+            <div class="lab-canvas-box">
+              <span class="lab-stage-pill" id="labStagePill">2단계 · 루이스 전자점식</span>
+              <svg id="labSvg" viewBox="0 0 540 310" style="width:100%;height:100%;max-height:360px"></svg>
+            </div>
+
+            <div class="stage-tabs" id="stageTabs">
+              <button class="stage-btn" data-stage="atoms">1. 원자 배치</button>
+              <button class="stage-btn on" data-stage="dot">2. 루이스 전자점식</button>
+              <button class="stage-btn" data-stage="struct">3. 루이스 구조식</button>
+            </div>
+
+            <div class="ctrl-row">
+              <button class="hl-btn on-shared" id="btnHlShared"><span class="legend-dot shared"></span>공유 전자쌍 강조</button>
+              <button class="hl-btn on-lone" id="btnHlLone"><span class="legend-dot lone"></span>비공유 전자쌍 강조</button>
+              <button class="hl-btn" id="btnHlOctet">옥텟 가이드</button>
+            </div>
+          </div>
+
+          <div class="ed-card sim-panel" style="justify-content:space-between">
+            <div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+                <h3 id="labTitle" style="font-size:38px;font-weight:900">물 (H<sub>2</sub>O)</h3>
+                <span id="labBondTag" class="quad-tag" style="font-size:17px">단일 결합 2개</span>
+              </div>
+              <p id="labSub" style="font-size:19px;font-weight:700;color:var(--ink-2);margin-top:6px">총 원자가 전자 8개 (4쌍)</p>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-box" style="background:var(--e-shared-soft)">
+                <small>공유 전자쌍 수</small>
+                <b id="labShared" style="color:var(--e-shared)">2쌍</b>
+              </div>
+              <div class="stat-box" style="background:var(--e-lone-soft)">
+                <small>비공유 전자쌍 수</small>
+                <b id="labLone" style="color:var(--e-lone)">2쌍</b>
+              </div>
+              <div class="stat-box">
+                <small>비공유 ÷ 공유 비</small>
+                <b id="labRatio">1</b>
+              </div>
+            </div>
+
+            <div class="lab-info-card">
+              <h4>원자별 전자 충족 확인</h4>
+              <div class="octet-chips" id="labOctetChips"></div>
+            </div>
+
+            <div class="builder-note" id="labNote" style="font-size:19px">
+              중심 산소(O)의 홀전자 2개가 수소(H) 2개와 각각 단일 결합을 이루고, 산소 주위에 비공유 전자쌍 2쌍이 남는다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: 옥텟 규칙의 예외 ==================== -->
+      <section class="slide" data-title="핵심 체크 · 옥텟 규칙의 예외 (BeF₂, BF₃)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill" style="background:var(--u3-ac);color:#fff">옥텟 규칙 예외 체크</div>
+            <h2>중심 원자가 전자 8개를 채우지 않아도 안정한 분자</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#FFFFFF">
+              <span class="tri-origin">2족 중심 · BeF₂ / BeCl₂</span>
+              <div class="lewis-slot" data-render="exc-BeF2"></div>
+            </div>
+            <div class="tri-body">
+              <h3>베릴륨(Be): 전자 4개로 안정</h3>
+              <p>Be은 원자가 전자가 2개뿐이므로 F(또는 Cl) 2개와 단일 결합을 형성한 뒤 중심 Be 주위에 전자 <span class="blank-pill" data-blank>4개 (2쌍)</span>만 놓인다.</p>
+              <div class="tri-eq">BeF<sub>2</sub> · BeCl<sub>2</sub>: 공유 2쌍 · 비공유 <span class="blank-pill" data-blank>6쌍</span> (모두 F/Cl에 존재)</div>
+            </div>
+            <div class="tri-foot">중심 Be에는 비공유 전자쌍이 0쌍 · 결합각 180° 예고</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#FFFFFF">
+              <span class="tri-origin">13족 중심 · BF₃</span>
+              <div class="lewis-slot" data-render="exc-BF3"></div>
+            </div>
+            <div class="tri-body">
+              <h3>붕소(B): 전자 6개로 안정</h3>
+              <p>B는 원자가 전자가 3개이므로 F 3개와 단일 결합을 형성한 뒤 중심 B 주위에 전자 <span class="blank-pill" data-blank>6개 (3쌍)</span>만으로 안정해진다.</p>
+              <div class="tri-eq">BF<sub>3</sub>: 공유 3쌍 · 비공유 <span class="blank-pill" data-blank>9쌍</span> (중심 B는 비공유 0쌍)</div>
+            </div>
+            <div class="tri-foot">수소(H: 2전자), Be(4전자), B(6전자)는 옥텟 예외 대표 사례</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: 실전 연습 (1) 학습지 대표 문항 ==================== -->
+      <section class="slide" data-title="실전 연습 1 · 이온·분자 점식과 구조식">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill">실전 연습 1</div>
+            <h2>학습지 핵심 문항 — 점식과 구조식 직접 확인하기</h2>
+          </div>
+          <button class="ed-btn" data-flip-all>8문항 전체 공개 / 숨기기</button>
+        </div>
+
+        <div class="two-grid" style="gap:28px">
+          <div class="ed-card prac-col">
+            <h3>Q1. 루이스 전자점식</h3>
+            <div class="prac-grid">
+              <div class="prac-card">
+                <div class="prac-card-hd"><b>(1) K</b><span>원자 (1족)</span></div>
+                <div class="reveal-box prac-rev" data-flip-card>
+                  <div class="rv-body">
+                    <div style="width:100%;height:90px"><div class="lewis-slot" data-render="prac-K"></div></div>
+                    <small>홀전자 1개</small>
+                  </div>
+                </div>
+              </div>
+              <div class="prac-card">
+                <div class="prac-card-hd"><b>(2) O<sup>2-</sup></b><span>음이온</span></div>
+                <div class="reveal-box prac-rev" data-flip-card>
+                  <div class="rv-body">
+                    <div style="width:100%;height:90px"><div class="lewis-slot" data-render="prac-O2m"></div></div>
+                    <small>8전자 + 대괄호</small>
+                  </div>
+                </div>
+              </div>
+              <div class="prac-card">
+                <div class="prac-card-hd"><b>(3) OF<sub>2</sub></b><span>공유 결합</span></div>
+                <div class="reveal-box prac-rev" data-flip-card>
+                  <div class="rv-body">
+                    <div style="width:100%;height:90px"><div class="lewis-slot" data-render="prac-OF2"></div></div>
+                    <small>공유 2 · 비공유 8</small>
+                  </div>
+                </div>
+              </div>
+              <div class="prac-card">
+                <div class="prac-card-hd"><b>(4) Na<sub>2</sub>O</b><span>이온 결합</span></div>
+                <div class="reveal-box prac-rev" data-flip-card>
+                  <div class="rv-body">
+                    <div style="width:100%;height:90px"><div class="lewis-slot" data-render="prac-Na2O"></div></div>
+                    <small>대칭 · 결합선 금지</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card prac-col">
+            <h3>Q2. 루이스 구조식 (비공유 보존)</h3>
+            <div class="prac-grid">
+              <div class="prac-card">
+                <div class="prac-card-hd"><b>(1) CH<sub>4</sub></b><span>단일 4개</span></div>
+                <div class="reveal-box prac-rev" data-flip-card>
+                  <div class="rv-body">
+                    <div style="width:100%;height:96px"><div class="lewis-slot" data-render="prac-str-CH4"></div></div>
+                    <small>비공유 0쌍</small>
+                  </div>
+                </div>
+              </div>
+              <div class="prac-card">
+                <div class="prac-card-hd"><b>(2) CO<sub>2</sub></b><span>이중 2개</span></div>
+                <div class="reveal-box prac-rev" data-flip-card>
+                  <div class="rv-body">
+                    <div style="width:100%;height:96px"><div class="lewis-slot" data-render="prac-str-CO2"></div></div>
+                    <small>각 O 비공유 2쌍</small>
+                  </div>
+                </div>
+              </div>
+              <div class="prac-card">
+                <div class="prac-card-hd"><b>(3) NH<sub>3</sub></b><span>단일 3개</span></div>
+                <div class="reveal-box prac-rev" data-flip-card>
+                  <div class="rv-body">
+                    <div style="width:100%;height:96px"><div class="lewis-slot" data-render="prac-str-NH3"></div></div>
+                    <small>중심 N 비공유 1쌍</small>
+                  </div>
+                </div>
+              </div>
+              <div class="prac-card">
+                <div class="prac-card-hd"><b>(4) HF</b><span>단일 1개</span></div>
+                <div class="reveal-box prac-rev" data-flip-card>
+                  <div class="rv-body">
+                    <div style="width:100%;height:96px"><div class="lewis-slot" data-render="prac-str-HF"></div></div>
+                    <small>F 비공유 3쌍</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 18: 실전 연습 (2) 공유·비공유 전자쌍 수와 비 계산 표 ==================== -->
+      <section class="slide" data-title="실전 연습 2 · 공유·비공유 전자쌍 수와 비 계산">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">수능 · 내신 빈출 정량 비교</div>
+            <h2>주요 분자의 공유 · 비공유 전자쌍 수와 비 계산하기</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">전체 정답 공개 / 숨기기</button>
+        </div>
+
+        <table class="chem-table" style="flex:1">
+          <thead>
+            <tr>
+              <th style="width:16%">분자</th>
+              <th style="width:24%">결합 구성</th>
+              <th style="width:20%">공유 전자쌍 수</th>
+              <th style="width:20%">비공유 전자쌍 수</th>
+              <th style="width:20%">비공유 ÷ 공유 비</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CH<sub>4</sub></td>
+              <td>단일 결합 4개</td>
+              <td><span class="blank-pill" data-blank>4</span></td>
+              <td><span class="blank-pill" data-blank>0</span></td>
+              <td><span class="blank-pill" data-blank>0</span></td>
+            </tr>
+            <tr>
+              <td>NH<sub>3</sub></td>
+              <td>단일 결합 3개</td>
+              <td><span class="blank-pill" data-blank>3</span></td>
+              <td><span class="blank-pill" data-blank>1</span></td>
+              <td><span class="blank-pill" data-blank>1/3</span></td>
+            </tr>
+            <tr>
+              <td>H<sub>2</sub>O</td>
+              <td>단일 결합 2개</td>
+              <td><span class="blank-pill" data-blank>2</span></td>
+              <td><span class="blank-pill" data-blank>2</span></td>
+              <td><span class="blank-pill" data-blank>1</span></td>
+            </tr>
+            <tr>
+              <td>OF<sub>2</sub></td>
+              <td>단일 결합 2개</td>
+              <td><span class="blank-pill" data-blank>2</span></td>
+              <td><span class="blank-pill" data-blank>8</span></td>
+              <td><span class="blank-pill" data-blank>4</span></td>
+            </tr>
+            <tr>
+              <td>CO<sub>2</sub></td>
+              <td>이중 결합 2개</td>
+              <td><span class="blank-pill" data-blank>4</span></td>
+              <td><span class="blank-pill" data-blank>4</span></td>
+              <td><span class="blank-pill" data-blank>1</span></td>
+            </tr>
+            <tr>
+              <td>N<sub>2</sub></td>
+              <td>삼중 결합 1개</td>
+              <td><span class="blank-pill" data-blank>3</span></td>
+              <td><span class="blank-pill" data-blank>2</span></td>
+              <td><span class="blank-pill" data-blank>2/3</span></td>
+            </tr>
+            <tr>
+              <td>HCN</td>
+              <td>단일 1개 + 삼중 1개</td>
+              <td><span class="blank-pill" data-blank>4</span></td>
+              <td><span class="blank-pill" data-blank>1</span></td>
+              <td><span class="blank-pill" data-blank>1/4</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== SLIDE 21: 마무리 O/X 확인 & 다음 차시 예고 ==================== -->
+      <section class="slide" data-title="마무리 · O/X 개념 확인과 다음 차시">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">형성 평가</div>
+            <h2>루이스 전자점식 · 구조식 핵심 O/X 점검</h2>
+          </div>
+        </div>
+
+        <div class="sim-split" style="grid-template-columns:1.32fr 0.68fr;gap:30px">
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="X"
+              data-ok="정답(X) · 상·하·좌·우 어느 방향부터 찍어도 무관하며, 최종 홀전자 수와 전자쌍 수만 일치하면 모두 같다."
+              data-no="오답 · 점을 찍기 시작하는 방향은 상관이 없고, 최종 홀전자 수와 전자쌍 수만 원리에 맞으면 정답이다.">
+              <p>1. 원자의 루이스 전자점식에서 상·하·좌·우 중 어느 방향부터 점을 찍느냐에 따라 정답이 달라진다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb"></span>
+              </div>
+            </div>
+
+            <div class="ox-item" data-ox="X"
+              data-ok="정답(X) · 이온 결합은 정전기적 인력이므로 결합선을 절대 그리지 않고 [:Cl:]⁻ Ca²⁺ [:Cl:]⁻처럼 대칭 나열한다."
+              data-no="오답 · 이온 결합 물질에는 공유 결합선(─)을 절대 그리지 않는다.">
+              <p>2. 이온 결합 물질인 CaCl<sub>2</sub>의 루이스 전자점식은 Ca<sup>2+</sup>과 [Cl]<sup>-</sup> 사이에 결합선(─)을 그어 나타낸다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb"></span>
+              </div>
+            </div>
+
+            <div class="ox-item" data-ox="O"
+              data-ok="정답(O) · 비공유 전자쌍은 분자의 입체 구조와 결합각을 결정하므로 생략하지 않고 점으로 반드시 남긴다."
+              data-no="오답 · 루이스 구조식에서도 비공유 전자쌍은 생략하지 않고 원소 기호 주위에 점으로 보존해야 한다.">
+              <p>3. 루이스 구조식으로 변환할 때 공유 전자쌍은 결합선으로 바꾸고, 비공유 전자쌍은 점으로 남긴다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb"></span>
+              </div>
+            </div>
+
+            <div class="ox-item" data-ox="O"
+              data-ok="정답(O) · CO₂는 4÷4 = 1, H₂O는 2÷2 = 1로 비공유 전자쌍 수 ÷ 공유 전자쌍 수 값이 같다."
+              data-no="오답 · CO₂는 비공유 4 / 공유 4 = 1, H₂O는 비공유 2 / 공유 2 = 1로 값이 같다.">
+              <p>4. CO<sub>2</sub>와 H<sub>2</sub>O는 서로 다른 분자이지만, (비공유 전자쌍 수 ÷ 공유 전자쌍 수) 값이 1로 같다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb"></span>
+              </div>
+            </div>
+
+            <div class="ox-item" data-ox="X"
+              data-ok="정답(X) · BF₃의 중심 원자 B는 공유 전자쌍 3쌍(전자 6개)만으로 안정한 옥텟 규칙 예외 분자이다."
+              data-no="오답 · B는 원자가 전자가 3개이므로 결합 후 중심 원자 주위에 전자 6개만 놓인다.">
+              <p>5. BF<sub>3</sub>에서 중심 원자 B는 공유 결합을 형성한 뒤 옥텟 규칙(전자 8개)을 만족한다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card next-card">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <span class="kicker-pill unit">오늘 수업 핵심 정리</span>
+              <div class="next-summary-item"><b>원자</b> · 상·하·좌·우 1개씩 먼저 배치, 5번째부터 쌍 형성. 홀전자 수 = 결합 팔 수</div>
+              <div class="next-summary-item"><b>이온 결합</b> · 양이온 점 0개, 음이온 8전자+대괄호, 결합선 금지 및 대칭 배치</div>
+              <div class="next-summary-item"><b>공유 결합</b> · 공유 전자쌍은 선(─, ＝, ≡), 비공유 전자쌍은 점으로 보존</div>
+            </div>
+
+            <div style="padding:20px 22px;border-radius:18px;background:var(--ink);color:#fff;display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:14px;font-weight:900;color:var(--lime)">NEXT · Ⅱ-2-2</span>
+              <b style="font-size:24px;font-weight:900">전자쌍 반발 이론과 분자 구조</b>
+              <p style="font-size:17px;font-weight:700;color:#CBD5E1;line-height:1.48">오늘 그린 공유·비공유 전자쌍이 3차원 공간에서 밀어내며 선형·평면 삼각형·정사면체·삼각뿔·굽은형 구조를 결정한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../data/curriculum.js" defer></script>
+  <script src="../shared/widgets.js" defer></script>
+  <script src="../shared/deck-engine.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const COL = {
+        ink: '#141414',
+        muted: '#94A3B8',
+        teal: '#0F766E',
+        shared: '#2563EB',
+        lone: '#EA580C',
+        orig: '#E11D48',
+        gain: '#2563EB',
+        softTeal: '#D6F5F0',
+        softBlue: '#DBEAFE',
+        softAmber: '#FFEDD5'
+      };
+
+      /* ==================== SVG HELPER PRIMITIVES ==================== */
+      function el(tag, attrs, text) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
+        }
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function dot(x, y, r, fill, extraClass) {
+        const c = el('circle', {
+          cx: x.toFixed(1), cy: y.toFixed(1), r: r,
+          fill: fill, stroke: '#141414', 'stroke-width': 1.4
+        });
+        if (extraClass) c.setAttribute('class', extraClass);
+        return c;
+      }
+
+      function sym(x, y, text, size, color) {
+        return el('text', {
+          x: x.toFixed(1), y: y.toFixed(1),
+          'text-anchor': 'middle', 'dominant-baseline': 'central',
+          'font-family': 'Pretendard, sans-serif',
+          'font-size': size || 38, 'font-weight': 900,
+          fill: color || COL.ink
+        }, text);
+      }
+
+      /* Draw a lone pair around atom (cx, cy) in direction 'T'|'B'|'L'|'R'|'TL'|'BL'|'TR'|'BR' */
+      function drawLonePair(g, cx, cy, dir, dist, sep, r, color, opacity) {
+        const d = dist || 30;
+        const s = (sep || 11) / 2;
+        const rad = r || 5.2;
+        const col = color || COL.lone;
+        const grp = el('g', { opacity: opacity !== undefined ? opacity : 1, 'data-role': 'lone' });
+        if (dir === 'T') {
+          grp.appendChild(dot(cx - s, cy - d, rad, col));
+          grp.appendChild(dot(cx + s, cy - d, rad, col));
+        } else if (dir === 'B') {
+          grp.appendChild(dot(cx - s, cy + d, rad, col));
+          grp.appendChild(dot(cx + s, cy + d, rad, col));
+        } else if (dir === 'L') {
+          grp.appendChild(dot(cx - d, cy - s, rad, col));
+          grp.appendChild(dot(cx - d, cy + s, rad, col));
+        } else if (dir === 'R') {
+          grp.appendChild(dot(cx + d, cy - s, rad, col));
+          grp.appendChild(dot(cx + d, cy + s, rad, col));
+        } else {
+          const angles = { TL: -135, BL: 135, TR: -45, BR: 45 };
+          const radA = (angles[dir] || 0) * Math.PI / 180;
+          const mx = cx + Math.cos(radA) * d;
+          const my = cy + Math.sin(radA) * d;
+          const px = -Math.sin(radA) * s;
+          const py = Math.cos(radA) * s;
+          grp.appendChild(dot(mx - px, my - py, rad, col));
+          grp.appendChild(dot(mx + px, my + py, rad, col));
+        }
+        g.appendChild(grp);
+      }
+
+      /* Draw a bond between (x1,y1) and (x2,y2) of order 1|2|3 in 'dot' or 'struct' mode */
+      function drawBond(g, x1, y1, x2, y2, order, mode, color, opacity, r) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const px = -uy, py = ux; // perpendicular unit vector
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        const col = color || COL.shared;
+        const grp = el('g', { opacity: opacity !== undefined ? opacity : 1, 'data-role': 'shared' });
+
+        if (mode === 'struct') {
+          const trim = 26;
+          const sx = x1 + ux * trim, sy = y1 + uy * trim;
+          const ex = x2 - ux * trim, ey = y2 - uy * trim;
+          const offsets = order === 1 ? [0] : (order === 2 ? [-5.5, 5.5] : [-9.5, 0, 9.5]);
+          offsets.forEach(function (off) {
+            grp.appendChild(el('line', {
+              x1: (sx + px * off).toFixed(1), y1: (sy + py * off).toFixed(1),
+              x2: (ex + px * off).toFixed(1), y2: (ey + py * off).toFixed(1),
+              stroke: col, 'stroke-width': order === 3 ? 4.2 : 5, 'stroke-linecap': 'round'
+            }));
+          });
+        } else {
+          // Lewis dot shared pairs: each pair sits perpendicular to bond axis, or stacked along perp axis
+          const rad = r || 5.2;
+          const alongHalf = 6.2; // 2 dots side-by-side along bond axis (H •• F)
+          const perpOffsets = order === 1 ? [0] : (order === 2 ? [-7.5, 7.5] : [-12.5, 0, 12.5]);
+          perpOffsets.forEach(function (po) {
+            const bx = mx + px * po;
+            const by = my + py * po;
+            grp.appendChild(dot(bx - ux * alongHalf, by - uy * alongHalf, rad, col));
+            grp.appendChild(dot(bx + ux * alongHalf, by + uy * alongHalf, rad, col));
+          });
+        }
+        g.appendChild(grp);
+      }
+
+      /* Draw a single atom with n electrons (1..8) placed in T->R->B->L order */
+      function drawAtomDots(g, cx, cy, symbol, count, opts) {
+        const o = opts || {};
+        const d = o.dist || 30;
+        const sep = o.sep || 11;
+        const r = o.r || 5.2;
+        const fs = o.fontSize || 38;
+        const singleCol = o.singleCol || COL.teal;
+        const pairCol = o.pairCol || COL.lone;
+        const dotClass = o.dotClass || '';
+        const dirs = ['T', 'R', 'B', 'L'];
+        const roomCounts = [0, 0, 0, 0];
+        for (let i = 0; i < count; i++) roomCounts[i % 4]++;
+
+        g.appendChild(sym(cx, cy, symbol, fs, o.symCol || COL.ink));
+        const dotGroup = el('g', { 'class': dotClass });
+        dirs.forEach(function (dir, idx) {
+          const c = roomCounts[idx];
+          if (c === 1) {
+            const pos = { T: [0, -d], R: [d, 0], B: [0, d], L: [-d, 0] }[dir];
+            dotGroup.appendChild(dot(cx + pos[0], cy + pos[1], r, singleCol));
+          } else if (c === 2) {
+            const s = sep / 2;
+            if (dir === 'T') {
+              dotGroup.appendChild(dot(cx - s, cy - d, r, singleCol));
+              dotGroup.appendChild(dot(cx + s, cy - d, r, pairCol));
+            } else if (dir === 'B') {
+              dotGroup.appendChild(dot(cx - s, cy + d, r, singleCol));
+              dotGroup.appendChild(dot(cx + s, cy + d, r, pairCol));
+            } else if (dir === 'R') {
+              dotGroup.appendChild(dot(cx + d, cy - s, r, singleCol));
+              dotGroup.appendChild(dot(cx + d, cy + s, r, pairCol));
+            } else if (dir === 'L') {
+              dotGroup.appendChild(dot(cx - d, cy - s, r, singleCol));
+              dotGroup.appendChild(dot(cx - d, cy + s, r, pairCol));
+            }
+          }
+        });
+        g.appendChild(dotGroup);
+      }
+
+      /* Draw a bracketed 8-electron anion: [ :X: ]^charge */
+      function drawAnion(g, cx, cy, symbol, charge, gainedCount, opts) {
+        const o = opts || {};
+        const d = o.dist || 29;
+        const sep = o.sep || 11;
+        const r = o.r || 4.8;
+        const fs = o.fontSize || 34;
+        const bw = o.bw || 46;
+        const bh = o.bh || 42;
+        const origCol = o.origCol || COL.orig;
+        const gainCol = o.gainCol || COL.gain;
+
+        // 8 positions in order: T1, R1, B1, L1, T2, R2, B2, L2 (last gainedCount are gained!)
+        const s = sep / 2;
+        const coords = [
+          [cx - s, cy - d], [cx + s, cy - d],
+          [cx + d, cy - s], [cx + d, cy + s],
+          [cx - s, cy + d], [cx + s, cy + d],
+          [cx - d, cy - s], [cx - d, cy + s]
+        ];
+        const origN = 8 - (gainedCount || 0);
+        g.appendChild(sym(cx, cy, symbol, fs, COL.ink));
+        coords.forEach(function (pt, idx) {
+          g.appendChild(dot(pt[0], pt[1], r, idx < origN ? origCol : gainCol));
+        });
+        // Brackets [ ]
+        const tick = 10;
+        const pathL = 'M ' + (cx - bw + tick) + ' ' + (cy - bh) + ' L ' + (cx - bw) + ' ' + (cy - bh) +
+          ' L ' + (cx - bw) + ' ' + (cy + bh) + ' L ' + (cx - bw + tick) + ' ' + (cy + bh);
+        const pathR = 'M ' + (cx + bw - tick) + ' ' + (cy - bh) + ' L ' + (cx + bw) + ' ' + (cy - bh) +
+          ' L ' + (cx + bw) + ' ' + (cy + bh) + ' L ' + (cx + bw - tick) + ' ' + (cy + bh);
+        g.appendChild(el('path', { d: pathL, fill: 'none', stroke: COL.ink, 'stroke-width': 3.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+        g.appendChild(el('path', { d: pathR, fill: 'none', stroke: COL.ink, 'stroke-width': 3.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+        // Charge top-right outside bracket
+        g.appendChild(el('text', {
+          x: cx + bw + 6, y: cy - bh + 4,
+          'font-family': 'Pretendard, sans-serif', 'font-size': o.chargeSize || 22,
+          'font-weight': 900, fill: COL.gain
+        }, charge));
+      }
+
+      /* Draw a bare cation: M^charge */
+      function drawCation(g, cx, cy, symbol, charge, opts) {
+        const o = opts || {};
+        const fs = o.fontSize || 34;
+        g.appendChild(sym(cx, cy, symbol, fs, COL.ink));
+        const dx = symbol.length > 1 ? 26 : 16;
+        g.appendChild(el('text', {
+          x: cx + dx, y: cy - 14,
+          'font-family': 'Pretendard, sans-serif', 'font-size': o.chargeSize || 22,
+          'font-weight': 900, fill: COL.lone
+        }, charge));
+      }
+
+      /* ==================== MOLECULE DATASET (USED BY LAB & STATIC SLIDES) ==================== */
+      const MOLS = {
+        H2O: {
+          name: '물', formulaHtml: 'H<sub>2</sub>O', totalE: 8, shared: 2, lone: 2, ratio: '1',
+          bondTag: '단일 결합 2개',
+          note: '중심 산소(O)의 홀전자 2개가 수소(H) 2개와 각각 단일 결합을 이루고, 산소 주위에 비공유 전자쌍 2쌍이 남는다.',
+          octets: ['H: 전자 2개 (He 배치)', 'O: 공유 4 + 비공유 4 = 8개'],
+          atoms: [
+            { s: 'H', x: -84, y: 0, v: 1, rOct: 46, lone: [], preDirs: ['R'] },
+            { s: 'O', x: 0, y: 0, v: 6, rOct: 58, lone: ['T', 'B'], preDirs: ['T', 'T', 'B', 'B', 'L', 'R'] },
+            { s: 'H', x: 84, y: 0, v: 1, rOct: 46, lone: [], preDirs: ['L'] }
+          ],
+          bonds: [[0, 1, 1], [1, 2, 1]]
+        },
+        NH3: {
+          name: '암모니아', formulaHtml: 'NH<sub>3</sub>', totalE: 8, shared: 3, lone: 1, ratio: '1/3',
+          bondTag: '단일 결합 3개',
+          note: '중심 질소(N)의 홀전자 3개가 수소(H) 3개와 단일 결합을 이루며, 질소 상단에 비공유 전자쌍 1쌍이 보존된다.',
+          octets: ['H (×3): 각 전자 2개', 'N: 공유 6 + 비공유 2 = 8개'],
+          atoms: [
+            { s: 'N', x: 0, y: -12, v: 5, rOct: 60, lone: ['T'], preDirs: ['T', 'T', 'L', 'R', 'B'] },
+            { s: 'H', x: -86, y: -12, v: 1, rOct: 44, lone: [], preDirs: ['R'] },
+            { s: 'H', x: 86, y: -12, v: 1, rOct: 44, lone: [], preDirs: ['L'] },
+            { s: 'H', x: 0, y: 74, v: 1, rOct: 44, lone: [], preDirs: ['T'] }
+          ],
+          bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1]]
+        },
+        CH4: {
+          name: '메테인', formulaHtml: 'CH<sub>4</sub>', totalE: 8, shared: 4, lone: 0, ratio: '0',
+          bondTag: '단일 결합 4개',
+          note: '중심 탄소(C)의 홀전자 4개가 수소(H) 4개와 모두 단일 결합을 이루어 분자 전체에 비공유 전자쌍이 0쌍이다.',
+          octets: ['H (×4): 각 전자 2개', 'C: 공유 8 + 비공유 0 = 8개'],
+          atoms: [
+            { s: 'C', x: 0, y: 0, v: 4, rOct: 60, lone: [], preDirs: ['T', 'B', 'L', 'R'] },
+            { s: 'H', x: 0, y: -82, v: 1, rOct: 42, lone: [], preDirs: ['B'] },
+            { s: 'H', x: 0, y: 82, v: 1, rOct: 42, lone: [], preDirs: ['T'] },
+            { s: 'H', x: -86, y: 0, v: 1, rOct: 42, lone: [], preDirs: ['R'] },
+            { s: 'H', x: 86, y: 0, v: 1, rOct: 42, lone: [], preDirs: ['L'] }
+          ],
+          bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]
+        },
+        CO2: {
+          name: '이산화 탄소', formulaHtml: 'CO<sub>2</sub>', totalE: 16, shared: 4, lone: 4, ratio: '1',
+          bondTag: '이중 결합 2개',
+          note: '중심 탄소(C)가 양쪽 산소(O)와 각각 이중 결합을 형성한다. C는 비공유 0쌍, 각 O에 비공유 2쌍씩 총 4쌍이 있다.',
+          octets: ['C: 공유 8개 (옥텟)', 'O (×2): 각 공유 4 + 비공유 4 = 8개'],
+          atoms: [
+            { s: 'O', x: -102, y: 0, v: 6, rOct: 62, lone: ['T', 'B'], preDirs: ['T', 'T', 'B', 'B', 'R', 'R'] },
+            { s: 'C', x: 0, y: 0, v: 4, rOct: 64, lone: [], preDirs: ['L', 'L', 'R', 'R'] },
+            { s: 'O', x: 102, y: 0, v: 6, rOct: 62, lone: ['T', 'B'], preDirs: ['T', 'T', 'B', 'B', 'L', 'L'] }
+          ],
+          bonds: [[0, 1, 2], [1, 2, 2]]
+        },
+        N2: {
+          name: '질소', formulaHtml: 'N<sub>2</sub>', totalE: 10, shared: 3, lone: 2, ratio: '2/3',
+          bondTag: '삼중 결합 1개',
+          note: '두 질소(N) 원자가 홀전자 3개씩을 공유해 매우 강한 삼중 결합을 이루고, 양쪽 끝에 비공유 전자쌍 1쌍씩 남는다.',
+          octets: ['왼쪽 N: 공유 6 + 비공유 2 = 8개', '오른쪽 N: 공유 6 + 비공유 2 = 8개'],
+          atoms: [
+            { s: 'N', x: -64, y: 0, v: 5, rOct: 66, lone: ['L'], preDirs: ['L', 'L', 'R', 'R', 'R'] },
+            { s: 'N', x: 64, y: 0, v: 5, rOct: 66, lone: ['R'], preDirs: ['R', 'R', 'L', 'L', 'L'] }
+          ],
+          bonds: [[0, 1, 3]]
+        },
+        HCN: {
+          name: '사이안화 수소', formulaHtml: 'HCN', totalE: 10, shared: 4, lone: 1, ratio: '1/4',
+          bondTag: '단일 1개 + 삼중 1개',
+          note: '중심 탄소(C)가 H와는 단일 결합, N과는 삼중 결합을 형성한다. 비공유 전자쌍은 N 바깥쪽에 1쌍만 존재한다.',
+          octets: ['H: 전자 2개', 'C: 공유 8개', 'N: 공유 6 + 비공유 2 = 8개'],
+          atoms: [
+            { s: 'H', x: -116, y: 0, v: 1, rOct: 46, lone: [], preDirs: ['R'] },
+            { s: 'C', x: -34, y: 0, v: 4, rOct: 62, lone: [], preDirs: ['L', 'R', 'R', 'R'] },
+            { s: 'N', x: 86, y: 0, v: 5, rOct: 66, lone: ['R'], preDirs: ['R', 'R', 'L', 'L', 'L'] }
+          ],
+          bonds: [[0, 1, 1], [1, 2, 3]]
+        },
+        CH2O: {
+          name: '폼알데하이드', formulaHtml: 'CH<sub>2</sub>O', totalE: 12, shared: 4, lone: 2, ratio: '1/2',
+          bondTag: '이중 1개 + 단일 2개',
+          note: '중심 탄소(C)가 산소(O)와 이중 결합, 수소(H) 2개와 각각 단일 결합을 이룬다. 비공유 전자쌍은 산소에 2쌍 있다.',
+          octets: ['H (×2): 각 2개', 'C: 공유 8개', 'O: 공유 4 + 비공유 4 = 8개'],
+          atoms: [
+            { s: 'C', x: 0, y: 30, v: 4, rOct: 62, lone: [], preDirs: ['T', 'T', 'L', 'R'] },
+            { s: 'O', x: 0, y: -68, v: 6, rOct: 60, lone: ['L', 'R'], preDirs: ['L', 'L', 'R', 'R', 'B', 'B'] },
+            { s: 'H', x: -86, y: 30, v: 1, rOct: 44, lone: [], preDirs: ['R'] },
+            { s: 'H', x: 86, y: 30, v: 1, rOct: 44, lone: [], preDirs: ['L'] }
+          ],
+          bonds: [[0, 1, 2], [0, 2, 1], [0, 3, 1]]
+        },
+        OF2: {
+          name: '플루오린화 산소', formulaHtml: 'OF<sub>2</sub>', totalE: 20, shared: 2, lone: 8, ratio: '4',
+          bondTag: '단일 결합 2개',
+          note: '중심 산소(O)에 비공유 2쌍, 양쪽 플루오린(F)에 비공유 3쌍씩 총 8쌍이 존재한다. 비공유÷공유 비가 4로 매우 크다.',
+          octets: ['O: 공유 4 + 비공유 4 = 8개', 'F (×2): 각 공유 2 + 비공유 6 = 8개'],
+          atoms: [
+            { s: 'F', x: -96, y: 0, v: 7, rOct: 58, lone: ['T', 'B', 'L'], preDirs: ['T', 'T', 'B', 'B', 'L', 'L', 'R'] },
+            { s: 'O', x: 0, y: 0, v: 6, rOct: 58, lone: ['T', 'B'], preDirs: ['T', 'T', 'B', 'B', 'L', 'R'] },
+            { s: 'F', x: 96, y: 0, v: 7, rOct: 58, lone: ['T', 'B', 'R'], preDirs: ['T', 'T', 'B', 'B', 'R', 'R', 'L'] }
+          ],
+          bonds: [[0, 1, 1], [1, 2, 1]]
+        },
+        C2H4: {
+          name: '에텐', formulaHtml: 'C<sub>2</sub>H<sub>4</sub>', totalE: 12, shared: 6, lone: 0, ratio: '0',
+          bondTag: '이중 1개 + 단일 4개',
+          note: '두 탄소(C) 사이에 이중 결합 1개, 각 탄소에 수소(H) 2개씩 단일 결합 4개가 연결되어 비공유 전자쌍이 0쌍이다.',
+          octets: ['C (×2): 각 공유 8개', 'H (×4): 각 전자 2개'],
+          atoms: [
+            { s: 'C', x: -54, y: 0, v: 4, rOct: 60, lone: [], preDirs: ['R', 'R', 'TL', 'BL'] },
+            { s: 'C', x: 54, y: 0, v: 4, rOct: 60, lone: [], preDirs: ['L', 'L', 'TR', 'BR'] },
+            { s: 'H', x: -116, y: -62, v: 1, rOct: 42, lone: [], preDirs: ['BR'] },
+            { s: 'H', x: -116, y: 62, v: 1, rOct: 42, lone: [], preDirs: ['TR'] },
+            { s: 'H', x: 116, y: -62, v: 1, rOct: 42, lone: [], preDirs: ['BL'] },
+            { s: 'H', x: 116, y: 62, v: 1, rOct: 42, lone: [], preDirs: ['TL'] }
+          ],
+          bonds: [[0, 1, 2], [0, 2, 1], [0, 3, 1], [1, 4, 1], [1, 5, 1]]
+        },
+        /* Additional helper molecules for static slides */
+        F2: {
+          atoms: [
+            { s: 'F', x: -54, y: 0, lone: ['T', 'B', 'L'], rOct: 54 },
+            { s: 'F', x: 54, y: 0, lone: ['T', 'B', 'R'], rOct: 54 }
+          ],
+          bonds: [[0, 1, 1]]
+        },
+        Cl2: {
+          atoms: [
+            { s: 'Cl', x: -58, y: 0, lone: ['T', 'B', 'L'], rOct: 56 },
+            { s: 'Cl', x: 58, y: 0, lone: ['T', 'B', 'R'], rOct: 56 }
+          ],
+          bonds: [[0, 1, 1]]
+        },
+        O2: {
+          atoms: [
+            { s: 'O', x: -60, y: 0, lone: ['TL', 'BL'], rOct: 58 },
+            { s: 'O', x: 60, y: 0, lone: ['TR', 'BR'], rOct: 58 }
+          ],
+          bonds: [[0, 1, 2]]
+        },
+        HF: {
+          atoms: [
+            { s: 'H', x: -48, y: 0, lone: [], rOct: 40 },
+            { s: 'F', x: 48, y: 0, lone: ['T', 'B', 'R'], rOct: 54 }
+          ],
+          bonds: [[0, 1, 1]]
+        },
+        BeF2: {
+          atoms: [
+            { s: 'F', x: -94, y: 0, lone: ['T', 'B', 'L'], rOct: 52 },
+            { s: 'Be', x: 0, y: 0, lone: [], rOct: 46 },
+            { s: 'F', x: 94, y: 0, lone: ['T', 'B', 'R'], rOct: 52 }
+          ],
+          bonds: [[0, 1, 1], [1, 2, 1]]
+        },
+        BF3: {
+          atoms: [
+            { s: 'B', x: 0, y: 16, lone: [], rOct: 48 },
+            { s: 'F', x: 0, y: -74, lone: ['T', 'L', 'R'], rOct: 50 },
+            { s: 'F', x: -84, y: 62, lone: ['B', 'L', 'TL'], rOct: 50 },
+            { s: 'F', x: 84, y: 62, lone: ['B', 'R', 'TR'], rOct: 50 }
+          ],
+          bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1]]
+        }
+      };
+
+      /* Render a molecule onto an SVG container centered at (cx, cy) */
+      function renderMolecule(svg, key, cx, cy, opts) {
+        const m = MOLS[key];
+        if (!m) return;
+        const o = opts || {};
+        const mode = o.mode || 'dot'; // 'atoms' | 'dot' | 'struct'
+        const scale = o.scale || 1;
+        const hlShared = o.hlShared !== false;
+        const hlLone = o.hlLone !== false;
+        const showOctet = !!o.showOctet;
+
+        const g = el('g', { transform: 'translate(' + cx + ',' + cy + ') scale(' + scale + ')' });
+
+        if (mode === 'atoms') {
+          const spread = 1.28;
+          // Draw soft dashed guide lines showing where bonds will form
+          m.bonds.forEach(function (b) {
+            const a1 = m.atoms[b[0]], a2 = m.atoms[b[1]];
+            g.appendChild(el('line', {
+              x1: (a1.x * spread).toFixed(1), y1: (a1.y * spread).toFixed(1),
+              x2: (a2.x * spread).toFixed(1), y2: (a2.y * spread).toFixed(1),
+              stroke: '#94A3B8', 'stroke-width': 2.5, 'stroke-dasharray': '6 6'
+            }));
+          });
+          // Draw each atom with its pre-bond valence electrons
+          m.atoms.forEach(function (a) {
+            const ax = a.x * spread, ay = a.y * spread;
+            g.appendChild(el('circle', {
+              cx: ax, cy: ay, r: 42, fill: '#F8FAFC', stroke: '#CBD5E1', 'stroke-width': 2, 'stroke-dasharray': '4 4'
+            }));
+            g.appendChild(sym(ax, ay, a.s, 36, COL.ink));
+            // Group preDirs by direction so 1=single, 2=pair, 3=triple side
+            const dirMap = {};
+            (a.preDirs || []).forEach(function (d) { dirMap[d] = (dirMap[d] || 0) + 1; });
+            Object.keys(dirMap).forEach(function (dir) {
+              const cnt = dirMap[dir];
+              const isLoneDir = (a.lone || []).indexOf(dir) >= 0;
+              const col = isLoneDir ? COL.lone : COL.shared;
+              const dist = 28;
+              if (cnt === 1) {
+                const vecs = { T:[0,-1], B:[0,1], L:[-1,0], R:[1,0], TL:[-0.71,-0.71], BL:[-0.71,0.71], TR:[0.71,-0.71], BR:[0.71,0.71] };
+                const v = vecs[dir] || [0,-1];
+                g.appendChild(dot(ax + v[0]*dist, ay + v[1]*dist, 5, col));
+              } else if (cnt === 2) {
+                drawLonePair(g, ax, ay, dir, dist, 11, 5, col, 1);
+              } else if (cnt === 3) {
+                const sign = dir === 'R' ? 1 : -1;
+                [-11, 0, 11].forEach(function (dy) {
+                  g.appendChild(dot(ax + sign * dist, ay + dy, 4.8, col));
+                });
+              }
+            });
+          });
+        } else {
+          // Optional octet guide circles behind atoms
+          if (showOctet) {
+            m.atoms.forEach(function (a) {
+              g.appendChild(el('circle', {
+                cx: a.x, cy: a.y, r: a.rOct || 56,
+                fill: a.s === 'H' ? 'rgba(15,118,110,0.08)' : 'rgba(37,99,235,0.07)',
+                stroke: a.s === 'H' ? COL.teal : COL.shared,
+                'stroke-width': 2.2, 'stroke-dasharray': '6 5'
+              }));
+            });
+          }
+          // Draw bonds
+          const sharedOp = hlShared ? 1 : 0.22;
+          const loneOp = hlLone ? 1 : 0.18;
+          m.bonds.forEach(function (b) {
+            const a1 = m.atoms[b[0]], a2 = m.atoms[b[1]];
+            drawBond(g, a1.x, a1.y, a2.x, a2.y, b[2], mode, hlShared ? COL.shared : '#64748B', sharedOp, 5.4);
+          });
+          // Draw atoms and lone pairs
+          m.atoms.forEach(function (a) {
+            g.appendChild(sym(a.x, a.y, a.s, 38, COL.ink));
+            (a.lone || []).forEach(function (dir) {
+              drawLonePair(g, a.x, a.y, dir, 30, 11.5, 5.2, hlLone ? COL.lone : '#94A3B8', loneOp);
+            });
+          });
+        }
+        svg.appendChild(g);
+      }
+
+      /* ==================== STATIC SLIDE ILLUSTRATIONS ==================== */
+      function buildSlotSvg(slot, vbW, vbH) {
+        const s = el('svg', { viewBox: '0 0 ' + vbW + ' ' + vbH });
+        slot.innerHTML = '';
+        slot.appendChild(s);
+        return s;
+      }
+
+      document.querySelectorAll('.lewis-slot[data-render]').forEach(function (slot) {
+        const kind = slot.dataset.render;
+
+        if (kind === 'hook-bohr-co2') {
+          const s = buildSlotSvg(slot, 540, 260);
+          // 3 overlapping Bohr atoms: O(125,130), C(270,130), O(415,130)
+          const centers = [
+            { x: 130, y: 130, lbl: '8+', col: COL.shared, r1: 38, r2: 86 },
+            { x: 270, y: 130, lbl: '6+', col: COL.orig,   r1: 38, r2: 86 },
+            { x: 410, y: 130, lbl: '8+', col: COL.shared, r1: 38, r2: 86 }
+          ];
+          centers.forEach(function (c) {
+            s.appendChild(el('circle', { cx: c.x, cy: c.y, r: c.r2, fill: 'none', stroke: '#94A3B8', 'stroke-width': 2 }));
+            s.appendChild(el('circle', { cx: c.x, cy: c.y, r: c.r1, fill: 'none', stroke: '#CBD5E1', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+            s.appendChild(el('circle', { cx: c.x, cy: c.y, r: 20, fill: '#fff', stroke: COL.ink, 'stroke-width': 2.5 }));
+            s.appendChild(sym(c.x, c.y, c.lbl, 16, COL.ink));
+            // 2 inner electrons per atom (total 6 inner)
+            s.appendChild(dot(c.x, c.y - c.r1, 4.5, '#64748B'));
+            s.appendChild(dot(c.x, c.y + c.r1, 4.5, '#64748B'));
+          });
+          // Shared outer electrons (8 dots: 4 left overlap, 4 right overlap)
+          [[198, 102, COL.orig], [206, 114, COL.shared], [198, 146, COL.orig], [206, 158, COL.shared],
+           [334, 102, COL.orig], [342, 114, COL.shared], [334, 146, COL.orig], [342, 158, COL.shared]].forEach(function (p) {
+            s.appendChild(dot(p[0], p[1], 5, p[2]));
+          });
+          // Outer lone electrons on left O (4) and right O (4)
+          [[76, 62], [62, 78], [76, 198], [62, 182], [464, 62], [478, 78], [464, 198], [478, 182]].forEach(function (p) {
+            s.appendChild(dot(p[0], p[1], 5, COL.shared));
+          });
+          s.appendChild(sym(270, 240, '안쪽 6개 + 바깥 16개 = 총 22개 전자 (복잡)', 17, '#64748B'));
+        }
+        else if (kind === 'hook-lewis-co2') {
+          const s = buildSlotSvg(slot, 540, 260);
+          // Clean CO2 with red carbon dots and blue oxygen dots
+          const cy = 122;
+          s.appendChild(sym(148, cy, 'O', 50, COL.ink));
+          s.appendChild(sym(270, cy, 'C', 50, COL.ink));
+          s.appendChild(sym(392, cy, 'O', 50, COL.ink));
+          // Shared dots between O-C (left) & C-O (right)
+          [[201, cy - 10, COL.shared], [217, cy - 10, COL.orig], [201, cy + 10, COL.shared], [217, cy + 10, COL.orig],
+           [323, cy - 10, COL.orig], [339, cy - 10, COL.shared], [323, cy + 10, COL.orig], [339, cy + 10, COL.shared]].forEach(function (p) {
+            s.appendChild(dot(p[0], p[1], 6.5, p[2]));
+          });
+          // Lone pairs on O top & bottom
+          drawLonePair(s, 148, cy, 'T', 38, 15, 6.2, COL.shared);
+          drawLonePair(s, 148, cy, 'B', 38, 15, 6.2, COL.shared);
+          drawLonePair(s, 392, cy, 'T', 38, 15, 6.2, COL.shared);
+          drawLonePair(s, 392, cy, 'B', 38, 15, 6.2, COL.shared);
+          s.appendChild(sym(270, 224, '원자가 전자 16개만 점으로 단순화', 18, COL.teal));
+        }
+        else if (kind === 'rule-atom-c') {
+          const s = buildSlotSvg(slot, 460, 220);
+          const cx = 230, cy = 110;
+          // 4 dashed virtual rooms
+          [[cx - 24, cy - 82, 48, 34], [cx + 42, cy - 24, 34, 48], [cx - 24, cy + 48, 48, 34], [cx - 76, cy - 24, 34, 48]].forEach(function (b) {
+            s.appendChild(el('rect', { x: b[0], y: b[1], width: b[2], height: b[3], rx: 8, fill: '#fff', stroke: COL.teal, 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }));
+          });
+          drawAtomDots(s, cx, cy, 'C', 4, { dist: 62, r: 7.5, fontSize: 54, singleCol: COL.teal });
+          s.appendChild(sym(cx + 122, cy - 64, '1. 상', 16, COL.teal));
+          s.appendChild(sym(cx + 122, cy, '2. 우', 16, COL.teal));
+          s.appendChild(sym(cx + 122, cy + 64, '3. 하', 16, COL.teal));
+          s.appendChild(sym(cx - 122, cy, '4. 좌', 16, COL.teal));
+        }
+        else if (kind === 'rule-atom-o') {
+          const s = buildSlotSvg(slot, 460, 220);
+          const cx = 230, cy = 110;
+          // Highlight the 2 paired rooms
+          s.appendChild(el('rect', { x: cx - 30, y: cy - 84, width: 60, height: 36, rx: 12, fill: COL.softAmber, stroke: COL.lone, 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }));
+          s.appendChild(el('rect', { x: cx + 44, y: cy - 30, width: 36, height: 60, rx: 12, fill: COL.softAmber, stroke: COL.lone, 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }));
+          drawAtomDots(s, cx, cy, 'O', 6, { dist: 62, sep: 18, r: 7.5, fontSize: 54, singleCol: COL.teal, pairCol: COL.lone });
+          s.appendChild(sym(cx - 126, cy - 64, '전자쌍 (5번째)', 16, COL.lone));
+          s.appendChild(sym(cx + 148, cy, '전자쌍 (6번째)', 16, COL.lone));
+          s.appendChild(sym(cx - 126, cy + 62, '홀전자 2개', 16, COL.teal));
+        }
+        else if (kind === 'ion-cation') {
+          const s = buildSlotSvg(slot, 480, 210);
+          // Row 1: Na• -> Na+ + e-
+          drawAtomDots(s, 96, 62, 'Na', 1, { dist: 34, r: 5.5, fontSize: 34, singleCol: COL.orig });
+          s.appendChild(sym(195, 62, '→', 30, COL.ink));
+          drawCation(s, 290, 62, 'Na', '+', { fontSize: 36 });
+          s.appendChild(sym(385, 62, '+  e⁻', 24, COL.orig));
+          // Row 2: •Mg• -> Mg2+ + 2e-
+          drawAtomDots(s, 96, 152, 'Mg', 2, { dist: 34, r: 5.5, fontSize: 34, singleCol: COL.orig });
+          s.appendChild(sym(195, 152, '→', 30, COL.ink));
+          drawCation(s, 290, 152, 'Mg', '2+', { fontSize: 36 });
+          s.appendChild(sym(388, 152, '+ 2e⁻', 24, COL.orig));
+        }
+        else if (kind === 'ion-anion') {
+          const s = buildSlotSvg(slot, 480, 220);
+          // Row 1: Cl + e- -> [Cl]-
+          drawAtomDots(s, 84, 60, 'Cl', 7, { dist: 27, sep: 10, r: 4.5, fontSize: 30, singleCol: COL.orig, pairCol: COL.orig });
+          s.appendChild(sym(165, 60, '+ e⁻ →', 21, COL.gain));
+          drawAnion(s, 310, 60, 'Cl', '−', 1, { dist: 26, sep: 10, r: 4.5, fontSize: 30, bw: 44, bh: 38 });
+          // Row 2: O + 2e- -> [O]2-
+          drawAtomDots(s, 84, 162, 'O', 6, { dist: 27, sep: 10, r: 4.5, fontSize: 30, singleCol: COL.orig, pairCol: COL.orig });
+          s.appendChild(sym(165, 162, '+ 2e⁻ →', 21, COL.gain));
+          drawAnion(s, 310, 162, 'O', '2−', 2, { dist: 26, sep: 10, r: 4.5, fontSize: 30, bw: 44, bh: 38 });
+        }
+        else if (kind === 'ionic-1to1') {
+          const s = buildSlotSvg(slot, 480, 210);
+          // NaCl top
+          drawCation(s, 145, 58, 'Na', '+', { fontSize: 36 });
+          drawAnion(s, 278, 58, 'Cl', '−', 1, { dist: 26, sep: 10, r: 4.6, fontSize: 32, bw: 46, bh: 38 });
+          s.appendChild(sym(405, 58, 'NaCl', 22, COL.teal));
+          // MgO bottom
+          drawCation(s, 145, 158, 'Mg', '2+', { fontSize: 36 });
+          drawAnion(s, 278, 158, 'O', '2−', 2, { dist: 26, sep: 10, r: 4.6, fontSize: 32, bw: 46, bh: 38 });
+          s.appendChild(sym(405, 158, 'MgO', 22, COL.teal));
+        }
+        else if (kind === 'ionic-cacl2') {
+          const s = buildSlotSvg(slot, 500, 210);
+          drawAnion(s, 108, 105, 'Cl', '−', 1, { dist: 26, sep: 10, r: 4.6, fontSize: 32, bw: 44, bh: 40 });
+          drawCation(s, 248, 105, 'Ca', '2+', { fontSize: 38 });
+          drawAnion(s, 392, 105, 'Cl', '−', 1, { dist: 26, sep: 10, r: 4.6, fontSize: 32, bw: 44, bh: 40 });
+          s.appendChild(sym(250, 182, '음이온 2개가 양이온 양옆에 대칭 위치 (총 전하 0)', 17, COL.teal));
+        }
+        else if (kind === 'ionic-card-nacl') {
+          const s = buildSlotSvg(slot, 300, 120);
+          drawCation(s, 86, 62, 'Na', '+', { fontSize: 34 });
+          drawAnion(s, 204, 62, 'Cl', '−', 1, { dist: 24, sep: 9, r: 4.3, fontSize: 30, bw: 42, bh: 36 });
+        }
+        else if (kind === 'ionic-card-mgo') {
+          const s = buildSlotSvg(slot, 300, 120);
+          drawCation(s, 84, 62, 'Mg', '2+', { fontSize: 34 });
+          drawAnion(s, 206, 62, 'O', '2−', 2, { dist: 24, sep: 9, r: 4.3, fontSize: 30, bw: 42, bh: 36 });
+        }
+        else if (kind === 'ionic-card-cacl2') {
+          const s = buildSlotSvg(slot, 360, 120);
+          drawAnion(s, 68, 62, 'Cl', '−', 1, { dist: 21, sep: 8, r: 3.8, fontSize: 25, bw: 36, bh: 32, chargeSize: 18 });
+          drawCation(s, 178, 62, 'Ca', '2+', { fontSize: 30, chargeSize: 18 });
+          drawAnion(s, 290, 62, 'Cl', '−', 1, { dist: 21, sep: 8, r: 3.8, fontSize: 25, bw: 36, bh: 32, chargeSize: 18 });
+        }
+        else if (kind === 'ionic-card-na2o') {
+          const s = buildSlotSvg(slot, 340, 120);
+          drawCation(s, 62, 62, 'Na', '+', { fontSize: 30, chargeSize: 18 });
+          drawAnion(s, 170, 62, 'O', '2−', 2, { dist: 22, sep: 9, r: 4, fontSize: 28, bw: 38, bh: 34, chargeSize: 18 });
+          drawCation(s, 282, 62, 'Na', '+', { fontSize: 30, chargeSize: 18 });
+        }
+        else if (kind === 'cov-hf-form') {
+          const s = buildSlotSvg(slot, 540, 260);
+          // Left: H• + :F•
+          s.appendChild(sym(72, 130, 'H', 42, COL.ink));
+          s.appendChild(dot(102, 130, 6, COL.shared));
+          s.appendChild(sym(134, 130, '+', 32, '#64748B'));
+          s.appendChild(sym(196, 130, 'F', 42, COL.ink));
+          s.appendChild(dot(164, 130, 6, COL.shared));
+          drawLonePair(s, 196, 130, 'T', 32, 12, 5.5, COL.lone);
+          drawLonePair(s, 196, 130, 'B', 32, 12, 5.5, COL.lone);
+          drawLonePair(s, 196, 130, 'R', 32, 12, 5.5, COL.lone);
+          s.appendChild(sym(276, 130, '→', 38, COL.teal));
+          // Right: HF with octet loops
+          renderMolecule(s, 'HF', 416, 130, { mode: 'dot', scale: 1.15, showOctet: true });
+          s.appendChild(sym(362, 214, '2전자 (He)', 16, COL.teal));
+          s.appendChild(sym(470, 214, '8전자 (Ne)', 16, COL.shared));
+        }
+        else if (kind.indexOf('mol-dot-') === 0) {
+          const mk = kind.replace('mol-dot-', '');
+          const s = buildSlotSvg(slot, 280, 150);
+          renderMolecule(s, mk, 140, 75, { mode: 'dot', scale: mk === 'CH4' ? 0.68 : 0.88 });
+        }
+        else if (kind === 'multi-F2') {
+          const s = buildSlotSvg(slot, 340, 180);
+          renderMolecule(s, 'F2', 170, 95, { mode: 'dot', scale: 1.1 });
+        }
+        else if (kind === 'multi-O2-CO2') {
+          const s = buildSlotSvg(slot, 380, 200);
+          renderMolecule(s, 'O2', 190, 56, { mode: 'dot', scale: 0.82 });
+          renderMolecule(s, 'CO2', 190, 148, { mode: 'dot', scale: 0.78 });
+        }
+        else if (kind === 'multi-N2-HCN') {
+          const s = buildSlotSvg(slot, 380, 200);
+          renderMolecule(s, 'N2', 190, 56, { mode: 'dot', scale: 0.85 });
+          renderMolecule(s, 'HCN', 190, 148, { mode: 'dot', scale: 0.78 });
+        }
+        else if (kind.indexOf('conv-dot-') === 0) {
+          const mk = kind.replace('conv-dot-', '');
+          const s = buildSlotSvg(slot, 320, 120);
+          renderMolecule(s, mk, 160, 60, { mode: 'dot', scale: 0.88 });
+        }
+        else if (kind.indexOf('conv-str-') === 0) {
+          const mk = kind.replace('conv-str-', '');
+          const s = buildSlotSvg(slot, 320, 120);
+          renderMolecule(s, mk, 160, 60, { mode: 'struct', scale: 0.88 });
+        }
+        else if (kind === 'step-str-CO2') {
+          const s = buildSlotSvg(slot, 360, 110);
+          renderMolecule(s, 'CO2', 180, 55, { mode: 'struct', scale: 0.82 });
+        }
+        else if (kind === 'step-str-HCN') {
+          const s = buildSlotSvg(slot, 360, 110);
+          renderMolecule(s, 'HCN', 180, 55, { mode: 'struct', scale: 0.82 });
+        }
+        else if (kind === 'exc-BeF2') {
+          const s = buildSlotSvg(slot, 440, 190);
+          renderMolecule(s, 'BeF2', 220, 95, { mode: 'struct', scale: 1.05 });
+          s.appendChild(el('circle', { cx: 220, cy: 95, r: 44, fill: 'rgba(234,88,12,0.08)', stroke: COL.lone, 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+          s.appendChild(sym(220, 165, '중심 Be 주위: 공유 2쌍 = 전자 4개', 17, COL.lone));
+        }
+        else if (kind === 'exc-BF3') {
+          const s = buildSlotSvg(slot, 440, 220);
+          renderMolecule(s, 'BF3', 220, 108, { mode: 'struct', scale: 0.92 });
+          s.appendChild(el('circle', { cx: 220, cy: 122, r: 42, fill: 'rgba(234,88,12,0.08)', stroke: COL.lone, 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }));
+          s.appendChild(sym(338, 42, '중심 B: 전자 6개', 16, COL.lone));
+        }
+        else if (kind === 'prac-K') {
+          const s = buildSlotSvg(slot, 180, 90);
+          drawAtomDots(s, 90, 45, 'K', 1, { dist: 28, r: 5.5, fontSize: 34, singleCol: COL.orig });
+        }
+        else if (kind === 'prac-O2m') {
+          const s = buildSlotSvg(slot, 180, 90);
+          drawAnion(s, 82, 46, 'O', '2−', 2, { dist: 22, sep: 9, r: 4.2, fontSize: 28, bw: 36, bh: 32, chargeSize: 18 });
+        }
+        else if (kind === 'prac-OF2') {
+          const s = buildSlotSvg(slot, 280, 100);
+          renderMolecule(s, 'OF2', 140, 50, { mode: 'dot', scale: 0.66 });
+        }
+        else if (kind === 'prac-Na2O') {
+          const s = buildSlotSvg(slot, 280, 100);
+          drawCation(s, 48, 52, 'Na', '+', { fontSize: 26, chargeSize: 16 });
+          drawAnion(s, 140, 52, 'O', '2−', 2, { dist: 19, sep: 8, r: 3.6, fontSize: 24, bw: 33, bh: 29, chargeSize: 16 });
+          drawCation(s, 234, 52, 'Na', '+', { fontSize: 26, chargeSize: 16 });
+        }
+        else if (kind.indexOf('prac-str-') === 0) {
+          const mk = kind.replace('prac-str-', '');
+          const s = buildSlotSvg(slot, 260, 110);
+          const sc = mk === 'CH4' ? 0.50 : (mk === 'NH3' ? 0.62 : (mk === 'CO2' ? 0.68 : 0.85));
+          renderMolecule(s, mk, 130, 55, { mode: 'struct', scale: sc });
+        }
+      });
+
+      /* ==================== SLIDE 5: PERIODIC TABLE CELLS ==================== */
+      const PT_VALENCE = { Li:1, Be:2, B:3, C:4, N:5, O:6, F:7, Na:1, Mg:2, Al:3, Si:4, P:5, S:6, Cl:7 };
+      document.querySelectorAll('#ptGrid .pt-cell[data-pt-el]').forEach(function (cell) {
+        const symStr = cell.dataset.ptEl;
+        const v = PT_VALENCE[symStr];
+        const s = el('svg', { viewBox: '0 0 130 130', style: 'width:100%;height:100%;max-height:140px' });
+        drawAtomDots(s, 65, 65, symStr, v, {
+          dist: 36, sep: 13, r: 5.5, fontSize: 32,
+          singleCol: COL.teal, pairCol: COL.lone, dotClass: 'pt-dots'
+        });
+        cell.appendChild(s);
+      });
+
+      /* ==================== SLIDE 1: AMBIENT COVER CANVAS ==================== */
+      const coverCanvas = document.getElementById('coverCanvas');
+      if (coverCanvas) {
+        const ctx = coverCanvas.getContext('2d');
+        const atoms = [
+          { s: 'C', v: 4, x: 190, y: 210, vx: 0.25, vy: 0.16, r: 44, col: '#0F766E' },
+          { s: 'O', v: 6, x: 1690, y: 220, vx: -0.22, vy: 0.18, r: 46, col: '#2563EB' },
+          { s: 'N', v: 5, x: 250, y: 830, vx: 0.20, vy: -0.15, r: 44, col: '#EA580C' },
+          { s: 'F', v: 7, x: 1650, y: 800, vx: -0.18, vy: -0.20, r: 44, col: '#0F766E' },
+          { s: 'H', v: 1, x: 1460, y: 150, vx: -0.26, vy: 0.14, r: 34, col: '#2563EB' },
+          { s: 'Cl', v: 7, x: 460, y: 160, vx: 0.18, vy: 0.12, r: 42, col: '#EA580C' },
+          { s: 'S', v: 6, x: 1500, y: 920, vx: -0.16, vy: -0.12, r: 42, col: '#0F766E' }
+        ];
+
+        function drawCover(frame) {
+          ctx.clearRect(0, 0, 1920, 1080);
+          atoms.forEach(function (a, i) {
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 90 || a.x > 1830) a.vx *= -1;
+            if (a.y < 90 || a.y > 970) a.vy *= -1;
+            const bob = Math.sin(frame * 0.018 + i * 1.4) * 8;
+            const cx = a.x, cy = a.y + bob;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, a.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = 'rgba(20,20,20,0.22)';
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(20,20,20,0.68)';
+            ctx.font = '900 30px Pretendard, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(a.s, cx, cy + 1);
+
+            const d = a.r + 13;
+            const rooms = [0, 0, 0, 0];
+            for (let k = 0; k < a.v; k++) rooms[k % 4]++;
+            const dirCoords = [
+              [[0, -d], [-8, -d], [8, -d]],
+              [[d, 0], [d, -8], [d, 8]],
+              [[0, d], [-8, d], [8, d]],
+              [[-d, 0], [-d, -8], [-d, 8]]
+            ];
+            rooms.forEach(function (cnt, ri) {
+              const pts = cnt === 1 ? [dirCoords[ri][0]] : (cnt === 2 ? [dirCoords[ri][1], dirCoords[ri][2]] : []);
+              pts.forEach(function (pt, pi) {
+                ctx.beginPath();
+                ctx.arc(cx + pt[0], cy + pt[1], 5.5, 0, Math.PI * 2);
+                ctx.fillStyle = pi === 1 ? '#EA580C' : a.col;
+                ctx.fill();
+              });
+            });
+            ctx.restore();
+          });
+        }
+        const coverSlideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(coverCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(coverSlideIdx >= 0 ? coverSlideIdx : 0, drawCover);
+      }
+
+      /* ==================== SLIDE 6: INTERACTIVE ATOM BUILDER ==================== */
+      const ATOM_DB = {
+        H:  { name: '수소',     period: 1, group: 1,  outer: 1, valence: 1 },
+        Li: { name: '리튬',     period: 2, group: 1,  outer: 1, valence: 1 },
+        Be: { name: '베릴륨',   period: 2, group: 2,  outer: 2, valence: 2 },
+        B:  { name: '붕소',     period: 2, group: 13, outer: 3, valence: 3 },
+        C:  { name: '탄소',     period: 2, group: 14, outer: 4, valence: 4 },
+        N:  { name: '질소',     period: 2, group: 15, outer: 5, valence: 5 },
+        O:  { name: '산소',     period: 2, group: 16, outer: 6, valence: 6 },
+        F:  { name: '플루오린', period: 2, group: 17, outer: 7, valence: 7 },
+        Ne: { name: '네온',     period: 2, group: 18, outer: 8, valence: 0 },
+        Na: { name: '나트륨',   period: 3, group: 1,  outer: 1, valence: 1 },
+        Mg: { name: '마그네슘', period: 3, group: 2,  outer: 2, valence: 2 },
+        Al: { name: '알루미늄', period: 3, group: 13, outer: 3, valence: 3 },
+        Si: { name: '규소',     period: 3, group: 14, outer: 4, valence: 4 },
+        P:  { name: '인',       period: 3, group: 15, outer: 5, valence: 5 },
+        S:  { name: '황',       period: 3, group: 16, outer: 6, valence: 6 },
+        Cl: { name: '염소',     period: 3, group: 17, outer: 7, valence: 7 },
+        Ar: { name: '아르곤',   period: 3, group: 18, outer: 8, valence: 0 }
+      };
+
+      let curEl = 'O';
+      let placed = 0;
+
+      const abSvg = document.getElementById('abSvg');
+      const abBadge = document.getElementById('abBadge');
+      const abProg = document.getElementById('abProg');
+      const abValence = document.getElementById('abValence');
+      const abUnpaired = document.getElementById('abUnpaired');
+      const abPairs = document.getElementById('abPairs');
+      const abNote = document.getElementById('abNote');
+
+      function renderAtomBuilder() {
+        const info = ATOM_DB[curEl];
+        const rooms = [0, 0, 0, 0];
+        for (let i = 0; i < placed; i++) rooms[i % 4]++;
+        const unpaired = rooms.filter(function (c) { return c === 1; }).length;
+        const pairs = rooms.filter(function (c) { return c === 2; }).length;
+
+        abBadge.textContent = info.period + '주기 ' + info.group + '족 · ' + info.name + ' (' + curEl + ')';
+        abProg.textContent = '배치 ' + placed + ' / ' + info.outer;
+        abValence.textContent = info.group === 18 ? '0 (최외각 8)' : String(info.valence);
+        abValence.style.fontSize = info.group === 18 ? '21px' : '';
+        abUnpaired.textContent = unpaired + '개';
+        abPairs.textContent = pairs + '쌍';
+
+        if (placed === 0) {
+          abNote.textContent = info.name + '(' + curEl + ')는 가장 바깥 껍질에 전자 ' + info.outer + '개가 있습니다. "+1 전자 배치"로 상 → 우 → 하 → 좌 순서 배치를 시작해 보세요.';
+        } else if (placed < info.outer) {
+          const stepRoom = ['상단 방', '우측 방', '하단 방', '좌측 방'][(placed - 1) % 4];
+          abNote.textContent = placed <= 4
+            ? placed + '번째 전자가 ' + stepRoom + '에 홀전자로 배치되었습니다. 4방위를 먼저 1개씩 채웁니다.'
+            : placed + '번째 전자가 ' + stepRoom + '의 홀전자와 짝을 이루어 전자쌍을 형성했습니다.';
+        } else {
+          abNote.textContent = info.group === 18
+            ? info.name + '(' + curEl + ') 완성: 가장 바깥 전자 8개가 모두 쌍(4쌍)을 이루어 홀전자 0개, 화학 결합에 참여하는 원자가 전자 수는 0입니다.'
+            : info.name + '(' + curEl + ') 완성: 홀전자 ' + unpaired + '개, 전자쌍 ' + pairs + '쌍입니다. 홀전자 수(' + unpaired + ')만큼 다른 원자와 공유 결합 팔을 뻗을 수 있습니다.';
+        }
+
+        // Draw SVG
+        abSvg.innerHTML = '';
+        const cx = 210, cy = 172;
+        const roomRects = [
+          { x: cx - 38, y: cy - 114, w: 76, h: 42, lbl: '1 · 상', lx: cx, ly: cy - 130 },
+          { x: cx + 70, y: cy - 38,  w: 42, h: 76, lbl: '2 · 우', lx: cx + 148, ly: cy },
+          { x: cx - 38, y: cy + 72,  w: 76, h: 42, lbl: '3 · 하', lx: cx, ly: cy + 132 },
+          { x: cx - 112, y: cy - 38, w: 42, h: 76, lbl: '4 · 좌', lx: cx - 148, ly: cy }
+        ];
+        roomRects.forEach(function (rr, idx) {
+          const c = rooms[idx];
+          const fill = c === 2 ? COL.softAmber : (c === 1 ? COL.softTeal : '#FFFFFF');
+          const stroke = c === 2 ? COL.lone : (c === 1 ? COL.teal : '#94A3B8');
+          abSvg.appendChild(el('rect', {
+            x: rr.x, y: rr.y, width: rr.w, height: rr.h, rx: 14,
+            fill: fill, stroke: stroke, 'stroke-width': 2.6, 'stroke-dasharray': c === 0 ? '6 5' : 'none'
+          }));
+          abSvg.appendChild(sym(rr.lx, rr.ly, rr.lbl, 16, c > 0 ? stroke : '#64748B'));
+        });
+
+        abSvg.appendChild(sym(cx, cy, curEl, 76, COL.ink));
+
+        // Draw placed dots with step numbers
+        const d = 93;
+        const s = 14;
+        const dotCoords = [
+          // single center, pair-first, pair-second
+          [[cx, cy - d], [cx - s, cy - d], [cx + s, cy - d]],
+          [[cx + d, cy], [cx + d, cy - s], [cx + d, cy + s]],
+          [[cx, cy + d], [cx - s, cy + d], [cx + s, cy + d]],
+          [[cx - d, cy], [cx - d, cy - s], [cx - d, cy + s]]
+        ];
+        rooms.forEach(function (cnt, ri) {
+          if (cnt === 1) {
+            const p = dotCoords[ri][0];
+            abSvg.appendChild(dot(p[0], p[1], 11, COL.teal));
+            abSvg.appendChild(sym(p[0], p[1], String(ri + 1), 12, '#FFFFFF'));
+          } else if (cnt === 2) {
+            const p1 = dotCoords[ri][1], p2 = dotCoords[ri][2];
+            abSvg.appendChild(dot(p1[0], p1[1], 11, COL.teal));
+            abSvg.appendChild(sym(p1[0], p1[1], String(ri + 1), 12, '#FFFFFF'));
+            abSvg.appendChild(dot(p2[0], p2[1], 11, COL.lone));
+            abSvg.appendChild(sym(p2[0], p2[1], String(ri + 5), 12, '#FFFFFF'));
+          }
+        });
+      }
+
+      document.querySelectorAll('#abPicker .el-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          curEl = btn.dataset.el;
+          placed = 0;
+          document.querySelectorAll('#abPicker .el-btn').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          renderAtomBuilder();
+        });
+      });
+      document.getElementById('abNext').addEventListener('click', function () {
+        if (placed < ATOM_DB[curEl].outer) { placed++; renderAtomBuilder(); }
+      });
+      document.getElementById('abPrev').addEventListener('click', function () {
+        if (placed > 0) { placed--; renderAtomBuilder(); }
+      });
+      document.getElementById('abAll').addEventListener('click', function () {
+        placed = ATOM_DB[curEl].outer; renderAtomBuilder();
+      });
+      document.getElementById('abReset').addEventListener('click', function () {
+        placed = 0; renderAtomBuilder();
+      });
+      renderAtomBuilder();
+
+      /* ==================== SLIDE 15: INTERACTIVE MOLECULE LAB ==================== */
+      let labMol = 'H2O';
+      let labStage = 'dot'; // 'atoms' | 'dot' | 'struct'
+      let hlShared = true;
+      let hlLone = true;
+      let showOctet = false;
+
+      const labSvg = document.getElementById('labSvg');
+      const labStagePill = document.getElementById('labStagePill');
+      const labTitle = document.getElementById('labTitle');
+      const labBondTag = document.getElementById('labBondTag');
+      const labSub = document.getElementById('labSub');
+      const labShared = document.getElementById('labShared');
+      const labLone = document.getElementById('labLone');
+      const labRatio = document.getElementById('labRatio');
+      const labOctetChips = document.getElementById('labOctetChips');
+      const labNote = document.getElementById('labNote');
+
+      function renderLab() {
+        const m = MOLS[labMol];
+        const stageNames = {
+          atoms: '1단계 · 결합 전 원자 배치',
+          dot: '2단계 · 루이스 전자점식',
+          struct: '3단계 · 루이스 구조식'
+        };
+        labStagePill.textContent = stageNames[labStage];
+        labTitle.innerHTML = m.name + ' (' + m.formulaHtml + ')';
+        labBondTag.textContent = m.bondTag;
+        labSub.textContent = '총 원자가 전자 ' + m.totalE + '개 (' + (m.totalE / 2) + '쌍)';
+        labShared.textContent = m.shared + '쌍';
+        labLone.textContent = m.lone + '쌍';
+        labRatio.textContent = m.ratio;
+        labNote.textContent = m.note;
+        labOctetChips.innerHTML = m.octets.map(function (txt) {
+          return '<span class="octet-chip">' + txt + '</span>';
+        }).join('');
+
+        labSvg.innerHTML = '';
+        const sc = labStage === 'atoms'
+          ? 0.88
+          : ((labMol === 'C2H4' || labMol === 'CH4') ? 1.04 : 1.18);
+        renderMolecule(labSvg, labMol, 270, 158, {
+          mode: labStage,
+          scale: sc,
+          hlShared: hlShared,
+          hlLone: hlLone,
+          showOctet: showOctet && labStage !== 'atoms'
+        });
+      }
+
+      document.querySelectorAll('#molTabs .mol-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          labMol = btn.dataset.mol;
+          document.querySelectorAll('#molTabs .mol-btn').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          renderLab();
+        });
+      });
+
+      document.querySelectorAll('#stageTabs .stage-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          labStage = btn.dataset.stage;
+          document.querySelectorAll('#stageTabs .stage-btn').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          renderLab();
+        });
+      });
+
+      document.getElementById('btnHlShared').addEventListener('click', function () {
+        hlShared = !hlShared;
+        this.classList.toggle('on-shared', hlShared);
+        renderLab();
+      });
+      document.getElementById('btnHlLone').addEventListener('click', function () {
+        hlLone = !hlLone;
+        this.classList.toggle('on-lone', hlLone);
+        renderLab();
+      });
+      document.getElementById('btnHlOctet').addEventListener('click', function () {
+        showOctet = !showOctet;
+        this.classList.toggle('on-octet', showOctet);
+        renderLab();
+      });
+
+      renderLab();
+    });
+  </script>
+</body>
+</html>

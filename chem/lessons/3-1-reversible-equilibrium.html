@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅲ-1-1 가역 반응과 화학 평형 · 2022 개정 화학</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ==================== LESSON 3-1 CUSTOM STYLES ==================== */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.62;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* 4-card Mystery Row (Slide 2) */
+    .icon-quad {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+      width: 100%; max-width: 1560px;
+    }
+    .icon-quad .icon-box {
+      width: 100%; height: 320px; padding: 20px;
+    }
+    .icon-quad .icon-box svg { width: 136px; height: 136px; }
+    .icon-quad .icon-box b { font-size: 27px; text-align: center; line-height: 1.25; }
+    .icon-quad .icon-box .sub-tag {
+      font-size: 17px; font-weight: 900; padding: 5px 14px; border-radius: 999px;
+      border: 2px solid var(--ink); background: #FFFFFF; color: var(--ink);
+      max-height: 0; opacity: 0; overflow: hidden; transition: all 0.32s ease;
+    }
+    .icon-quad .icon-box.open .sub-tag {
+      max-height: 40px; opacity: 1;
+    }
+    .icon-quad .icon-box.open.irrev { background: #FFE4E6; }
+    .icon-quad .icon-box.open.rev { background: var(--lime); }
+
+    /* Layout Splits */
+    .split-50 {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; min-height: 0; align-items: stretch;
+    }
+    .split-54-46 {
+      flex: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 34px; min-height: 0; align-items: stretch;
+    }
+    .split-44-56 {
+      flex: 1; display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 34px; min-height: 0; align-items: stretch;
+    }
+    .visual-stage {
+      padding: 26px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; background: #FFFFFF; position: relative; overflow: hidden;
+    }
+    .visual-stage.tinted { background: #F8FAFC; }
+    .info-stack { display: flex; flex-direction: column; gap: 18px; justify-content: center; min-height: 0; }
+    .info-card {
+      padding: 22px 26px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .info-card.highlight { background: var(--unit-soft); }
+    .info-card.mint { background: #D6F5F0; }
+    .info-card.sand { background: var(--bg-subtle); }
+    .info-card small {
+      font-size: 16px; font-weight: 900; color: var(--unit-ac); letter-spacing: 0.03em;
+    }
+    .info-card.mint small { color: #0F766E; }
+    .info-card h3 { font-size: 29px; font-weight: 900; line-height: 1.26; }
+    .info-card p { font-size: 22px; font-weight: 700; line-height: 1.56; color: var(--ink-2); }
+
+    /* Irreversible 2x2 Grid (Slide 5) */
+    .irrev-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; min-height: 0;
+    }
+    .irrev-card {
+      padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .irrev-hd {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .irrev-ico {
+      width: 56px; height: 56px; border-radius: 15px; border: 2.5px solid var(--ink);
+      background: var(--unit-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .irrev-ico svg { width: 32px; height: 32px; stroke: var(--ink); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .irrev-card h3 { font-size: 26px; font-weight: 900; line-height: 1.25; }
+    .irrev-card p { font-size: 19px; font-weight: 700; color: var(--ink-2); line-height: 1.45; }
+    .irrev-eq {
+      padding: 11px 14px; border-radius: 12px; background: var(--bg-subtle); border: 2px solid var(--ink);
+      font-size: 19px; font-weight: 900; color: var(--ink);
+    }
+
+    /* Banner Equation Helper */
+    .eq-row-center {
+      display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .eq-chip {
+      padding: 16px 28px; border-radius: 18px; background: #FFFFFF; border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink); font-size: 31px; font-weight: 900;
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    .eq-chip.accent { background: var(--unit-soft); }
+    .eq-chip.dark { background: var(--ink); color: var(--lime); }
+
+    /* Color Swatch Badge for Chemical Species */
+    .swatch {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px;
+      border-radius: 999px; border: 2px solid var(--ink); font-size: 19px; font-weight: 900;
+    }
+    .swatch i {
+      width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink); display: inline-block;
+    }
+    .swatch.brown { background: #FDE8DC; color: #7C2D12; }
+    .swatch.brown i { background: #B45309; }
+    .swatch.clear { background: #F8FAFC; color: #334155; }
+    .swatch.clear i { background: #FFFFFF; }
+    .swatch.blue { background: #DBEAFE; color: #1E3A8A; }
+    .swatch.blue i { background: #2563EB; }
+    .swatch.pink { background: #FFE4E6; color: #9F1239; }
+    .swatch.pink i { background: #F43F5E; }
+
+    /* Equilibrium Simulator (Slide 13) */
+    .sim-grid {
+      flex: 1; display: grid; grid-template-columns: 0.98fr 1.02fr; gap: 28px; min-height: 0; align-items: stretch;
+    }
+    .sim-box {
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 0;
+    }
+    .sim-box-hd {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .sim-box-hd b { font-size: 22px; font-weight: 900; }
+    .sim-status-pill {
+      padding: 6px 14px; border-radius: 999px; border: 2px solid var(--ink);
+      background: var(--bg-subtle); font-size: 15px; font-weight: 900; color: var(--ink);
+    }
+    .sim-status-pill.eq { background: var(--lime); }
+    #eqVesselCanvas, #eqGraphCanvas {
+      width: 100%; flex: 1; min-height: 300px; border-radius: 16px;
+      border: 2.5px solid var(--ink); background: #FFFFFF; display: block;
+    }
+    .sim-legend {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      font-size: 15px; font-weight: 800; color: var(--ink-2);
+    }
+    .sim-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .sim-legend i { width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--ink); display: inline-block; }
+
+    /* Mini Graph Cases (Slide 14) */
+    .mini-cases {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px;
+    }
+    .mini-case {
+      padding: 10px 12px; border-radius: 12px; border: 2px solid var(--ink); background: var(--bg-subtle);
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .mini-case span { font-size: 16px; font-weight: 900; }
+
+    /* Misconception Grid (Slide 16) */
+    .myth-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-height: 0;
+    }
+    .myth-grid .flip-card {
+      padding: 26px 30px; gap: 14px;
+    }
+    .myth-grid .f-q { font-size: 24px; font-weight: 900; color: var(--ink); line-height: 1.4; }
+    .myth-grid .f-a { font-size: 22px; font-weight: 800; line-height: 1.5; }
+    .myth-badge {
+      display: inline-block; width: fit-content; padding: 4px 12px; border-radius: 8px;
+      background: var(--err-soft); color: var(--err); border: 2px solid var(--err);
+      font-size: 15px; font-weight: 900;
+    }
+
+    /* Summary + OX Layout (Slide 19) */
+    .closing-grid {
+      flex: 1; display: grid; grid-template-columns: 0.86fr 1.14fr; gap: 32px; min-height: 0;
+    }
+    .summary-col {
+      padding: 26px 28px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .summary-item {
+      padding: 16px 20px; border-radius: 16px; background: var(--bg-subtle); border: 2px solid var(--ink);
+      font-size: 20px; font-weight: 800; line-height: 1.58;
+    }
+    .summary-item small {
+      display: block; font-size: 14px; font-weight: 900; color: var(--unit-ac); margin-bottom: 4px;
+    }
+    .next-banner {
+      margin-top: auto; padding: 16px 20px; border-radius: 16px; background: var(--unit-soft);
+      border: 2.5px solid var(--ink); font-size: 19px; font-weight: 900; color: var(--ink);
+    }
+
+    /* Compact OX for 4 items */
+    .ox-list.compact { gap: 12px; }
+    .ox-list.compact .ox-item { padding: 16px 22px; gap: 9px; }
+    .ox-list.compact .ox-item p { font-size: 20px; line-height: 1.44; }
+    .ox-list.compact .ox-btn { width: 62px; height: 40px; font-size: 19px; }
+    .ox-list.compact .ox-fb { font-size: 17px; }
+
+    /* ==================== HOOK GALLERY STYLES (인문학 × 예술 × 화학) ==================== */
+    .art-split {
+      flex: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; min-height: 0; align-items: stretch;
+    }
+    .art-split.reverse { grid-template-columns: 0.88fr 1.12fr; }
+    .art-frame {
+      background: #141414; border: 3px solid var(--ink); border-radius: 26px;
+      box-shadow: 8px 8px 0 var(--ink); overflow: hidden; position: relative;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .art-frame.light { background: #FFFFFF; }
+    .art-frame img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 16px; display: block;
+    }
+    .art-frame.contain img { object-fit: contain; }
+    .art-caption {
+      position: absolute; left: 22px; bottom: 22px; padding: 8px 16px; border-radius: 999px;
+      background: rgba(20,20,20,0.88); color: var(--lime); border: 2px solid var(--lime);
+      font-size: 16px; font-weight: 900; letter-spacing: -0.01em;
+    }
+    .plato-stairs {
+      display: flex; flex-direction: column; gap: 18px; justify-content: center; height: 100%;
+    }
+    .plato-step {
+      padding: 22px 26px; border-radius: 20px; border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink); background: #FFFFFF;
+      display: flex; align-items: center; gap: 20px; transition: transform 0.2s ease;
+    }
+    .plato-step.s1 { margin-left: 0; background: #FFF7ED; }
+    .plato-step.s2 { margin-left: 36px; background: #FEFCE8; }
+    .plato-step.s3 { margin-left: 72px; background: #FFE4E6; }
+    .plato-num {
+      width: 54px; height: 54px; border-radius: 14px; border: 2.5px solid var(--ink);
+      background: var(--ink); color: var(--lime); font-size: 24px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .plato-step h3 { font-size: 27px; font-weight: 900; margin-bottom: 4px; }
+    .plato-step p { font-size: 20px; font-weight: 700; color: var(--ink-2); }
+
+    .warhol-trio {
+      flex: 1; display: grid; grid-template-columns: 0.9fr 0.9fr 1.35fr; gap: 24px; min-height: 0; align-items: stretch;
+    }
+    .warhol-card {
+      padding: 18px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF;
+    }
+    .warhol-img-box {
+      flex: 1; min-height: 0; border-radius: 16px; border: 2.5px solid var(--ink);
+      overflow: hidden; background: #FAF7F0; display: flex; align-items: center; justify-content: center;
+    }
+    .warhol-img-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .warhol-img-box.cover img { object-fit: cover; }
+    .warhol-card .w-label {
+      text-align: center; font-size: 22px; font-weight: 900; padding: 10px 14px;
+      border-radius: 12px; background: var(--bg-subtle); border: 2px solid var(--ink);
+    }
+
+    .quote-hero {
+      padding: 40px 48px; border-radius: 28px; border: 3px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink); background: #FFFFFF; max-width: 1480px; width: 100%;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px;
+    }
+    .quote-hero blockquote {
+      font-size: 42px; font-weight: 900; line-height: 1.42; letter-spacing: -0.025em; color: var(--ink);
+    }
+    .love-reveal {
+      width: 100%; max-width: 1120px; padding: 26px 34px; border-radius: 20px;
+      border: 3px solid var(--ink); background: var(--lime); box-shadow: 6px 6px 0 var(--ink);
+      font-size: 28px; font-weight: 900; line-height: 1.5; color: var(--ink);
+    }
+
+    /* Mobile / Study Mode Overrides */
+    body.study-mode .art-split,
+    body.study-mode .art-split.reverse,
+    body.study-mode .warhol-trio,
+    body.study-mode .icon-quad,
+    body.study-mode .split-50,
+    body.study-mode .split-54-46,
+    body.study-mode .split-44-56,
+    body.study-mode .irrev-grid,
+    body.study-mode .sim-grid,
+    body.study-mode .myth-grid,
+    body.study-mode .closing-grid,
+    body.study-mode .mini-cases { grid-template-columns: 1fr; gap: 16px; }
+    body.study-mode .icon-quad .icon-box { height: auto; padding: 20px; }
+    body.study-mode .icon-quad .icon-box .sub-tag { max-height: 40px; opacity: 1; }
+    body.study-mode #coverCanvas { display: none; }
+    body.study-mode #eqVesselCanvas,
+    body.study-mode #eqGraphCanvas { height: 320px; }
+    body.study-mode .eq-chip { font-size: 20px; padding: 12px 16px; }
+    body.study-mode .plato-step.s2,
+    body.study-mode .plato-step.s3 { margin-left: 0; }
+    body.study-mode .quote-hero blockquote { font-size: 26px; }
+    body.study-mode .love-reveal { font-size: 20px; padding: 18px 20px; }
+  </style>
+</head>
+<body data-lesson-id="3-1">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ==================== HOOK 1: 미야나가 아이코 나프탈렌 시계 ==================== -->
+      <section class="slide active" data-title="도입 1 · 나프탈렌으로 깎은 시계">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">화학자가 바라보는 예술과 시간</div>
+            <h2>투명 상자 속 <span class="ac">나프탈렌 시계</span>에는 어떤 변화가 일어날까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="art-split">
+          <div class="art-frame">
+            <img src="../assets/3-1/ai_naphthalene_clock.webp" alt="미야나가 아이코 나프탈렌 시계" />
+            <span class="art-caption">부산시립미술관 전시작 · 미야나가 아이코</span>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card highlight">
+              <small>작품 관찰</small>
+              <h3>투명한 밀폐 용기 안에<br />나프탈렌을 깎아 만든 시계</h3>
+              <p>시간이 지나면서 시계의 형체는 서서히 흐려지고, 상자 안쪽 유리 벽면에는 하얀 눈꽃 같은 결정이 피어난다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>작품 제목</small>
+              <p style="font-size:26px;font-weight:900;color:var(--ink)">〈<span class="blank-pill" data-blank>반복과 차이: 시간에 관하여</span>〉</p>
+            </div>
+            <div class="ed-card info-card sand">
+              <small>생각해 보기</small>
+              <p style="font-size:24px;font-weight:900;color:var(--ink)">시계가 완전히 사라진 뒤에도,<br />밀폐된 상자 안에서는 변화가 멈췄을까?</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK 2: 작품에 담긴 두 가지 시선 ==================== -->
+      <section class="slide" data-title="도입 2 · 두 가지 시선: 가역성과 기억">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">작품에 담긴 두 가지 시선</div>
+            <h2>같은 나프탈렌 상자, <span class="ac">과학</span>과 <span class="ac">인문학</span>은 어떻게 볼까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="split-50">
+          <div class="ed-card info-card" style="padding:36px 38px;gap:22px;background:#EFF6FF">
+            <div class="kicker-pill unit" style="width:fit-content">① 과학적 시선</div>
+            <h3 style="font-size:36px">화학적 <span class="blank-pill" data-blank>가역성</span>과 <span class="blank-pill" data-blank>동적 평형</span></h3>
+            <p style="font-size:24px;line-height:1.62">
+              밀폐된 상자 안에서 나프탈렌의 <b>승화(고체 → 기체)</b>와 <b>응축(기체 → 고체)</b>이 동시에 진행된다.
+            </p>
+            <div class="ed-card" style="padding:20px 24px;background:#FFFFFF;margin-top:auto">
+              <p style="font-size:22px;font-weight:900;color:var(--ink)">
+                정반응 속도와 역반응 속도가 같아지면 겉보기에는 <span class="blank-pill" data-blank>변화가 멈춘 것처럼</span> 보이지만, 미시 세계에서는 끊임없이 오간다.
+              </p>
+            </div>
+          </div>
+
+          <div class="ed-card info-card" style="padding:36px 38px;gap:22px;background:#FFF7ED">
+            <div class="kicker-pill" style="width:fit-content;background:#141414;color:var(--lime)">② 인문학적 시선</div>
+            <h3 style="font-size:36px">시간의 <span class="blank-pill" data-blank>소멸</span>과 기억의 <span class="blank-pill" data-blank>보존</span></h3>
+            <p style="font-size:24px;line-height:1.62">
+              형태가 무너져 사라지는 나프탈렌 시계는 되돌릴 수 없는 <b>시간의 소멸</b>을 뜻한다.
+            </p>
+            <div class="ed-card" style="padding:20px 24px;background:#FFFFFF;margin-top:auto">
+              <p style="font-size:22px;font-weight:900;color:var(--ink)">
+                그러나 상자 벽면에 새로 피어난 결정은 사라지지 않고 <span class="blank-pill" data-blank>추억으로 남은 기억의 보존</span>을 의미한다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK 3: 알랭 드 보통 『우리는 사랑일까』 ==================== -->
+      <section class="slide" data-title="도입 3 · 알랭 드 보통 『우리는 사랑일까』">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">인문학 이야기 1</div>
+            <h2>알랭 드 보통과 소설 <span class="ac">『우리는 사랑일까』</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="art-split reverse">
+          <div class="art-frame light contain" style="padding:28px;background:#F8FAFC">
+            <img src="../assets/3-1/ai_alain_de_botton.webp" alt="알랭 드 보통 The Romantic Movement" />
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card highlight" style="padding:34px 36px">
+              <small>소설 속 뜬금없는 질문</small>
+              <h3 style="font-size:38px;line-height:1.35">사랑에 관한 소설에서<br />작가는 왜 갑자기<br /><span class="ac">‘예술과 현실’</span> 이야기를 꺼냈을까?</h3>
+            </div>
+            <div class="ed-card info-card" style="padding:28px 34px">
+              <small>핵심 연결고리</small>
+              <p style="font-size:25px;font-weight:900;color:var(--ink)">
+                작가는 우리가 <span class="blank-pill" data-blank>사랑에 빠지는 순간</span>을 <span class="blank-pill" data-blank>예술관(예술을 바라보는 시선)</span>과 연결해 설명한다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK 4: 플라톤과 침대의 비유 ==================== -->
+      <section class="slide" data-title="도입 4 · 플라톤과 침대의 비유">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">예술과 현실 ①</div>
+            <h2>플라톤과 <span class="ac">침대의 비유</span>: 이데아와 현실</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="art-split reverse">
+          <div class="art-frame light contain" style="padding:24px;background:#F3F4F6">
+            <img src="../assets/3-1/ai_plato_bust.webp" alt="플라톤 흉상" />
+            <span class="art-caption">플라톤 (Plato)</span>
+          </div>
+          <div class="plato-stairs">
+            <div class="plato-step s1">
+              <div class="plato-num">1</div>
+              <div>
+                <h3>1단계 · 참된 침대 (<span class="blank-pill" data-blank>이데아</span>)</h3>
+                <p>신이 만든 완벽하고 변치 않는 본질의 세계</p>
+              </div>
+            </div>
+            <div class="plato-step s2">
+              <div class="plato-num">2</div>
+              <div>
+                <h3>2단계 · 목수가 만든 침대 (<span class="blank-pill" data-blank>현실</span>)</h3>
+                <p>이데아를 본떠 우리 눈에 보이게 만든 실재 사물</p>
+              </div>
+            </div>
+            <div class="plato-step s3">
+              <div class="plato-num">3</div>
+              <div>
+                <h3>3단계 · 화가가 그린 침대 (<span class="blank-pill" data-blank>모방의 모방, 가짜</span>)</h3>
+                <p>현실의 침대를 다시 베낀 그림 — 플라톤은 예술을 ‘진짜보다 못한 가짜’로 평가</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK 5: 오스카 와일드 ==================== -->
+      <section class="slide" data-title="도입 5 · 오스카 와일드: 삶이 모방하는 예술">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">예술과 현실 ② · 발상의 역전</div>
+            <h2>오스카 와일드: <span class="ac">“삶이 예술을 모방한다”</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="art-split reverse">
+          <div class="art-frame" style="padding:14px">
+            <img src="../assets/3-1/ai_oscar_wilde.webp" alt="오스카 와일드" />
+            <span class="art-caption">오스카 와일드 (Oscar Wilde)</span>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card sand" style="padding:30px 32px">
+              <small>현실 그 자체</small>
+              <h3>현실의 키스</h3>
+              <p style="font-size:23px">영화가 아닌 실제 현실의 키스는 <i>“출렁대는 강아지 같고, 양파 수프 냄새가 나는 어설픈 현실”</i>에 가깝다.</p>
+            </div>
+            <div class="ed-card info-card highlight" style="padding:30px 32px">
+              <small>예술의 역할</small>
+              <h3>현실을 바꾸는 렌즈</h3>
+              <p style="font-size:24px;color:var(--ink)">우리는 <span class="blank-pill" data-blank>예술이라는 렌즈</span>를 통해 초라한 현실 속에서 비로소 <span class="blank-pill" data-blank>낭만과 아름다움</span>을 발견한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK 6: 앤디 워홀과 캠벨 수프 통조림 ==================== -->
+      <section class="slide" data-title="도입 6 · 앤디 워홀과 캠벨 수프 통조림">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">일상을 예술로 끌어올리다</div>
+            <h2>앤디 워홀과 <span class="ac">캠벨 수프 통조림</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="warhol-trio">
+          <div class="ed-card warhol-card">
+            <div class="warhol-img-box">
+              <img src="../assets/3-1/ai_campbell_real_can.webp" alt="실제 캠벨 토마토 수프 통조림" />
+            </div>
+            <div class="w-label">식탁 위 통조림<br /><span style="font-size:18px;color:var(--ink-2)">(<span class="blank-pill" data-blank>소모되는 일상</span>)</span></div>
+          </div>
+
+          <div class="ed-card warhol-card">
+            <div class="warhol-img-box">
+              <img src="../assets/3-1/ai_campbell_warhol_print.webp" alt="앤디 워홀 캠벨 수프 판화" />
+            </div>
+            <div class="w-label">액자 속 통조림<br /><span style="font-size:18px;color:var(--ink-2)">(<span class="blank-pill" data-blank>감상하는 예술</span>)</span></div>
+          </div>
+
+          <div class="ed-card warhol-card" style="background:var(--unit-soft)">
+            <div class="warhol-img-box cover">
+              <img src="../assets/3-1/ai_campbell_museum_wall.webp" alt="미술관에 걸린 캠벨 수프 32연작" />
+            </div>
+            <div class="w-label" style="background:var(--ink);color:var(--lime)">평범한 일상을 <span class="blank-pill" data-blank>예술</span>로 끌어올린 시선</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK 7: 캠벨 수프와 사랑의 정의 ==================== -->
+      <section class="slide" data-title="도입 7 · 일상을 알아봐 준 사랑">
+        <div class="center-stage">
+          <div class="kicker-pill unit">알랭 드 보통의 결론</div>
+          <div class="quote-hero">
+            <blockquote>
+              “식탁 위 평범한 통조림은,<br />
+              자신을 예술로 끌어올려 준 <span class="ac">앤디 워홀</span>에게<br />
+              사랑에 빠지지 않았을까?”
+            </blockquote>
+            <div class="love-reveal">
+              사랑이란 — <span class="blank-pill" data-blank>지극히 평범하고 보잘것없는 나라는 일상을 알아봐 주고 특별하게 여겨줄 때 느끼는 감정</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK 8: 공학에 예술을 입히다 (LG 아트디오스) ==================== -->
+      <section class="slide" data-title="도입 8 · 냉장고의 고민과 아트 가전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">공학 × 인문학 · 예술의 만남</div>
+            <h2>성능이 평준화된 냉장고, <span class="ac">어떻게 돌파했을까?</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="art-split">
+          <div class="art-frame" style="background:#3B0712">
+            <img src="../assets/3-1/ai_lg_art_dios.webp" alt="LG전자 아트디오스 프렌치 냉장고" style="object-fit:contain" />
+            <span class="art-caption">2006’ LG 아트디오스 · “차가운 가슴에 꽃이 피다”</span>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card sand">
+              <small>냉장고의 고민</small>
+              <h3>더 크게 · 더 시원하게의 한계</h3>
+              <p>2000년대 모터·냉매 기술이 최고 수준으로 성숙했고, 아파트 주방 크기에도 한계가 왔다. 성능만으로 팔기 어려워진 시점.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>돌파구</small>
+              <h3>공학에 <span class="blank-pill" data-blank>예술</span>을 입히다</h3>
+              <p>하상림 ‘모던 플라워’, 앙드레 김 꽃 문양, 스와로브스키 크리스털 — <b>주방을 미술관으로</b> 바꾼 아트 가전의 탄생.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK 9: 개인의 취향을 담다 (무드업 냉장고) ==================== -->
+      <section class="slide" data-title="도입 9 · 개인의 취향을 담는 공간 예술">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">진화: 개별화 (Personalization)</div>
+            <h2>기술을 넘어 <span class="ac">개인의 취향</span>을 담다</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="art-split">
+          <div class="art-frame light contain" style="padding:18px;background:#FAF7F0">
+            <img src="../assets/3-1/ai_lg_moodup_fridge.webp" alt="스마트폰으로 색상을 바꾸는 개인화 냉장고" />
+            <span class="art-caption">스마트폰 터치로 바꾸는 나만의 색감</span>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>시대의 전환</small>
+              <h3>모두가 똑같은 곳을 보던 시대 → <span class="blank-pill" data-blank>개별화</span></h3>
+              <p>내 집 인테리어, 나의 개성, 오늘 기분에 따라 내가 선택한 색상과 재질로 완성하는 가전.</p>
+            </div>
+            <div class="ed-card info-card mint">
+              <small>핵심 통찰</small>
+              <h3>기능을 넘어 <span class="blank-pill" data-blank>라이프스타일</span>을 완성하는 공간 예술</h3>
+              <p>최첨단 LED·센서·재료 공학 위에 인문학적 감성과 예술적 시선이 더해질 때 새로운 가치가 탄생한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOOK 10: 공학, 인문학, 그리고 우리의 화학 ==================== -->
+      <section class="slide" data-title="도입 10 · 공학, 인문학, 그리고 우리의 화학">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">단원 오프닝 마무리</div>
+            <h2>공학, 인문학, 그리고 <span class="ac">우리의 화학</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="split-50">
+          <div class="ed-card info-card" style="padding:32px 34px;gap:20px">
+            <div class="kicker-pill" style="width:fit-content">기술과 인문학의 결합</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0">
+              <div style="border:2.5px solid var(--ink);border-radius:16px;padding:14px;background:#FAF7F0;display:flex;flex-direction:column;gap:10px">
+                <img src="../assets/3-1/ai_campbell_real_can.webp" alt="캠벨 수프" style="width:100%;height:200px;object-fit:contain;border-radius:10px;background:#FFF" />
+                <p style="font-size:19px;font-weight:900;color:var(--ink);text-align:center">앤디 워홀<br /><span style="font-size:16px;font-weight:700;color:var(--ink-2)">일상 속 사물에서 새로운 가치를 발견한 시선</span></p>
+              </div>
+              <div style="border:2.5px solid var(--ink);border-radius:16px;padding:14px;background:#FAF7F0;display:flex;flex-direction:column;gap:10px">
+                <img src="../assets/3-1/ai_lg_art_dios.webp" alt="아트 가전" style="width:100%;height:200px;object-fit:cover;border-radius:10px" />
+                <p style="font-size:19px;font-weight:900;color:var(--ink);text-align:center">공학자<br /><span style="font-size:16px;font-weight:700;color:var(--ink-2)">기술적 한계를 인문학·예술과의 융합으로 돌파</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card highlight" style="padding:30px 32px">
+              <small>우리가 지향하는 이공계 인재상</small>
+              <h3>단순한 수식 계산에 그치지 않는<br /><span class="blank-pill" data-blank>종합적 사고력</span></h3>
+              <p>기술과 인간을 함께 이해하는 <b>인문학적 소양을 겸비한 화학 인재</b>.</p>
+            </div>
+            <div class="ed-card info-card mint" style="padding:30px 32px">
+              <small>Ⅲ단원 학습의 시작</small>
+              <h3>나프탈렌 시계에서 <span class="blank-pill" data-blank>가역 반응과 동적 평형</span>으로</h3>
+              <p>이제 물질의 변화와 반응 현상을 보다 입체적이고 다각도로 분석해 보자.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: 본 단원 표지 ==================== -->
+      <section class="slide" data-title="표지 · 가역 반응과 화학 평형">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <div class="kicker-pill unit">Ⅲ-1-1 · 가역 반응과 화학 평형</div>
+          <h1 class="h-title" style="font-size:74px;margin-top:0">
+            겉으로는 멈춰 보이지만,<br />
+            <span class="ac">속에서는 끊임없이 반응한다</span>
+          </h1>
+          <div class="eq-banner unit" style="margin-top:6px">
+            <span>2NO<sub>2</sub><span class="chem-state">(g)</span></span>
+            <span style="color:var(--unit-ac);font-size:44px">⇄</span>
+            <span>N<sub>2</sub>O<sub>4</sub><span class="chem-state">(g)</span></span>
+          </div>
+          <div class="cover-goals">
+            <div class="goal-pill"><i>1</i><span>가역 반응과 비가역 반응의 차이를 일상과 자연 현상의 사례로 구분할 수 있다.</span></div>
+            <div class="goal-pill"><i>2</i><span>상평형·용해 평형·화학 평형이 동적 평형 상태임을 미시적 입자 운동으로 설명할 수 있다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: 도입 HOOK (MYSTERY CARDS) ==================== -->
+      <section class="slide" data-title="도입 · 되돌릴 수 있는 변화 vs 없는 변화">
+        <div class="center-stage">
+          <div class="kicker-pill">생각 열기</div>
+          <div class="icon-quad">
+            <!-- 1. 연소 -->
+            <div class="icon-box mystery irrev" data-flip-card>
+              <svg viewBox="0 0 80 80">
+                <path d="M40 12c9 14 20 22 20 36a20 20 0 0 1-40 0c0-10 6-18 11-24 1 6 4 10 8 11-2-9 0-16 1-23Z" fill="#FFE7DC"/>
+                <path d="M40 38c5 6 9 11 9 17a9 9 0 0 1-18 0c0-6 4-11 9-17Z" fill="#FF5A1F"/>
+                <line x1="18" y1="70" x2="62" y2="70"/>
+              </svg>
+              <b>연소 반응</b>
+              <span class="sub-tag">되돌릴 수 없음</span>
+            </div>
+            <!-- 2. 기체 발생 · 앙금 생성 -->
+            <div class="icon-box mystery irrev" data-flip-card>
+              <svg viewBox="0 0 80 80">
+                <path d="M26 14h28v6l-4 4v34a10 10 0 0 1-20 0V24l-4-4v-6Z" fill="#F8FAFC"/>
+                <path d="M30 44h20v14a10 10 0 0 1-20 0V44Z" fill="#DBEAFE"/>
+                <path d="M32 58h16a8 8 0 0 1-16 0Z" fill="#94A3B8"/>
+                <circle cx="37" cy="36" r="3"/><circle cx="44" cy="28" r="2.5"/><circle cx="39" cy="18" r="2"/>
+              </svg>
+              <b>기체 발생 · 앙금 생성</b>
+              <span class="sub-tag">되돌릴 수 없음</span>
+            </div>
+            <!-- 3. 염화 코발트 종이 -->
+            <div class="icon-box mystery rev" data-flip-card>
+              <svg viewBox="0 0 80 80">
+                <rect x="14" y="24" width="24" height="36" rx="4" fill="#DBEAFE"/>
+                <rect x="42" y="24" width="24" height="36" rx="4" fill="#FFE4E6"/>
+                <path d="M32 16h18m0 0-5-5m5 5-5 5"/>
+                <path d="M48 68H30m0 0 5-5m-5 5 5 5"/>
+              </svg>
+              <b>염화 코발트(Ⅱ) 종이</b>
+              <span class="sub-tag">되돌릴 수 있음</span>
+            </div>
+            <!-- 4. 석회 동굴 · 황산 구리 수화물 -->
+            <div class="icon-box mystery rev" data-flip-card>
+              <svg viewBox="0 0 80 80">
+                <path d="M10 64V34c0-14 13-22 30-22s30 8 30 22v30Z" fill="#F6F2E8"/>
+                <path d="M26 22l4 16 4-16M44 20l4 20 4-20" fill="#CBD5E1"/>
+                <path d="M28 64l4-14 4 14M46 64l4-18 4 18" fill="#CBD5E1"/>
+                <line x1="8" y1="64" x2="72" y2="64"/>
+              </svg>
+              <b>석회 동굴 · 수화물</b>
+              <span class="sub-tag">되돌릴 수 있음</span>
+            </div>
+          </div>
+          <div class="prompt-q">
+            어떤 변화는 <span class="ac">원래대로 되돌릴 수 있고</span>, 어떤 변화는 왜 되돌릴 수 없을까?
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: 황산 구리(Ⅱ) 수화물 vs 설탕 가열 ==================== -->
+      <!-- ==================== 실험 영상 ①: 황산 구리(Ⅱ) 오수화물 직접 촬영 5단계 ==================== -->
+      <section class="slide" data-title="실험 영상 ① · 황산 구리(Ⅱ) 오수화물 5단계 실험">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">직접 촬영 실험 영상 (5단계)</div>
+            <h2>황산 구리(Ⅱ) 오수화물 — <span class="ac">가열하고 물을 떨어뜨리면?</span></h2>
+          </div>
+          <div class="clip-bar" id="cuso4ClipBar">
+            <button type="button" class="clip-btn on" data-src="../assets/videos/3-1_cuso4_01.mp4" data-poster="../assets/videos/3-1_cuso4_01_poster.webp" data-desc="1단계 · 푸른색 CuSO₄·5H₂O 결정 관찰 및 가열 시작">① 가열 시작</button>
+            <button type="button" class="clip-btn" data-src="../assets/videos/3-1_cuso4_02.mp4" data-poster="../assets/videos/3-1_cuso4_02_poster.webp" data-desc="2단계 · 가열이 진행되며 물이 빠져나가고 색이 점점 옅어짐">② 가열 탈수</button>
+            <button type="button" class="clip-btn" data-src="../assets/videos/3-1_cuso4_03.mp4" data-poster="../assets/videos/3-1_cuso4_03_poster.webp" data-desc="3단계 · 수분이 빠져나가 흰색 무수 황산 구리(Ⅱ)(CuSO₄)로 변화">③ 흰색 분말</button>
+            <button type="button" class="clip-btn" data-src="../assets/videos/3-1_cuso4_04.mp4" data-poster="../assets/videos/3-1_cuso4_04_poster.webp" data-desc="4단계 · 흰색 분말에 물을 떨어뜨리는 순간의 색 변화">④ 물 첨가 1</button>
+            <button type="button" class="clip-btn" data-src="../assets/videos/3-1_cuso4_05.mp4" data-poster="../assets/videos/3-1_cuso4_05_poster.webp" data-desc="5단계 · 원래의 푸른색 CuSO₄·5H₂O 결정으로 되돌아감">⑤ 푸른색 복원</button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-shell">
+            <video id="cuso4Video" controls preload="none" playsinline poster="../assets/videos/3-1_cuso4_01_poster.webp">
+              <source src="../assets/videos/3-1_cuso4_01.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-side">
+            <div class="ed-card video-note" style="background:var(--unit-soft)">
+              <small>현재 선택 클립</small>
+              <h3 id="cuso4ClipTitle">1단계 · 푸른색 CuSO₄·5H₂O 결정 관찰 및 가열 시작</h3>
+              <p>상단 1~5단계 버튼을 눌러 가열과 물 첨가 과정을 순서대로 재생해 보세요.</p>
+            </div>
+            <div class="ed-card video-note">
+              <small>관찰 정리</small>
+              <p>가열하면 <span class="blank-pill" data-blank>푸른색 → 흰색</span>, 물을 떨어뜨리면 다시 <span class="blank-pill" data-blank>흰색 → 푸른색</span>으로 되돌아가는 <b>가역 반응</b>이다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="탐구 비교 · 황산 구리(Ⅱ) 오수화물 vs 설탕 가열">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">탐구 비교</div>
+            <h2>가열한 뒤 <span class="ac">물을 다시 떨어뜨리면</span> 어떻게 될까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="two-grid">
+          <!-- Left: CuSO4·5H2O -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#EFF6FF">
+              <span class="tri-origin">실험 1 · 황산 구리(Ⅱ) 오수화물</span>
+              <svg viewBox="0 0 560 200" style="width:100%;height:190px">
+                <!-- Blue crystal -->
+                <rect x="20" y="56" width="136" height="94" rx="16" fill="#3B82F6" stroke="#141414" stroke-width="3"/>
+                <text x="88" y="98" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="900">푸른색 결정</text>
+                <text x="88" y="126" text-anchor="middle" fill="#DBEAFE" font-size="16" font-weight="800">CuSO₄·5H₂O</text>
+                <!-- Arrow 1 -->
+                <path d="M168 102h42m0 0-8-8m8 8-8 8" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <text x="189" y="84" text-anchor="middle" fill="#FF5A1F" font-size="16" font-weight="900">가열</text>
+                <!-- White powder -->
+                <rect x="220" y="56" width="120" height="94" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="280" y="98" text-anchor="middle" fill="#141414" font-size="21" font-weight="900">흰색 가루</text>
+                <text x="280" y="126" text-anchor="middle" fill="#6B7280" font-size="16" font-weight="800">CuSO₄</text>
+                <!-- Arrow 2 -->
+                <path d="M352 102h42m0 0-8-8m8 8-8 8" stroke="#1D4ED8" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <text x="373" y="84" text-anchor="middle" fill="#1D4ED8" font-size="16" font-weight="900">물 첨가</text>
+                <!-- Back to Blue -->
+                <rect x="404" y="56" width="136" height="94" rx="16" fill="#3B82F6" stroke="#141414" stroke-width="3"/>
+                <text x="472" y="98" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="900">다시 푸른색</text>
+                <text x="472" y="126" text-anchor="middle" fill="#D9FF00" font-size="16" font-weight="900">원래 상태 복원</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>황산 구리(Ⅱ) 오수화물</h3>
+              <p>가열하면 물이 빠져나가 흰색 무수 황산 구리(Ⅱ)가 되지만, 물을 떨어뜨리면 다시 <span class="blank-pill" data-blank>푸른색</span>으로 되돌아간다.</p>
+              <div class="tri-eq">CuSO<sub>4</sub>·5H<sub>2</sub>O(s) ⇄ CuSO<sub>4</sub>(s) + 5H<sub>2</sub>O(l)</div>
+            </div>
+            <div class="tri-foot">결론 · 조건에 따라 양방향으로 진행되는 <span class="blank-pill" data-blank>가역 반응</span></div>
+          </div>
+
+          <!-- Right: Sugar Heating -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFF7ED">
+              <span class="tri-origin">실험 2 · 설탕의 가열</span>
+              <svg viewBox="0 0 560 200" style="width:100%;height:190px">
+                <!-- White sugar -->
+                <rect x="20" y="56" width="130" height="94" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="85" y="98" text-anchor="middle" fill="#141414" font-size="21" font-weight="900">흰색 설탕</text>
+                <text x="85" y="126" text-anchor="middle" fill="#6B7280" font-size="16" font-weight="800">C₁₂H₂₂O₁₁</text>
+                <!-- Arrow 1 -->
+                <path d="M162 102h42m0 0-8-8m8 8-8 8" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <text x="183" y="84" text-anchor="middle" fill="#FF5A1F" font-size="16" font-weight="900">가열</text>
+                <!-- Brown caramel -->
+                <rect x="214" y="56" width="130" height="94" rx="16" fill="#92400E" stroke="#141414" stroke-width="3"/>
+                <text x="279" y="98" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="900">갈색 물질</text>
+                <text x="279" y="126" text-anchor="middle" fill="#FDE68A" font-size="16" font-weight="800">결합 구조 파괴</text>
+                <!-- Arrow 2 -->
+                <path d="M356 102h42m0 0-8-8m8 8-8 8" stroke="#64748B" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <text x="377" y="84" text-anchor="middle" fill="#1D4ED8" font-size="16" font-weight="900">물 첨가</text>
+                <!-- No reversal -->
+                <rect x="408" y="56" width="132" height="94" rx="16" fill="#78350F" stroke="#141414" stroke-width="3"/>
+                <text x="474" y="98" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="900">갈색 유지</text>
+                <text x="474" y="126" text-anchor="middle" fill="#FCA5A5" font-size="16" font-weight="900">되돌아가지 않음</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>설탕의 가열과 분해</h3>
+              <p>가열하면 분자 결합이 깨지며 갈색으로 변하고, 물을 다시 떨어뜨려도 원래의 흰색 설탕으로 <span class="blank-pill" data-blank>되돌아가지 않는다</span>.</p>
+              <div class="tri-eq">흰색 설탕 → 갈색 생성물 (한쪽 방향 진행)</div>
+            </div>
+            <div class="tri-foot soft">결론 · 한 방향으로만 진행되는 <span class="blank-pill" data-blank>비가역 반응</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: 가역 반응 vs 비가역 반응 정의 ==================== -->
+      <section class="slide" data-title="핵심 개념 · 가역 반응과 비가역 반응">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 개념</div>
+            <h2>가역 반응(<span class="ac">⇄</span>) vs 비가역 반응(<span class="blue">→</span>)</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="eq-row-center">
+          <div class="eq-chip accent">
+            <span>반응물</span>
+            <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:20px;gap:2px">
+              <span style="color:var(--unit-ac)">정반응 →</span>
+              <span style="font-size:38px;color:var(--ink)">⇄</span>
+              <span style="color:var(--u1-ac)">← 역반응</span>
+            </span>
+            <span>생성물</span>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-body" style="gap:20px">
+              <span class="kicker-pill unit" style="font-size:15px;padding:6px 14px">양방향 진행</span>
+              <h3>가역 반응 (Reversible)</h3>
+              <p>반응 조건에 따라 반응물이 생성물로 변하는 <span class="blank-pill" data-blank>정반응 (→)</span>과 생성물이 다시 반응물로 변하는 <span class="blank-pill" data-blank>역반응 (←)</span>이 모두 일어나는 반응</p>
+              <div class="tri-eq">표기 기호 · 양방향 화살표 <span class="blank-pill" data-blank>⇄</span> 사용</div>
+              <p style="font-size:21px">예) 석회 동굴 형성, 염화 코발트(Ⅱ) 종이, NO<sub>2</sub>와 N<sub>2</sub>O<sub>4</sub>의 변환, 암모니아 합성</p>
+            </div>
+            <div class="tri-foot">화학 평형은 가역 반응에서만 도달할 수 있다</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-body" style="gap:20px">
+              <span class="kicker-pill" style="font-size:15px;padding:6px 14px">일방향 진행</span>
+              <h3>비가역 반응 (Irreversible)</h3>
+              <p>정반응에 비해 <span class="blank-pill" data-blank>역반응</span>이 거의 일어나지 않아 사실상 한쪽 방향으로만 진행되는 반응</p>
+              <div class="tri-eq">표기 기호 · 단방향 화살표 <span class="blank-pill" data-blank>→</span> 사용</div>
+              <p style="font-size:21px">예) C<sub>3</sub>H<sub>8</sub>(g) + 5O<sub>2</sub>(g) → 3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(g)<br />생성된 CO<sub>2</sub>와 H<sub>2</sub>O는 다시 프로페인과 산소로 돌아가지 않는다.</p>
+            </div>
+            <div class="tri-foot soft">반응물 중 하나가 소진되면 반응이 종결된다</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: 비가역 반응 4대 유형과 구분 전략 ==================== -->
+      <section class="slide" data-title="비가역 반응의 4가지 대표 유형">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">반응 구분 전략</div>
+            <h2>대표적인 <span class="ac">비가역 반응 4가지</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="split-54-46">
+          <div class="irrev-grid">
+            <div class="ed-card irrev-card">
+              <div class="irrev-hd">
+                <div class="irrev-ico"><svg viewBox="0 0 40 40"><path d="M20 6c5 8 10 12 10 19a10 10 0 0 1-20 0c0-5 3-9 6-13 0 4 2 6 4 6-1-5 0-8 0-12Z"/></svg></div>
+                <h3>1. <span class="blank-pill" data-blank>연소</span> 반응</h3>
+              </div>
+              <p>물질이 산소와 격렬히 반응해 빛과 열을 방출</p>
+              <div class="irrev-eq">C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O</div>
+            </div>
+
+            <div class="ed-card irrev-card">
+              <div class="irrev-hd">
+                <div class="irrev-ico"><svg viewBox="0 0 40 40"><path d="M14 8h12v4l-2 2v14a6 6 0 0 1-8 0V14l-2-2V8Z"/><circle cx="19" cy="18" r="1.6"/><circle cx="22" cy="12" r="1.4"/><circle cx="18" cy="4" r="1.6"/></svg></div>
+                <h3>2. <span class="blank-pill" data-blank>기체 발생</span> 반응</h3>
+              </div>
+              <p>열린 계에서 발생한 기체가 외부로 날아감</p>
+              <div class="irrev-eq">Mg + 2HCl → MgCl<sub>2</sub> + H<sub>2</sub>↑</div>
+            </div>
+
+            <div class="ed-card irrev-card">
+              <div class="irrev-hd">
+                <div class="irrev-ico"><svg viewBox="0 0 40 40"><circle cx="13" cy="20" r="6"/><circle cx="27" cy="20" r="6"/><path d="M11 20h4m-2-2v4m12-2h4"/></svg></div>
+                <h3>3. <span class="blank-pill" data-blank>중화</span> 반응</h3>
+              </div>
+              <p>강산과 강염기가 반응해 매우 안정한 물 형성</p>
+              <div class="irrev-eq">HCl + NaOH → NaCl + H<sub>2</sub>O</div>
+            </div>
+
+            <div class="ed-card irrev-card">
+              <div class="irrev-hd">
+                <div class="irrev-ico"><svg viewBox="0 0 40 40"><path d="M12 8h16v22a6 6 0 0 1-12 0V8Z"/><path d="M14 26h12l-2 6h-8Z" fill="#CBD5E1"/></svg></div>
+                <h3>4. <span class="blank-pill" data-blank>앙금 생성</span> 반응</h3>
+              </div>
+              <p>이온이 강하게 결합해 물에 녹지 않는 고체 침전</p>
+              <div class="irrev-eq">AgNO<sub>3</sub> + NaCl → AgCl↓ + NaNO<sub>3</sub></div>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card highlight">
+              <small>판별 기준</small>
+              <h3>대부분의 화학 반응은 가역 반응이다</h3>
+              <p>수많은 가역 반응을 일일이 암기하기보다, 역반응이 거의 일어나지 않는 <b>비가역 반응 4대 유형</b>을 먼저 기준으로 삼으면 효율적으로 구분할 수 있다.</p>
+            </div>
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                <b>연소 · 기체 발생 · 강산-강염기 중화 · 앙금 생성</b>에 해당하면 비가역 반응(→), 그 외 조건에 따라 되돌릴 수 있는 반응은 가역 반응(⇄)으로 판단한다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: 자연 속 가역 반응 ① 석회 동굴 ==================== -->
+      <section class="slide" data-title="자연 속 가역 반응 · 석회 동굴과 종유석·석순">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">자연 속 가역 반응 ①</div>
+            <h2>석회 동굴과 <span class="ac">종유석 · 석순</span>의 형성</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="split-54-46">
+          <div class="ed-card visual-stage" style="background:#FFFDF7;padding:20px">
+            <svg viewBox="0 0 760 540" style="width:100%;height:100%">
+              <!-- Surface grass & rain -->
+              <rect x="0" y="0" width="760" height="106" fill="#E0F2FE"/>
+              <path d="M0 96 Q190 76 380 94 T760 90 L760 120 L0 120 Z" fill="#86EFAC" stroke="#141414" stroke-width="3"/>
+              <!-- Rain + CO2 -->
+              <g stroke="#1D4ED8" stroke-width="3" stroke-linecap="round">
+                <line x1="140" y1="22" x2="128" y2="52"/><line x1="210" y1="16" x2="198" y2="46"/>
+                <line x1="280" y1="26" x2="268" y2="56"/><line x1="350" y1="18" x2="338" y2="48"/>
+              </g>
+              <rect x="430" y="18" width="295" height="48" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+              <text x="577" y="49" text-anchor="middle" fill="#1D4ED8" font-size="20" font-weight="900">빗물(H₂O) + 대기 중 CO₂ 유입</text>
+
+              <!-- Limestone bedrock -->
+              <rect x="0" y="114" width="760" height="426" fill="#E7E0D2" stroke="#141414" stroke-width="3"/>
+              <text x="40" y="156" fill="#57534E" font-size="20" font-weight="900">석회암 지층 (CaCO₃)</text>
+
+              <!-- Cave interior -->
+              <path d="M90 480 C90 250 220 190 390 190 C570 190 675 260 675 480 Z" fill="#1E293B" stroke="#141414" stroke-width="4"/>
+
+              <!-- Seeping water channel -->
+              <path d="M230 105 C235 150 260 170 285 210" stroke="#38BDF8" stroke-width="8" fill="none" stroke-dasharray="10 6"/>
+              <circle cx="285" cy="282" r="6" fill="#38BDF8"/>
+              <circle cx="285" cy="316" r="5" fill="#38BDF8"/>
+              <circle cx="485" cy="296" r="6" fill="#38BDF8"/>
+
+              <!-- Stalactites (종유석) -->
+              <polygon points="256,204 314,204 285,274" fill="#FDE68A" stroke="#141414" stroke-width="3"/>
+              <polygon points="452,196 518,196 485,288" fill="#FDE68A" stroke="#141414" stroke-width="3"/>
+              <polygon points="365,192 405,192 385,244" fill="#FDE68A" stroke="#141414" stroke-width="3"/>
+
+              <!-- Stalagmites (석순) -->
+              <polygon points="250,480 320,480 285,378" fill="#FCD34D" stroke="#141414" stroke-width="3"/>
+              <polygon points="448,480 524,480 485,360" fill="#FCD34D" stroke="#141414" stroke-width="3"/>
+
+              <!-- CO2 escaping arrows -->
+              <path d="M322 254 Q346 244 358 228" stroke="#D9FF00" stroke-width="3.5" fill="none" marker-end="none"/>
+              <text x="394" y="330" text-anchor="middle" fill="#D9FF00" font-size="19" font-weight="900">CO₂(g) 방출</text>
+              <text x="285" y="182" text-anchor="middle" fill="#141414" font-size="18" font-weight="900">정반응(용해)</text>
+
+              <!-- Labels inside cave -->
+              <rect x="116" y="264" width="114" height="38" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+              <text x="173" y="290" text-anchor="middle" fill="#141414" font-size="19" font-weight="900">종유석</text>
+              <rect x="536" y="406" width="114" height="38" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+              <text x="593" y="432" text-anchor="middle" fill="#141414" font-size="19" font-weight="900">석순</text>
+
+              <rect x="160" y="492" width="440" height="36" rx="10" fill="#141414"/>
+              <text x="380" y="516" text-anchor="middle" fill="#D9FF00" font-size="18" font-weight="900">역반응(석출) · CaCO₃ 고체가 다시 쌓여 형성</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="eq-chip accent" style="font-size:25px;justify-content:center;padding:18px 20px">
+              <span>CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</span>
+              <span style="color:var(--unit-ac);font-size:34px">⇄</span>
+              <span>Ca(HCO<sub>3</sub>)<sub>2</sub>(aq)</span>
+            </div>
+
+            <div class="ed-card info-card">
+              <small>정반응 (→) · 석회암 용해</small>
+              <h3>CO<sub>2</sub>가 녹은 지하수가 석회암을 녹임</h3>
+              <p>물에 녹지 않는 CaCO<sub>3</sub>가 수용성 Ca(HCO<sub>3</sub>)<sub>2</sub>로 녹아 빠져나가며 지하에 <span class="blank-pill" data-blank>석회 동굴</span>이 만들어진다.</p>
+            </div>
+
+            <div class="ed-card info-card highlight">
+              <small>역반응 (←) · 탄산 칼슘 석출</small>
+              <h3>동굴 내부에서 CO<sub>2</sub>가 빠져나감</h3>
+              <p>지하수가 동굴 천장에서 떨어질 때 CO<sub>2</sub>가 기체로 빠져나가면서 CaCO<sub>3</sub>가 다시 고체로 석출되어 <span class="blank-pill" data-blank>종유석 · 석순</span>이 자란다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: 염화 코발트(Ⅱ) 종이와 수화물 ==================== -->
+      <section class="slide" data-title="실험실 가역 반응 · 염화 코발트(Ⅱ) 종이와 수화물">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">자연 · 실험실 가역 반응 ②</div>
+            <h2>수분 유무에 따른 <span class="ac">수화물의 색 변화</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="two-grid">
+          <!-- Cobalt(II) chloride paper -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFF1F2">
+              <span class="tri-origin">염화 코발트(Ⅱ) 종이</span>
+              <svg viewBox="0 0 560 200" style="width:100%;height:190px">
+                <rect x="34" y="48" width="180" height="114" rx="16" fill="#2563EB" stroke="#141414" stroke-width="3.5"/>
+                <text x="124" y="98" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900">CoCl₂ (건조)</text>
+                <text x="124" y="132" text-anchor="middle" fill="#DBEAFE" font-size="20" font-weight="900">푸른색</text>
+
+                <!-- Bidirectional arrows -->
+                <path d="M232 84h94m0 0-10-9m10 9-10 9" stroke="#1D4ED8" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <text x="279" y="68" text-anchor="middle" fill="#1D4ED8" font-size="17" font-weight="900">+ 6H₂O (수분)</text>
+                <path d="M326 126h-94m0 0 10-9m-10 9 10 9" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <text x="279" y="156" text-anchor="middle" fill="#FF5A1F" font-size="17" font-weight="900">가열 · 건조 (-6H₂O)</text>
+
+                <rect x="346" y="48" width="180" height="114" rx="16" fill="#F43F5E" stroke="#141414" stroke-width="3.5"/>
+                <text x="436" y="98" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="900">CoCl₂·6H₂O</text>
+                <text x="436" y="132" text-anchor="middle" fill="#FFE4E6" font-size="20" font-weight="900">붉은색</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>염화 코발트(Ⅱ) 종이</h3>
+              <div class="tri-eq">CoCl<sub>2</sub>(s) + 6H<sub>2</sub>O(l) ⇄ CoCl<sub>2</sub>·6H<sub>2</sub>O(s)</div>
+              <p>건조한 <span class="blank-pill" data-blank>푸른색</span> 종이에 물이 닿으면 <span class="blank-pill" data-blank>붉은색</span>으로 변하고, 말리면 다시 푸른색으로 돌아간다.</p>
+            </div>
+            <div class="tri-foot">활용 · 미량의 수분(물) 존재 여부 검출</div>
+          </div>
+
+          <!-- Copper(II) sulfate hydrate -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#EFF6FF">
+              <span class="tri-origin">황산 구리(Ⅱ) 수화물</span>
+              <svg viewBox="0 0 560 200" style="width:100%;height:190px">
+                <rect x="34" y="48" width="180" height="114" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+                <text x="124" y="98" text-anchor="middle" fill="#141414" font-size="24" font-weight="900">CuSO₄ (무수)</text>
+                <text x="124" y="132" text-anchor="middle" fill="#64748B" font-size="20" font-weight="900">흰색</text>
+
+                <path d="M232 84h94m0 0-10-9m10 9-10 9" stroke="#1D4ED8" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <text x="279" y="68" text-anchor="middle" fill="#1D4ED8" font-size="17" font-weight="900">+ 5H₂O (수분)</text>
+                <path d="M326 126h-94m0 0 10-9m-10 9 10 9" stroke="#FF5A1F" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <text x="279" y="156" text-anchor="middle" fill="#FF5A1F" font-size="17" font-weight="900">가열 (-5H₂O)</text>
+
+                <rect x="346" y="48" width="180" height="114" rx="16" fill="#2563EB" stroke="#141414" stroke-width="3.5"/>
+                <text x="436" y="98" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="900">CuSO₄·5H₂O</text>
+                <text x="436" y="132" text-anchor="middle" fill="#DBEAFE" font-size="20" font-weight="900">푸른색</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>황산 구리(Ⅱ) 오수화물</h3>
+              <div class="tri-eq">CuSO<sub>4</sub>(s) + 5H<sub>2</sub>O(l) ⇄ CuSO<sub>4</sub>·5H<sub>2</sub>O(s)</div>
+              <p><span class="blank-pill" data-blank>흰색</span> 무수 황산 구리(Ⅱ)에 물을 가하면 <span class="blank-pill" data-blank>푸른색</span> 오수화물이 되며, 가열하면 다시 흰색이 된다.</p>
+            </div>
+            <div class="tri-foot soft">공통점 · 물 분자의 결합·이탈이 가역적으로 반복</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: 동적 평형 ① 상평형 (열린 vs 밀폐) ==================== -->
+      <!-- ==================== 실험 영상 ②: 염화 코발트(Ⅱ) 종이 색 변화 ==================== -->
+      <section class="slide" data-title="실험 영상 ② · 염화 코발트(Ⅱ) 종이 색 변화">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실제 실험 영상</div>
+            <h2>푸른색 염화 코발트(Ⅱ) 종이를 <span class="ac">물에 넣으면?</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-shell">
+            <video controls preload="none" playsinline poster="../assets/videos/3-1_cobalt_paper_poster.webp">
+              <source src="../assets/videos/3-1_cobalt_paper.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-side">
+            <div class="ed-card video-note" style="background:var(--unit-soft)">
+              <small>실험 관찰</small>
+              <h3>물 검출 지시 종이의 가역적 색 변화</h3>
+              <p>건조한 푸른색 염화 코발트(Ⅱ) 종이가 물에 닿는 순간 색이 어떻게 변하는지 확인하자.</p>
+            </div>
+            <div class="ed-card video-note">
+              <small>가역 반응식</small>
+              <p><b>CoCl<sub>2</sub>(s) + 6H<sub>2</sub>O(l) ⇄ CoCl<sub>2</sub>·6H<sub>2</sub>O(s)</b><br />물과 만나면 <span class="blank-pill" data-blank>붉은색</span>, 말리면 다시 <span class="blank-pill" data-blank>푸른색</span>으로 돌아간다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="동적 평형 ① · 상평형 (열린 용기 vs 밀폐 용기)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">동적 평형 ① · 상평형</div>
+            <h2>열린 용기와 <span class="ac">밀폐 용기</span> 속 물의 변화</h2>
+          </div>
+        </div>
+
+        <div class="split-50">
+          <!-- Open vs Closed SVG comparison -->
+          <div class="ed-card visual-stage" style="padding:22px">
+            <svg viewBox="0 0 740 500" style="width:100%;height:100%">
+              <!-- LEFT: OPEN BEAKER -->
+              <text x="180" y="38" text-anchor="middle" fill="#141414" font-size="24" font-weight="900">열린 용기</text>
+              <rect x="76" y="128" width="208" height="270" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+              <rect x="76" y="114" width="208" height="22" fill="#FFFFFF"/>
+              <path d="M76 128 V382 A16 16 0 0 0 92 398 H268 A16 16 0 0 0 284 382 V128" fill="none" stroke="#141414" stroke-width="4"/>
+              <!-- Low water -->
+              <rect x="80" y="300" width="200" height="94" rx="10" fill="#BAE6FD"/>
+              <line x1="80" y1="300" x2="280" y2="300" stroke="#0284C7" stroke-width="3"/>
+              <!-- Escaping arrows -->
+              <g stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" fill="none">
+                <path d="M126 286 V96 m0 0 -8 12 m8 -12 8 12"/>
+                <path d="M180 286 V74 m0 0 -8 12 m8 -12 8 12"/>
+                <path d="M234 286 V104 m0 0 -8 12 m8 -12 8 12"/>
+              </g>
+              <text x="180" y="438" text-anchor="middle" fill="#E11D48" font-size="20" font-weight="900">증발 속도 &gt; 응축 속도</text>
+              <text x="180" y="468" text-anchor="middle" fill="#525252" font-size="17" font-weight="800">수증기 유출 → 물이 계속 줄어듦</text>
+
+              <!-- Divider -->
+              <line x1="370" y1="30" x2="370" y2="475" stroke="#E5DFD3" stroke-width="3" stroke-dasharray="8 8"/>
+
+              <!-- RIGHT: CLOSED FLASK -->
+              <text x="560" y="38" text-anchor="middle" fill="#141414" font-size="24" font-weight="900">밀폐 용기 (일정 온도)</text>
+              <rect x="456" y="128" width="208" height="270" rx="16" fill="#F8FAFC" stroke="#141414" stroke-width="4"/>
+              <!-- Stopper -->
+              <rect x="444" y="102" width="232" height="28" rx="8" fill="#141414"/>
+              <text x="560" y="121" text-anchor="middle" fill="#D9FF00" font-size="14" font-weight="900">밀폐 마개</text>
+              <!-- Steady water -->
+              <rect x="460" y="264" width="200" height="130" rx="10" fill="#7DD3FC"/>
+              <line x1="460" y1="264" x2="660" y2="264" stroke="#0284C7" stroke-width="3"/>
+              <!-- Vapor particles -->
+              <circle cx="496" cy="164" r="7" fill="#38BDF8" stroke="#141414" stroke-width="2"/>
+              <circle cx="554" cy="150" r="7" fill="#38BDF8" stroke="#141414" stroke-width="2"/>
+              <circle cx="622" cy="172" r="7" fill="#38BDF8" stroke="#141414" stroke-width="2"/>
+              <circle cx="526" cy="194" r="7" fill="#38BDF8" stroke="#141414" stroke-width="2"/>
+              <circle cx="596" cy="202" r="7" fill="#38BDF8" stroke="#141414" stroke-width="2"/>
+              <!-- Equal Up & Down arrows -->
+              <g stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" fill="none">
+                <path d="M500 282 V222 m0 0 -7 10 m7 -10 7 10"/>
+                <path d="M540 282 V222 m0 0 -7 10 m7 -10 7 10"/>
+              </g>
+              <g stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" fill="none">
+                <path d="M584 222 V282 m0 0 -7 -10 m7 10 7 -10"/>
+                <path d="M624 222 V282 m0 0 -7 -10 m7 10 7 -10"/>
+              </g>
+              <text x="560" y="438" text-anchor="middle" fill="#059669" font-size="20" font-weight="900">증발 속도 = 응축 속도 ≠ 0</text>
+              <text x="560" y="468" text-anchor="middle" fill="#525252" font-size="17" font-weight="800">겉보기 수면 높이 일정 유지</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="eq-chip accent" style="font-size:28px;justify-content:center">
+              <span>H<sub>2</sub>O(l)</span>
+              <span style="color:var(--unit-ac);font-size:36px">⇄</span>
+              <span>H<sub>2</sub>O(g)</span>
+            </div>
+
+            <div class="ed-card info-card">
+              <small>탐구 발문</small>
+              <h3>밀폐 용기 속 물의 높이가 변하지 않을 때, 증발과 응축은 멈춘 것일까?</h3>
+              <p>일정 온도에서 밀폐 용기에 물을 넣어 두면 처음에는 수면이 조금 낮아지다가 어느 순간부터 더 이상 변하지 않는다.</p>
+            </div>
+
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                <b>멈춘 것이 아니다!</b> 물 표면에서는 지금도 증발과 응축이 동시에 일어나고 있으며, 단위 시간당 <b>증발하는 분자 수 = 응축하는 분자 수</b>가 같아져 겉보기 변화가 없을 뿐이다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: 상평형 그래프 해석 ==================== -->
+      <section class="slide" data-title="상평형 · 속도와 수증기 분자 수 그래프">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">상평형 그래프 해석</div>
+            <h2>시간에 따른 <span class="ac">증발·응축 속도</span> 변화</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="split-54-46">
+          <div class="ed-card visual-stage" style="padding:24px">
+            <svg viewBox="0 0 760 520" style="width:100%;height:100%">
+              <!-- Top Graph: Rate vs Time -->
+              <rect x="64" y="24" width="660" height="214" rx="14" fill="#F8FAFC" stroke="#141414" stroke-width="2.5"/>
+              <line x1="112" y1="208" x2="694" y2="208" stroke="#141414" stroke-width="3"/>
+              <line x1="112" y1="46" x2="112" y2="208" stroke="#141414" stroke-width="3"/>
+              <text x="96" y="40" text-anchor="end" font-size="16" font-weight="900" fill="#141414">속도</text>
+              <text x="702" y="226" text-anchor="end" font-size="16" font-weight="900" fill="#141414">시간</text>
+
+              <!-- Equilibrium dashed line -->
+              <line x1="420" y1="46" x2="420" y2="208" stroke="#64748B" stroke-width="2.5" stroke-dasharray="7 6"/>
+              <text x="420" y="230" text-anchor="middle" font-size="17" font-weight="900" fill="#FF5A1F">t₁ (평형 도달)</text>
+
+              <!-- Evaporation rate (constant) -->
+              <line x1="112" y1="104" x2="684" y2="104" stroke="#FF5A1F" stroke-width="5"/>
+              <text x="132" y="92" font-size="18" font-weight="900" fill="#FF5A1F">증발 속도 (온도 일정 → 일정)</text>
+
+              <!-- Condensation rate (rising to meet) -->
+              <path d="M112 208 C200 130 310 107 420 104 L684 104" fill="none" stroke="#1D4ED8" stroke-width="5"/>
+              <text x="164" y="188" font-size="18" font-weight="900" fill="#1D4ED8">응축 속도 (0에서 증가)</text>
+              <rect x="446" y="122" width="222" height="36" rx="10" fill="#D9FF00" stroke="#141414" stroke-width="2"/>
+              <text x="557" y="146" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">증발 속도 = 응축 속도</text>
+
+              <!-- Bottom Graph: Vapor Amount vs Time -->
+              <rect x="64" y="274" width="660" height="220" rx="14" fill="#F8FAFC" stroke="#141414" stroke-width="2.5"/>
+              <line x1="112" y1="462" x2="694" y2="462" stroke="#141414" stroke-width="3"/>
+              <line x1="112" y1="298" x2="112" y2="462" stroke="#141414" stroke-width="3"/>
+              <text x="104" y="294" text-anchor="end" font-size="15" font-weight="900" fill="#141414">수증기 수</text>
+              <text x="702" y="482" text-anchor="end" font-size="16" font-weight="900" fill="#141414">시간</text>
+
+              <line x1="420" y1="298" x2="420" y2="462" stroke="#64748B" stroke-width="2.5" stroke-dasharray="7 6"/>
+              <text x="420" y="484" text-anchor="middle" font-size="17" font-weight="900" fill="#FF5A1F">t₁</text>
+
+              <path d="M112 462 C205 376 310 354 420 350 L684 350" fill="none" stroke="#0F766E" stroke-width="5"/>
+              <text x="454" y="336" font-size="18" font-weight="900" fill="#0F766E">수증기 분자 수 일정 유지</text>
+              <text x="200" y="438" font-size="17" font-weight="800" fill="#525252">수증기 증가 구간</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>평형 도달 전 (0 ~ t₁)</small>
+              <h3>증발 속도가 응축 속도보다 크다</h3>
+              <p>온도가 일정하면 물의 증발 속도는 <span class="blank-pill" data-blank>일정</span>하다. 시간이 지날수록 수증기 분자 수가 늘어나므로 응축 속도는 점차 <span class="blank-pill" data-blank>증가</span>한다.</p>
+            </div>
+
+            <div class="ed-card info-card highlight">
+              <small>평형 도달 후 (t₁ 이후)</small>
+              <h3>상평형 (동적 평형) 상태</h3>
+              <p>마침내 증발 속도 <span class="blank-pill" data-blank>=</span> 응축 속도(≠ 0)가 되어, 액체 물의 양과 수증기 분자 수가 모두 <span class="blank-pill" data-blank>일정</span>하게 유지된다.</p>
+            </div>
+
+            <div class="ed-card info-card sand">
+              <small>핵심 정리</small>
+              <p>상평형은 <b>일정한 온도</b>의 <b>밀폐 용기</b>에서 서로 다른 두 상태가 동적 평형을 이루는 상태다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: 동적 평형 ② 용해 평형 (미시 세계 3단계) ==================== -->
+      <!-- ==================== 실험 영상 ③: 상평형 MBL 실시간 측정 ==================== -->
+      <section class="slide" data-title="실험 영상 ③ · 상평형 온도 변화 MBL 관찰">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">MBL 센서 실험 영상</div>
+            <h2>상변화 · 동적 평형 구간의 <span class="ac">온도 데이터 실시간 관찰</span></h2>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-shell">
+            <video controls preload="none" playsinline poster="../assets/videos/3-1_phase_mbl_poster.webp">
+              <source src="../assets/videos/3-1_phase_mbl.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-side">
+            <div class="ed-card video-note" style="background:var(--unit-soft)">
+              <small>데이터 관찰 포인트</small>
+              <h3>온도가 일정하게 유지되는 평형 구간</h3>
+              <p>MBL 온도 센서 그래프에서 값이 평탄해지는 구간이 나타나는 이유를 증발·응축(또는 상태 변화)의 동적 평형과 연결해 보자.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PhET 가상 실험: 물질의 상태와 상평형 ==================== -->
+      <section class="slide" data-title="PhET 가상 실험 · 밀폐 용기 입자 운동과 상평형">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">PhET 한국어 시뮬레이션</div>
+            <h2>밀폐 용기를 가열·압축하며 보는 <span class="ac">입자 운동과 상평형</span></h2>
+          </div>
+          <div class="phet-bar">
+            <button type="button" class="phet-btn dark" data-phet-fs>전체화면</button>
+            <button type="button" class="phet-btn" data-phet-reset>초기화</button>
+            <a class="phet-btn" href="https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_ko.html" target="_blank" rel="noopener">새 탭 ↗</a>
+          </div>
+        </div>
+        <div class="phet-shell">
+          <iframe data-phet-src="https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_ko.html" title="PhET 물질의 상태" allowfullscreen></iframe>
+        </div>
+        <div class="phet-tip">
+          <span>수업 활용: <b>상태</b> 탭에서 물을 선택하고 가열·냉각하며 액체 표면에서 증발과 응축이 동시에 일어나는 모습을 관찰해 보세요.</span>
+          <span style="font-size:15px;color:var(--ink-2)">PhET Interactive Simulations · CC-BY 4.0</span>
+        </div>
+      </section>
+
+      <section class="slide" data-title="동적 평형 ② · 용해 현상의 미시 세계">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">동적 평형 ② · 용해 평형</div>
+            <h2>미시적 관점의 <span class="ac">불포화 · 포화 · 과포화</span> 용액</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="tri-grid">
+          <!-- 1. 불포화 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#EFF6FF">
+              <span class="tri-origin">ⓐ 불포화 용액</span>
+              <svg viewBox="0 0 360 200" style="width:100%;height:190px">
+                <rect x="30" y="20" width="300" height="164" rx="16" fill="#E0F2FE" stroke="#141414" stroke-width="3"/>
+                <!-- Solid crystals at bottom -->
+                <g fill="#F59E0B" stroke="#141414" stroke-width="2">
+                  <rect x="92" y="144" width="28" height="28" rx="4"/><rect x="124" y="144" width="28" height="28" rx="4"/>
+                  <rect x="156" y="144" width="28" height="28" rx="4"/><rect x="188" y="144" width="28" height="28" rx="4"/>
+                  <rect x="124" y="114" width="28" height="28" rx="4"/><rect x="156" y="114" width="28" height="28" rx="4"/>
+                </g>
+                <!-- 3 big dissolving arrows UP -->
+                <g stroke="#FF5A1F" stroke-width="4.5" fill="none" stroke-linecap="round">
+                  <path d="M108 134 V54 m0 0 -8 11 m8 -11 8 11"/>
+                  <path d="M156 106 V42 m0 0 -8 11 m8 -11 8 11"/>
+                  <path d="M204 134 V58 m0 0 -8 11 m8 -11 8 11"/>
+                </g>
+                <!-- 1 small precipitating arrow DOWN -->
+                <g stroke="#1D4ED8" stroke-width="3.5" fill="none" stroke-linecap="round">
+                  <path d="M258 68 V124 m0 0 -7 -9 m7 9 7 -9"/>
+                </g>
+                <text x="156" y="34" text-anchor="middle" fill="#FF5A1F" font-size="14" font-weight="900">용해(3)</text>
+                <text x="278" y="96" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="900">석출(1)</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>불포화 용액</h3>
+              <p>포화 용액보다 용질이 적게 녹아 있어 용질을 더 녹일 수 있는 상태</p>
+              <div class="tri-eq">용해 속도 <span class="blank-pill" data-blank style="min-width:68px">&gt;</span> 석출 속도</div>
+            </div>
+            <div class="tri-foot soft">겉보기 · 고체 용질이 계속 녹아 줄어듦</div>
+          </div>
+
+          <!-- 2. 포화 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#D6F5F0">
+              <span class="tri-origin">ⓑ 포화 용액</span>
+              <svg viewBox="0 0 360 200" style="width:100%;height:190px">
+                <rect x="30" y="20" width="300" height="164" rx="16" fill="#CCFBF1" stroke="#141414" stroke-width="3"/>
+                <g fill="#F59E0B" stroke="#141414" stroke-width="2">
+                  <rect x="92" y="144" width="28" height="28" rx="4"/><rect x="124" y="144" width="28" height="28" rx="4"/>
+                  <rect x="156" y="144" width="28" height="28" rx="4"/><rect x="188" y="144" width="28" height="28" rx="4"/>
+                  <rect x="220" y="144" width="28" height="28" rx="4"/>
+                  <rect x="124" y="114" width="28" height="28" rx="4"/><rect x="156" y="114" width="28" height="28" rx="4"/><rect x="188" y="114" width="28" height="28" rx="4"/>
+                </g>
+                <!-- 2 dissolving UP -->
+                <g stroke="#FF5A1F" stroke-width="4.5" fill="none" stroke-linecap="round">
+                  <path d="M116 112 V52 m0 0 -8 11 m8 -11 8 11"/>
+                  <path d="M156 106 V46 m0 0 -8 11 m8 -11 8 11"/>
+                </g>
+                <!-- 2 precipitating DOWN -->
+                <g stroke="#1D4ED8" stroke-width="4.5" fill="none" stroke-linecap="round">
+                  <path d="M204 46 V106 m0 0 -8 -11 m8 11 8 -11"/>
+                  <path d="M244 52 V112 m0 0 -8 -11 m8 11 8 -11"/>
+                </g>
+                <text x="136" y="38" text-anchor="middle" fill="#FF5A1F" font-size="14" font-weight="900">용해(2)</text>
+                <text x="224" y="38" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="900">석출(2)</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>포화 용액</h3>
+              <p>일정 온도에서 용매에 용질이 최대한 녹아 있는 상태</p>
+              <div class="tri-eq">용해 속도 <span class="blank-pill" data-blank style="min-width:68px">=</span> 석출 속도</div>
+            </div>
+            <div class="tri-foot">상태 · <span class="blank-pill" data-blank>용해 평형</span> (동적 평형)</div>
+          </div>
+
+          <!-- 3. 과포화 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFF7ED">
+              <span class="tri-origin">ⓒ 과포화 용액</span>
+              <svg viewBox="0 0 360 200" style="width:100%;height:190px">
+                <rect x="30" y="20" width="300" height="164" rx="16" fill="#FFEDD5" stroke="#141414" stroke-width="3"/>
+                <g fill="#F59E0B" stroke="#141414" stroke-width="2">
+                  <rect x="92" y="144" width="28" height="28" rx="4"/><rect x="124" y="144" width="28" height="28" rx="4"/>
+                  <rect x="156" y="144" width="28" height="28" rx="4"/><rect x="188" y="144" width="28" height="28" rx="4"/>
+                  <rect x="220" y="144" width="28" height="28" rx="4"/>
+                </g>
+                <!-- 1 small dissolving UP -->
+                <g stroke="#FF5A1F" stroke-width="3.5" fill="none" stroke-linecap="round">
+                  <path d="M104 128 V76 m0 0 -7 9 m7 -9 7 9"/>
+                </g>
+                <!-- 3 strong precipitating DOWN -->
+                <g stroke="#1D4ED8" stroke-width="4.5" fill="none" stroke-linecap="round">
+                  <path d="M158 46 V132 m0 0 -8 -11 m8 11 8 -11"/>
+                  <path d="M204 42 V132 m0 0 -8 -11 m8 11 8 -11"/>
+                  <path d="M250 48 V132 m0 0 -8 -11 m8 11 8 -11"/>
+                </g>
+                <text x="104" y="64" text-anchor="middle" fill="#FF5A1F" font-size="14" font-weight="900">용해(1)</text>
+                <text x="206" y="34" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="900">급격한 석출(3)</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>과포화 용액 (자극 시)</h3>
+              <p>포화량보다 많이 녹아 매우 불안정하며, 충격·씨앗 결정을 넣으면 즉시 석출</p>
+              <div class="tri-eq">용해 속도 <span class="blank-pill" data-blank style="min-width:68px">&lt;</span> 석출 속도</div>
+            </div>
+            <div class="tri-foot soft">결과 · 과분 용질이 석출되어 포화 용액으로 전환</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: 용해 평형의 증거 ==================== -->
+      <section class="slide" data-title="용해 평형 · 바닥에 가라앉은 결정은 멈춰 있을까?">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">용해 평형의 미시적 증거</div>
+            <h2>포화 용액 바닥의 결정은 <span class="ac">더 이상 녹지 않는 것일까?</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="split-54-46">
+          <div class="ed-card visual-stage" style="padding:22px">
+            <svg viewBox="0 0 760 490" style="width:100%;height:100%">
+              <!-- Left beaker: Initial -->
+              <text x="178" y="36" text-anchor="middle" fill="#141414" font-size="22" font-weight="900">처음 (포화 NaCl 수용액)</text>
+              <rect x="64" y="60" width="228" height="310" rx="18" fill="#E0F2FE" stroke="#141414" stroke-width="4"/>
+              <text x="178" y="106" text-anchor="middle" fill="#1E3A8A" font-size="18" font-weight="800">일반 Na⁺ · Cl⁻ 포화</text>
+              <!-- Regular ions in solution -->
+              <circle cx="110" cy="156" r="11" fill="#60A5FA" stroke="#141414" stroke-width="2"/>
+              <circle cx="176" cy="196" r="11" fill="#60A5FA" stroke="#141414" stroke-width="2"/>
+              <circle cx="242" cy="150" r="11" fill="#60A5FA" stroke="#141414" stroke-width="2"/>
+              <circle cx="144" cy="242" r="11" fill="#60A5FA" stroke="#141414" stroke-width="2"/>
+              <circle cx="230" cy="236" r="11" fill="#60A5FA" stroke="#141414" stroke-width="2"/>
+              <!-- Tagged radioactive crystal added -->
+              <rect x="116" y="310" width="124" height="54" rx="10" fill="#FF5A1F" stroke="#141414" stroke-width="3"/>
+              <text x="178" y="344" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="900">표지된 ²⁴NaCl(s)</text>
+              <text x="178" y="406" text-anchor="middle" fill="#525252" font-size="17" font-weight="800">바닥 고체 질량: m g</text>
+              <text x="178" y="434" text-anchor="middle" fill="#525252" font-size="17" font-weight="800">수용액 속 ²⁴Na⁺: 없음</text>
+
+              <!-- Center arrow -->
+              <path d="M322 214 h112 m0 0 -14 -12 m14 12 -14 12" stroke="#141414" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <text x="378" y="194" text-anchor="middle" fill="#FF5A1F" font-size="20" font-weight="900">시간 경과</text>
+              <text x="378" y="250" text-anchor="middle" fill="#525252" font-size="16" font-weight="800">(온도 일정)</text>
+
+              <!-- Right beaker: After time -->
+              <text x="580" y="36" text-anchor="middle" fill="#141414" font-size="22" font-weight="900">시간이 지난 후</text>
+              <rect x="466" y="60" width="228" height="310" rx="18" fill="#E0F2FE" stroke="#141414" stroke-width="4"/>
+              <text x="580" y="106" text-anchor="middle" fill="#FF5A1F" font-size="18" font-weight="900">수용액에서도 ²⁴Na⁺ 검출!</text>
+              <!-- Mixed ions in solution -->
+              <circle cx="512" cy="156" r="11" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="578" cy="196" r="11" fill="#60A5FA" stroke="#141414" stroke-width="2"/>
+              <circle cx="644" cy="150" r="11" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="546" cy="242" r="11" fill="#60A5FA" stroke="#141414" stroke-width="2"/>
+              <circle cx="632" cy="236" r="11" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <!-- Mixed solid crystal (same mass) -->
+              <rect x="518" y="310" width="124" height="54" rx="10" fill="#FB923C" stroke="#141414" stroke-width="3"/>
+              <circle cx="542" cy="336" r="9" fill="#60A5FA" stroke="#141414" stroke-width="2"/>
+              <circle cx="580" cy="336" r="9" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="618" cy="336" r="9" fill="#60A5FA" stroke="#141414" stroke-width="2"/>
+              <text x="580" y="406" text-anchor="middle" fill="#059669" font-size="18" font-weight="900">바닥 고체 질량: 그대로 m g</text>
+              <text x="580" y="434" text-anchor="middle" fill="#FF5A1F" font-size="18" font-weight="900">고체·용액 모두에 ²⁴Na⁺ 공존</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="eq-chip accent" style="font-size:25px;justify-content:center">
+              <span>NaCl(s)</span>
+              <span style="color:var(--unit-ac);font-size:34px">⇄</span>
+              <span>Na<sup>+</sup>(aq) + Cl<sup>-</sup>(aq)</span>
+            </div>
+
+            <div class="ed-card info-card">
+              <small>관찰 결과 해석</small>
+              <h3>질량은 그대로인데, 왜 용액에서 표지 이온이 검출될까?</h3>
+              <p>바닥의 고체 결정이 녹아 나오는 <span class="blank-pill" data-blank>용해</span>와 용액 속 이온이 다시 결정으로 붙는 <span class="blank-pill" data-blank>석출</span>이 동시에 계속 일어나기 때문이다.</p>
+            </div>
+
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                포화 설탕·소금 수용액은 <b>용해 속도 = 석출 속도 ≠ 0</b>인 <b>용해 평형(동적 평형)</b> 상태이므로, 거시적인 결정 질량과 농도는 변하지 않는다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: 동적 평형 ③ 화학 평형 (NO2 / N2O4) ==================== -->
+      <!-- ==================== 실험 영상 ④: 황산 구리 단결정 용해 평형 타임랩스 ==================== -->
+      <section class="slide" data-title="실험 영상 ④ · 황산 구리 결정 성장과 용해 평형">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">타임랩스 실험 영상</div>
+            <h2>포화 용액 속 <span class="ac">황산 구리(Ⅱ) 결정</span>은 어떻게 변할까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-shell">
+            <video controls preload="none" playsinline poster="../assets/videos/3-1_cuso4_crystal_poster.webp">
+              <source src="../assets/videos/3-1_cuso4_crystal.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-side">
+            <div class="ed-card video-note" style="background:var(--unit-soft)">
+              <small>관찰 포인트</small>
+              <h3>깨진 결정이 매끈한 단결정으로!</h3>
+              <p>포화 수용액 속에서 녹아 나오는 속도(용해)와 다시 붙는 속도(석출)가 끊임없이 일어나며 결정의 모양이 재구성된다.</p>
+            </div>
+            <div class="ed-card video-note">
+              <small>핵심 결론</small>
+              <p>용해 평형은 정지 상태가 아니라 <span class="blank-pill" data-blank>용해 속도 = 석출 속도 ≠ 0</span>인 <b>동적 평형</b>이다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="동적 평형 ③ · 화학 평형 (NO₂ ⇄ N₂O₄)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">동적 평형 ③ · 화학 평형</div>
+            <h2>적갈색 NO<sub>2</sub>와 <span class="ac">무색 N<sub>2</sub>O<sub>4</sub></span>의 평형</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="eq-row-center">
+          <div class="eq-chip accent" style="font-size:32px">
+            <span>2NO<sub>2</sub><span class="chem-state">(g)</span></span>
+            <span class="swatch brown"><i></i>적갈색</span>
+            <span style="color:var(--unit-ac);font-size:40px">⇄</span>
+            <span>N<sub>2</sub>O<sub>4</sub><span class="chem-state">(g)</span></span>
+            <span class="swatch clear"><i></i>무색</span>
+          </div>
+        </div>
+
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFF7ED">
+              <span class="tri-origin">1단계 · 반응 시작 (t = 0)</span>
+              <svg viewBox="0 0 320 190" style="width:100%;height:180px">
+                <rect x="64" y="24" width="192" height="148" rx="22" fill="#B45309" fill-opacity="0.72" stroke="#141414" stroke-width="3.5"/>
+                <text x="160" y="94" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900">짙은 적갈색</text>
+                <text x="160" y="128" text-anchor="middle" fill="#FEF3C7" font-size="18" font-weight="900">NO₂ 기체만 존재</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>정반응만 시작</h3>
+              <p>처음에는 NO<sub>2</sub>만 들어 있으므로 정반응 속도가 최대이고, 역반응 속도는 <span class="blank-pill" data-blank>0</span>이다.</p>
+            </div>
+            <div class="tri-foot soft">v<sub>정</sub> &gt; v<sub>역</sub> = 0</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFFBEB">
+              <span class="tri-origin">2단계 · 반응 진행 중</span>
+              <svg viewBox="0 0 320 190" style="width:100%;height:180px">
+                <rect x="64" y="24" width="192" height="148" rx="22" fill="#D97706" fill-opacity="0.44" stroke="#141414" stroke-width="3.5"/>
+                <text x="160" y="94" text-anchor="middle" fill="#78350F" font-size="24" font-weight="900">색이 점점 옅어짐</text>
+                <text x="160" y="128" text-anchor="middle" fill="#92400E" font-size="18" font-weight="900">NO₂ 감소 · N₂O₄ 증가</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>속도 차이가 줄어듦</h3>
+              <p>NO<sub>2</sub>가 줄어 정반응 속도는 <span class="blank-pill" data-blank>감소</span>하고, N<sub>2</sub>O<sub>4</sub>가 생겨 역반응 속도는 <span class="blank-pill" data-blank>증가</span>한다.</p>
+            </div>
+            <div class="tri-foot soft">v<sub>정</sub> &gt; v<sub>역</sub> &gt; 0</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#ECFDF5">
+              <span class="tri-origin">3단계 · 화학 평형 도달</span>
+              <svg viewBox="0 0 320 190" style="width:100%;height:180px">
+                <rect x="64" y="24" width="192" height="148" rx="22" fill="#D97706" fill-opacity="0.28" stroke="#141414" stroke-width="3.5"/>
+                <text x="160" y="94" text-anchor="middle" fill="#78350F" font-size="24" font-weight="900">적갈색 일정 유지</text>
+                <text x="160" y="128" text-anchor="middle" fill="#065F46" font-size="18" font-weight="900">NO₂ · N₂O₄ 공존</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3><span class="blank-pill" data-blank>화학 평형</span></h3>
+              <p>정반응 속도와 역반응 속도가 같아져 겉보기에 기체의 색이 더 이상 변하지 않는다.</p>
+            </div>
+            <div class="tri-foot">v<sub>정</sub> = v<sub>역</sub> ≠ 0 · 겉보기 색깔 일정</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13 (INDEX 12): INTERACTIVE EQUILIBRIUM SIMULATOR ==================== -->
+      <section class="slide" data-title="시뮬레이션 · 동적 평형 속도·농도 실시간 탐구">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 시뮬레이션</div>
+            <h2>NO<sub>2</sub> 100% vs N<sub>2</sub>O<sub>4</sub> 100% <span class="ac">동적 평형 도달 과정</span></h2>
+          </div>
+          <div class="ctrl-row">
+            <button class="pill-btn on" id="btnStartNO2">NO₂ 100%에서 시작</button>
+            <button class="pill-btn" id="btnStartN2O4">N₂O₄ 100%에서 시작</button>
+            <button class="pill-btn" id="btnSimPause">일시 정지</button>
+            <button class="pill-btn" id="btnSimReset">처음부터</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <!-- Left: Molecular Vessel -->
+          <div class="ed-card sim-box">
+            <div class="sim-box-hd">
+              <b>미시적 반응 용기 (2NO<sub>2</sub> ⇄ N<sub>2</sub>O<sub>4</sub>)</b>
+              <span class="sim-status-pill" id="simStateBadge">정반응 우세 (v정 &gt; v역)</span>
+            </div>
+            <canvas id="eqVesselCanvas" width="760" height="440"></canvas>
+            <div class="stat-row">
+              <div class="stat-box">
+                <small>적갈색 [NO₂]</small>
+                <b id="statNO2" style="color:#B45309">1.00 M</b>
+              </div>
+              <div class="stat-box">
+                <small>무색 [N₂O₄]</small>
+                <b id="statN2O4" style="color:#1D4ED8">0.00 M</b>
+              </div>
+              <div class="stat-box">
+                <small>반응 속도 비교</small>
+                <b id="statRate" style="color:#059669;font-size:21px">v정 &gt; v역</b>
+              </div>
+            </div>
+            <div class="sim-legend">
+              <span><i style="background:#B45309"></i>NO₂ (적갈색)</span>
+              <span><i style="background:#E2E8F0"></i>N₂O₄ (무색)</span>
+              <span><i style="background:#FF5A1F"></i>정반응 결합(2NO₂→N₂O₄)</span>
+              <span><i style="background:#0F766E"></i>역반응 분해(N₂O₄→2NO₂)</span>
+            </div>
+          </div>
+
+          <!-- Right: Dual Real-Time Graphs -->
+          <div class="ed-card sim-box">
+            <div class="sim-box-hd">
+              <b>실시간 그래프 · 속도(위) &amp; 농도(아래)</b>
+              <span class="sim-status-pill" id="simTimeBadge">t = 0.0 s</span>
+            </div>
+            <canvas id="eqGraphCanvas" width="780" height="530"></canvas>
+            <div class="sim-legend">
+              <span><i style="background:#FF5A1F"></i>정반응 속도 (v정)</span>
+              <span><i style="background:#1D4ED8"></i>역반응 속도 (v역)</span>
+              <span><i style="background:#B45309"></i>[NO₂] 농도</span>
+              <span><i style="background:#0F766E"></i>[N₂O₄] 농도</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 14: 그래프 정밀 비교 ==================== -->
+      <section class="slide" data-title="핵심 해석 · 반응 속도 그래프 vs 농도 그래프">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">그래프 정밀 비교</div>
+            <h2>평형 도달 시 <span class="ac">속도는 같고</span>, <span class="blue">농도는 일정하다</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="two-grid">
+          <!-- Rate Graph Card -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFF7ED;height:290px">
+              <span class="tri-origin">반응 속도 – 시간 그래프</span>
+              <svg viewBox="0 0 540 230" style="width:100%;height:215px">
+                <line x1="60" y1="196" x2="500" y2="196" stroke="#141414" stroke-width="3"/>
+                <line x1="60" y1="30" x2="60" y2="196" stroke="#141414" stroke-width="3"/>
+                <text x="50" y="34" text-anchor="end" font-size="16" font-weight="900">속도</text>
+                <text x="504" y="218" text-anchor="end" font-size="16" font-weight="900">시간</text>
+                <line x1="290" y1="30" x2="290" y2="196" stroke="#64748B" stroke-width="2.5" stroke-dasharray="6 6"/>
+                <text x="290" y="218" text-anchor="middle" font-size="16" font-weight="900" fill="#FF5A1F">t₁</text>
+                <!-- Forward -->
+                <path d="M60 44 C130 92 200 112 290 116 L494 116" fill="none" stroke="#FF5A1F" stroke-width="5"/>
+                <text x="122" y="64" font-size="18" font-weight="900" fill="#FF5A1F">v정 (감소)</text>
+                <!-- Reverse -->
+                <path d="M60 196 C130 144 200 120 290 116 L494 116" fill="none" stroke="#1D4ED8" stroke-width="5"/>
+                <text x="122" y="182" font-size="18" font-weight="900" fill="#1D4ED8">v역 (증가)</text>
+                <rect x="316" y="70" width="174" height="34" rx="9" fill="#D9FF00" stroke="#141414" stroke-width="2"/>
+                <text x="403" y="93" text-anchor="middle" font-size="16" font-weight="900">한 선으로 일치!</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>반응 속도 그래프의 특징</h3>
+              <p>평형 시각 t<sub>1</sub>에서 정반응 속도와 역반응 속도가 <span class="blank-pill" data-blank>하나의 선</span>으로 만나며, 그 값은 <span class="blank-pill" data-blank>0이 아니다</span>.</p>
+            </div>
+            <div class="tri-foot">v<sub>정</sub> = v<sub>역</sub> ≠ 0 (반드시 일치)</div>
+          </div>
+
+          <!-- Concentration Graph Card -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#EFF6FF;height:290px">
+              <span class="tri-origin">농도 – 시간 그래프</span>
+              <svg viewBox="0 0 540 230" style="width:100%;height:215px">
+                <line x1="60" y1="196" x2="500" y2="196" stroke="#141414" stroke-width="3"/>
+                <line x1="60" y1="30" x2="60" y2="196" stroke="#141414" stroke-width="3"/>
+                <text x="50" y="34" text-anchor="end" font-size="16" font-weight="900">농도</text>
+                <text x="504" y="218" text-anchor="end" font-size="16" font-weight="900">시간</text>
+                <line x1="290" y1="30" x2="290" y2="196" stroke="#64748B" stroke-width="2.5" stroke-dasharray="6 6"/>
+                <text x="290" y="218" text-anchor="middle" font-size="16" font-weight="900" fill="#FF5A1F">t₁</text>
+                <!-- Reactant -->
+                <path d="M60 44 C130 82 200 100 290 104 L494 104" fill="none" stroke="#B45309" stroke-width="5"/>
+                <text x="342" y="92" font-size="17" font-weight="900" fill="#B45309">[NO₂] = 0.50 M</text>
+                <!-- Product -->
+                <path d="M60 196 C130 166 200 152 290 148 L494 148" fill="none" stroke="#0F766E" stroke-width="5"/>
+                <text x="342" y="176" font-size="17" font-weight="900" fill="#0F766E">[N₂O₄] = 0.25 M</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>농도 그래프의 특징</h3>
+              <p>평형 시각 t<sub>1</sub> 이후 각 물질의 농도는 <span class="blank-pill" data-blank>일정하게 유지</span>되지만, 두 농도가 서로 <span class="blank-pill" data-blank>같을 필요는 없다</span>.</p>
+              <div class="mini-cases">
+                <div class="mini-case"><span>[반응물] &gt; [생성물]</span></div>
+                <div class="mini-case"><span>[반응물] = [생성물]</span></div>
+                <div class="mini-case"><span>[반응물] &lt; [생성물]</span></div>
+              </div>
+            </div>
+            <div class="tri-foot soft">세 경우 모두 수평 유지 → 화학 평형 가능</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: 3대 동적 평형 한눈에 비교 ==================== -->
+      <section class="slide" data-title="핵심 비교 · 상평형 · 용해 평형 · 화학 평형">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">한눈에 비교</div>
+            <h2>세 가지 <span class="ac">동적 평형</span> 총정리</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th style="width:16%">구분</th>
+                <th style="width:28%">상평형</th>
+                <th style="width:28%">용해 평형</th>
+                <th style="width:28%">화학 평형</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="background:var(--bg-subtle)">변화 유형</td>
+                <td>물질의 상태 변화</td>
+                <td>고체의 용해와 석출</td>
+                <td>가역적 화학 반응</td>
+              </tr>
+              <tr>
+                <td style="background:var(--bg-subtle)">대표 반응식</td>
+                <td>H<sub>2</sub>O(l) ⇄ H<sub>2</sub>O(g)</td>
+                <td>NaCl(s) ⇄ Na<sup>+</sup>(aq) + Cl<sup>-</sup>(aq)</td>
+                <td>2NO<sub>2</sub>(g) ⇄ N<sub>2</sub>O<sub>4</sub>(g)</td>
+              </tr>
+              <tr>
+                <td style="background:var(--bg-subtle)">평형 조건</td>
+                <td><span class="blank-pill" data-blank>증발 속도 = 응축 속도</span></td>
+                <td><span class="blank-pill" data-blank>용해 속도 = 석출 속도</span></td>
+                <td><span class="blank-pill" data-blank>정반응 속도 = 역반응 속도</span></td>
+              </tr>
+              <tr>
+                <td style="background:var(--bg-subtle)">거시적 특징</td>
+                <td>액체와 기체의 양 일정</td>
+                <td>포화 용액의 농도·결정량 일정</td>
+                <td>혼합 기체의 색·농도 일정</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="eq-banner lime" style="width:100%;font-size:27px;padding:20px 30px">
+            <span>세 평형의 공통 본질 :</span>
+            <span>미시적 두 과정이 멈추지 않고 <span class="blank-pill" data-blank>같은 속도 (≠ 0)</span> 로 동시에 진행되는 동적 평형</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: 핵심 오개념 타파 ==================== -->
+      <section class="slide" data-title="오개념 타파 · 화학 평형 바로 알기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">오개념 타파</div>
+            <h2>가장 흔한 <span class="ac">4가지 오해</span> 검증하기</h2>
+          </div>
+          <button class="ed-btn" data-flip-all>전체 열기 / 닫기</button>
+        </div>
+
+        <div class="myth-grid">
+          <div class="flip-card warm" data-flip-card>
+            <span class="flip-hint">?</span>
+            <span class="myth-badge">오개념 1</span>
+            <div class="f-q">Q. 화학 평형에 도달해 색깔이 변하지 않으면 정반응과 역반응이 모두 멈춘 것이다?</div>
+            <div class="f-a"><b style="color:var(--err)">X (거짓)</b> · 반응이 멈춘 정적 상태가 아니라, <u>v<sub>정</sub> = v<sub>역</sub> ≠ 0</u>으로 정반응과 역반응이 계속 동시에 일어나는 동적 평형이다.</div>
+          </div>
+
+          <div class="flip-card warm" data-flip-card>
+            <span class="flip-hint">?</span>
+            <span class="myth-badge">오개념 2</span>
+            <div class="f-q">Q. 화학 평형 상태에서는 반응물과 생성물의 농도(몰수)가 항상 같다?</div>
+            <div class="f-a"><b style="color:var(--err)">X (거짓)</b> · 각 물질의 농도가 <u>일정하게 유지</u>될 뿐, 반응물과 생성물의 농도가 같을 필요는 없다. (예: [NO<sub>2</sub>] = 0.50 M, [N<sub>2</sub>O<sub>4</sub>] = 0.25 M)</div>
+          </div>
+
+          <div class="flip-card" data-flip-card>
+            <span class="flip-hint">?</span>
+            <span class="myth-badge">오개념 3</span>
+            <div class="f-q">Q. 생성물(N<sub>2</sub>O<sub>4</sub>)만 넣고 출발하면 원래와 다른 평형 상태에 도달한다?</div>
+            <div class="f-a"><b style="color:var(--err)">X (거짓)</b> · 온도와 용기 부피, 전체 원자 수가 같다면 NO<sub>2</sub> 100%로 시작하든 N<sub>2</sub>O<sub>4</sub> 100%로 시작하든 <u>동일한 평형 상태</u>에 도달한다.</div>
+          </div>
+
+          <div class="flip-card" data-flip-card>
+            <span class="flip-hint">?</span>
+            <span class="myth-badge">오개념 4</span>
+            <div class="f-q">Q. 뚜껑을 열어 둔 비커 속 물도 시간이 충분히 지나면 상평형에 도달한다?</div>
+            <div class="f-a"><b style="color:var(--err)">X (거짓)</b> · 수증기가 외부로 빠져나가 응축 속도가 증발 속도를 따라잡지 못하므로, 상평형은 반드시 <u>밀폐 계</u>에서만 성립한다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: 확인 문제 ① 그래프 해석 ==================== -->
+      <section class="slide" data-title="확인 문제 ① · 농도-시간 그래프와 계수비·속도 해석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 적용 ①</div>
+            <h2>농도 그래프에서 <span class="ac">반응식과 평형 시각</span> 찾기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 전체 열기 / 닫기</button>
+        </div>
+
+        <div class="split-44-56">
+          <div class="ed-card visual-stage" style="padding:24px">
+            <div style="font-size:22px;font-weight:900;color:var(--ink)">일정 온도 · 밀폐 용기 속 기체 반응 : aA(g) ⇄ bB(g)</div>
+            <svg viewBox="0 0 600 410" style="width:100%;height:390px">
+              <!-- Grid -->
+              <line x1="90" y1="340" x2="555" y2="340" stroke="#141414" stroke-width="3"/>
+              <line x1="90" y1="40" x2="90" y2="340" stroke="#141414" stroke-width="3"/>
+              <!-- Horizontal guides -->
+              <g stroke="#E5DFD3" stroke-width="2" stroke-dasharray="5 5">
+                <line x1="90" y1="80" x2="545" y2="80"/>
+                <line x1="90" y1="210" x2="545" y2="210"/>
+              </g>
+              <text x="78" y="86" text-anchor="end" font-size="18" font-weight="900">0.8</text>
+              <text x="78" y="216" text-anchor="end" font-size="18" font-weight="900">0.4</text>
+              <text x="78" y="346" text-anchor="end" font-size="18" font-weight="900">0</text>
+              <text x="78" y="34" text-anchor="end" font-size="16" font-weight="900" fill="#525252">농도(M)</text>
+
+              <!-- Vertical time markers -->
+              <line x1="230" y1="40" x2="230" y2="340" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
+              <line x1="370" y1="40" x2="370" y2="340" stroke="#FF5A1F" stroke-width="2.5" stroke-dasharray="7 5"/>
+              <line x1="510" y1="40" x2="510" y2="340" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
+              <text x="230" y="368" text-anchor="middle" font-size="18" font-weight="900">2분</text>
+              <text x="370" y="368" text-anchor="middle" font-size="18" font-weight="900" fill="#FF5A1F">4분</text>
+              <text x="510" y="368" text-anchor="middle" font-size="18" font-weight="900">6분</text>
+              <text x="556" y="396" text-anchor="end" font-size="16" font-weight="900">시간(분)</text>
+
+              <!-- Curve B: 0 -> 0.8 -->
+              <path d="M90 340 C150 200 240 94 370 80 L545 80" fill="none" stroke="#1D4ED8" stroke-width="5.5"/>
+              <text x="456" y="66" font-size="22" font-weight="900" fill="#1D4ED8">B(g)</text>
+              <!-- Curve A: 0.8 -> 0.4 -->
+              <path d="M90 80 C150 150 240 202 370 210 L545 210" fill="none" stroke="#FF5A1F" stroke-width="5.5"/>
+              <text x="456" y="242" font-size="22" font-weight="900" fill="#FF5A1F">A(g)</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>질문 1 · 평형 도달 시각</small>
+              <h3>이 반응이 화학 평형에 도달한 시각은?</h3>
+              <p>A와 B의 농도가 더 이상 변하지 않고 수평이 되는 시각 → <span class="blank-pill" data-blank>4분</span></p>
+            </div>
+
+            <div class="ed-card info-card">
+              <small>질문 2 · 화학 반응식 계수비</small>
+              <h3>계수비 a : b 와 완성된 반응식은?</h3>
+              <p>Δ[A] = 0.8 - 0.4 = <b>0.4 M 감소</b>, Δ[B] = 0.8 - 0 = <b>0.8 M 증가</b><br />
+                계수비 a : b = <span class="blank-pill" data-blank>1 : 2</span> → <span class="blank-pill" data-blank>A(g) ⇄ 2B(g)</span></p>
+            </div>
+
+            <div class="ed-card info-card highlight">
+              <small>질문 3 · 구간별 속도 비교</small>
+              <h3>2분과 6분일 때 정반응 속도와 역반응 속도 비교</h3>
+              <p>2분: 반응 진행 중 → v<sub>정</sub> <span class="blank-pill" data-blank style="min-width:64px">&gt;</span> v<sub>역</sub><br />
+                6분: 화학 평형 상태 → v<sub>정</sub> <span class="blank-pill" data-blank style="min-width:64px">=</span> v<sub>역</sub> ≠ 0</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 18: 확인 문제 ② 퀴즈 & 응용 ==================== -->
+      <section class="slide" data-title="확인 문제 ② · 상평형·용해 평형 적용 문제">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 적용 ②</div>
+            <h2>밀폐 용기 속 <span class="ac">상평형과 용해 평형</span> 적용</h2>
+          </div>
+        </div>
+
+        <div class="split-54-46">
+          <div class="ed-card" style="padding:26px 28px;display:flex;flex-direction:column;gap:18px" data-quiz>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span class="kicker-pill" style="font-size:15px;padding:6px 14px">대표 기출 유형</span>
+              <span style="font-size:17px;font-weight:800;color:var(--ink-muted)">일정 온도 · 밀폐 용기 속 H₂O(l)</span>
+            </div>
+            <h3 style="font-size:26px;font-weight:900;line-height:1.45">
+              진공 밀폐 용기에 물을 넣은 뒤 t<sub>1</sub>(평형 도달 전)과 t<sub>2</sub>(상평형 도달 후)를 비교한 설명으로 옳은 것은?
+            </h3>
+            <div class="quiz-options">
+              <button class="quiz-opt" data-correct="false" data-explain="일정한 온도에서 물의 증발 속도는 시간에 관계없이 항상 일정합니다.">
+                ① 증발 속도는 t<sub>1</sub>일 때가 t<sub>2</sub>일 때보다 크다.
+              </button>
+              <button class="quiz-opt" data-correct="false" data-explain="t₂는 상평형 상태이므로 증발과 응축이 같은 속도로 계속 일어납니다.">
+                ② t<sub>2</sub>일 때는 물의 증발과 응축이 모두 멈춘다.
+              </button>
+              <button class="quiz-opt" data-correct="true" data-explain="수증기 분자 수가 증가할수록 응축 속도가 빨라지므로, 평형에 도달한 t₂일 때 응축 속도가 더 큽니다.">
+                ③ 응축 속도는 t<sub>2</sub>일 때가 t<sub>1</sub>일 때보다 크다.
+              </button>
+              <button class="quiz-opt" data-correct="false" data-explain="t₁에서는 증발 속도가 응축 속도보다 커서 수증기 양이 계속 늘어납니다.">
+                ④ t<sub>1</sub>일 때 (응축 속도 / 증발 속도)의 값은 1이다.
+              </button>
+            </div>
+            <div class="quiz-feedback" style="margin-top:auto">보기 중 하나를 선택해 정답을 확인하세요.</div>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>심화 질문 · 포화 설탕 수용액</small>
+              <h3>온도가 일정한 포화 설탕 수용액에 설탕을 한 스푼 더 넣으면?</h3>
+              <p>바닥에 가라앉은 고체 설탕의 양은 늘어나지만, 수용액의 <b>농도</b>와 <b>용해·석출 속도</b>는 어떻게 될까?</p>
+            </div>
+
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                이미 포화 상태(용해 평형)이므로 추가된 설탕은 바닥에 그대로 가라앉고, <b>수용액의 농도는 변하지 않으며</b> 용해 속도 = 석출 속도 관계가 계속 유지된다.
+              </div>
+            </div>
+
+            <div class="ed-card info-card sand">
+              <small>기억할 포인트</small>
+              <p><b>일정 온도</b>에서 상평형의 증발 속도와 포화 수용액의 농도는 용기 속 남은 액체·고체의 양과 무관하게 일정하다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 19: 정리 및 O/X 확인 ==================== -->
+      <section class="slide" data-title="마무리 · 핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">수업 마무리</div>
+            <h2>오늘 배운 <span class="ac">가역 반응과 동적 평형</span> 확인</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">핵심 빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <h3 style="font-size:28px;font-weight:900">핵심 요약</h3>
+            <div class="summary-item">
+              <small>01 · 가역 반응 vs 비가역 반응</small>
+              정반응과 역반응이 모두 일어나는 반응은 <span class="blank-pill" data-blank>⇄</span> 로 표기한다. (석회 동굴, 수화물, NO<sub>2</sub>/N<sub>2</sub>O<sub>4</sub>)
+            </div>
+            <div class="summary-item">
+              <small>02 · 동적 평형의 조건</small>
+              상평형·용해 평형·화학 평형 모두 <span class="blank-pill" data-blank>v정 = v역 ≠ 0</span> 인 동적 상태다.
+            </div>
+            <div class="summary-item">
+              <small>03 · 평형 상태의 농도</small>
+              반응물과 생성물의 농도는 <span class="blank-pill" data-blank>일정하게 유지</span>되며, 두 값이 같을 필요는 없다.
+            </div>
+            <div class="next-banner">다음 차시 · Ⅲ-1-2 화학 평형과 평형 상수 (K)</div>
+          </div>
+
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="O" data-ok="정답 · 빗물 속 CO₂ 농도에 따라 용해(정반응)와 석출(역반응)이 모두 일어나는 가역 반응입니다." data-no="오답 · 석회 동굴 형성과 종유석·석순 생성은 대표적인 자연 속 가역 반응입니다.">
+              <p>1. 석회 동굴과 종유석·석순의 형성은 조건에 따라 정반응과 역반응이 모두 일어나는 가역 반응이다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb">O 또는 X 선택</span>
+              </div>
+            </div>
+
+            <div class="ox-item" data-ox="X" data-ok="정답 · 연소 반응과 앙금 생성 반응은 역반응이 거의 일어나지 않는 대표적인 비가역 반응입니다." data-no="오답 · 연소, 기체 발생, 강산-강염기 중화, 앙금 생성은 대표적인 비가역 반응입니다.">
+              <p>2. 프로페인의 연소 반응과 염화 은(AgCl) 앙금 생성 반응은 대표적인 가역 반응에 해당한다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb">O 또는 X 선택</span>
+              </div>
+            </div>
+
+            <div class="ox-item" data-ox="X" data-ok="정답 · 포화 수용액에서는 용해와 석출이 멈춘 것이 아니라 같은 속도로 계속 일어납니다." data-no="오답 · 겉보기에만 멈춰 보일 뿐, 미시적으로 용해 속도 = 석출 속도 ≠ 0인 동적 평형 상태입니다.">
+              <p>3. 포화 설탕 수용액 바닥에 고체 설탕이 남아 있을 때, 설탕의 용해와 석출은 완전히 멈춰 있다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb">O 또는 X 선택</span>
+              </div>
+            </div>
+
+            <div class="ox-item" data-ox="O" data-ok="정답 · 화학 평형에 도달하면 정반응과 역반응 속도가 같아져 [NO₂]와 [N₂O₄]가 일정하게 유지됩니다." data-no="오답 · 두 농도가 같을 필요는 없지만, 평형 도달 후에는 각각 일정한 값으로 유지됩니다.">
+              <p>4. 일정 온도에서 2NO<sub>2</sub>(g) ⇄ N<sub>2</sub>O<sub>4</sub>(g)가 화학 평형에 도달하면 [NO<sub>2</sub>]와 [N<sub>2</sub>O<sub>4</sub>]는 일정하게 유지된다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb">O 또는 X 선택</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- 3-1 인터랙션 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* ===== SLIDE 1 (index 0): AMBIENT DYNAMIC PARTICLE EXCHANGE (2NO2 <-> N2O4) ===== */
+      const cCanvas = document.getElementById('coverCanvas');
+      if (cCanvas) {
+        const cCtx = cCanvas.getContext('2d');
+        const items = [];
+        for (let i = 0; i < 16; i++) {
+          items.push({
+            kind: i < 10 ? 'NO2' : 'N2O4',
+            x: 80 + Math.random() * 1760,
+            y: 80 + Math.random() * 920,
+            vx: (Math.random() - 0.5) * 1.1,
+            vy: (Math.random() - 0.5) * 0.9,
+            a: Math.random() * Math.PI * 2,
+            va: (Math.random() - 0.5) * 0.012,
+            s: 0.8 + Math.random() * 0.45
+          });
+        }
+
+        function drawAmbientNO2(ctx, x, y, a, s) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(a);
+          ctx.scale(s, s);
+          ctx.strokeStyle = 'rgba(180, 83, 9, 0.24)';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-16, 8); ctx.lineTo(0, -6); ctx.lineTo(16, 8); ctx.stroke();
+          // O atoms
+          [[-16, 8], [16, 8]].forEach(function (pt) {
+            ctx.beginPath(); ctx.arc(pt[0], pt[1], 10, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 90, 31, 0.14)'; ctx.fill(); ctx.stroke();
+          });
+          // N atom
+          ctx.beginPath(); ctx.arc(0, -6, 12, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(180, 83, 9, 0.20)'; ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawAmbientN2O4(ctx, x, y, a, s) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(a);
+          ctx.scale(s, s);
+          ctx.strokeStyle = 'rgba(15, 118, 110, 0.24)';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(12, 0); ctx.stroke();
+          [[-12, 0], [12, 0]].forEach(function (nPt) {
+            const sign = nPt[0] < 0 ? -1 : 1;
+            [[-14, -12], [-14, 12]].forEach(function (off) {
+              const ox = nPt[0] + sign * Math.abs(off[0]);
+              const oy = off[1];
+              ctx.beginPath(); ctx.moveTo(nPt[0], 0); ctx.lineTo(ox, oy); ctx.stroke();
+              ctx.beginPath(); ctx.arc(ox, oy, 9, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(203, 213, 225, 0.35)'; ctx.fill(); ctx.stroke();
+            });
+            ctx.beginPath(); ctx.arc(nPt[0], 0, 11, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(15, 118, 110, 0.18)'; ctx.fill(); ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        const coverSlideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(cCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(coverSlideIdx >= 0 ? coverSlideIdx : 0, function (frame) {
+          cCtx.clearRect(0, 0, 1920, 1080);
+
+          // Subtle background bidirectional equilibrium arcs
+          cCtx.save();
+          cCtx.strokeStyle = 'rgba(255, 90, 31, 0.08)';
+          cCtx.lineWidth = 4;
+          const phase = frame * 0.012;
+          cCtx.beginPath();
+          cCtx.arc(960, 540, 370, phase, phase + Math.PI * 0.72);
+          cCtx.stroke();
+          cCtx.strokeStyle = 'rgba(29, 78, 216, 0.08)';
+          cCtx.beginPath();
+          cCtx.arc(960, 540, 370, phase + Math.PI, phase + Math.PI * 1.72);
+          cCtx.stroke();
+          cCtx.restore();
+
+          items.forEach(function (m) {
+            m.x += m.vx; m.y += m.vy; m.a += m.va;
+            if (m.x < -50) m.x = 1970;
+            if (m.x > 1970) m.x = -50;
+            if (m.y < -50) m.y = 1130;
+            if (m.y > 1130) m.y = -50;
+            if (m.kind === 'NO2') drawAmbientNO2(cCtx, m.x, m.y, m.a, m.s);
+            else drawAmbientN2O4(cCtx, m.x, m.y, m.a, m.s);
+          });
+        });
+      }
+
+      /* ===== SLIDE 13 (index 12): INTERACTIVE DYNAMIC EQUILIBRIUM SIMULATOR ===== */
+      const vCanvas = document.getElementById('eqVesselCanvas');
+      const gCanvas = document.getElementById('eqGraphCanvas');
+      if (vCanvas && gCanvas) {
+        const vCtx = vCanvas.getContext('2d');
+        const gCtx = gCanvas.getContext('2d');
+
+        const btnStartNO2 = document.getElementById('btnStartNO2');
+        const btnStartN2O4 = document.getElementById('btnStartN2O4');
+        const btnPause = document.getElementById('btnSimPause');
+        const btnReset = document.getElementById('btnSimReset');
+        const statNO2 = document.getElementById('statNO2');
+        const statN2O4 = document.getElementById('statN2O4');
+        const statRate = document.getElementById('statRate');
+        const stateBadge = document.getElementById('simStateBadge');
+        const timeBadge = document.getElementById('simTimeBadge');
+
+        // Kinetics: 2 NO2 <-> N2O4
+        // Total N-equivalent C_tot = [NO2] + 2[N2O4] = 1.00 M (40 NO2-units)
+        // K = kf / kr = 1.0 => [NO2]_eq = 0.50 M (20 mols), [N2O4]_eq = 0.25 M (10 mols)
+        const KF = 0.28;
+        const KR = 0.28;
+        const T_MAX = 14.0;
+        const UNITS_TOTAL = 40;
+
+        let mode = 'NO2'; // 'NO2' or 'N2O4'
+        let paused = false;
+        let simT = 0;
+        let concNO2 = 1.0;
+        let concN2O4 = 0.0;
+        let history = [];
+        let particles = [];
+        let flashes = [];
+        let eqExchangeTick = 0;
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        function makeParticle(type, x, y) {
+          const W = vCanvas.width, H = vCanvas.height;
+          const speed = type === 'NO2' ? 2.4 : 1.5;
+          const ang = Math.random() * Math.PI * 2;
+          return {
+            type: type,
+            x: typeof x === 'number' ? x : 54 + Math.random() * (W - 108),
+            y: typeof y === 'number' ? y : 54 + Math.random() * (H - 108),
+            vx: Math.cos(ang) * speed,
+            vy: Math.sin(ang) * speed,
+            a: Math.random() * Math.PI * 2,
+            va: (Math.random() - 0.5) * 0.04
+          };
+        }
+
+        function addFlash(x, y, color, label) {
+          flashes.push({ x: x, y: y, color: color, label: label, life: 1.0 });
+        }
+
+        function resetSim(newMode) {
+          if (newMode) mode = newMode;
+          btnStartNO2.classList.toggle('on', mode === 'NO2');
+          btnStartN2O4.classList.toggle('on', mode === 'N2O4');
+          paused = false;
+          btnPause.textContent = '일시 정지';
+          btnPause.classList.remove('on');
+
+          simT = 0;
+          concNO2 = mode === 'NO2' ? 1.0 : 0.0;
+          concN2O4 = mode === 'NO2' ? 0.0 : 0.5;
+          history = [{
+            t: 0,
+            no2: concNO2,
+            n2o4: concN2O4,
+            vf: KF * concNO2 * concNO2,
+            vr: KR * concN2O4
+          }];
+          particles = [];
+          flashes = [];
+          eqExchangeTick = 0;
+
+          if (mode === 'NO2') {
+            for (let i = 0; i < UNITS_TOTAL; i++) particles.push(makeParticle('NO2'));
+          } else {
+            for (let i = 0; i < UNITS_TOTAL / 2; i++) particles.push(makeParticle('N2O4'));
+          }
+          syncStats(KF * concNO2 * concNO2, KR * concN2O4);
+        }
+
+        function syncStats(vf, vr) {
+          statNO2.textContent = concNO2.toFixed(2) + ' M';
+          statN2O4.textContent = concN2O4.toFixed(2) + ' M';
+          timeBadge.textContent = 't = ' + simT.toFixed(1) + ' s';
+
+          const diff = Math.abs(vf - vr);
+          if (diff < 0.006 && simT > 1.5) {
+            statRate.textContent = 'v정 = v역 ≠ 0';
+            stateBadge.textContent = '화학 평형 도달 (v정 = v역 ≠ 0)';
+            stateBadge.classList.add('eq');
+          } else if (vf > vr) {
+            statRate.textContent = 'v정 > v역';
+            stateBadge.textContent = '정반응 우세 (NO₂ → N₂O₄)';
+            stateBadge.classList.remove('eq');
+          } else {
+            statRate.textContent = 'v정 < v역';
+            stateBadge.textContent = '역반응 우세 (N₂O₄ → 2NO₂)';
+            stateBadge.classList.remove('eq');
+          }
+        }
+
+        function combinePair() {
+          const idxs = [];
+          for (let i = 0; i < particles.length; i++) {
+            if (particles[i].type === 'NO2') idxs.push(i);
+          }
+          if (idxs.length < 2) return;
+          // Pick closest pair among first several candidates for natural animation
+          let bestA = idxs[0], bestB = idxs[1], bestD = Infinity;
+          const lim = Math.min(idxs.length, 10);
+          for (let i = 0; i < lim; i++) {
+            for (let j = i + 1; j < lim; j++) {
+              const p1 = particles[idxs[i]], p2 = particles[idxs[j]];
+              const d = (p1.x - p2.x) * (p1.x - p2.x) + (p1.y - p2.y) * (p1.y - p2.y);
+              if (d < bestD) { bestD = d; bestA = idxs[i]; bestB = idxs[j]; }
+            }
+          }
+          const hi = Math.max(bestA, bestB), lo = Math.min(bestA, bestB);
+          const pHi = particles.splice(hi, 1)[0];
+          const pLo = particles.splice(lo, 1)[0];
+          const mx = (pHi.x + pLo.x) * 0.5;
+          const my = (pHi.y + pLo.y) * 0.5;
+          particles.push(makeParticle('N2O4', mx, my));
+          addFlash(mx, my, '#FF5A1F', '정반응');
+        }
+
+        function dissociateOne() {
+          const idxs = [];
+          for (let i = 0; i < particles.length; i++) {
+            if (particles[i].type === 'N2O4') idxs.push(i);
+          }
+          if (!idxs.length) return;
+          const pick = idxs[Math.floor(Math.random() * idxs.length)];
+          const m = particles.splice(pick, 1)[0];
+          const p1 = makeParticle('NO2', Math.max(46, m.x - 16), m.y);
+          const p2 = makeParticle('NO2', Math.min(vCanvas.width - 46, m.x + 16), m.y);
+          particles.push(p1, p2);
+          addFlash(m.x, m.y, '#0F766E', '역반응');
+        }
+
+        function stepPhysics() {
+          const dt = 0.042;
+          if (!paused) {
+            if (simT < T_MAX) {
+              // Sub-step RK2 for numerical smoothness
+              const steps = 4;
+              const h = dt / steps;
+              for (let s = 0; s < steps; s++) {
+                const vf1 = KF * concNO2 * concNO2;
+                const vr1 = KR * concN2O4;
+                const dN2O4_1 = vf1 - vr1;
+                const midNO2 = Math.max(0, concNO2 - 2 * dN2O4_1 * h * 0.5);
+                const midN2O4 = Math.max(0, concN2O4 + dN2O4_1 * h * 0.5);
+                const vf2 = KF * midNO2 * midNO2;
+                const vr2 = KR * midN2O4;
+                const dN2O4_2 = vf2 - vr2;
+                concN2O4 = Math.max(0, Math.min(0.5, concN2O4 + dN2O4_2 * h));
+                concNO2 = Math.max(0, 1.0 - 2 * concN2O4);
+              }
+              simT = Math.min(T_MAX, simT + dt);
+              const vf = KF * concNO2 * concNO2;
+              const vr = KR * concN2O4;
+              history.push({ t: simT, no2: concNO2, n2o4: concN2O4, vf: vf, vr: vr });
+              syncStats(vf, vr);
+            } else {
+              // At equilibrium, keep showing dynamic exchange events so students see v_f = v_r != 0
+              const vf = KF * concNO2 * concNO2;
+              const vr = KR * concN2O4;
+              syncStats(vf, vr);
+            }
+
+            // Reconcile discrete particle counts with continuous concentration
+            const targetN2O4 = Math.round(concN2O4 * UNITS_TOTAL);
+            const curN2O4 = particles.filter(function (p) { return p.type === 'N2O4'; }).length;
+            if (curN2O4 < targetN2O4) {
+              combinePair();
+            } else if (curN2O4 > targetN2O4) {
+              dissociateOne();
+            } else {
+              // Dynamic turnover at equal rates even when net counts are constant
+              eqExchangeTick++;
+              if (eqExchangeTick >= 28 && curN2O4 >= 1 && (UNITS_TOTAL - 2 * curN2O4) >= 2) {
+                eqExchangeTick = 0;
+                combinePair();
+                dissociateOne();
+              }
+            }
+
+            // Move particles
+            const W = vCanvas.width, H = vCanvas.height;
+            particles.forEach(function (p) {
+              p.x += p.vx; p.y += p.vy; p.a += p.va;
+              if (p.x < 38) { p.x = 38; p.vx *= -1; }
+              if (p.x > W - 38) { p.x = W - 38; p.vx *= -1; }
+              if (p.y < 38) { p.y = 38; p.vy *= -1; }
+              if (p.y > H - 38) { p.y = H - 38; p.vy *= -1; }
+            });
+
+            // Decay reaction flashes
+            for (let i = flashes.length - 1; i >= 0; i--) {
+              flashes[i].life -= 0.032;
+              if (flashes[i].life <= 0) flashes.splice(i, 1);
+            }
+          }
+        }
+
+        function drawVessel() {
+          const W = vCanvas.width, H = vCanvas.height;
+          vCtx.clearRect(0, 0, W, H);
+
+          // Macroscopic reddish-brown vessel tint proportional to [NO2]
+          const tintAlpha = 0.04 + concNO2 * 0.44;
+          vCtx.fillStyle = 'rgba(180, 83, 9, ' + tintAlpha.toFixed(3) + ')';
+          vCtx.fillRect(0, 0, W, H);
+
+          // Subtle grid
+          vCtx.strokeStyle = 'rgba(20, 20, 20, 0.05)';
+          vCtx.lineWidth = 1;
+          for (let x = 60; x < W; x += 60) {
+            vCtx.beginPath(); vCtx.moveTo(x, 0); vCtx.lineTo(x, H); vCtx.stroke();
+          }
+          for (let y = 60; y < H; y += 60) {
+            vCtx.beginPath(); vCtx.moveTo(0, y); vCtx.lineTo(W, y); vCtx.stroke();
+          }
+
+          // Flashes
+          flashes.forEach(function (f) {
+            vCtx.save();
+            vCtx.globalAlpha = f.life;
+            vCtx.strokeStyle = f.color;
+            vCtx.lineWidth = 3.5;
+            vCtx.beginPath();
+            vCtx.arc(f.x, f.y, 16 + (1 - f.life) * 28, 0, Math.PI * 2);
+            vCtx.stroke();
+            vCtx.fillStyle = f.color;
+            vCtx.font = '900 13px Pretendard, sans-serif';
+            vCtx.textAlign = 'center';
+            vCtx.fillText(f.label, f.x, f.y - 22 - (1 - f.life) * 10);
+            vCtx.restore();
+          });
+
+          // Particles
+          particles.forEach(function (p) {
+            vCtx.save();
+            vCtx.translate(p.x, p.y);
+            vCtx.rotate(p.a);
+            if (p.type === 'NO2') {
+              // Bent brown NO2 molecule
+              vCtx.strokeStyle = '#141414';
+              vCtx.lineWidth = 2.2;
+              vCtx.beginPath(); vCtx.moveTo(-11, 5); vCtx.lineTo(0, -4); vCtx.lineTo(11, 5); vCtx.stroke();
+              [[-11, 5], [11, 5]].forEach(function (o) {
+                vCtx.beginPath(); vCtx.arc(o[0], o[1], 6.5, 0, Math.PI * 2);
+                vCtx.fillStyle = '#EA580C'; vCtx.fill(); vCtx.stroke();
+              });
+              vCtx.beginPath(); vCtx.arc(0, -4, 8, 0, Math.PI * 2);
+              vCtx.fillStyle = '#92400E'; vCtx.fill(); vCtx.stroke();
+            } else {
+              // Colorless / light slate N2O4 dimer
+              vCtx.strokeStyle = '#141414';
+              vCtx.lineWidth = 2.2;
+              vCtx.beginPath(); vCtx.moveTo(-9, 0); vCtx.lineTo(9, 0); vCtx.stroke();
+              [[-9, 0], [9, 0]].forEach(function (n) {
+                const s = n[0] < 0 ? -1 : 1;
+                [[10, -9], [10, 9]].forEach(function (off) {
+                  const ox = n[0] + s * off[0];
+                  const oy = off[1];
+                  vCtx.beginPath(); vCtx.moveTo(n[0], 0); vCtx.lineTo(ox, oy); vCtx.stroke();
+                  vCtx.beginPath(); vCtx.arc(ox, oy, 6, 0, Math.PI * 2);
+                  vCtx.fillStyle = '#FFFFFF'; vCtx.fill(); vCtx.stroke();
+                });
+                vCtx.beginPath(); vCtx.arc(n[0], 0, 7.5, 0, Math.PI * 2);
+                vCtx.fillStyle = '#CBD5E1'; vCtx.fill(); vCtx.stroke();
+              });
+            }
+            vCtx.restore();
+          });
+
+          // Top-left particle count pill
+          const nNO2 = particles.filter(function (p) { return p.type === 'NO2'; }).length;
+          const nN2O4 = particles.length - nNO2;
+          vCtx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          vCtx.strokeStyle = '#141414';
+          vCtx.lineWidth = 2;
+          drawRoundedRect(vCtx, 14, 14, 256, 36, 10);
+          vCtx.fill(); vCtx.stroke();
+          vCtx.fillStyle = '#141414';
+          vCtx.font = '900 15px Pretendard, sans-serif';
+          vCtx.textAlign = 'left';
+          vCtx.fillText('입자 수 · NO₂ ' + nNO2 + '개  /  N₂O₄ ' + nN2O4 + '개', 26, 37);
+        }
+
+        function drawGraphs() {
+          const W = gCanvas.width, H = gCanvas.height;
+          gCtx.clearRect(0, 0, W, H);
+          gCtx.fillStyle = '#FFFFFF';
+          gCtx.fillRect(0, 0, W, H);
+
+          const padL = 74, padR = 28;
+          const plotW = W - padL - padR;
+
+          // Helper to draw a chart panel
+          function drawAxis(topY, boxH, title, yTicks, yMax) {
+            gCtx.fillStyle = '#F8FAFC';
+            gCtx.strokeStyle = '#E5DFD3';
+            gCtx.lineWidth = 2;
+            gCtx.fillRect(padL, topY, plotW, boxH);
+            gCtx.strokeRect(padL, topY, plotW, boxH);
+
+            // Title
+            gCtx.fillStyle = '#141414';
+            gCtx.font = '900 17px Pretendard, sans-serif';
+            gCtx.textAlign = 'left';
+            gCtx.fillText(title, padL + 10, topY - 10);
+
+            // Horizontal grid & ticks
+            gCtx.font = '800 13px Pretendard, sans-serif';
+            gCtx.textAlign = 'right';
+            yTicks.forEach(function (val) {
+              const py = topY + boxH - (val / yMax) * boxH;
+              gCtx.strokeStyle = '#E5E7EB';
+              gCtx.lineWidth = 1.5;
+              gCtx.beginPath(); gCtx.moveTo(padL, py); gCtx.lineTo(padL + plotW, py); gCtx.stroke();
+              gCtx.fillStyle = '#525252';
+              gCtx.fillText(val.toFixed(2), padL - 10, py + 5);
+            });
+
+            // Axes
+            gCtx.strokeStyle = '#141414';
+            gCtx.lineWidth = 2.5;
+            gCtx.beginPath();
+            gCtx.moveTo(padL, topY);
+            gCtx.lineTo(padL, topY + boxH);
+            gCtx.lineTo(padL + plotW, topY + boxH);
+            gCtx.stroke();
+
+            // Equilibrium reference marker at t = 7.5 s (approx visual equilibrium)
+            const eqX = padL + (7.5 / T_MAX) * plotW;
+            gCtx.save();
+            gCtx.strokeStyle = 'rgba(100, 116, 139, 0.45)';
+            gCtx.lineWidth = 2;
+            gCtx.setLineDash([6, 5]);
+            gCtx.beginPath(); gCtx.moveTo(eqX, topY); gCtx.lineTo(eqX, topY + boxH); gCtx.stroke();
+            gCtx.restore();
+            gCtx.fillStyle = '#64748B';
+            gCtx.font = '800 12px Pretendard, sans-serif';
+            gCtx.textAlign = 'center';
+            gCtx.fillText('평형 구간', eqX + 42, topY + 18);
+          }
+
+          function plotSeries(topY, boxH, yMax, key, color, dashed) {
+            if (history.length < 2) return;
+            gCtx.save();
+            gCtx.strokeStyle = color;
+            gCtx.lineWidth = 4;
+            gCtx.lineJoin = 'round';
+            if (dashed) gCtx.setLineDash([8, 5]);
+            gCtx.beginPath();
+            history.forEach(function (pt, idx) {
+              const px = padL + (pt.t / T_MAX) * plotW;
+              const py = topY + boxH - (pt[key] / yMax) * boxH;
+              if (idx === 0) gCtx.moveTo(px, py);
+              else gCtx.lineTo(px, py);
+            });
+            gCtx.stroke();
+            gCtx.restore();
+
+            // Live dot at current head
+            const last = history[history.length - 1];
+            const lx = padL + (last.t / T_MAX) * plotW;
+            const ly = topY + boxH - (last[key] / yMax) * boxH;
+            gCtx.beginPath();
+            gCtx.arc(lx, ly, 6, 0, Math.PI * 2);
+            gCtx.fillStyle = color;
+            gCtx.fill();
+            gCtx.strokeStyle = '#141414';
+            gCtx.lineWidth = 2;
+            gCtx.stroke();
+          }
+
+          // 1. TOP CHART: Reaction Rate vs Time
+          const top1 = 36, h1 = 196, rateMax = 0.30;
+          drawAxis(top1, h1, '① 반응 속도 (v정, v역) vs 시간 — 같은 선으로 수렴!', [0, 0.07, 0.15, 0.30], rateMax);
+          plotSeries(top1, h1, rateMax, 'vf', '#FF5A1F', false);
+          plotSeries(top1, h1, rateMax, 'vr', '#1D4ED8', false);
+
+          // Rate equilibrium badge
+          if (simT > 6.0) {
+            const eqPy = top1 + h1 - (0.07 / rateMax) * h1;
+            gCtx.fillStyle = '#D9FF00';
+            gCtx.strokeStyle = '#141414';
+            gCtx.lineWidth = 2;
+            drawRoundedRect(gCtx, padL + plotW - 196, eqPy - 42, 186, 30, 8);
+            gCtx.fill(); gCtx.stroke();
+            gCtx.fillStyle = '#141414';
+            gCtx.font = '900 14px Pretendard, sans-serif';
+            gCtx.textAlign = 'center';
+            gCtx.fillText('v정 = v역 ≠ 0 (일치)', padL + plotW - 103, eqPy - 22);
+          }
+
+          // 2. BOTTOM CHART: Concentration vs Time
+          const top2 = 286, h2 = 204, concMax = 1.05;
+          drawAxis(top2, h2, '② 농도 ([NO₂], [N₂O₄]) vs 시간 — 일정 유지 (서로 다름!)', [0, 0.25, 0.50, 1.00], concMax);
+          plotSeries(top2, h2, concMax, 'no2', '#B45309', false);
+          plotSeries(top2, h2, concMax, 'n2o4', '#0F766E', false);
+
+          // Labels on equilibrium values
+          if (simT > 5.0) {
+            const yNO2 = top2 + h2 - (0.50 / concMax) * h2;
+            const yN2O4 = top2 + h2 - (0.25 / concMax) * h2;
+            gCtx.font = '900 14px Pretendard, sans-serif';
+            gCtx.textAlign = 'right';
+            gCtx.fillStyle = '#B45309';
+            gCtx.fillText('[NO₂] = 0.50 M', padL + plotW - 10, yNO2 - 10);
+            gCtx.fillStyle = '#0F766E';
+            gCtx.fillText('[N₂O₄] = 0.25 M', padL + plotW - 10, yN2O4 + 20);
+          }
+
+          // Bottom X-axis label
+          gCtx.fillStyle = '#141414';
+          gCtx.font = '900 14px Pretendard, sans-serif';
+          gCtx.textAlign = 'right';
+          gCtx.fillText('시간 (s) →', padL + plotW, top2 + h2 + 24);
+        }
+
+        btnStartNO2.addEventListener('click', function () { resetSim('NO2'); });
+        btnStartN2O4.addEventListener('click', function () { resetSim('N2O4'); });
+        btnReset.addEventListener('click', function () { resetSim(mode); });
+        btnPause.addEventListener('click', function () {
+          paused = !paused;
+          btnPause.textContent = paused ? '계속 재생' : '일시 정지';
+          btnPause.classList.toggle('on', paused);
+        });
+
+        resetSim('NO2');
+        const simSlideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(vCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(simSlideIdx >= 0 ? simSlideIdx : 12, function () {
+          stepPhysics();
+          drawVessel();
+          drawGraphs();
+        });
+      }
+
+      /* 5-Clip Switcher for CuSO4·5H2O Experiment Video */
+      const clipBar = document.getElementById('cuso4ClipBar');
+      const clipVid = document.getElementById('cuso4Video');
+      const clipTitle = document.getElementById('cuso4ClipTitle');
+      if (clipBar && clipVid) {
+        clipBar.querySelectorAll('.clip-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            clipBar.querySelectorAll('.clip-btn').forEach(function (b) { b.classList.remove('on'); });
+            btn.classList.add('on');
+            clipVid.pause();
+            clipVid.poster = btn.dataset.poster || '';
+            const srcEl = clipVid.querySelector('source');
+            if (srcEl) srcEl.src = btn.dataset.src;
+            else clipVid.src = btn.dataset.src;
+            clipVid.load();
+            clipVid.play().catch(function () {});
+            if (clipTitle && btn.dataset.desc) clipTitle.textContent = btn.dataset.desc;
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

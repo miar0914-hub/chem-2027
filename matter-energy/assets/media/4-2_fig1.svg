@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="오산화 이질소 1차 반응 반감기 곡선">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">1차 반응 반감기(N₂O₅ 분해): 100초마다 농도가 정확히 1/2로 감소</text>
+  <g stroke="#E2E8F0" stroke-width="1.5">
+    <line x1="100" y1="100" x2="760" y2="100"/><line x1="100" y1="250" x2="760" y2="250"/>
+    <line x1="100" y1="325" x2="760" y2="325"/><line x1="100" y1="362" x2="760" y2="362"/>
+  </g>
+  <line x1="100" y1="400" x2="775" y2="400" stroke="#141414" stroke-width="3.5"/>
+  <line x1="100" y1="400" x2="100" y2="76" stroke="#141414" stroke-width="3.5"/>
+  <text x="778" y="388" text-anchor="end" font-size="16" font-weight="900" fill="#334155">시간 (초) →</text>
+  <text x="44" y="240" text-anchor="middle" font-size="17" font-weight="900" transform="rotate(-90 44 240)">[N₂O₅] (M)</text>
+
+  <!-- Y-ticks: 0.08=100, 0.04=250, 0.02=325, 0.01=362 -->
+  <text x="90" y="106" text-anchor="end" font-size="15" font-weight="900">0.08</text>
+  <text x="90" y="256" text-anchor="end" font-size="15" font-weight="900">0.04</text>
+  <text x="90" y="331" text-anchor="end" font-size="15" font-weight="900">0.02</text>
+  <text x="90" y="368" text-anchor="end" font-size="15" font-weight="900">0.01</text>
+
+  <!-- Exponential decay curve: (100,100), (300,250), (500,325), (700,362) -->
+  <path d="M 100 100 C 175 186, 235 224, 300 250 C 375 288, 435 310, 500 325 C 575 344, 635 355, 700 362" fill="none" stroke="#6D28D9" stroke-width="5.5"/>
+
+  <!-- Drop lines & dots -->
+  <g stroke="#6D28D9" stroke-width="2" stroke-dasharray="6 5">
+    <line x1="300" y1="250" x2="300" y2="400"/><line x1="500" y1="325" x2="500" y2="400"/><line x1="700" y1="362" x2="700" y2="400"/>
+  </g>
+  <circle cx="100" cy="100" r="8" fill="#6D28D9" stroke="#141414" stroke-width="2.5"/>
+  <circle cx="300" cy="250" r="8" fill="#6D28D9" stroke="#141414" stroke-width="2.5"/>
+  <circle cx="500" cy="325" r="8" fill="#6D28D9" stroke="#141414" stroke-width="2.5"/>
+  <circle cx="700" cy="362" r="8" fill="#6D28D9" stroke="#141414" stroke-width="2.5"/>
+
+  <text x="100" y="425" text-anchor="middle" font-size="16" font-weight="900">0</text>
+  <text x="300" y="425" text-anchor="middle" font-size="16" font-weight="900">100</text>
+  <text x="500" y="425" text-anchor="middle" font-size="16" font-weight="900">200</text>
+  <text x="700" y="425" text-anchor="middle" font-size="16" font-weight="900">300</text>
+
+  <!-- Half-life brackets -->
+  <rect x="136" y="130" width="138" height="38" rx="10" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.5"/>
+  <text x="205" y="155" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">t₁/₂ = 100초</text>
+  <rect x="336" y="216" width="138" height="38" rx="10" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.5"/>
+  <text x="405" y="241" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">t₁/₂ = 100초</text>
+  <rect x="536" y="274" width="138" height="38" rx="10" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.5"/>
+  <text x="605" y="299" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">t₁/₂ = 100초</text>
+
+  <rect x="98" y="456" width="664" height="44" rx="12" fill="#141414"/>
+  <text x="430" y="484" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">1차 반응 핵심: 초기 농도에 관계없이 반감기(t₁/₂ = 0.693 / k)가 항상 일정!</text>
+
+</svg>

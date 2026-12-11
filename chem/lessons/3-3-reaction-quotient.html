@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅲ-1-3 화학 반응의 진행 방향 예측 · 2022 개정 화학</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ================= 3-3 LESSON SPECIFIC STYLES ================= */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.62;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Fraction math styling for Q and K expressions */
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; line-height: 1.15; margin: 0 6px;
+    }
+    .frac .num {
+      padding: 0 10px 6px; border-bottom: 3px solid currentColor;
+      white-space: nowrap;
+    }
+    .frac .den {
+      padding: 6px 10px 0;
+      white-space: nowrap;
+    }
+    .frac.sm .num { padding: 0 6px 3px; border-bottom-width: 2.5px; }
+    .frac.sm .den { padding: 3px 6px 0; }
+
+    .chem-sub sub, .chem-sub sup,
+    .eq-banner sub, .eq-banner sup,
+    .tri-body sub, .tri-body sup,
+    .tri-eq sub, .tri-eq sup,
+    .chem-table sub, .chem-table sup,
+    .ox-item sub, .ox-item sup,
+    .step-card sub, .step-card sup {
+      font-size: 0.68em; line-height: 0;
+    }
+
+    /* Warm / Teal / Slate accents for Q vs K states */
+    .tri-visual.warm { background: #FFE7DC; }
+    .tri-visual.mint { background: #D6F5F0; }
+    .tri-visual.blue { background: #E6ECFF; }
+    .tri-visual.plum { background: #EDE9FE; }
+    .tri-visual.sand { background: #F6EEDB; }
+    .tri-visual.compact { height: 225px; }
+
+    .badge-dir {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px; border-radius: 999px; border: 2.5px solid var(--ink);
+      font-size: 20px; font-weight: 900; background: #fff;
+    }
+    .badge-dir.fwd { background: var(--u3-soft); color: var(--u3-ac); border-color: var(--u3-ac); }
+    .badge-dir.eq  { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+    .badge-dir.rev { background: var(--u4-soft); color: var(--u4-ac); border-color: var(--u4-ac); }
+
+    /* Definition Hero Card */
+    .def-layout {
+      flex: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 36px; align-items: stretch; min-height: 0;
+    }
+    .def-card {
+      padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: 24px;
+    }
+    .def-card h3 { font-size: 34px; font-weight: 900; color: var(--ink); }
+    .def-card p { font-size: 25px; font-weight: 700; line-height: 1.58; color: var(--ink-2); }
+    .formula-stage {
+      padding: 34px 36px; border-radius: 22px; background: var(--unit-soft);
+      border: 3px solid var(--ink); box-shadow: 7px 7px 0 var(--ink);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      text-align: center;
+    }
+    .formula-rxn { font-size: 36px; font-weight: 900; letter-spacing: -0.02em; }
+    .formula-q { font-size: 44px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 12px; }
+    .formula-note {
+      font-size: 21px; font-weight: 800; color: var(--ink);
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; padding: 10px 20px;
+    }
+
+    /* Number-line & Summary Slide */
+    .line-box {
+      padding: 22px 32px; background: #fff; border: 3px solid var(--ink);
+      border-radius: 22px; box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    /* Interactive Q vs K Compass Simulator (Slide 9) */
+    .sim-controls-card {
+      padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; justify-content: space-between;
+    }
+    .slider-group {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .slider-item {
+      padding: 13px 18px; border-radius: 16px; background: var(--bg-subtle);
+      border: 2.5px solid var(--ink); display: flex; flex-direction: column; gap: 8px;
+    }
+    .slider-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 20px; font-weight: 900;
+    }
+    .slider-hd b {
+      font-size: 22px; font-variant-numeric: tabular-nums;
+      color: var(--unit-ac);
+    }
+    .slider-item input[type="range"] {
+      width: 100%; height: 10px; accent-color: var(--unit-ac); cursor: pointer;
+    }
+    .slider-item.prod b { color: var(--u4-ac); }
+    .slider-item.prod input[type="range"] { accent-color: var(--u4-ac); }
+
+    .verdict-bar {
+      padding: 16px 20px; border-radius: 16px; border: 3px solid var(--ink);
+      background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      font-size: 21px; font-weight: 900; transition: background 0.2s ease;
+    }
+    .verdict-bar.fwd { background: var(--u3-soft); }
+    .verdict-bar.eq  { background: var(--ok-soft); }
+    .verdict-bar.rev { background: var(--u4-soft); }
+
+    .sim-action-row {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 12px;
+    }
+    .preset-row {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .preset-btn {
+      height: 40px; padding: 0 14px; border-radius: 11px; border: 2px solid var(--ink);
+      background: #fff; font-size: 15px; font-weight: 900; color: var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .preset-btn:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+
+    /* Volume Compression Interactive Toggle (Slide 12) */
+    .vol-switch {
+      display: flex; gap: 16px; justify-content: center; margin-bottom: 24px;
+    }
+    .vol-btn {
+      padding: 16px 28px; border-radius: 16px; border: 3px solid var(--ink);
+      background: #fff; font-size: 22px; font-weight: 900; color: var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); transition: all 0.16s ease;
+    }
+    .vol-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+    .vol-btn.on { background: var(--ink); color: var(--lime); }
+
+    .vol-card {
+      padding: 30px 34px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .vol-tag {
+      display: inline-flex; width: fit-content; padding: 6px 14px; border-radius: 999px;
+      background: var(--unit-soft); border: 2px solid var(--ink);
+      font-size: 16px; font-weight: 900; color: var(--ink);
+    }
+    .vol-rxn { font-size: 34px; font-weight: 900; letter-spacing: -0.02em; }
+    .vol-math {
+      padding: 20px 24px; border-radius: 16px; background: var(--bg-subtle);
+      border: 2.5px solid var(--ink); font-size: 26px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 112px;
+    }
+    .vol-result {
+      margin-top: auto; padding: 20px 24px; border-radius: 16px; border: 3px solid var(--ink);
+      background: var(--lime); font-size: 24px; font-weight: 900; line-height: 1.45;
+      transition: background 0.25s ease;
+    }
+    .vol-result.fwd { background: var(--u3-soft); }
+    .vol-result.eq  { background: var(--ok-soft); }
+    .vol-result.rev { background: var(--u4-soft); }
+
+    /* Worked Problem Cards (Slides 13-16) */
+    .prob-layout {
+      flex: 1; display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 34px; min-height: 0; align-items: stretch;
+    }
+    .prob-box {
+      padding: 32px 36px; display: flex; flex-direction: column; gap: 22px; justify-content: center;
+    }
+    .vessel-svg-wrap {
+      flex: 1; min-height: 260px; background: var(--bg-subtle); border: 3px solid var(--ink);
+      border-radius: 20px; display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .step-list {
+      display: flex; flex-direction: column; gap: 18px; justify-content: center;
+    }
+    .step-card {
+      padding: 24px 28px; border-radius: 20px; border: 3px solid var(--ink);
+      background: #fff; box-shadow: 6px 6px 0 var(--ink);
+      display: flex; align-items: center; gap: 20px;
+    }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 14px; background: var(--ink); color: var(--lime);
+      font-size: 24px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-body b { display: block; font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+    .step-body p { font-size: 21px; font-weight: 700; color: var(--ink-2); line-height: 1.45; }
+
+    /* Summary & Misconception Slide (Slide 17) */
+    .summary-stack {
+      display: flex; flex-direction: column; gap: 18px; flex: 1; justify-content: center;
+    }
+    .sum-row {
+      padding: 22px 26px; border-radius: 18px; border: 3px solid var(--ink);
+      background: #fff; box-shadow: 5px 5px 0 var(--ink);
+      font-size: 24px; font-weight: 800; line-height: 1.5;
+    }
+    .sum-row small {
+      display: block; font-size: 15px; font-weight: 900; color: var(--unit-ac);
+      margin-bottom: 6px; letter-spacing: 0.03em;
+    }
+    .trap-item {
+      padding: 20px 24px; border-radius: 18px; border: 3px solid var(--ink);
+      background: #fff; box-shadow: 5px 5px 0 var(--ink);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .trap-q { font-size: 22px; font-weight: 900; color: var(--ink); }
+    .trap-item .reveal-box { padding: 14px 20px; min-height: 62px; }
+    .trap-item .reveal-box .rv-body { font-size: 20px; }
+    .trap-item .reveal-box::after { font-size: 28px; }
+
+    /* Mobile Study Mode Overrides */
+    body.study-mode #coverCanvas { display: none; }
+    body.study-mode .def-layout,
+    body.study-mode .prob-layout,
+    body.study-mode .sim-action-row { grid-template-columns: 1fr; gap: 16px; }
+    body.study-mode .formula-q { font-size: 24px; }
+    body.study-mode .formula-rxn { font-size: 22px; }
+    body.study-mode .vol-switch { flex-wrap: wrap; }
+    body.study-mode .vol-btn { font-size: 16px; padding: 12px 16px; }
+    body.study-mode .vol-rxn { font-size: 22px; }
+    body.study-mode .vol-math { font-size: 18px; }
+  </style>
+</head>
+<body data-lesson-id="3-3" data-unit="u3">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- 1. 표지 & 학습 목표 -->
+      <section class="slide active" data-title="표지 · 화학 반응의 진행 방향 예측">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <div class="kicker-pill unit">Ⅲ-1-3 · 화학 반응의 진행 방향 예측</div>
+          <h1 class="h-title" style="font-size:72px;margin-top:0">
+            반응물과 생성물을 섞어 놓았다.<br />
+            이 반응은 <span class="ac">어느 방향으로 갈까?</span>
+          </h1>
+          <div class="cover-goals">
+            <div class="goal-pill"><i>1</i><span>반응물과 생성물의 현재 농도로 반응 지수(Q)를 구해 반응계의 상태를 평가할 수 있다.</span></div>
+            <div class="goal-pill"><i>2</i><span>반응 지수(Q)와 평형 상수(K)를 비교하여 화학 반응의 진행 방향을 정량적으로 예측할 수 있다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 도입 발문 (선발문·후공개 아이콘 3종) -->
+      <section class="slide" data-title="도입 · 앞으로, 뒤로, 아니면 그대로?">
+        <div class="center-stage">
+          <div class="kicker-pill">생각 열기 · 가역 반응의 세 가지 운명</div>
+          <div class="icon-trio">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <line x1="12" y1="32" x2="50" y2="32" stroke-width="3.2"/>
+                <polyline points="38 20 50 32 38 44" stroke-width="3.2"/>
+                <circle cx="16" cy="18" r="4"/>
+                <circle cx="48" cy="46" r="6"/>
+              </svg>
+              <b>정반응 우세</b>
+            </div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <line x1="14" y1="24" x2="50" y2="24" stroke-width="3"/>
+                <polyline points="42 16 50 24 42 30" stroke-width="3"/>
+                <line x1="50" y1="40" x2="14" y2="40" stroke-width="3"/>
+                <polyline points="22 34 14 40 22 48" stroke-width="3"/>
+              </svg>
+              <b>평형 상태</b>
+            </div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <line x1="52" y1="32" x2="14" y2="32" stroke-width="3.2"/>
+                <polyline points="26 20 14 32 26 44" stroke-width="3.2"/>
+                <circle cx="48" cy="18" r="6"/>
+                <circle cx="16" cy="46" r="4"/>
+              </svg>
+              <b>역반응 우세</b>
+            </div>
+          </div>
+          <div class="prompt-q">
+            지금 당장 용기 속에 반응물과 생성물을 함께 넣어 두었다.<br />
+            이 반응은 <span class="ac">앞으로 갈까, 뒤로 갈까, 그대로일까?</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 탐구 자료 · PCl3 + Cl2 ⇄ PCl5 세 가지 실험 -->
+      <section class="slide" data-title="탐구 · 세 가지 처음 농도 조건 비교">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">탐구 활동 · 임의의 처음 농도에서 예측하기</div>
+            <h2>같은 온도에서 3개의 용기에 다르게 섞어 넣었다</h2>
+          </div>
+          <div class="eq-banner unit" style="font-size:28px;padding:14px 24px">
+            PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g) ⇄ PCl<sub>5</sub>(g) &nbsp;|&nbsp; <span style="color:var(--unit-ac)">K = 50</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px;flex:1;justify-content:center">
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th>실험</th>
+                <th>처음 [PCl<sub>3</sub>] (M)</th>
+                <th>처음 [Cl<sub>2</sub>] (M)</th>
+                <th>처음 [PCl<sub>5</sub>] (M)</th>
+                <th>현재 농도 대입값 &nbsp;<span class="frac sm"><span class="num">[PCl<sub>5</sub>]</span><span class="den">[PCl<sub>3</sub>][Cl<sub>2</sub>]</span></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>실험 1</td>
+                <td>0.31</td>
+                <td>0.68</td>
+                <td>5.21</td>
+                <td><span class="blank-pill" data-blank>24.7</span></td>
+              </tr>
+              <tr>
+                <td>실험 2</td>
+                <td>0.98</td>
+                <td>0.01</td>
+                <td>1.83</td>
+                <td><span class="blank-pill" data-blank>186.7</span></td>
+              </tr>
+              <tr>
+                <td>실험 3</td>
+                <td>0.67</td>
+                <td>3.39</td>
+                <td>114</td>
+                <td><span class="blank-pill" data-blank>50.2</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="two-grid" style="flex:0">
+            <div class="ed-card" style="padding:24px 30px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+              <b style="font-size:22px;color:var(--unit-ac)">함께 생각해 보기</b>
+              <p style="font-size:24px;font-weight:800;line-height:1.45">
+                실험 1~3 중 반응 초기에 <b>이미 평형 상태</b>인 실험은 어느 것일까?
+              </p>
+            </div>
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                <b>실험 3!</b> &nbsp;현재 농도를 평형 상수식에 대입한 값(<b>50.2</b>)이<br />
+                주어진 평형 상수 <b>K = 50</b>과 거의 일치하기 때문이다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 탐구 해석 · 실험 1·2·3 방향 판정 -->
+      <section class="slide" data-title="탐구 해석 · 실험 1·2·3 진행 방향 판정">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">탐구 해석 · K = 50 기준선과 대조하기</div>
+            <h2>대입값이 K보다 작으면? 크면? 같으면?</h2>
+          </div>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual warm compact">
+              <span class="tri-origin">실험 1 · 24.7 &lt; 50</span>
+              <svg viewBox="0 0 260 140" style="width:240px;height:130px">
+                <rect x="48" y="72" width="54" height="52" rx="8" fill="#FF5A1F" stroke="#141414" stroke-width="3"/>
+                <rect x="148" y="34" width="54" height="90" rx="8" fill="#1D4ED8" stroke="#141414" stroke-width="3"/>
+                <line x1="24" y1="124" x2="236" y2="124" stroke="#141414" stroke-width="3"/>
+                <path d="M75 62 L75 36" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round"/>
+                <polyline points="66 44 75 34 84 44" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="75" y="106" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">24.7</text>
+                <text x="175" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">K=50</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>생성물 비율 부족</h3>
+              <p>현재 분자([PCl<sub>5</sub>])가 평형보다 작다. 값이 50까지 커져야 한다.</p>
+              <div class="tri-eq">24.7 &lt; K(50) → 생성물 증가</div>
+            </div>
+            <div class="tri-foot">방향 판정 · <span class="blank-pill" data-blank>정반응 우세</span></div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual mint compact">
+              <span class="tri-origin">실험 3 · 50.2 ≈ 50</span>
+              <svg viewBox="0 0 260 140" style="width:240px;height:130px">
+                <rect x="48" y="36" width="54" height="88" rx="8" fill="#059669" stroke="#141414" stroke-width="3"/>
+                <rect x="148" y="36" width="54" height="88" rx="8" fill="#1D4ED8" stroke="#141414" stroke-width="3"/>
+                <line x1="24" y1="124" x2="236" y2="124" stroke="#141414" stroke-width="3"/>
+                <line x1="36" y1="36" x2="224" y2="36" stroke="#059669" stroke-width="3" stroke-dasharray="6 5"/>
+                <text x="75" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">50.2</text>
+                <text x="175" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">K=50</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>평형 비율과 일치</h3>
+              <p>정반응 속도와 역반응 속도가 이미 같아 겉보기 농도 변화가 없다.</p>
+              <div class="tri-eq">50.2 ≈ K(50) → 비율 유지</div>
+            </div>
+            <div class="tri-foot">방향 판정 · <span class="blank-pill" data-blank>동적 평형 유지</span></div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual plum compact">
+              <span class="tri-origin">실험 2 · 186.7 &gt; 50</span>
+              <svg viewBox="0 0 260 140" style="width:240px;height:130px">
+                <rect x="48" y="16" width="54" height="108" rx="8" fill="#6D28D9" stroke="#141414" stroke-width="3"/>
+                <rect x="148" y="64" width="54" height="60" rx="8" fill="#1D4ED8" stroke="#141414" stroke-width="3"/>
+                <line x1="24" y1="124" x2="236" y2="124" stroke="#141414" stroke-width="3"/>
+                <path d="M114 34 L114 66" stroke="#6D28D9" stroke-width="4" stroke-linecap="round"/>
+                <polyline points="105 58 114 68 123 58" fill="none" stroke="#6D28D9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="75" y="76" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">186.7</text>
+                <text x="175" y="100" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">K=50</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>생성물 비율 과잉</h3>
+              <p>현재 분자([PCl<sub>5</sub>])가 평형보다 크다. 값이 50까지 줄어야 한다.</p>
+              <div class="tri-eq">186.7 &gt; K(50) → 반응물 증가</div>
+            </div>
+            <div class="tri-foot">방향 판정 · <span class="blank-pill" data-blank>역반응 우세</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 반응 지수(Q)의 정의 -->
+      <section class="slide" data-title="개념 · 반응 지수(Q)의 정의">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 개념 · Reaction Quotient</div>
+            <h2>평형 상수식에 '현재 농도'를 넣은 값</h2>
+          </div>
+        </div>
+        <div class="def-layout">
+          <div class="formula-stage">
+            <div class="formula-rxn">aA + bB ⇄ cC + dD</div>
+            <div class="formula-q">
+              <span>Q =</span>
+              <span class="frac">
+                <span class="num">[C]<sup>c</sup>[D]<sup>d</sup></span>
+                <span class="den">[A]<sup>a</sup>[B]<sup>b</sup></span>
+              </span>
+            </div>
+            <div class="formula-note">
+              평형 상수 <b>K</b>와 식의 형태는 <b>완전히 동일</b> · 단, 대입하는 값은 <b>현재(임의의 시점)의 몰농도</b>
+            </div>
+          </div>
+
+          <div class="ed-card def-card">
+            <h3>반응 지수(Q)란?</h3>
+            <p>
+              가역 반응에서 평형 도달 여부와 관계없이,
+              관찰하는 <span class="blank-pill" data-blank>임의의 시점</span>에서
+              반응물과 생성물의 현재 몰농도를 평형 상수식에 대입하여 구한 값이다.
+            </p>
+            <p>
+              이 값을 <span class="blank-pill" data-blank>반응 지수(Q)</span>라고 하며,
+              순수한 고체와 순수한 액체는 K와 마찬가지로 식에서 제외한다.
+            </p>
+            <div class="tri-eq" style="background:var(--lime)">
+              핵심 비유 &nbsp;|&nbsp; K는 <b>목표 지점</b>, Q는 <b>현재 위치</b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. K vs Q 정밀 비교 (목표 지점 vs 현재 위치) -->
+      <section class="slide" data-title="비교 · 평형 상수(K) vs 반응 지수(Q)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">개념 대조 · 헷갈리지 말자</div>
+            <h2>K는 변하지 않는 목표, Q는 움직이는 현재 위치</h2>
+          </div>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual blue compact">
+              <span class="tri-origin">목표 지점 · Equilibrium Constant</span>
+              <svg viewBox="0 0 280 120" style="width:260px;height:110px">
+                <line x1="24" y1="86" x2="256" y2="86" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                <line x1="140" y1="86" x2="140" y2="24" stroke="#1D4ED8" stroke-width="4"/>
+                <polygon points="140,24 198,40 140,56" fill="#1D4ED8" stroke="#141414" stroke-width="2.5"/>
+                <circle cx="140" cy="86" r="10" fill="#1D4ED8" stroke="#141414" stroke-width="3"/>
+                <text x="158" y="45" fill="#fff" font-size="16" font-weight="900">K</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>평형 상수 (K)</h3>
+              <p><b>대입 농도</b>: 동적 평형에 도달했을 때의 평형 몰농도</p>
+              <p><b>성격</b>: 온도가 일정하면 초기 농도와 무관하게 <span class="blank-pill" data-blank>일정한 상수</span></p>
+              <div class="tri-eq">오직 온도 변화에 의해서만 달라진다</div>
+            </div>
+            <div class="tri-foot">역할 · 반응계가 도달하려는 최종 목적지</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual warm compact">
+              <span class="tri-origin">현재 위치 · Reaction Quotient</span>
+              <svg viewBox="0 0 280 120" style="width:260px;height:110px">
+                <line x1="24" y1="86" x2="256" y2="86" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="76" cy="86" r="16" fill="#FF5A1F" stroke="#141414" stroke-width="3"/>
+                <text x="76" y="92" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">Q</text>
+                <line x1="102" y1="86" x2="168" y2="86" stroke="#FF5A1F" stroke-width="4" stroke-dasharray="6 5"/>
+                <polyline points="160 77 172 86 160 95" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="196" cy="86" r="10" fill="#1D4ED8" stroke="#141414" stroke-width="3"/>
+                <text x="196" y="64" text-anchor="middle" fill="#1D4ED8" font-size="17" font-weight="900">K</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>반응 지수 (Q)</h3>
+              <p><b>대입 농도</b>: 관찰하는 임의의 시점(현재)의 몰농도</p>
+              <p><b>성격</b>: 반응이 진행됨에 따라 <span class="blank-pill" data-blank>계속 변하는 값</span></p>
+              <div class="tri-eq">항상 Q = K가 될 때까지 자발적으로 이동한다</div>
+            </div>
+            <div class="tri-foot">역할 · 지금 어느 쪽으로 갈지 알려주는 나침반</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Q와 K의 비교로 진행 방향 예측 (3가지 경우 — 3단 카드 & 선발문 빈칸) -->
+      <section class="slide" data-title="원리 · Q와 K 비교 3가지 경우">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 규칙 · Q와 K의 대소 관계</div>
+            <h2>Q와 K를 비교하면 반응의 방향이 보인다</h2>
+          </div>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual warm compact">
+              <span class="tri-origin">Case 1 · 생성물 부족</span>
+              <svg viewBox="0 0 280 130" style="width:260px;height:120px">
+                <line x1="22" y1="86" x2="258" y2="86" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="80" cy="86" r="19" fill="#FF5A1F" stroke="#141414" stroke-width="3"/>
+                <text x="80" y="93" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">Q</text>
+                <circle cx="204" cy="86" r="19" fill="#1D4ED8" stroke="#141414" stroke-width="3"/>
+                <text x="204" y="93" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">K</text>
+                <path d="M108 66 Q142 32 176 66" fill="none" stroke="#FF5A1F" stroke-width="4.5" stroke-linecap="round"/>
+                <polyline points="166 66 178 68 175 56" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>Q &lt; K</h3>
+              <p>평형보다 생성물 비율이 부족하고 반응물이 많다.</p>
+              <div class="tri-eq">Q가 커져야 함 → 생성물 증가</div>
+            </div>
+            <div class="tri-foot"><span class="blank-pill" data-blank>정반응 우세</span> (Q 증가 → K 도달)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual mint compact">
+              <span class="tri-origin">Case 2 · 동적 평형</span>
+              <svg viewBox="0 0 280 130" style="width:260px;height:120px">
+                <line x1="22" y1="86" x2="258" y2="86" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="140" cy="86" r="26" fill="#059669" stroke="#141414" stroke-width="3.5"/>
+                <text x="140" y="93" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">Q=K</text>
+                <line x1="88" y1="36" x2="192" y2="36" stroke="#059669" stroke-width="3.5"/>
+                <polyline points="182 28 192 36 182 44" fill="none" stroke="#059669" stroke-width="3.5"/>
+                <polyline points="98 28 88 36 98 44" fill="none" stroke="#059669" stroke-width="3.5"/>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>Q = K</h3>
+              <p>반응물과 생성물의 농도 비율이 평형 상태와 일치한다.</p>
+              <div class="tri-eq">v<sub>정</sub> = v<sub>역</sub> → 알짜 변화 없음</div>
+            </div>
+            <div class="tri-foot"><span class="blank-pill" data-blank>화학 평형 상태</span> (Q 유지)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual plum compact">
+              <span class="tri-origin">Case 3 · 생성물 과잉</span>
+              <svg viewBox="0 0 280 130" style="width:260px;height:120px">
+                <line x1="22" y1="86" x2="258" y2="86" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="76" cy="86" r="19" fill="#1D4ED8" stroke="#141414" stroke-width="3"/>
+                <text x="76" y="93" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">K</text>
+                <circle cx="200" cy="86" r="19" fill="#6D28D9" stroke="#141414" stroke-width="3"/>
+                <text x="200" y="93" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">Q</text>
+                <path d="M172 66 Q138 32 104 66" fill="none" stroke="#6D28D9" stroke-width="4.5" stroke-linecap="round"/>
+                <polyline points="114 66 102 68 105 56" fill="none" stroke="#6D28D9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>Q &gt; K</h3>
+              <p>평형보다 생성물 비율이 과잉이고 반응물이 부족하다.</p>
+              <div class="tri-eq">Q가 작아져야 함 → 반응물 증가</div>
+            </div>
+            <div class="tri-foot"><span class="blank-pill" data-blank>역반응 우세</span> (Q 감소 → K 도달)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. 수직선 법칙과 농도 변화 일람표 -->
+      <section class="slide" data-title="정리 · Q → K 수직선과 농도 변화">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">직관 모델 · 수직선으로 한눈에</div>
+            <h2>Q는 언제나 K를 향해 이동한다</h2>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:26px;flex:1;justify-content:center">
+          <div class="line-box">
+            <svg viewBox="0 0 1560 170" style="width:100%;height:150px;display:block">
+              <defs>
+                <linearGradient id="trackGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFE7DC"/>
+                  <stop offset="50%" stop-color="#D1FAE5"/>
+                  <stop offset="100%" stop-color="#EDE9FE"/>
+                </linearGradient>
+              </defs>
+              <rect x="60" y="64" width="1440" height="44" rx="22" fill="url(#trackGrad)" stroke="#141414" stroke-width="3.5"/>
+              <line x1="780" y1="26" x2="780" y2="146" stroke="#1D4ED8" stroke-width="5" stroke-dasharray="8 6"/>
+              <rect x="720" y="8" width="120" height="38" rx="10" fill="#1D4ED8" stroke="#141414" stroke-width="2.5"/>
+              <text x="780" y="34" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">목표 K</text>
+
+              <circle cx="310" cy="86" r="24" fill="#FF5A1F" stroke="#141414" stroke-width="3.5"/>
+              <text x="310" y="94" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">Q</text>
+              <line x1="354" y1="86" x2="680" y2="86" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+              <polyline points="664 72 686 86 664 100" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="515" y="145" text-anchor="middle" fill="#FF5A1F" font-size="24" font-weight="900">Q &lt; K : 정반응 진행 →</text>
+
+              <circle cx="1250" cy="86" r="24" fill="#6D28D9" stroke="#141414" stroke-width="3.5"/>
+              <text x="1250" y="94" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">Q</text>
+              <line x1="1206" y1="86" x2="880" y2="86" stroke="#6D28D9" stroke-width="6" stroke-linecap="round"/>
+              <polyline points="896 72 874 86 896 100" fill="none" stroke="#6D28D9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="1045" y="145" text-anchor="middle" fill="#6D28D9" font-size="24" font-weight="900">← 역반응 진행 : Q &gt; K</text>
+            </svg>
+          </div>
+
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th>조건</th>
+                <th>진행 방향</th>
+                <th>[반응물] 변화</th>
+                <th>[생성물] 변화</th>
+                <th>반응 지수 Q의 변화</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--u3-ac)">Q &lt; K</td>
+                <td><span class="blank-pill" data-blank>정반응 우세</span></td>
+                <td><span class="blank-pill" data-blank>감소</span></td>
+                <td><span class="blank-pill" data-blank>증가</span></td>
+                <td>커지다가 K에 도달</td>
+              </tr>
+              <tr>
+                <td style="color:var(--ok)">Q = K</td>
+                <td>동적 평형 유지</td>
+                <td>일정</td>
+                <td>일정</td>
+                <td>K로 일정 유지</td>
+              </tr>
+              <tr>
+                <td style="color:var(--u4-ac)">Q &gt; K</td>
+                <td><span class="blank-pill" data-blank>역반응 우세</span></td>
+                <td><span class="blank-pill" data-blank>증가</span></td>
+                <td><span class="blank-pill" data-blank>감소</span></td>
+                <td>작아지다가 K에 도달</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 9. 인터랙티브 Q vs K 반응 나침반 시뮬레이터 (index 8) -->
+      <section class="slide" data-title="시뮬레이션 · Q vs K 반응 나침반">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 시뮬레이션 · 실시간 Q 계산기</div>
+            <h2>Q vs K 반응 나침반 시뮬레이터</h2>
+          </div>
+          <div class="ctrl-row" id="rxnTabs">
+            <button class="pill-btn on" data-rxn="hi">H<sub>2</sub> + I<sub>2</sub> ⇄ 2HI (K = 4.0)</button>
+            <button class="pill-btn" data-rxn="no2">N<sub>2</sub>O<sub>4</sub> ⇄ 2NO<sub>2</sub> (K = 0.50)</button>
+          </div>
+        </div>
+
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <canvas id="compassCanvas" class="sim-canvas" width="900" height="540"></canvas>
+            <div class="stat-row">
+              <div class="stat-box">
+                <small>현재 반응 지수 (Q)</small>
+                <b id="statQ">0.16</b>
+              </div>
+              <div class="stat-box">
+                <small>평형 상수 (K)</small>
+                <b id="statK" style="color:var(--u1-ac)">4.00</b>
+              </div>
+              <div class="stat-box">
+                <small>대소 비교</small>
+                <b id="statCmp">Q &lt; K</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card sim-controls-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <b id="simFormulaLabel" style="font-size:23px;font-weight:900">Q = [HI]<sup>2</sup> / ([H<sub>2</sub>][I<sub>2</sub>])</b>
+              <div class="preset-row">
+                <button class="preset-btn" data-preset="fwd">Q &lt; K</button>
+                <button class="preset-btn" data-preset="eq">Q = K</button>
+                <button class="preset-btn" data-preset="rev">Q &gt; K</button>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-item" id="rowA">
+                <div class="slider-hd">
+                  <span id="lblA">반응물 [H<sub>2</sub>]</span>
+                  <b id="valA">1.00 M</b>
+                </div>
+                <input id="slA" type="range" min="0.10" max="2.50" step="0.05" value="1.00" />
+              </div>
+
+              <div class="slider-item" id="rowB">
+                <div class="slider-hd">
+                  <span id="lblB">반응물 [I<sub>2</sub>]</span>
+                  <b id="valB">1.00 M</b>
+                </div>
+                <input id="slB" type="range" min="0.10" max="2.50" step="0.05" value="1.00" />
+              </div>
+
+              <div class="slider-item prod" id="rowC">
+                <div class="slider-hd">
+                  <span id="lblC">생성물 [HI]</span>
+                  <b id="valC">0.40 M</b>
+                </div>
+                <input id="slC" type="range" min="0.10" max="2.50" step="0.05" value="0.40" />
+              </div>
+            </div>
+
+            <div id="verdictBar" class="verdict-bar fwd">
+              <span id="verdictText">정반응 진행 → (생성물 증가, Q 증가)</span>
+              <span id="verdictBadge" class="badge-dir fwd">Q &lt; K</span>
+            </div>
+
+            <div class="sim-action-row">
+              <button id="btnRunEq" class="ed-btn">평형까지 진행시키기 (Q → K)</button>
+              <button id="btnResetSim" class="ed-btn ghost">초기화</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 부피 변화(압력 변화)와 Q·K — 발문 -->
+      <section class="slide" data-title="확장 · 부피를 절반으로 줄이면?">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">심화 연결 · 부피 변화의 정량 예측</div>
+            <h2>평형인 기체의 부피를 1/2로 압축하면?</h2>
+          </div>
+        </div>
+        <div class="prob-layout">
+          <div class="ed-card prob-box" style="align-items:center">
+            <svg viewBox="0 0 540 360" style="width:100%;max-width:520px;height:auto">
+              <!-- Left Cylinder V -->
+              <rect x="34" y="46" width="166" height="248" rx="14" fill="#FFFDF7" stroke="#141414" stroke-width="4"/>
+              <rect x="38" y="54" width="158" height="28" rx="6" fill="#CBD5E1" stroke="#141414" stroke-width="3"/>
+              <rect x="108" y="16" width="18" height="38" fill="#64748B" stroke="#141414" stroke-width="2.5"/>
+              <circle cx="80" cy="130" r="10" fill="#FF5A1F"/>
+              <circle cx="148" cy="160" r="10" fill="#1D4ED8"/>
+              <circle cx="96" cy="215" r="10" fill="#1D4ED8"/>
+              <circle cx="152" cy="245" r="10" fill="#FF5A1F"/>
+              <circle cx="72" cy="260" r="10" fill="#FF5A1F"/>
+              <circle cx="132" cy="112" r="10" fill="#FF5A1F"/>
+              <text x="117" y="330" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">부피 V · 농도 C</text>
+
+              <!-- Arrow -->
+              <line x1="226" y1="176" x2="310" y2="176" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+              <polyline points="294 162 314 176 294 190" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="268" y="148" text-anchor="middle" font-size="18" font-weight="900" fill="#FF5A1F">온도 일정</text>
+              <text x="268" y="214" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">V → 1/2 V</text>
+
+              <!-- Right Cylinder V/2 -->
+              <rect x="340" y="46" width="166" height="248" rx="14" fill="#FFFDF7" stroke="#141414" stroke-width="4"/>
+              <rect x="344" y="162" width="158" height="28" rx="6" fill="#FF5A1F" stroke="#141414" stroke-width="3"/>
+              <rect x="414" y="16" width="18" height="146" fill="#64748B" stroke="#141414" stroke-width="2.5"/>
+              <rect x="344" y="190" width="158" height="100" rx="6" fill="#FFE7DC"/>
+              <circle cx="372" cy="218" r="10" fill="#FF5A1F"/>
+              <circle cx="422" cy="216" r="10" fill="#1D4ED8"/>
+              <circle cx="472" cy="222" r="10" fill="#FF5A1F"/>
+              <circle cx="388" cy="262" r="10" fill="#1D4ED8"/>
+              <circle cx="442" cy="264" r="10" fill="#FF5A1F"/>
+              <circle cx="476" cy="262" r="10" fill="#FF5A1F"/>
+              <text x="423" y="330" text-anchor="middle" font-size="22" font-weight="900" fill="#FF5A1F">부피 V/2 · 농도 2C</text>
+            </svg>
+          </div>
+
+          <div class="step-list">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <b>모든 기체의 농도는 어떻게 변할까?</b>
+                <p>몰수는 그대로인데 부피가 1/2이 되므로, 모든 기체의 몰농도는 <span class="blank-pill" data-blank>2배</span>가 된다.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <b>평형 상수 K는 변할까?</b>
+                <p>온도가 일정하므로 평형 상수 K는 <span class="blank-pill" data-blank>변하지 않는다</span>.</p>
+              </div>
+            </div>
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                따라서 <b>2배가 된 농도를 Q 식에 대입</b>해 원래의 K와 비교하면,<br />
+                압축 직후 어느 방향으로 평형이 이동할지 정확히 예측할 수 있다!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. 부피 1/2 압축 정량 비교: 2NO2 ⇄ N2O4 vs H2 + I2 ⇄ 2HI -->
+      <section class="slide" data-title="정량 비교 · 2NO₂ ⇄ N₂O₄ vs H₂ + I₂ ⇄ 2HI">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">부피 1/2 압축 · 모든 농도가 2배가 될 때</div>
+            <h2>기체 계수 합이 다르면 Q가 변하고, 같으면 그대로다</h2>
+          </div>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual warm compact" style="height:210px">
+              <span class="tri-origin">기체 계수: 2 → 1 (감소)</span>
+              <div style="font-size:38px;font-weight:900">2NO<sub>2</sub>(g) ⇄ N<sub>2</sub>O<sub>4</sub>(g)</div>
+              <div style="font-size:21px;font-weight:800;color:var(--ink-2)">분모는 제곱(2² = 4배), 분자는 1제곱(2배)</div>
+            </div>
+            <div class="tri-body">
+              <div class="tri-eq" style="text-align:center;font-size:26px">
+                Q' =
+                <span class="frac sm">
+                  <span class="num">(2[N<sub>2</sub>O<sub>4</sub>])</span>
+                  <span class="den">(2[NO<sub>2</sub>])<sup>2</sup></span>
+                </span>
+                = <span class="blank-pill" data-blank>1/2 K</span>
+              </div>
+              <p>압축 직후 <b>Q' &lt; K</b>가 되어 Q가 커지는 방향으로 이동한다.</p>
+              <p>즉 기체 분자 수가 <span class="blank-pill" data-blank>줄어드는</span> 쪽으로 진행한다.</p>
+            </div>
+            <div class="tri-foot">예측 결과 · <span class="blank-pill" data-blank>정반응 우세</span> (르샤틀리에 원리와 일치!)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual mint compact" style="height:210px">
+              <span class="tri-origin">기체 계수: 2 → 2 (동일)</span>
+              <div style="font-size:38px;font-weight:900">H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇄ 2HI(g)</div>
+              <div style="font-size:21px;font-weight:800;color:var(--ink-2)">분모(2 × 2 = 4배)와 분자(2² = 4배)가 완전히 상쇄</div>
+            </div>
+            <div class="tri-body">
+              <div class="tri-eq" style="text-align:center;font-size:26px">
+                Q' =
+                <span class="frac sm">
+                  <span class="num">(2[HI])<sup>2</sup></span>
+                  <span class="den">(2[H<sub>2</sub>])(2[I<sub>2</sub>])</span>
+                </span>
+                = <span class="blank-pill" data-blank>K</span>
+              </div>
+              <p>압축 직후에도 <b>Q' = K</b>가 유지되므로 알짜 방향이 생기지 않는다.</p>
+              <p>반응물과 생성물의 기체 계수 합이 같으면 <span class="blank-pill" data-blank>부피 변화 영향 없음</span>.</p>
+            </div>
+            <div class="tri-foot">예측 결과 · <span class="blank-pill" data-blank>평형 상태 유지</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. 부피 변화 인터랙티브 대조 (압축 · 유지 · 팽창) -->
+      <section class="slide" data-title="탐구 · 부피 변화에 따른 Q' 실시간 비교">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill">르샤틀리에 원리로의 다리</div>
+            <h2>부피 조건을 바꿔 보며 두 반응의 Q'을 확인하자</h2>
+          </div>
+        </div>
+        <div class="vol-switch" id="volBtns">
+          <button class="vol-btn on" data-vol="half">부피 1/2 압축 (모든 농도 2배)</button>
+          <button class="vol-btn" data-vol="same">원래 부피 V (평형 유지)</button>
+          <button class="vol-btn" data-vol="double">부피 2배 팽창 (모든 농도 1/2배)</button>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card vol-card">
+            <span class="vol-tag">반응 A · 기체 몰수 변화 있음 (2 → 1)</span>
+            <div class="vol-rxn">2NO<sub>2</sub>(g) ⇄ N<sub>2</sub>O<sub>4</sub>(g)</div>
+            <div id="volMathA" class="vol-math">
+              Q' = (2[N<sub>2</sub>O<sub>4</sub>]) / (2[NO<sub>2</sub>])<sup>2</sup> = <span style="color:var(--u3-ac)">0.5 K &lt; K</span>
+            </div>
+            <div id="volResA" class="vol-result fwd">
+              정반응 우세 → 기체 분자 수가 줄어드는 방향(N<sub>2</sub>O<sub>4</sub> 생성)으로 평형 이동
+            </div>
+          </div>
+
+          <div class="ed-card vol-card">
+            <span class="vol-tag">반응 B · 기체 몰수 변화 없음 (2 → 2)</span>
+            <div class="vol-rxn">H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇄ 2HI(g)</div>
+            <div id="volMathB" class="vol-math">
+              Q' = (2[HI])<sup>2</sup> / (2[H<sub>2</sub>]·2[I<sub>2</sub>]) = <span style="color:var(--ok)">1.0 K = K</span>
+            </div>
+            <div id="volResB" class="vol-result eq">
+              평형 상태 유지 — 모든 농도가 같은 비율로 변해 Q' = K가 그대로 성립
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. 실전 문제 1 · 아이오딘화 수소 생성 반응 (문제 제시) -->
+      <section class="slide" data-title="실전 문제 1 · H₂ + I₂ ⇄ 2HI 조건">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 문제 1 · 3단계 예측 훈련</div>
+            <h2>2.0 L 용기에 세 기체를 각각 0.20 mol씩 넣었다</h2>
+          </div>
+          <div class="eq-banner unit" style="font-size:28px;padding:14px 24px">
+            H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇄ 2HI(g) &nbsp;|&nbsp; <span style="color:var(--unit-ac)">K = 25.0</span>
+          </div>
+        </div>
+
+        <div class="prob-layout">
+          <div class="ed-card prob-box">
+            <div class="vessel-svg-wrap">
+              <svg viewBox="0 0 460 280" style="width:100%;max-width:440px;height:auto">
+                <rect x="44" y="34" width="372" height="214" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <rect x="150" y="10" width="160" height="36" rx="10" fill="#141414"/>
+                <text x="230" y="35" text-anchor="middle" fill="#D9FF00" font-size="18" font-weight="900">밀폐 용기 2.0 L</text>
+
+                <rect x="74" y="76" width="96" height="136" rx="14" fill="#E6ECFF" stroke="#141414" stroke-width="2.5"/>
+                <text x="122" y="128" text-anchor="middle" fill="#1D4ED8" font-size="26" font-weight="900">H₂</text>
+                <text x="122" y="176" text-anchor="middle" fill="#141414" font-size="22" font-weight="900">0.20 mol</text>
+
+                <rect x="182" y="76" width="96" height="136" rx="14" fill="#EDE9FE" stroke="#141414" stroke-width="2.5"/>
+                <text x="230" y="128" text-anchor="middle" fill="#6D28D9" font-size="26" font-weight="900">I₂</text>
+                <text x="230" y="176" text-anchor="middle" fill="#141414" font-size="22" font-weight="900">0.20 mol</text>
+
+                <rect x="290" y="76" width="96" height="136" rx="14" fill="#FFE7DC" stroke="#141414" stroke-width="2.5"/>
+                <text x="338" y="128" text-anchor="middle" fill="#FF5A1F" font-size="26" font-weight="900">HI</text>
+                <text x="338" y="176" text-anchor="middle" fill="#141414" font-size="22" font-weight="900">0.20 mol</text>
+              </svg>
+            </div>
+            <div class="tri-eq" style="text-align:center">
+              주의 · 반응 지수에는 <b>몰수(mol)</b>가 아니라 <b>몰농도(M)</b>를 대입한다!
+            </div>
+          </div>
+
+          <div class="step-list">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <b>1단계 · 각 물질의 현재 몰농도(M) 구하기</b>
+                <p>몰농도(M) = 몰수(mol) ÷ 용기 부피(L)</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <b>2단계 · 반응 지수(Q) 계산하기</b>
+                <p>Q = [HI]<sup>2</sup> / ([H<sub>2</sub>][I<sub>2</sub>]) 식에 현재 몰농도 대입</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <b>3단계 · Q와 K(25.0) 비교 후 방향·농도 예측</b>
+                <p>정반응·역반응 중 어느 쪽이 우세하고, 각 기체의 농도는 어떻게 변할까?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. 실전 문제 1 · 3단계 정량 풀이 -->
+      <section class="slide" data-title="풀이 1 · H₂ + I₂ ⇄ 2HI 3단계 해설">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">풀이 1 · 3단계 알고리즘 적용</div>
+            <h2>H<sub>2</sub> + I<sub>2</sub> ⇄ 2HI 진행 방향 판정 (K = 25.0)</h2>
+          </div>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual blue compact" style="height:190px">
+              <span class="tri-origin">STEP 1 · 몰농도 환산</span>
+              <div style="font-size:30px;font-weight:900">M = <span class="frac sm"><span class="num">0.20 mol</span><span class="den">2.0 L</span></span></div>
+            </div>
+            <div class="tri-body">
+              <h3>현재 몰농도 구하기</h3>
+              <p>[H<sub>2</sub>] = <span class="blank-pill" data-blank>0.10 M</span></p>
+              <p>[I<sub>2</sub>] = 0.10 M</p>
+              <p>[HI] = 0.10 M</p>
+            </div>
+            <div class="tri-foot">세 기체의 현재 농도는 모두 0.10 M</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual warm compact" style="height:190px">
+              <span class="tri-origin">STEP 2 · 반응 지수 Q</span>
+              <div style="font-size:28px;font-weight:900">
+                Q = <span class="frac sm"><span class="num">[HI]<sup>2</sup></span><span class="den">[H<sub>2</sub>][I<sub>2</sub>]</span></span>
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>Q 대입 연산</h3>
+              <div class="tri-eq" style="text-align:center">
+                Q = <span class="frac sm"><span class="num">(0.10)<sup>2</sup></span><span class="den">0.10 × 0.10</span></span>
+                = <span class="frac sm"><span class="num">0.01</span><span class="den">0.01</span></span>
+              </div>
+              <p>계산 결과: Q = <span class="blank-pill" data-blank>1.0</span></p>
+            </div>
+            <div class="tri-foot">현재 반응 지수 Q = 1.0</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual mint compact" style="height:190px">
+              <span class="tri-origin">STEP 3 · Q vs K 판정</span>
+              <div style="font-size:34px;font-weight:900">
+                Q(1.0) <span class="blank-pill" data-blank>&lt;</span> K(25.0)
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>방향 및 농도 변화</h3>
+              <p>생성물(HI) 비율이 평형보다 부족하므로 <span class="blank-pill" data-blank>정반응 우세</span></p>
+              <div class="tri-eq">[HI] 증가 · [H<sub>2</sub>], [I<sub>2</sub>] 감소</div>
+            </div>
+            <div class="tri-foot">결론 · Q가 25.0이 될 때까지 정반응 진행</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. 실전 문제 2 · 암모니아 합성 반응 (계수 지수 함정) -->
+      <section class="slide" data-title="실전 문제 2 · N₂ + 3H₂ ⇄ 2NH₃ 조건">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 문제 2 · 계수 지수 주의!</div>
+            <h2>10 L 용기에 N<sub>2</sub> 1 mol, H<sub>2</sub> 1 mol, NH<sub>3</sub> 2 mol</h2>
+          </div>
+          <div class="eq-banner unit" style="font-size:28px;padding:14px 24px">
+            N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇄ 2NH<sub>3</sub>(g) &nbsp;|&nbsp; <span style="color:var(--unit-ac)">K = 50</span>
+          </div>
+        </div>
+
+        <div class="prob-layout">
+          <div class="ed-card prob-box">
+            <div class="vessel-svg-wrap">
+              <svg viewBox="0 0 460 280" style="width:100%;max-width:440px;height:auto">
+                <rect x="44" y="34" width="372" height="214" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <rect x="150" y="10" width="160" height="36" rx="10" fill="#141414"/>
+                <text x="230" y="35" text-anchor="middle" fill="#D9FF00" font-size="18" font-weight="900">밀폐 용기 10 L</text>
+
+                <rect x="74" y="76" width="96" height="136" rx="14" fill="#E6ECFF" stroke="#141414" stroke-width="2.5"/>
+                <text x="122" y="128" text-anchor="middle" fill="#1D4ED8" font-size="26" font-weight="900">N₂</text>
+                <text x="122" y="176" text-anchor="middle" fill="#141414" font-size="22" font-weight="900">1 mol</text>
+
+                <rect x="182" y="76" width="96" height="136" rx="14" fill="#D6F5F0" stroke="#141414" stroke-width="2.5"/>
+                <text x="230" y="128" text-anchor="middle" fill="#0F766E" font-size="26" font-weight="900">H₂</text>
+                <text x="230" y="176" text-anchor="middle" fill="#141414" font-size="22" font-weight="900">1 mol</text>
+
+                <rect x="290" y="76" width="96" height="136" rx="14" fill="#EDE9FE" stroke="#141414" stroke-width="2.5"/>
+                <text x="338" y="128" text-anchor="middle" fill="#6D28D9" font-size="25" font-weight="900">NH₃</text>
+                <text x="338" y="176" text-anchor="middle" fill="#141414" font-size="22" font-weight="900">2 mol</text>
+              </svg>
+            </div>
+            <div class="tri-eq" style="text-align:center;background:var(--u4-soft)">
+              함정 주의 · 계수 합(4 ≠ 2)이 다르므로 <b>10 L로 나누지 않으면 오답!</b>
+            </div>
+          </div>
+
+          <div class="step-list">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <b>몰수 그대로 대입하면 왜 틀릴까?</b>
+                <p>2² / (1 × 1³) = 4 (오답!) — 부피 10 L가 분모에 더 많이 남기 때문이다.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <b>지수의 거듭제곱 확인</b>
+                <p>Q = [NH<sub>3</sub>]<sup>2</sup> / ([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>) — H<sub>2</sub>의 세제곱을 놓치지 말자.</p>
+              </div>
+            </div>
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                예상해 보자 · 0.1 M의 세제곱이 분모에 들어가면 Q는 <b>50보다 커질까, 작아질까?</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. 실전 문제 2 · 3단계 정량 풀이 -->
+      <section class="slide" data-title="풀이 2 · N₂ + 3H₂ ⇄ 2NH₃ 3단계 해설">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">풀이 2 · 3단계 알고리즘 적용</div>
+            <h2>암모니아 합성 반응 진행 방향 판정 (K = 50)</h2>
+          </div>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual blue compact" style="height:190px">
+              <span class="tri-origin">STEP 1 · 10 L로 환산</span>
+              <div style="font-size:28px;font-weight:900">M = <span class="frac sm"><span class="num">몰수 (mol)</span><span class="den">10 L</span></span></div>
+            </div>
+            <div class="tri-body">
+              <h3>현재 몰농도 구하기</h3>
+              <p>[N<sub>2</sub>] = 1/10 = <b>0.1 M</b></p>
+              <p>[H<sub>2</sub>] = 1/10 = <b>0.1 M</b></p>
+              <p>[NH<sub>3</sub>] = 2/10 = <span class="blank-pill" data-blank>0.2 M</span></p>
+            </div>
+            <div class="tri-foot">반드시 부피 10 L로 나눈 몰농도 사용</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual plum compact" style="height:190px">
+              <span class="tri-origin">STEP 2 · 반응 지수 Q</span>
+              <div style="font-size:26px;font-weight:900">
+                Q = <span class="frac sm"><span class="num">[NH<sub>3</sub>]<sup>2</sup></span><span class="den">[N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup></span></span>
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>Q 대입 연산</h3>
+              <div class="tri-eq" style="text-align:center;font-size:21px">
+                Q = <span class="frac sm"><span class="num">(0.2)<sup>2</sup></span><span class="den">(0.1)(0.1)<sup>3</sup></span></span>
+                = <span class="frac sm"><span class="num">0.04</span><span class="den">0.0001</span></span>
+              </div>
+              <p>계산 결과: Q = <span class="blank-pill" data-blank>400</span></p>
+            </div>
+            <div class="tri-foot">현재 반응 지수 Q = 400</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual warm compact" style="height:190px">
+              <span class="tri-origin">STEP 3 · Q vs K 판정</span>
+              <div style="font-size:34px;font-weight:900">
+                Q(400) <span class="blank-pill" data-blank>&gt;</span> K(50)
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>방향 및 농도 변화</h3>
+              <p>생성물(NH<sub>3</sub>)이 평형보다 과잉이므로 <span class="blank-pill" data-blank>역반응 우세</span></p>
+              <div class="tri-eq">[NH<sub>3</sub>] 감소 · [N<sub>2</sub>], [H<sub>2</sub>] 증가</div>
+            </div>
+            <div class="tri-foot">결론 · Q가 50이 될 때까지 역반응 진행</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17. 핵심 정리 & 자주 하는 오개념 체크 -->
+      <section class="slide" data-title="정리 · 핵심 요약과 오개념 점검">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">단원 핵심 압축</div>
+            <h2>오늘 배운 Q와 K, 오개념까지 완벽 점검</h2>
+          </div>
+        </div>
+        <div class="two-grid">
+          <div class="summary-stack">
+            <div class="sum-row">
+              <small>POINT 01 · 정의</small>
+              반응 지수 Q는 평형 상수 K와 식이 같지만, <span class="blank-pill" data-blank>현재 시점</span>의 몰농도를 대입한다.
+            </div>
+            <div class="sum-row">
+              <small>POINT 02 · 진행 방향</small>
+              Q &lt; K이면 <span class="blank-pill" data-blank>정반응</span>, Q = K이면 평형, Q &gt; K이면 <span class="blank-pill" data-blank>역반응</span>이 우세하다.
+            </div>
+            <div class="sum-row">
+              <small>POINT 03 · 부피 변화 예측</small>
+              온도 일정 시 K는 불변이므로, 변한 농도를 Q 식에 넣어 K와 비교하면 이동 방향이 나온다.
+            </div>
+          </div>
+
+          <div class="summary-stack">
+            <div class="trap-item">
+              <div class="trap-q">오개념 1 · 반응이 진행되면 평형 상수 K도 같이 변한다?</div>
+              <div class="reveal-box" data-flip-card>
+                <div class="rv-body"><b>아니다(X)</b> — 온도가 일정하면 K는 고정! 변하는 것은 Q뿐이다.</div>
+              </div>
+            </div>
+            <div class="trap-item">
+              <div class="trap-q">오개념 2 · 몰수(mol)를 부피로 안 나누고 바로 대입해도 된다?</div>
+              <div class="reveal-box" data-flip-card>
+                <div class="rv-body"><b>아니다(X)</b> — 반응물·생성물 계수 합이 다르면 반드시 몰농도(mol/L)로 환산해야 한다.</div>
+              </div>
+            </div>
+            <div class="trap-item">
+              <div class="trap-q">오개념 3 · 순수한 고체와 액체도 Q 식에 넣는다?</div>
+              <div class="reveal-box" data-flip-card>
+                <div class="rv-body"><b>아니다(X)</b> — K와 동일하게 농도가 일정한 순수한 고체·액체는 식에서 제외한다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 18. 마무리 O/X 형성평가 -->
+      <section class="slide" data-title="마무리 · O/X 형성평가">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">형성평가 · 개념 최종 확인</div>
+            <h2>반응 지수(Q)와 진행 방향 예측 O / X</h2>
+          </div>
+        </div>
+        <div class="ox-list">
+          <div class="ox-item" data-ox="O"
+               data-ok="정답 · Q는 K와 식의 형태가 같지만 평형 여부와 관계없이 현재 시점의 몰농도를 대입합니다."
+               data-no="다시 확인 · 평형 농도를 넣으면 K, 임의의 현재 시점 농도를 넣으면 Q입니다.">
+            <p>1. 반응 지수(Q)는 평형 상수(K)와 식의 형태가 같지만, 임의의 시점의 농도를 대입하여 구한다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답 · 온도가 일정하므로 K는 변하지 않고, 반응 지수 Q가 점점 커져 K에 도달합니다."
+               data-no="다시 확인 · 일정한 온도에서 평형 상수 K는 변하지 않습니다. 변하는 값은 Q입니다.">
+            <p>2. 일정한 온도에서 Q &lt; K이면 정반응이 우세하게 진행되어 평형 상수 K 값이 점점 커진다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답 · 모든 농도가 2배가 되어 Q' = (2[N₂O₄])/(2[NO₂])² = 0.5 K < K이므로 정반응이 우세합니다."
+               data-no="다시 확인 · 분모가 2² = 4배, 분자가 2배가 되므로 Q' = 0.5 K < K가 됩니다.">
+            <p>3. 2NO<sub>2</sub>(g) ⇄ N<sub>2</sub>O<sub>4</sub>(g) 평형에서 온도를 유지하며 부피를 1/2로 줄이면 Q &lt; K가 되어 정반응이 우세해진다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답 · 반응물(1+1=2)과 생성물(2)의 기체 계수 합이 같아 2배 인자가 상쇄되므로 Q = K가 유지됩니다."
+               data-no="다시 확인 · Q' = (2[HI])² / (2[H₂]·2[I₂]) = K이므로 평형이 유지됩니다.">
+            <p>4. H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇄ 2HI(g) 평형에서 온도를 유지하며 부피를 1/2로 줄이면 Q &gt; K가 되어 역반응이 우세해진다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div style="margin-top:4px;padding:15px 22px;border-radius:14px;background:var(--unit-soft);border:2.5px solid var(--ink);font-size:19px;font-weight:900;display:flex;justify-content:space-between;align-items:center">
+            <span>다음 차시 · Ⅲ-2-1 농도·압력·온도 변화와 화학 평형 이동</span>
+            <span style="color:var(--unit-ac)">르샤틀리에 원리</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- 3-3 인터랙션 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* ===== SLIDE 1 (index 0): AMBIENT Q-TOWARD-K GAUGE CANVAS ===== */
+      const coverCanvas = document.getElementById('coverCanvas');
+      if (coverCanvas) {
+        const cCtx = coverCanvas.getContext('2d');
+        const tracks = [
+          { y: 170, kX: 1460, startX: 280, phase: 0.0, speed: 0.008, color: '#FF5A1F' },
+          { y: 310, kX: 520,  startX: 1640, phase: 1.6, speed: 0.007, color: '#6D28D9' },
+          { y: 780, kX: 1380, startX: 340, phase: 3.1, speed: 0.009, color: '#FF5A1F' },
+          { y: 920, kX: 600,  startX: 1600, phase: 4.4, speed: 0.006, color: '#059669' }
+        ];
+
+        window.ChemWidgets.createManagedLoop(0, function (frame) {
+          cCtx.clearRect(0, 0, 1920, 1080);
+
+          tracks.forEach(function (tr) {
+            const leftX = Math.min(tr.startX, tr.kX) - 90;
+            const rightX = Math.max(tr.startX, tr.kX) + 90;
+
+            // Subtle track line
+            cCtx.strokeStyle = 'rgba(20, 20, 20, 0.11)';
+            cCtx.lineWidth = 4;
+            cCtx.lineCap = 'round';
+            cCtx.beginPath();
+            cCtx.moveTo(leftX, tr.y);
+            cCtx.lineTo(rightX, tr.y);
+            cCtx.stroke();
+
+            // Fixed K target beacon
+            cCtx.fillStyle = 'rgba(29, 78, 216, 0.16)';
+            cCtx.beginPath();
+            cCtx.arc(tr.kX, tr.y, 26 + Math.sin(frame * 0.04 + tr.phase) * 4, 0, Math.PI * 2);
+            cCtx.fill();
+
+            cCtx.fillStyle = 'rgba(29, 78, 216, 0.34)';
+            cCtx.strokeStyle = 'rgba(29, 78, 216, 0.55)';
+            cCtx.lineWidth = 2.5;
+            cCtx.beginPath();
+            cCtx.arc(tr.kX, tr.y, 16, 0, Math.PI * 2);
+            cCtx.fill();
+            cCtx.stroke();
+
+            cCtx.fillStyle = 'rgba(29, 78, 216, 0.78)';
+            cCtx.font = '900 16px Pretendard, sans-serif';
+            cCtx.textAlign = 'center';
+            cCtx.fillText('K', tr.kX, tr.y - 26);
+
+            // Smooth easing Q orb approaching K repeatedly
+            const raw = (frame * tr.speed + tr.phase) % 2.4;
+            const t = raw < 1.5 ? 1 - Math.pow(1 - raw / 1.5, 3) : 1;
+            const qX = tr.startX + (tr.kX - tr.startX) * t;
+            const alpha = raw > 2.0 ? Math.max(0, 1 - (raw - 2.0) / 0.4) : 1;
+
+            // Motion trail
+            cCtx.save();
+            cCtx.globalAlpha = 0.25 * alpha;
+            cCtx.strokeStyle = tr.color;
+            cCtx.lineWidth = 6;
+            cCtx.beginPath();
+            cCtx.moveTo(qX, tr.y);
+            cCtx.lineTo(tr.kX, tr.y);
+            cCtx.stroke();
+            cCtx.restore();
+
+            // Q Orb
+            cCtx.save();
+            cCtx.globalAlpha = 0.45 * alpha;
+            cCtx.fillStyle = tr.color;
+            cCtx.beginPath();
+            cCtx.arc(qX, tr.y, 14, 0, Math.PI * 2);
+            cCtx.fill();
+            cCtx.font = '900 15px Pretendard, sans-serif';
+            cCtx.textAlign = 'center';
+            cCtx.fillText('Q', qX, tr.y + 34);
+            cCtx.restore();
+          });
+        });
+      }
+
+      /* ===== SLIDE 9 (index 8): INTERACTIVE Q vs K REACTION COMPASS SIMULATOR ===== */
+      const simCanvas = document.getElementById('compassCanvas');
+      if (simCanvas) {
+        const sCtx = simCanvas.getContext('2d');
+        const slA = document.getElementById('slA');
+        const slB = document.getElementById('slB');
+        const slC = document.getElementById('slC');
+        const rowB = document.getElementById('rowB');
+        const lblA = document.getElementById('lblA');
+        const lblB = document.getElementById('lblB');
+        const lblC = document.getElementById('lblC');
+        const valA = document.getElementById('valA');
+        const valB = document.getElementById('valB');
+        const valC = document.getElementById('valC');
+        const statQ = document.getElementById('statQ');
+        const statK = document.getElementById('statK');
+        const statCmp = document.getElementById('statCmp');
+        const simFormulaLabel = document.getElementById('simFormulaLabel');
+        const verdictBar = document.getElementById('verdictBar');
+        const verdictText = document.getElementById('verdictText');
+        const verdictBadge = document.getElementById('verdictBadge');
+        const btnRunEq = document.getElementById('btnRunEq');
+        const btnResetSim = document.getElementById('btnResetSim');
+
+        const RXNS = {
+          hi: {
+            K: 4.0,
+            hasB: true,
+            formula: 'Q = [HI]<sup>2</sup> / ([H<sub>2</sub>][I<sub>2</sub>])',
+            labelA: '반응물 [H<sub>2</sub>]',
+            labelB: '반응물 [I<sub>2</sub>]',
+            labelC: '생성물 [HI]',
+            shortA: 'H₂',
+            shortB: 'I₂',
+            shortC: 'HI',
+            colorA: '#1D4ED8',
+            colorB: '#6D28D9',
+            colorC: '#FF5A1F',
+            presets: {
+              fwd: { a: 1.00, b: 1.00, c: 0.40 },
+              eq:  { a: 0.80, b: 0.80, c: 1.60 },
+              rev: { a: 0.30, b: 0.30, c: 1.80 }
+            }
+          },
+          no2: {
+            K: 0.50,
+            hasB: false,
+            formula: 'Q = [NO<sub>2</sub>]<sup>2</sup> / [N<sub>2</sub>O<sub>4</sub>]',
+            labelA: '반응물 [N<sub>2</sub>O<sub>4</sub>]',
+            labelB: '',
+            labelC: '생성물 [NO<sub>2</sub>]',
+            shortA: 'N₂O₄',
+            shortB: '',
+            shortC: 'NO₂',
+            colorA: '#0F766E',
+            colorB: '#0F766E',
+            colorC: '#FF5A1F',
+            presets: {
+              fwd: { a: 1.80, b: 1.00, c: 0.30 },
+              eq:  { a: 1.28, b: 1.00, c: 0.80 },
+              rev: { a: 0.25, b: 1.00, c: 1.50 }
+            }
+          }
+        };
+
+        let curKey = 'hi';
+        let curA = 1.00, curB = 1.00, curC = 0.40;
+        let animEq = null; // { startA, startB, startC, endA, endB, endC, progress }
+        let displayLogRatio = 0; // smooth gauge needle log10(Q/K)
+
+        // Microscopic bouncing particles in the vessel
+        const particles = [];
+        function rebuildParticles() {
+          particles.length = 0;
+          const r = RXNS[curKey];
+          const countA = Math.max(1, Math.min(18, Math.round(curA * 7)));
+          const countB = r.hasB ? Math.max(1, Math.min(18, Math.round(curB * 7))) : 0;
+          const countC = Math.max(1, Math.min(24, Math.round(curC * 7)));
+          function add(kind, n) {
+            for (let i = 0; i < n; i++) {
+              particles.push({
+                kind: kind,
+                x: 68 + Math.random() * 420,
+                y: 280 + Math.random() * 210,
+                vx: (Math.random() - 0.5) * 3.0,
+                vy: (Math.random() - 0.5) * 3.0
+              });
+            }
+          }
+          add('A', countA);
+          add('B', countB);
+          add('C', countC);
+        }
+
+        function syncParticleCounts() {
+          const r = RXNS[curKey];
+          const targets = {
+            A: Math.max(1, Math.min(18, Math.round(curA * 7))),
+            B: r.hasB ? Math.max(1, Math.min(18, Math.round(curB * 7))) : 0,
+            C: Math.max(1, Math.min(24, Math.round(curC * 7)))
+          };
+          ['A', 'B', 'C'].forEach(function (k) {
+            let curCount = particles.filter(function (p) { return p.kind === k; }).length;
+            while (curCount < targets[k]) {
+              particles.push({
+                kind: k,
+                x: 68 + Math.random() * 420,
+                y: 280 + Math.random() * 210,
+                vx: (Math.random() - 0.5) * 3.0,
+                vy: (Math.random() - 0.5) * 3.0
+              });
+              curCount++;
+            }
+            while (curCount > targets[k]) {
+              const idx = particles.findIndex(function (p) { return p.kind === k; });
+              if (idx >= 0) particles.splice(idx, 1);
+              curCount--;
+            }
+          });
+        }
+
+        function computeQ(a, b, c) {
+          const r = RXNS[curKey];
+          if (r.hasB) {
+            return (c * c) / Math.max(1e-6, a * b);
+          }
+          return (c * c) / Math.max(1e-6, a);
+        }
+
+        function computeEquilibriumTarget() {
+          const r = RXNS[curKey];
+          const K = r.K;
+          let x = 0;
+          if (r.hasB) {
+            // H2 + I2 <-> 2HI: (c + 2x)^2 / ((a - x)(b - x)) = K
+            if (Math.abs(4 - K) < 1e-6) {
+              const denom = 4 * (curA + curB + curC);
+              x = denom > 1e-6 ? (4 * curA * curB - curC * curC) / denom : 0;
+            } else {
+              const qa = 4 - K;
+              const qb = 4 * curC + K * (curA + curB);
+              const qc = curC * curC - K * curA * curB;
+              const disc = Math.max(0, qb * qb - 4 * qa * qc);
+              const r1 = (-qb + Math.sqrt(disc)) / (2 * qa);
+              const r2 = (-qb - Math.sqrt(disc)) / (2 * qa);
+              const lo = -curC / 2;
+              const hi = Math.min(curA, curB);
+              x = (r1 > lo && r1 < hi) ? r1 : r2;
+            }
+            return {
+              endA: Math.max(0.02, curA - x),
+              endB: Math.max(0.02, curB - x),
+              endC: Math.max(0.02, curC + 2 * x)
+            };
+          } else {
+            // N2O4 <-> 2NO2: (c + 2x)^2 / (a - x) = K => 4x^2 + (4c + K)x + (c^2 - Ka) = 0
+            const disc = Math.max(0, K * (K + 8 * curC + 16 * curA));
+            x = (-(4 * curC + K) + Math.sqrt(disc)) / 8;
+            return {
+              endA: Math.max(0.02, curA - x),
+              endB: curB,
+              endC: Math.max(0.02, curC + 2 * x)
+            };
+          }
+        }
+
+        function formatQ(q) {
+          if (q >= 100) return q.toFixed(0);
+          if (q >= 10) return q.toFixed(1);
+          return q.toFixed(2);
+        }
+
+        function updateUI() {
+          const r = RXNS[curKey];
+          const Q = computeQ(curA, curB, curC);
+          const K = r.K;
+          const relDiff = Math.abs(Q - K) / K;
+
+          valA.textContent = curA.toFixed(2) + ' M';
+          valB.textContent = curB.toFixed(2) + ' M';
+          valC.textContent = curC.toFixed(2) + ' M';
+
+          slA.value = Math.max(0.10, Math.min(2.50, curA)).toFixed(2);
+          slB.value = Math.max(0.10, Math.min(2.50, curB)).toFixed(2);
+          slC.value = Math.max(0.10, Math.min(2.50, curC)).toFixed(2);
+
+          statQ.textContent = formatQ(Q);
+          statK.textContent = K.toFixed(2);
+
+          verdictBar.classList.remove('fwd', 'eq', 'rev');
+          verdictBadge.classList.remove('fwd', 'eq', 'rev');
+
+          if (relDiff < 0.03) {
+            statCmp.textContent = 'Q = K';
+            statCmp.style.color = 'var(--ok)';
+            statQ.style.color = 'var(--ok)';
+            verdictBar.classList.add('eq');
+            verdictBadge.classList.add('eq');
+            verdictBadge.textContent = 'Q = K';
+            verdictText.textContent = '평형 도달 · 정반응과 역반응 속도 같음';
+          } else if (Q < K) {
+            statCmp.textContent = 'Q < K';
+            statCmp.style.color = 'var(--u3-ac)';
+            statQ.style.color = 'var(--u3-ac)';
+            verdictBar.classList.add('fwd');
+            verdictBadge.classList.add('fwd');
+            verdictBadge.textContent = 'Q < K';
+            verdictText.textContent = '정반응 진행 → (생성물 증가, Q 증가)';
+          } else {
+            statCmp.textContent = 'Q > K';
+            statCmp.style.color = 'var(--u4-ac)';
+            statQ.style.color = 'var(--u4-ac)';
+            verdictBar.classList.add('rev');
+            verdictBadge.classList.add('rev');
+            verdictBadge.textContent = 'Q > K';
+            verdictText.textContent = '← 역반응 진행 (반응물 증가, Q 감소)';
+          }
+          syncParticleCounts();
+        }
+
+        function applyReaction(key, presetName) {
+          curKey = key;
+          animEq = null;
+          const r = RXNS[key];
+          const p = r.presets[presetName || 'fwd'];
+          curA = p.a; curB = p.b; curC = p.c;
+
+          simFormulaLabel.innerHTML = r.formula;
+          lblA.innerHTML = r.labelA;
+          lblB.innerHTML = r.labelB;
+          lblC.innerHTML = r.labelC;
+          rowB.style.display = r.hasB ? 'flex' : 'none';
+
+          document.querySelectorAll('#rxnTabs .pill-btn').forEach(function (b) {
+            b.classList.toggle('on', b.dataset.rxn === key);
+          });
+
+          rebuildParticles();
+          updateUI();
+        }
+
+        document.querySelectorAll('#rxnTabs .pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyReaction(btn.dataset.rxn, 'fwd');
+          });
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            animEq = null;
+            const p = RXNS[curKey].presets[btn.dataset.preset];
+            curA = p.a; curB = p.b; curC = p.c;
+            updateUI();
+          });
+        });
+
+        [slA, slB, slC].forEach(function (sl) {
+          sl.addEventListener('input', function () {
+            animEq = null;
+            curA = parseFloat(slA.value);
+            curB = parseFloat(slB.value);
+            curC = parseFloat(slC.value);
+            updateUI();
+          });
+        });
+
+        btnRunEq.addEventListener('click', function () {
+          const target = computeEquilibriumTarget();
+          animEq = {
+            startA: curA, startB: curB, startC: curC,
+            endA: target.endA, endB: target.endB, endC: target.endC,
+            progress: 0
+          };
+        });
+
+        btnResetSim.addEventListener('click', function () {
+          applyReaction(curKey, 'fwd');
+        });
+
+        function drawCompassSim(frame) {
+          const W = simCanvas.width, H = simCanvas.height;
+          const r = RXNS[curKey];
+
+          // Step equilibrium animation if active
+          if (animEq) {
+            animEq.progress += 0.022;
+            const t = Math.min(1, animEq.progress);
+            const ease = 1 - Math.pow(1 - t, 3);
+            curA = animEq.startA + (animEq.endA - animEq.startA) * ease;
+            curB = animEq.startB + (animEq.endB - animEq.startB) * ease;
+            curC = animEq.startC + (animEq.endC - animEq.startC) * ease;
+            updateUI();
+            if (t >= 1) {
+              curA = animEq.endA; curB = animEq.endB; curC = animEq.endC;
+              animEq = null;
+              updateUI();
+            }
+          }
+
+          const Q = computeQ(curA, curB, curC);
+          const K = r.K;
+          const targetLogRatio = Math.max(-1.6, Math.min(1.6, Math.log10(Math.max(1e-4, Q / K))));
+          displayLogRatio += (targetLogRatio - displayLogRatio) * 0.18;
+
+          sCtx.clearRect(0, 0, W, H);
+
+          /* --- TOP ZONE: Q <-> K NUMBER LINE GAUGE --- */
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 3;
+          sCtx.beginPath();
+          sCtx.roundRect(24, 20, W - 48, 206, 18);
+          sCtx.fill();
+          sCtx.stroke();
+
+          const trackL = 84, trackR = W - 84, trackY = 128, midX = (trackL + trackR) / 2;
+
+          // Colored track zones
+          sCtx.fillStyle = '#FFE7DC';
+          sCtx.beginPath();
+          sCtx.roundRect(trackL, trackY - 14, midX - trackL, 28, [14, 0, 0, 14]);
+          sCtx.fill();
+
+          sCtx.fillStyle = '#EDE9FE';
+          sCtx.beginPath();
+          sCtx.roundRect(midX, trackY - 14, trackR - midX, 28, [0, 14, 14, 0]);
+          sCtx.fill();
+
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 3;
+          sCtx.beginPath();
+          sCtx.roundRect(trackL, trackY - 14, trackR - trackL, 28, 14);
+          sCtx.stroke();
+
+          // Zone labels
+          sCtx.font = '900 17px Pretendard, sans-serif';
+          sCtx.fillStyle = '#FF5A1F';
+          sCtx.textAlign = 'left';
+          sCtx.fillText('Q < K  (정반응 우세 →)', trackL + 6, 188);
+
+          sCtx.fillStyle = '#6D28D9';
+          sCtx.textAlign = 'right';
+          sCtx.fillText('(← 역반응 우세)  Q > K', trackR - 6, 188);
+
+          // Fixed K goal marker at center
+          sCtx.strokeStyle = '#1D4ED8';
+          sCtx.lineWidth = 4;
+          sCtx.setLineDash([6, 4]);
+          sCtx.beginPath();
+          sCtx.moveTo(midX, 58);
+          sCtx.lineTo(midX, 170);
+          sCtx.stroke();
+          sCtx.setLineDash([]);
+
+          sCtx.fillStyle = '#1D4ED8';
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 2.5;
+          sCtx.beginPath();
+          sCtx.roundRect(midX - 58, 34, 116, 34, 10);
+          sCtx.fill();
+          sCtx.stroke();
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.font = '900 17px Pretendard, sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.fillText('K = ' + K.toFixed(2), midX, 57);
+
+          // Live Q ball position on log scale
+          const qX = midX + (displayLogRatio / 1.6) * ((trackR - trackL) / 2 - 24);
+          const relDiff = Math.abs(Q - K) / K;
+          const isEq = relDiff < 0.03;
+          const qColor = isEq ? '#059669' : (Q < K ? '#FF5A1F' : '#6D28D9');
+
+          // Animated direction arrow from Q toward K
+          if (!isEq && Math.abs(midX - qX) > 36) {
+            const pulse = Math.sin(frame * 0.12) * 5;
+            const dir = midX > qX ? 1 : -1;
+            const aStart = qX + dir * 28;
+            const aEnd = midX - dir * (22 - pulse);
+            sCtx.strokeStyle = qColor;
+            sCtx.lineWidth = 5;
+            sCtx.lineCap = 'round';
+            sCtx.beginPath();
+            sCtx.moveTo(aStart, trackY);
+            sCtx.lineTo(aEnd, trackY);
+            sCtx.stroke();
+            sCtx.beginPath();
+            sCtx.moveTo(aEnd - dir * 13, trackY - 10);
+            sCtx.lineTo(aEnd, trackY);
+            sCtx.lineTo(aEnd - dir * 13, trackY + 10);
+            sCtx.stroke();
+          }
+
+          // Q orb + value bubble
+          sCtx.fillStyle = qColor;
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 3.5;
+          sCtx.beginPath();
+          sCtx.arc(qX, trackY, 22, 0, Math.PI * 2);
+          sCtx.fill();
+          sCtx.stroke();
+
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.font = '900 19px Pretendard, sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.fillText('Q', qX, trackY + 7);
+
+          // Q floating pill above orb
+          const pillW = 104;
+          const pillX = Math.max(trackL - 10, Math.min(trackR - pillW + 10, qX - pillW / 2));
+          if (Math.abs(qX - midX) > 68) {
+            sCtx.fillStyle = '#141414';
+            sCtx.beginPath();
+            sCtx.roundRect(pillX, 72, pillW, 28, 8);
+            sCtx.fill();
+            sCtx.fillStyle = '#D9FF00';
+            sCtx.font = '900 15px Pretendard, sans-serif';
+            sCtx.fillText('Q = ' + formatQ(Q), pillX + pillW / 2, 91);
+          } else {
+            sCtx.fillStyle = '#059669';
+            sCtx.font = '900 17px Pretendard, sans-serif';
+            sCtx.fillText(isEq ? '평형 도달 (Q = K)' : 'Q = ' + formatQ(Q), midX, 206);
+          }
+
+          /* --- BOTTOM-LEFT: MICROSCOPIC REACTION VESSEL --- */
+          const vx = 24, vy = 246, vw = 500, vh = 272;
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 3;
+          sCtx.beginPath();
+          sCtx.roundRect(vx, vy, vw, vh, 18);
+          sCtx.fill();
+          sCtx.stroke();
+
+          sCtx.fillStyle = '#141414';
+          sCtx.font = '900 16px Pretendard, sans-serif';
+          sCtx.textAlign = 'left';
+          sCtx.fillText('반응 용기 내부 입자 모형', vx + 18, vy + 30);
+
+          particles.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < vx + 26) { p.x = vx + 26; p.vx = Math.abs(p.vx); }
+            if (p.x > vx + vw - 26) { p.x = vx + vw - 26; p.vx = -Math.abs(p.vx); }
+            if (p.y < vy + 48) { p.y = vy + 48; p.vy = Math.abs(p.vy); }
+            if (p.y > vy + vh - 22) { p.y = vy + vh - 22; p.vy = -Math.abs(p.vy); }
+
+            const col = p.kind === 'A' ? r.colorA : (p.kind === 'B' ? r.colorB : r.colorC);
+            const rad = p.kind === 'A' && !r.hasB ? 14 : 11;
+            sCtx.fillStyle = col;
+            sCtx.strokeStyle = '#141414';
+            sCtx.lineWidth = 2;
+            sCtx.beginPath();
+            sCtx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+            sCtx.fill();
+            sCtx.stroke();
+          });
+
+          /* --- BOTTOM-RIGHT: LIVE CONCENTRATION BARS --- */
+          const bx = 544, by = 246, bw = W - bx - 24, bh = 272;
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 3;
+          sCtx.beginPath();
+          sCtx.roundRect(bx, by, bw, bh, 18);
+          sCtx.fill();
+          sCtx.stroke();
+
+          sCtx.fillStyle = '#141414';
+          sCtx.font = '900 16px Pretendard, sans-serif';
+          sCtx.textAlign = 'left';
+          sCtx.fillText('현재 몰농도 (M)', bx + 18, by + 30);
+
+          const bars = r.hasB
+            ? [
+                { lbl: r.shortA, val: curA, col: r.colorA },
+                { lbl: r.shortB, val: curB, col: r.colorB },
+                { lbl: r.shortC, val: curC, col: r.colorC }
+              ]
+            : [
+                { lbl: r.shortA, val: curA, col: r.colorA },
+                { lbl: r.shortC, val: curC, col: r.colorC }
+              ];
+
+          const baseY = by + bh - 46;
+          const maxBarH = 152;
+          const slotW = (bw - 44) / bars.length;
+
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 2.5;
+          sCtx.beginPath();
+          sCtx.moveTo(bx + 22, baseY);
+          sCtx.lineTo(bx + bw - 22, baseY);
+          sCtx.stroke();
+
+          bars.forEach(function (b, idx) {
+            const cx = bx + 22 + slotW * idx + slotW / 2;
+            const barW = Math.min(68, slotW * 0.56);
+            const h = Math.max(8, Math.min(maxBarH, (b.val / 2.6) * maxBarH));
+
+            sCtx.fillStyle = b.col;
+            sCtx.strokeStyle = '#141414';
+            sCtx.lineWidth = 2.5;
+            sCtx.beginPath();
+            sCtx.roundRect(cx - barW / 2, baseY - h, barW, h, [8, 8, 0, 0]);
+            sCtx.fill();
+            sCtx.stroke();
+
+            sCtx.fillStyle = '#141414';
+            sCtx.font = '900 16px Pretendard, sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.fillText(b.val.toFixed(2), cx, baseY - h - 8);
+            sCtx.fillText('[' + b.lbl + ']', cx, baseY + 26);
+          });
+        }
+
+        applyReaction('hi', 'fwd');
+        window.ChemWidgets.createManagedLoop(8, drawCompassSim);
+      }
+
+      /* ===== SLIDE 12 (index 11): INTERACTIVE VOLUME CHANGE COMPARISON ===== */
+      const volData = {
+        half: {
+          mathA: 'Q\' = (2[N<sub>2</sub>O<sub>4</sub>]) / (2[NO<sub>2</sub>])<sup>2</sup> = <span style="color:var(--u3-ac)">0.5 K &lt; K</span>',
+          resA:  '정반응 우세 → 기체 분자 수가 줄어드는 방향(N<sub>2</sub>O<sub>4</sub> 생성)으로 평형 이동',
+          clsA:  'fwd',
+          mathB: 'Q\' = (2[HI])<sup>2</sup> / (2[H<sub>2</sub>]·2[I<sub>2</sub>]) = <span style="color:var(--ok)">1.0 K = K</span>',
+          resB:  '평형 상태 유지 — 분자와 분모의 2배 인자가 상쇄되어 Q\' = K 성립',
+          clsB:  'eq'
+        },
+        same: {
+          mathA: 'Q = [N<sub>2</sub>O<sub>4</sub>] / [NO<sub>2</sub>]<sup>2</sup> = <span style="color:var(--ok)">1.0 K = K</span>',
+          resA:  '동적 평형 상태 유지 — 정반응 속도와 역반응 속도가 같음',
+          clsA:  'eq',
+          mathB: 'Q = [HI]<sup>2</sup> / ([H<sub>2</sub>][I<sub>2</sub>]) = <span style="color:var(--ok)">1.0 K = K</span>',
+          resB:  '동적 평형 상태 유지 — 겉보기 농도 변화 없음',
+          clsB:  'eq'
+        },
+        double: {
+          mathA: 'Q\' = (0.5[N<sub>2</sub>O<sub>4</sub>]) / (0.5[NO<sub>2</sub>])<sup>2</sup> = <span style="color:var(--u4-ac)">2.0 K &gt; K</span>',
+          resA:  '역반응 우세 → 기체 분자 수가 늘어나는 방향(NO<sub>2</sub> 생성)으로 평형 이동',
+          clsA:  'rev',
+          mathB: 'Q\' = (0.5[HI])<sup>2</sup> / (0.5[H<sub>2</sub>]·0.5[I<sub>2</sub>]) = <span style="color:var(--ok)">1.0 K = K</span>',
+          resB:  '평형 상태 유지 — 분자와 분모의 0.5배 인자가 상쇄되어 Q\' = K 성립',
+          clsB:  'eq'
+        }
+      };
+
+      const volMathA = document.getElementById('volMathA');
+      const volResA = document.getElementById('volResA');
+      const volMathB = document.getElementById('volMathB');
+      const volResB = document.getElementById('volResB');
+
+      document.querySelectorAll('#volBtns .vol-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#volBtns .vol-btn').forEach(function (b) {
+            b.classList.toggle('on', b === btn);
+          });
+          const d = volData[btn.dataset.vol];
+          if (!d) return;
+          volMathA.innerHTML = d.mathA;
+          volResA.innerHTML = d.resA;
+          volResA.className = 'vol-result ' + d.clsA;
+          volMathB.innerHTML = d.mathB;
+          volResB.innerHTML = d.resB;
+          volResB.className = 'vol-result ' + d.clsB;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

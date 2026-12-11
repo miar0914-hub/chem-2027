@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="알코올 단계적 산화 작용기 변화 도식">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">1차 알코올의 단계적 산화: 알코올 → 알데하이드 → 카복실산</text>
+  <!-- Row 1: Ethanol pathway -->
+  <rect x="28" y="70" width="784" height="186" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="48" y="86" width="166" height="30" rx="8" fill="#1D4ED8"/>
+  <text x="131" y="107" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">에탄올 (C₂) 산화 경로</text>
+
+  <rect x="48" y="132" width="194" height="104" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="145" y="168" text-anchor="middle" font-size="21" font-weight="900">CH₃CH₂<tspan fill="#1D4ED8">OH</tspan></text>
+  <text x="145" y="202" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">에탄올 (알코올)</text>
+
+  <path d="M 248 184 L 306 184" stroke="#DC2626" stroke-width="5"/><polygon points="314,184 300,175 300,193" fill="#DC2626"/>
+  <text x="280" y="166" text-anchor="middle" font-size="14" font-weight="900" fill="#DC2626">[O] 산화</text>
+  <text x="280" y="210" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B">(−2H)</text>
+
+  <rect x="318" y="132" width="198" height="104" rx="14" fill="#FEF3C7" stroke="#141414" stroke-width="2.5"/>
+  <text x="417" y="168" text-anchor="middle" font-size="21" font-weight="900">CH₃<tspan fill="#D97706">CHO</tspan></text>
+  <text x="417" y="202" text-anchor="middle" font-size="16" font-weight="900" fill="#B45309">아세트알데하이드</text>
+  <text x="417" y="226" text-anchor="middle" font-size="13" font-weight="800" fill="#92400E">(숙취 원인 물질)</text>
+
+  <path d="M 522 184 L 580 184" stroke="#DC2626" stroke-width="5"/><polygon points="588,184 574,175 574,193" fill="#DC2626"/>
+  <text x="554" y="166" text-anchor="middle" font-size="14" font-weight="900" fill="#DC2626">[O] 산화</text>
+  <text x="554" y="210" text-anchor="middle" font-size="13" font-weight="800" fill="#64748B">(+O)</text>
+
+  <rect x="592" y="132" width="200" height="104" rx="14" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="692" y="168" text-anchor="middle" font-size="21" font-weight="900">CH₃<tspan fill="#DC2626">COOH</tspan></text>
+  <text x="692" y="202" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">아세트산 (식초)</text>
+
+  <!-- Row 2: Methanol pathway -->
+  <rect x="28" y="276" width="784" height="186" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <rect x="48" y="292" width="166" height="30" rx="8" fill="#059669"/>
+  <text x="131" y="313" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">메탄올 (C₁) 산화 경로</text>
+
+  <rect x="48" y="338" width="194" height="104" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="145" y="374" text-anchor="middle" font-size="21" font-weight="900">CH₃<tspan fill="#059669">OH</tspan></text>
+  <text x="145" y="408" text-anchor="middle" font-size="16" font-weight="900" fill="#059669">메탄올 (독성 주의)</text>
+
+  <path d="M 248 390 L 306 390" stroke="#DC2626" stroke-width="5"/><polygon points="314,390 300,381 300,399" fill="#DC2626"/>
+  <text x="280" y="372" text-anchor="middle" font-size="14" font-weight="900" fill="#DC2626">[O] 산화</text>
+
+  <rect x="318" y="338" width="198" height="104" rx="14" fill="#FEF3C7" stroke="#141414" stroke-width="2.5"/>
+  <text x="417" y="374" text-anchor="middle" font-size="21" font-weight="900">H<tspan fill="#D97706">CHO</tspan></text>
+  <text x="417" y="408" text-anchor="middle" font-size="16" font-weight="900" fill="#B45309">폼알데하이드</text>
+  <text x="417" y="432" text-anchor="middle" font-size="13" font-weight="800" fill="#92400E">(새집 증후군 원인)</text>
+
+  <path d="M 522 390 L 580 390" stroke="#DC2626" stroke-width="5"/><polygon points="588,390 574,381 574,399" fill="#DC2626"/>
+  <text x="554" y="372" text-anchor="middle" font-size="14" font-weight="900" fill="#DC2626">[O] 산화</text>
+
+  <rect x="592" y="338" width="200" height="104" rx="14" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="692" y="374" text-anchor="middle" font-size="21" font-weight="900">H<tspan fill="#DC2626">COOH</tspan></text>
+  <text x="692" y="408" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">폼산 (개미산)</text>
+
+  <rect x="28" y="476" width="784" height="34" rx="10" fill="#141414"/>
+  <text x="420" y="499" text-anchor="middle" font-size="16" font-weight="900" fill="#D9FF00">작용기 변환 공식: 하이드록시기(−OH) → 알데하이드기(−CHO) → 카복시기(−COOH)</text>
+
+</svg>

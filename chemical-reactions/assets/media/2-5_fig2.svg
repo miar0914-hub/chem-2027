@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="미생물 연료 전지와 항산화제 원리 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">생활·환경 속 산화·환원: 미생물 연료 전지 &amp; 항산화제</text>
+  <!-- Left: Microbial Fuel Cell -->
+  <rect x="28" y="64" width="378" height="428" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <rect x="48" y="84" width="212" height="34" rx="9" fill="#059669"/>
+  <text x="154" y="107" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">미생물 연료 전지 (MFC)</text>
+  <rect x="56" y="148" width="144" height="148" rx="14" fill="#FEF3C7" stroke="#141414" stroke-width="3"/>
+  <text x="128" y="196" text-anchor="middle" font-size="16" font-weight="900" fill="#92400E">폐수 유기물</text>
+  <text x="128" y="226" text-anchor="middle" font-size="15" font-weight="800" fill="#065F46">+ 미생물 분해</text>
+  <text x="128" y="264" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">전자(e⁻) 방출</text>
+
+  <path d="M 200 184 L 244 184" stroke="#141414" stroke-width="4.5"/>
+  <polygon points="252,184 238,176 238,192" fill="#141414"/>
+  <text x="224" y="168" text-anchor="middle" font-size="14" font-weight="900" fill="#1D4ED8">e⁻</text>
+
+  <rect x="254" y="148" width="126" height="148" rx="14" fill="#DBEAFE" stroke="#141414" stroke-width="3"/>
+  <text x="317" y="198" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">산소(O₂) 환원</text>
+  <text x="317" y="232" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">→ H₂O 생성</text>
+  <text x="317" y="266" text-anchor="middle" font-size="16" font-weight="900" fill="#059669">⚡ 전기 생산!</text>
+
+  <rect x="48" y="330" width="338" height="138" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="217" y="366" text-anchor="middle" font-size="17.5" font-weight="900" fill="#059669">폐수 정화 + 전기 생산 일석이조!</text>
+  <text x="217" y="400" text-anchor="middle" font-size="15.5" font-weight="700" fill="#334155">미생물이 유기물을 산화시킬 때 나오는 전자를</text>
+  <text x="217" y="430" text-anchor="middle" font-size="15.5" font-weight="700" fill="#334155">외부 회로로 뽑아 전력을 얻는 친환경 기술</text>
+
+  <!-- Right: Antioxidants -->
+  <rect x="434" y="64" width="378" height="428" rx="18" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+  <rect x="454" y="84" width="234" height="34" rx="9" fill="#DC2626"/>
+  <text x="571" y="107" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">항산화제 (비타민 C · E 등)</text>
+  <!-- Free radical vs Antioxidant -->
+  <circle cx="526" cy="222" r="56" fill="#FEE2E2" stroke="#DC2626" stroke-width="4" stroke-dasharray="8 5"/>
+  <text x="526" y="216" text-anchor="middle" font-size="17" font-weight="900" fill="#DC2626">활성 산소</text>
+  <text x="526" y="242" text-anchor="middle" font-size="14" font-weight="800" fill="#991B1B">(전자 부족 · 불안정)</text>
+
+  <path d="M 644 222 L 594 222" stroke="#059669" stroke-width="5"/>
+  <polygon points="584,222 600,213 600,231" fill="#059669"/>
+  <text x="614" y="206" text-anchor="middle" font-size="15" font-weight="900" fill="#059669">e⁻ 제공</text>
+
+  <circle cx="716" cy="222" r="58" fill="#D9FF00" stroke="#141414" stroke-width="4"/>
+  <text x="716" y="216" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">항산화제</text>
+  <text x="716" y="242" text-anchor="middle" font-size="14" font-weight="900" fill="#065F46">(환원제 역할)</text>
+
+  <rect x="454" y="330" width="338" height="138" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="623" y="366" text-anchor="middle" font-size="17.5" font-weight="900" fill="#DC2626">자신이 대신 산화되어 세포를 보호!</text>
+  <text x="623" y="400" text-anchor="middle" font-size="15.5" font-weight="700" fill="#334155">비타민 C·폴리페놀 등이 활성 산소에 전자를 주어</text>
+  <text x="623" y="430" text-anchor="middle" font-size="15.5" font-weight="700" fill="#334155">세포 노화와 DNA 손상을 막아 줌</text>
+
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="공기의 조성과 몰분율 및 부분 압력">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="42" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">공기의 조성(부피비 = 몰분율)과 부분 압력 (전체 1 atm 기준)</text>
+  <!-- Donut chart centered at (230, 275), r=130, stroke-width=58, C=2*pi*130=816.8 -->
+  <circle cx="230" cy="275" r="130" fill="none" stroke="#E2E8F0" stroke-width="58"/>
+  <!-- N2 78% = 637.1 -->
+  <circle cx="230" cy="275" r="130" fill="none" stroke="#1D4ED8" stroke-width="58" stroke-dasharray="637.1 816.8" transform="rotate(-90 230 275)"/>
+  <!-- O2 21% = 171.5 -->
+  <circle cx="230" cy="275" r="130" fill="none" stroke="#EF4444" stroke-width="58" stroke-dasharray="171.5 816.8" stroke-dashoffset="-637.1" transform="rotate(-90 230 275)"/>
+  <!-- Ar & others 1% = 8.2 -->
+  <circle cx="230" cy="275" r="130" fill="none" stroke="#10B981" stroke-width="58" stroke-dasharray="8.2 816.8" stroke-dashoffset="-808.6" transform="rotate(-90 230 275)"/>
+  <circle cx="230" cy="275" r="98" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+  <circle cx="230" cy="275" r="159" fill="none" stroke="#141414" stroke-width="3"/>
+  <text x="230" y="266" text-anchor="middle" font-size="26" font-weight="900" fill="#141414">건조 공기</text>
+  <text x="230" y="298" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">P전체 = 1.00 atm</text>
+
+  <!-- Right Breakdown Cards -->
+  <rect x="430" y="90" width="376" height="106" rx="16" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="448" y="108" width="76" height="36" rx="10" fill="#1D4ED8"/>
+  <text x="486" y="132" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">78 %</text>
+  <text x="538" y="134" font-size="22" font-weight="900" fill="#141414">질소 (N₂) · X = 0.78</text>
+  <text x="450" y="172" font-size="14.5" font-weight="800" fill="#1E40AF">부분 압력 = 0.78 atm · 과자 질소 충전, 비료 원료</text>
+
+  <rect x="430" y="212" width="376" height="106" rx="16" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+  <rect x="448" y="230" width="76" height="36" rx="10" fill="#EF4444"/>
+  <text x="486" y="254" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">21 %</text>
+  <text x="538" y="256" font-size="22" font-weight="900" fill="#141414">산소 (O₂) · X = 0.21</text>
+  <text x="450" y="294" font-size="14.5" font-weight="800" fill="#B91C1C">부분 압력 = 0.21 atm · 호흡, 연소, 의료용 산소</text>
+
+  <rect x="430" y="334" width="376" height="106" rx="16" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <rect x="448" y="352" width="76" height="36" rx="10" fill="#059669"/>
+  <text x="486" y="376" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">~1 %</text>
+  <text x="538" y="378" font-size="22" font-weight="900" fill="#141414">아르곤(0.9%) · CO₂ 등</text>
+  <text x="450" y="416" font-size="14.5" font-weight="800" fill="#065F46">부분 압력 ≈ 0.01 atm · 용접 보호 가스, 광합성</text>
+
+  <rect x="74" y="454" width="732" height="44" rx="12" fill="#141414"/>
+  <text x="440" y="482" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">돌턴의 부분 압력 법칙: Pᵢ = Xᵢ × P전체   (부피비 = 몰수비 = 부분 압력비)</text>
+
+</svg>

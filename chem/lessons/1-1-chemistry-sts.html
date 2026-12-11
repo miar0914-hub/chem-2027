@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅰ-1-1 화학과 현대 과학·기술·사회</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ================= ATOMIC VISUAL SLIDE TEMPLATES ================= */
+    .center-stage {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 34px; text-align: center;
+    }
+
+    /* Big Question Prompt Banner */
+    .prompt-q {
+      font-size: 46px; font-weight: 900; line-height: 1.28; letter-spacing: -0.03em; color: var(--ink);
+      max-width: 1400px;
+    }
+    .prompt-q .ac { color: var(--unit-ac); }
+    .prompt-q .warm { color: var(--u3-ac); }
+
+    /* Icon Showcase (의·식·주 / 건축 재료 등) */
+    .icon-trio { display: flex; align-items: center; justify-content: center; gap: 64px; }
+    .icon-box {
+      width: 340px; height: 340px; border-radius: 36px;
+      background: #fff; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      transition: all 0.3s;
+    }
+    .icon-box svg { width: 170px; height: 170px; stroke: var(--ink); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-box b { font-size: 36px; font-weight: 900; }
+    .icon-box.dim { opacity: 0.2; transform: scale(0.86); box-shadow: none; }
+    .icon-box.focus { background: var(--lime); transform: scale(1.06); box-shadow: 12px 12px 0 var(--ink); }
+    .icon-box.blue { background: var(--unit-soft); }
+    /* Mystery Icon Card: icon-only first, label pops in on click or → */
+    .icon-box.mystery { cursor: pointer; gap: 0; }
+    .icon-box.mystery:hover { transform: translateY(-6px) scale(1.02); box-shadow: 13px 13px 0 var(--ink); }
+    .icon-box.mystery b {
+      max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;
+      transform: translateY(14px) scale(0.9);
+      transition: all 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .icon-box.mystery.open { background: var(--lime); gap: 18px; animation: chemPop 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    .icon-box.mystery.open b { max-height: 60px; opacity: 1; transform: none; }
+    .icon-arrow { font-size: 62px; font-weight: 900; color: var(--unit-ac); }
+
+    /* Photo + Single Prompt Layout (선생님 핵심 호흡!) */
+    .photo-layout {
+      flex: 1; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 56px; align-items: center; min-height: 0;
+    }
+    .photo-layout.full-img {
+      grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap: 28px; justify-items: center;
+    }
+    .photo-frame {
+      width: 100%; height: 100%; max-height: 760px; border-radius: 26px;
+      border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+      overflow: hidden; background: #141414; display: flex; align-items: center; justify-content: center;
+    }
+    .photo-frame.light { background: #FFFFFF; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-frame.contain img { object-fit: contain; padding: 14px; }
+
+    .photo-side { display: flex; flex-direction: column; gap: 24px; }
+    .photo-side h2 { font-size: 50px; font-weight: 900; line-height: 1.22; letter-spacing: -0.03em; }
+    .photo-side p { font-size: 24px; font-weight: 600; line-height: 1.55; color: var(--ink-2); }
+
+    .reveal-box {
+      padding: 28px 34px; border-radius: 20px; border: 3px dashed var(--ink);
+      background: #fff; cursor: pointer; transition: all 0.2s; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .reveal-box::after {
+      content: '?'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font-size: 38px; font-weight: 900;
+      color: var(--unit-ac); transition: opacity 0.2s;
+    }
+    .reveal-box:hover { transform: translateY(-2px); box-shadow: 6px 6px 0 var(--ink); }
+    .reveal-box .rv-body { font-size: 26px; font-weight: 800; line-height: 1.5; filter: blur(12px); opacity: 0.14; transition: all 0.28s; }
+    .reveal-box.open { border-style: solid; background: var(--lime); box-shadow: 6px 6px 0 var(--ink); }
+    .reveal-box.open::after { opacity: 0; pointer-events: none; }
+    .reveal-box.open .rv-body { filter: none; opacity: 1; }
+
+    /* Dark Showcase Slide (Astronaut / COVID-19) */
+    .slide.dark-photo {
+      background: #0B0F19; background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 28px 28px; color: #F8FAFC;
+    }
+    .slide.dark-photo .kicker-pill { background: var(--lime); color: var(--ink); }
+    .slide.dark-photo .photo-side h2 { color: #FFFFFF; }
+    .slide.dark-photo .photo-side p { color: #CBD5E1; }
+    .slide.dark-photo .photo-frame { border-color: rgba(255,255,255,0.25); box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+
+    /* Cover Slide with Subtle Ambient N2 Canvas */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.55;
+    }
+    .cover-front { position: relative; z-index: 1; }
+    .cover-goals { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; max-width: 1460px; margin-top: 18px; }
+    .goal-pill {
+      background: #fff; border: 3px solid var(--ink); border-radius: 20px; padding: 24px 28px;
+      box-shadow: 6px 6px 0 var(--ink); text-align: left; display: flex; align-items: center; gap: 18px;
+    }
+    .goal-pill i {
+      font-style: normal; width: 44px; height: 44px; border-radius: 12px;
+      background: var(--unit-ac); color: #fff; font-size: 22px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .goal-pill span { font-size: 22px; font-weight: 800; line-height: 1.45; }
+
+    /* Haber-Bosch Interactive Slide */
+    .s-haber { flex: 1; display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 38px; min-height: 0; }
+    .haber-stage { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    #haberCanvas { width: 100%; flex: 1; min-height: 360px; background: #F8FAFC; border: 2.5px solid var(--ink); border-radius: 18px; display: block; }
+    .haber-ctrls { display: grid; grid-template-columns: 1fr 1fr 140px; gap: 10px; }
+    .tog-btn {
+      height: 56px; border-radius: 14px; border: 2.5px solid var(--ink); background: #fff;
+      font-size: 17px; font-weight: 900; color: var(--ink); padding: 0 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .tog-btn.on { background: var(--ink); color: var(--lime); box-shadow: 4px 4px 0 var(--unit-ac); }
+    .yield-box {
+      height: 56px; border-radius: 14px; border: 2.5px solid var(--ink); background: var(--bg-subtle);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .yield-box small { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
+    .yield-box b { font-size: 22px; font-weight: 900; color: var(--unit-ac); font-variant-numeric: tabular-nums; }
+
+    /* 3-Column Rich Visual Cards (Agri / Materials / Health) — 3-Band Full-Height Structure */
+    .tri-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; min-height: 0; }
+    .tri-card {
+      padding: 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .tri-visual {
+      height: 280px; background: var(--unit-soft); border-bottom: 3px solid var(--ink);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      position: relative; padding: 20px; overflow: hidden;
+    }
+    .tri-visual.photo { padding: 0; background: #141414; }
+    .tri-visual.photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tri-card:hover .tri-visual.photo img { transform: scale(1.06); }
+    .tri-visual.contain { padding: 54px 22px 14px; background: #FFFFFF; }
+    .tri-visual.svg-box { padding: 48px 16px 12px; background: #FFFFFF; }
+    .tri-visual.svg-box svg { width: 100%; height: 100%; display: block; }
+    .photo-frame.svg-stage { background: #FFFFFF; padding: 18px 22px; }
+    .photo-frame.svg-stage svg { width: 100%; height: 100%; display: block; }
+    .ccus-fig svg { width: 100%; height: 100%; max-height: 335px; display: block; }
+    .ccus-fig .ccus-svg-pane { width: 100%; height: 100%; display: none; }
+    .ccus-fig .ccus-svg-pane.active { display: flex; align-items: center; justify-content: center; }
+    .tri-card:hover .tri-visual.contain img { transform: scale(1.04); }
+    .tri-visual.warm { background: #FFE7DC; }
+    .tri-visual.mint { background: #D6F5F0; }
+    .tri-visual.sand { background: #F6EEDB; }
+    .tri-visual svg { width: 156px; height: 156px; }
+    .tri-origin {
+      position: absolute; top: 16px; left: 18px; z-index: 2;
+      padding: 6px 14px; border-radius: 999px; background: var(--ink); color: var(--lime);
+      font-size: 15px; font-weight: 900; box-shadow: 3px 3px 0 rgba(0,0,0,0.28);
+    }
+    .tri-body {
+      flex: 1; padding: 28px 30px 24px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .tri-body h3 { font-size: 40px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.2; }
+    .tri-body p { font-size: 24px; font-weight: 700; line-height: 1.52; color: var(--ink-2); }
+    .tri-eq {
+      padding: 15px 18px; border-radius: 14px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+      font-size: 22px; font-weight: 900; line-height: 1.5; color: var(--ink);
+    }
+    .tri-foot {
+      margin-top: auto; padding: 18px 30px; background: var(--ink); color: var(--lime);
+      font-size: 21px; font-weight: 900; line-height: 1.35;
+    }
+    .tri-foot.soft { background: var(--bg-subtle); color: var(--ink); border-top: 2.5px solid var(--ink); }
+
+    /* Comparison Table (Fibers) */
+    .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .cmp-card { padding: 30px 34px; display: flex; flex-direction: column; gap: 16px; }
+    .cmp-card h3 { font-size: 34px; font-weight: 900; padding-bottom: 14px; border-bottom: 3px solid var(--ink); }
+    .cmp-row {
+      font-size: 25px; font-weight: 800; padding: 16px 20px; border-radius: 14px;
+      background: var(--bg-subtle); display: flex; align-items: center; gap: 14px;
+    }
+    .cmp-mark {
+      width: 34px; height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 900; flex-shrink: 0;
+    }
+    .cmp-mark.no { background: var(--err-soft); color: var(--err); border: 2px solid var(--err); }
+    .cmp-mark.ok { background: var(--ok-soft); color: var(--ok); border: 2px solid var(--ok); }
+    .fiber-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; flex: 1; }
+    .fchip {
+      padding: 24px 24px; border-radius: 20px; border: 3px solid var(--ink); background: #fff;
+      box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .fchip b { display: block; font-size: 26px; font-weight: 900; color: var(--unit-ac); }
+    .fchip p { font-size: 20px; font-weight: 700; line-height: 1.48; color: var(--ink-2); }
+    .fchip small { font-size: 16px; font-weight: 800; color: var(--ink); background: var(--bg-subtle); padding: 7px 12px; border-radius: 9px; }
+
+    /* Slide 27 Climate Visual Banner */
+    .climate-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .climate-vis {
+      height: 290px; border-bottom: 3px solid var(--ink); display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .climate-vis.photo { padding: 0; background: #141414; }
+    .climate-vis.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .climate-vis.contain { padding: 18px 24px; background: #FFFFFF; }
+    .climate-vis.contain img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .climate-body { flex: 1; padding: 28px 36px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+    .climate-body h3 { font-size: 34px; font-weight: 900; }
+    .climate-body p { font-size: 27px; font-weight: 800; line-height: 1.65; color: var(--ink); }
+
+    /* Concrete Beam Simulator */
+    .beam-wrap { flex: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 38px; min-height: 0; align-items: stretch; }
+    .beam-stage { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+    #beamCanvas { width: 100%; flex: 1; min-height: 360px; background: #F8FAFC; border: 2.5px solid var(--ink); border-radius: 18px; display: block; }
+    .beam-modes { display: flex; gap: 10px; }
+    .bmode {
+      height: 46px; padding: 0 20px; border-radius: 12px; border: 2.5px solid var(--ink);
+      background: #fff; font-size: 18px; font-weight: 900;
+    }
+    .bmode.on { background: var(--ink); color: var(--lime); }
+    .load-bar { display: flex; align-items: center; gap: 16px; font-size: 20px; font-weight: 900; }
+    .load-bar input { flex: 1; height: 9px; accent-color: var(--unit-ac); }
+
+    /* CCUS Flow */
+    .ccus-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 900px; width: 100%; }
+    .ccus-btn {
+      padding: 20px 26px; border-radius: 18px; border: 3px solid var(--ink); background: #fff;
+      text-align: left; box-shadow: 5px 5px 0 var(--ink);
+    }
+    .ccus-btn b { display: block; font-size: 24px; font-weight: 900; }
+    .ccus-btn span { display: block; font-size: 16px; font-weight: 700; color: var(--ink-muted); margin-top: 3px; }
+    .ccus-btn.on { background: var(--ink); }
+    .ccus-btn.on b { color: var(--lime); }
+    .ccus-btn.on span { color: #CBD5E1; }
+
+    .flow-steps { display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr; align-items: center; gap: 8px; width: 100%; }
+    .fnode { background: #fff; border: 3px solid var(--ink); border-radius: 20px; padding: 26px 20px; text-align: center; box-shadow: 6px 6px 0 var(--ink); }
+    .fnode.hi { background: var(--lime); }
+    .fnode small { display: block; font-size: 14px; font-weight: 900; color: var(--ink-muted); }
+    .fnode b { display: block; font-size: 26px; font-weight: 900; margin-top: 6px; }
+    .farr {
+      text-align: center; font-size: 36px; font-weight: 900; color: var(--unit-ac);
+      animation: arrowFlow 1.6s ease-in-out infinite;
+    }
+    @keyframes arrowFlow {
+      0%, 100% { transform: translateX(0); opacity: 0.65; }
+      50% { transform: translateX(7px); opacity: 1; }
+    }
+    .ccus-lower { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; width: 100%; flex: 1; min-height: 0; align-items: stretch; }
+    .ccus-fig {
+      background: #FFFFFF; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink);
+      padding: 16px 20px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .ccus-fig img { width: 100%; height: 100%; max-height: 330px; object-fit: contain; display: block; transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ccus-fig img.swap { opacity: 0; transform: scale(0.96); }
+    .ccus-cases { display: flex; flex-direction: column; gap: 18px; width: 100%; justify-content: center; }
+    .ccase { background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 24px 28px; box-shadow: 5px 5px 0 var(--ink); text-align: left; }
+    .ccase b { display: block; font-size: 25px; font-weight: 900; color: var(--unit-ac); margin-bottom: 8px; }
+    .ccase p { font-size: 21px; font-weight: 700; line-height: 1.55; color: var(--ink-2); }
+
+    /* Matching & O/X */
+    .s-check { flex: 1; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 36px; min-height: 0; }
+    .match-box, .ox-box { padding: 28px 30px; display: flex; flex-direction: column; gap: 16px; }
+    .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; align-content: center; }
+    .m-list { display: flex; flex-direction: column; gap: 12px; }
+    .m-item {
+      padding: 16px 18px; border-radius: 14px; border: 2.5px solid var(--ink); background: #fff;
+      font-size: 19px; font-weight: 800; text-align: left; display: flex; justify-content: space-between; align-items: center;
+    }
+    .m-item.sel { background: var(--lime); box-shadow: 4px 4px 0 var(--ink); }
+    .m-item.done { background: var(--ok-soft); border-color: var(--ok); color: #065F46; animation: chemPop 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .m-item.err { background: var(--err-soft); border-color: var(--err); }
+    .m-tag { font-size: 14px; font-weight: 900; padding: 2px 8px; border-radius: 6px; background: var(--ink); color: var(--lime); }
+    .ox-item { padding: 20px 22px; border-radius: 16px; background: var(--bg-subtle); border: 2px solid var(--ink); display: flex; flex-direction: column; gap: 12px; }
+    .ox-item p { font-size: 19px; font-weight: 800; line-height: 1.5; }
+    .ox-row { display: flex; align-items: center; gap: 10px; }
+    .ox-btn { width: 64px; height: 44px; border-radius: 12px; border: 2.5px solid var(--ink); background: #fff; font-size: 20px; font-weight: 900; }
+    .ox-btn.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .ox-btn.no { background: var(--err); color: #fff; border-color: var(--err); }
+    .ox-fb { font-size: 16px; font-weight: 700; color: var(--ink-2); line-height: 1.45; flex: 1; }
+
+    /* Study Mode (Mobile) */
+    body.study-mode .photo-layout,
+    body.study-mode .s-haber,
+    body.study-mode .tri-grid,
+    body.study-mode .cmp-grid,
+    body.study-mode .fiber-strip,
+    body.study-mode .beam-wrap,
+    body.study-mode .cover-goals,
+    body.study-mode .ccus-switch,
+    body.study-mode .ccus-lower,
+    body.study-mode .s-check { grid-template-columns: 1fr; gap: 16px; }
+    body.study-mode .icon-trio { flex-wrap: wrap; gap: 16px; }
+    body.study-mode .icon-box { width: 150px; height: 150px; border-radius: 22px; }
+    body.study-mode .icon-box svg { width: 72px; height: 72px; }
+    body.study-mode .icon-box b { font-size: 20px; }
+    body.study-mode .icon-box.mystery b { max-height: 40px; opacity: 1; transform: none; margin-top: 8px; }
+    body.study-mode .prompt-q { font-size: 24px; }
+    body.study-mode .photo-side h2 { font-size: 26px; }
+    body.study-mode .photo-frame { max-height: 320px; }
+    body.study-mode .flow-steps { grid-template-columns: 1fr; }
+    body.study-mode .farr { transform: rotate(90deg); }
+    body.study-mode #coverCanvas { display: none; }
+    body.study-mode .haber-ctrls { grid-template-columns: 1fr; }
+  </style>
+</head>
+<body data-lesson-id="1-1">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- 1. 표지 & 핵심 화두 -->
+      <section class="slide active" data-title="표지 · 화학과 현대 과학·기술·사회">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <div class="kicker-pill unit">Ⅰ-1-1 · 화학과 현대 과학·기술·사회</div>
+          <h1 class="h-title" style="font-size:74px;margin-top:0">
+            대기 중 80%가 질소인데,<br />
+            <span class="ac">왜 인류는 굶주렸을까?</span>
+          </h1>
+          <div class="cover-goals">
+            <div class="goal-pill"><i>1</i><span>화학이 인류의 문제 해결에 기여한 사례를 조사하고 발표할 수 있다.</span></div>
+            <div class="goal-pill"><i>2</i><span>화학이 과학·기술·사회의 발전에 기여한 사례를 설명할 수 있다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 의·식·주 3대 아이콘 (아이콘만 먼저 → 클릭/→ 로 순차 공개) -->
+      <section class="slide" data-title="도입 · 인간 생존의 기본, 의·식·주">
+        <div class="center-stage">
+          <div class="icon-trio">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64"><path d="M12 30h40c0 14-8 22-20 22S12 44 12 30Z"/><path d="M16 30c2-9 9-14 16-14s14 5 16 14"/><circle cx="26" cy="24" r="1.2" fill="#141414"/><circle cx="33" cy="21" r="1.2" fill="#141414"/><circle cx="38" cy="25" r="1.2" fill="#141414"/></svg>
+              <b>식 (食)</b>
+            </div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64"><path d="M22 12l10 7 10-7 10 8-6 10-4-3v25H22V27l-4 3-6-10 10-8Z"/><line x1="32" y1="19" x2="32" y2="52"/></svg>
+              <b>의 (衣)</b>
+            </div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="2"/><line x1="10" y1="54" x2="54" y2="54"/><rect x="21" y="18" width="6" height="6"/><rect x="37" y="18" width="6" height="6"/><rect x="21" y="30" width="6" height="6"/><rect x="37" y="30" width="6" height="6"/><rect x="28" y="42" width="8" height="12"/></svg>
+              <b>주 (住)</b>
+            </div>
+          </div>
+          <div class="prompt-q">인류가 살아가기 위해 가장 먼저 해결해야 했던 문제는?</div>
+        </div>
+      </section>
+
+      <!-- 3. 식량 포커스 -->
+      <section class="slide" data-title="식량 문제 · 19세기 인구 급증 (Q1)">
+        <div class="center-stage">
+          <div class="icon-trio">
+            <div class="icon-box focus">
+              <svg viewBox="0 0 64 64"><path d="M12 30h40c0 14-8 22-20 22S12 44 12 30Z"/><path d="M16 30c2-9 9-14 16-14s14 5 16 14"/><circle cx="26" cy="24" r="1.2" fill="#141414"/><circle cx="33" cy="21" r="1.2" fill="#141414"/><circle cx="38" cy="25" r="1.2" fill="#141414"/></svg>
+              <b>식 (食)</b>
+            </div>
+            <div class="icon-box dim">
+              <svg viewBox="0 0 64 64"><path d="M22 12l10 7 10-7 10 8-6 10-4-3v25H22V27l-4 3-6-10 10-8Z"/></svg>
+              <b>의 (衣)</b>
+            </div>
+            <div class="icon-box dim">
+              <svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="2"/></svg>
+              <b>주 (住)</b>
+            </div>
+          </div>
+          <div class="prompt-q">19세기 산업 혁명으로 인구가 폭증했다.<br /><span class="ac">Q1. 어떤 문제가 발생했을까?</span></div>
+        </div>
+      </section>
+
+      <!-- 4. 식량 -> 토양/비료 발문 -->
+      <section class="slide" data-title="식량 문제 · 식물의 필수 영양소">
+        <div class="center-stage">
+          <div class="icon-trio">
+            <div class="icon-box">
+              <svg viewBox="0 0 64 64"><path d="M12 30h40c0 14-8 22-20 22S12 44 12 30Z"/><path d="M16 30c2-9 9-14 16-14s14 5 16 14"/></svg>
+              <b>식량 부족</b>
+            </div>
+            <div class="icon-arrow">→</div>
+            <div class="icon-box focus">
+              <svg viewBox="0 0 64 64"><path d="M10 50c8-9 18-12 22-12s14 3 22 12"/><line x1="32" y1="38" x2="32" y2="18"/><path d="M32 28c-10 0-14-6-14-14 8 0 14 4 14 14Z"/><path d="M32 24c10 0 14-6 14-14-8 0-14 4-14 14Z"/></svg>
+              <b>작물 성장</b>
+            </div>
+          </div>
+          <div class="prompt-q">식물이 잘 자라려면 땅속에 무엇이 필요할까?</div>
+          <div class="reveal-box" data-flip-card style="min-width:740px">
+            <div class="rv-body">질소(N) · 인(P) · 칼륨(K) — 특히 공기 중 무한정한 <span style="color:var(--unit-ac)">질소(N₂)</span>를 이용하자!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 질소 비료 사진 -->
+      <section class="slide" data-title="식량 문제 · 질소 비료의 탄생">
+        <div class="photo-layout">
+          <div class="photo-frame">
+            <img src="../assets/1-1/ai_fertilizer.webp" alt="농부의 손에 담긴 질소 비료 알갱이" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill unit">식량 문제 해결</div>
+            <h2><span class="blank-pill" data-blank>질소 비료</span>의 대량 생산</h2>
+            <p>공기 중 약 78%를 차지하는 질소 기체(N₂)는 매우 강한 <b>공유 삼중 결합(N≡N)</b> 때문에 식물이 직접 흡수하지 못한다.</p>
+            <p>이를 <span class="blank-pill" data-blank>암모니아(NH₃)</span>로 바꾸어 비료를 만들면서 식량 부족 문제를 극복했다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 하버-보슈법 인터랙티브 반응기 (Q2) -->
+      <section class="slide" data-title="식량 · 하버-보슈법 반응기 (Q2)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">식량 문제 · 하버-보슈법</div>
+            <h2>질소(N₂)와 수소(H₂)로 <span class="ac">암모니아(NH₃)</span> 합성</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+
+        <div class="s-haber">
+          <div class="ed-card haber-stage">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:20px">반응기 조건 조작</strong>
+              <span style="font-size:15px;font-weight:800;color:var(--ink-muted)">● N(파랑) · ○ H(흰색)</span>
+            </div>
+            <canvas id="haberCanvas" width="760" height="400"></canvas>
+            <div class="haber-ctrls">
+              <button class="tog-btn" id="btnCat"><span>철(Fe) 촉매</span><small id="catState">OFF</small></button>
+              <button class="tog-btn" id="btnCond"><span>고온·고압 (400~600°C)</span><small id="condState">OFF</small></button>
+              <div class="yield-box"><small>NH₃ 생성</small><b id="nh3Count">0개</b></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:22px;justify-content:center">
+            <div class="ed-card" style="padding:28px 30px">
+              <small style="font-size:15px;font-weight:900;color:var(--unit-ac)">학습지 Q2 · 암모니아 합성 반응식</small>
+              <div style="margin-top:16px;font-size:30px;font-weight:900">
+                <span class="blank-pill" data-blank style="min-width:390px;padding:8px 18px">N₂(g) + 3H₂(g) ⇄ 2NH₃(g)</span>
+              </div>
+            </div>
+            <div class="ed-card" style="padding:26px 30px;display:flex;flex-direction:column;gap:12px;font-size:21px;font-weight:700;line-height:1.55">
+              <div>• <b>촉매</b>: 철(Fe) 가루 → 활성화 에너지를 낮춤</div>
+              <div>• <b>조건</b>: 400~600°C, 200~400기압의 고온·고압</div>
+              <div>• <b>결과</b>: <span class="blank-pill" data-blank>질소 비료</span> 대량 생산 → 농업 생산량 급증</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 바다의 수확과 현대 농업 -->
+      <section class="slide" data-title="식량 · 나일론 어망, 농약, 비닐 하우스">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">식량 문제 해결의 확장</div>
+            <h2>비료 외에 식량 생산을 늘린 <span class="ac">화학 기술 3가지</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">전체 공개</button>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual photo">
+              <span class="tri-origin">수산 자원</span>
+              <img src="../assets/1-1/ai_nylon_rope.webp" alt="질긴 나일론 합성 섬유 어망과 로프" loading="lazy" />
+            </div>
+            <div class="tri-body">
+              <h3><span class="blank-pill" data-blank>나일론 어망</span></h3>
+              <p>물에 쉽게 썩고 찢어지는 면·마 그물의 한계를 극복한 합성 섬유 그물.</p>
+            </div>
+            <div class="tri-foot">→ 대량 어획 · 단백질 식량 자원 확보</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual photo">
+              <span class="tri-origin">작물 보호</span>
+              <img src="../assets/1-1/ai_tractor.webp" alt="현대 농업 트랙터 작물 관리" loading="lazy" />
+            </div>
+            <div class="tri-body">
+              <h3><span class="blank-pill" data-blank>제초제 · 살충제</span></h3>
+              <p>잡초와 해충의 위협으로부터 농작물을 안전하게 보호.</p>
+            </div>
+            <div class="tri-foot">→ 농산물 손실 방지 · 수확량 보존</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual photo">
+              <span class="tri-origin">시설 농업</span>
+              <img src="../assets/1-1/ai_greenhouse.webp" alt="겨울철 비닐 하우스 딸기 재배" loading="lazy" />
+            </div>
+            <div class="tri-body">
+              <h3><span class="blank-pill" data-blank>비닐 (합성 수지)</span></h3>
+              <p>플라스틱 온실(비닐 하우스) 도입으로 한겨울에도 농작물 재배.</p>
+            </div>
+            <div class="tri-foot">→ 계절·날씨 제약을 넘은 연중 생산</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. 의류 포커스 -->
+      <section class="slide" data-title="의류 문제 · 입는 문제의 시작">
+        <div class="center-stage">
+          <div class="icon-trio">
+            <div class="icon-box dim">
+              <svg viewBox="0 0 64 64"><path d="M12 30h40c0 14-8 22-20 22S12 44 12 30Z"/></svg>
+              <b>식 (食)</b>
+            </div>
+            <div class="icon-box focus">
+              <svg viewBox="0 0 64 64"><path d="M22 12l10 7 10-7 10 8-6 10-4-3v25H22V27l-4 3-6-10 10-8Z"/><line x1="32" y1="19" x2="32" y2="52"/></svg>
+              <b>의 (衣)</b>
+            </div>
+            <div class="icon-box dim">
+              <svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="2"/></svg>
+              <b>주 (住)</b>
+            </div>
+          </div>
+          <div class="prompt-q">인구가 늘어나면서 옷은 어떻게 만들었을까?</div>
+        </div>
+      </section>
+
+      <!-- 9. 목화밭 사진 -->
+      <section class="slide" data-title="의류 · 천연 섬유의 한계 (목화밭)">
+        <div class="photo-layout">
+          <div class="photo-frame">
+            <img src="../assets/1-1/ai_cotton_field.webp" alt="목화밭" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill unit">천연 섬유</div>
+            <h2>면 · 마 · 모 · 실크의 한계는?</h2>
+            <div class="reveal-box" data-flip-card style="justify-content:flex-start">
+              <div class="rv-body">
+                • 원료가 기후·자연에 제한적<br />
+                • 실을 뽑기 어렵고 대량 생산 곤란<br />
+                • 수명이 짧고 구김이 잘 감
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 면 섬유 SEM 사진 -->
+      <section class="slide" data-title="의류 · 현미경으로 본 천연 섬유">
+        <div class="photo-layout">
+          <div class="photo-frame">
+            <img src="../assets/1-1/ai_cotton_sem.webp" alt="면 섬유 전자현미경(SEM) 관찰" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill">미시적 관찰</div>
+            <h2>전자현미경으로 본 이 사진은 무엇일까?</h2>
+            <div class="reveal-box" data-flip-card style="justify-content:flex-start">
+              <div class="rv-body">
+                <b>면 섬유(천연)</b> — 가닥의 굵기와 표면이 불규칙해 쉽게 마모되고 끊어지기 쉽다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. 50배 확대 비교 -->
+      <section class="slide" data-title="의류 · 직물 50배 확대 비교">
+        <div class="photo-layout full-img">
+          <div class="photo-frame svg-stage" style="max-height:620px;max-width:1420px">
+            <svg viewBox="0 0 1200 500" role="img" aria-label="천연 섬유(면)와 합성 섬유(나일론) 50배 현미경 확대 구조 비교">
+              <!-- Left Panel: Natural Cotton Fiber -->
+              <rect x="24" y="20" width="540" height="460" rx="24" fill="#FFFBEB" stroke="#141414" stroke-width="4" />
+              <rect x="48" y="42" width="230" height="42" rx="12" fill="#FEF3C7" stroke="#141414" stroke-width="3" />
+              <text x="163" y="70" text-anchor="middle" font-size="21" font-weight="900" fill="#92400E">A. 천연 섬유 (면 · 50배)</text>
+              <!-- Microscope circular viewport left -->
+              <clipPath id="clipNatural"><circle cx="294" cy="242" r="142" /></clipPath>
+              <circle cx="294" cy="242" r="144" fill="#FDE68A" stroke="#141414" stroke-width="5" />
+              <g clip-path="url(#clipNatural)">
+                <rect x="140" y="90" width="310" height="310" fill="#FEF9C3" />
+                <!-- Irregular twisted uneven natural strands -->
+                <path d="M130 155 Q195 140 245 162 T355 148 T460 165" fill="none" stroke="#92400E" stroke-width="19" stroke-linecap="round" opacity="0.88" />
+                <path d="M130 155 Q195 140 245 162 T355 148 T460 165" fill="none" stroke="#D97706" stroke-width="7" stroke-dasharray="14 8" />
+                <path d="M130 225 Q185 245 255 215 T365 238 T460 218" fill="none" stroke="#78350F" stroke-width="24" stroke-linecap="round" opacity="0.9" />
+                <path d="M130 225 Q185 245 255 215 T365 238 T460 218" fill="none" stroke="#F59E0B" stroke-width="6" stroke-dasharray="10 10" />
+                <path d="M130 296 Q205 280 265 308 T370 288 T460 310" fill="none" stroke="#92400E" stroke-width="15" stroke-linecap="round" opacity="0.85" />
+                <!-- Vertical irregular weave -->
+                <path d="M210 95 Q225 180 202 255 T222 395" fill="none" stroke="#B45309" stroke-width="18" opacity="0.72" />
+                <path d="M312 95 Q292 175 322 255 T298 395" fill="none" stroke="#78350F" stroke-width="22" opacity="0.75" />
+                <path d="M398 95 Q412 190 388 268 T406 395" fill="none" stroke="#B45309" stroke-width="14" opacity="0.7" />
+                <!-- Fraying micro-hairs / lint -->
+                <path d="M245 162 C258 135 275 130 284 118" fill="none" stroke="#78350F" stroke-width="3" />
+                <path d="M272 222 C288 250 278 265 268 278" fill="none" stroke="#78350F" stroke-width="3" />
+                <path d="M342 292 C355 320 375 322 385 335" fill="none" stroke="#92400E" stroke-width="2.5" />
+                <path d="M192 232 C175 262 185 278 170 290" fill="none" stroke="#78350F" stroke-width="2.5" />
+              </g>
+              <circle cx="294" cy="242" r="144" fill="none" stroke="#141414" stroke-width="5" />
+              <!-- Summary tags left -->
+              <rect x="52" y="406" width="484" height="54" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+              <text x="294" y="440" text-anchor="middle" font-size="20" font-weight="900" fill="#92400E">굵기 불규칙 · 보풀 많음 · 마모 및 구김 쉬움</text>
+
+              <!-- Center VS badge -->
+              <circle cx="600" cy="242" r="36" fill="#D9FF00" stroke="#141414" stroke-width="4" />
+              <text x="600" y="252" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">VS</text>
+
+              <!-- Right Panel: Synthetic Nylon Fiber -->
+              <rect x="636" y="20" width="540" height="460" rx="24" fill="#EFF6FF" stroke="#141414" stroke-width="4" />
+              <rect x="660" y="42" width="268" height="42" rx="12" fill="#1D4ED8" stroke="#141414" stroke-width="3" />
+              <text x="794" y="70" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">B. 합성 섬유 (나일론 · 50배)</text>
+              <!-- Microscope circular viewport right -->
+              <clipPath id="clipSynth"><circle cx="906" cy="242" r="142" /></clipPath>
+              <circle cx="906" cy="242" r="144" fill="#DBEAFE" stroke="#141414" stroke-width="5" />
+              <g clip-path="url(#clipSynth)">
+                <rect x="750" y="90" width="310" height="310" fill="#EFF6FF" />
+                <!-- Uniform crisp grid weave -->
+                <g stroke="#1D4ED8" stroke-width="16">
+                  <line x1="750" y1="138" x2="1060" y2="138" />
+                  <line x1="750" y1="190" x2="1060" y2="190" />
+                  <line x1="750" y1="242" x2="1060" y2="242" />
+                  <line x1="750" y1="294" x2="1060" y2="294" />
+                  <line x1="750" y1="346" x2="1060" y2="346" />
+                </g>
+                <g stroke="#60A5FA" stroke-width="4">
+                  <line x1="750" y1="134" x2="1060" y2="134" />
+                  <line x1="750" y1="186" x2="1060" y2="186" />
+                  <line x1="750" y1="238" x2="1060" y2="238" />
+                  <line x1="750" y1="290" x2="1060" y2="290" />
+                  <line x1="750" y1="342" x2="1060" y2="342" />
+                </g>
+                <g stroke="#2563EB" stroke-width="16" opacity="0.9">
+                  <line x1="802" y1="90" x2="802" y2="395" />
+                  <line x1="854" y1="90" x2="854" y2="395" />
+                  <line x1="906" y1="90" x2="906" y2="395" />
+                  <line x1="958" y1="90" x2="958" y2="395" />
+                  <line x1="1010" y1="90" x2="1010" y2="395" />
+                </g>
+                <g stroke="#93C5FD" stroke-width="4">
+                  <line x1="798" y1="90" x2="798" y2="395" />
+                  <line x1="850" y1="90" x2="850" y2="395" />
+                  <line x1="902" y1="90" x2="902" y2="395" />
+                  <line x1="954" y1="90" x2="954" y2="395" />
+                  <line x1="1006" y1="90" x2="1006" y2="395" />
+                </g>
+              </g>
+              <circle cx="906" cy="242" r="144" fill="none" stroke="#141414" stroke-width="5" />
+              <!-- Summary tags right -->
+              <rect x="664" y="406" width="484" height="54" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+              <text x="906" y="440" text-anchor="middle" font-size="20" font-weight="900" fill="#1D4ED8">굵기 균일 · 표면 매끈 · 질기고 탄성·내구성 우수</text>
+            </svg>
+          </div>
+          <div class="prompt-q" style="font-size:38px">50배로 확대해 본 두 직물 — 오른쪽이 <span class="blank-pill" data-blank>균일하고 질긴 합성 섬유</span></div>
+        </div>
+      </section>
+
+      <!-- 12. 검정고무신 짤 + 나일론 등장 -->
+      <section class="slide" data-title="의류 · 최초의 합성 섬유, 나일론">
+        <div class="photo-layout">
+          <div class="photo-frame">
+            <img src="../assets/1-1/rubber_shoes.jpg" alt="질긴 합성 섬유" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill unit">최초의 합성 섬유</div>
+            <h2><span class="blank-pill" data-blank>나일론</span>의 등장</h2>
+            <p><b>C, H, O, N</b> 원자로 구성된 고분자.</p>
+            <p>질기면서 부드러운 성질을 가져 의류뿐 아니라 어망·밧줄 등 생활 전반을 바꾸었다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. 섬유 생산 공장 (합성 섬유 대량 생산) -->
+      <section class="slide" data-title="의류 · 합성 섬유의 대량 생산">
+        <div class="photo-layout">
+          <div class="photo-frame">
+            <img src="../assets/1-1/ai_fiber_factory.webp" alt="합성 섬유 대량 생산 공장" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill">의류 문제 해결</div>
+            <h2>석유에서 균일한 실을 대량 생산</h2>
+            <p>자연에 의존하던 천연 섬유와 달리, 화학 합성으로 계절과 날씨에 상관없이 <b>질기고 값싼 옷감</b>을 대량 생산하게 되었다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. 천연 vs 합성 섬유 비교 & Q3 -->
+      <section class="slide" data-title="의류 · 천연 vs 합성 섬유 정리 (Q3)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">학습지 1쪽 · Q3 정리</div>
+            <h2>천연 섬유 vs <span class="ac">합성 섬유</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">전체 공개</button>
+        </div>
+        <div class="cmp-grid">
+          <div class="ed-card cmp-card">
+            <h3>천연 섬유 (면 · 마 · 모 · 실크)</h3>
+            <div class="cmp-row"><span class="cmp-mark no">✕</span><span>원료가 제한적 · 실을 뽑기 어려움</span></div>
+            <div class="cmp-row"><span class="cmp-mark no">✕</span><span>수명이 비교적 짧고 쉽게 구겨짐</span></div>
+          </div>
+          <div class="ed-card cmp-card" style="background:var(--unit-soft)">
+            <h3>합성 섬유 (나일론 · 폴리에스터 등)</h3>
+            <div class="cmp-row" style="background:#fff"><span class="cmp-mark ok">✓</span><span>석유 기반 화학 합성으로 대량 생산</span></div>
+            <div class="cmp-row" style="background:#fff"><span class="cmp-mark ok">✓</span><span>질기고 수명이 길며 형태 유지력 우수</span></div>
+          </div>
+        </div>
+        <div class="fiber-strip">
+          <div class="fchip"><b><span class="blank-pill" data-blank style="min-width:110px">나일론</span></b><p>C, H, O, N 고분자 · 질기고 부드러움</p><small>스타킹 · 어망 · 밧줄</small></div>
+          <div class="fchip"><b><span class="blank-pill" data-blank style="min-width:130px">폴리에스터</span></b><p>가장 널리 쓰임 · 구김 적고 강함</p><small>교복 · 셔츠 · 정장</small></div>
+          <div class="fchip"><b><span class="blank-pill" data-blank style="min-width:180px;font-size:21px">폴리아크릴로나이트릴</span></b><p>보온성 우수 · 가벼운 인조 모</p><small>겨울 니트 · 담요</small></div>
+          <div class="fchip"><b><span class="blank-pill" data-blank style="min-width:120px">스판덱스</span></b><p>뛰어난 탄성과 신축성</p><small>운동복 · 수영복 · 등산복</small></div>
+        </div>
+      </section>
+
+      <!-- 15. 우주복 -->
+      <section class="slide dark-photo" data-title="의류 · 극한 환경을 버티는 신소재">
+        <div class="photo-layout">
+          <div class="photo-frame" style="background:#000">
+            <img src="../assets/1-1/ai_astronaut.webp" alt="첨단 신소재 우주복" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill">기능성 합성 소재의 확장</div>
+            <h2>일상복을 넘어 우주복까지</h2>
+            <p>합성 고분자와 신소재 화학 기술은 극한의 온도와 압력을 견디는 첨단 보호복으로 이어졌다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. 주거 포커스 -->
+      <section class="slide" data-title="주거 문제 · 사는 문제의 시작">
+        <div class="center-stage">
+          <div class="icon-trio">
+            <div class="icon-box dim">
+              <svg viewBox="0 0 64 64"><path d="M12 30h40c0 14-8 22-20 22S12 44 12 30Z"/></svg>
+              <b>식 (食)</b>
+            </div>
+            <div class="icon-box dim">
+              <svg viewBox="0 0 64 64"><path d="M22 12l10 7 10-7 10 8-6 10-4-3v25H22V27l-4 3-6-10 10-8Z"/></svg>
+              <b>의 (衣)</b>
+            </div>
+            <div class="icon-box focus">
+              <svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="2"/><line x1="10" y1="54" x2="54" y2="54"/><rect x="21" y="18" width="6" height="6"/><rect x="37" y="18" width="6" height="6"/><rect x="21" y="30" width="6" height="6"/><rect x="37" y="30" width="6" height="6"/><rect x="28" y="42" width="8" height="12"/></svg>
+              <b>주 (住)</b>
+            </div>
+          </div>
+          <div class="prompt-q">인구가 도시에 몰리면서 주거 공간은 어떻게 해결했을까?</div>
+        </div>
+      </section>
+
+      <!-- 17. 천연 건축 재료 (Q4) -->
+      <section class="slide" data-title="주거 · 천연 재료의 한계 (Q4)">
+        <div class="center-stage">
+          <div class="icon-trio">
+            <div class="icon-box">
+              <svg viewBox="0 0 64 64"><path d="M10 30L32 12l22 18"/><path d="M16 26v26h32V26"/><rect x="27" y="38" width="10" height="14"/></svg>
+              <b>전통 가옥</b>
+            </div>
+            <div class="icon-arrow">←</div>
+            <div class="icon-box blue">
+              <svg viewBox="0 0 64 64"><circle cx="22" cy="42" r="8"/><circle cx="38" cy="42" r="8"/><circle cx="30" cy="28" r="8"/><line x1="22" y1="34" x2="48" y2="34"/><line x1="30" y1="20" x2="54" y2="20"/></svg>
+              <b>나무 · 흙 · 돌</b>
+            </div>
+          </div>
+          <div class="prompt-q"><span class="ac">Q4.</span> 나무, 흙, 돌 같은 천연 재료의 문제점은?</div>
+          <div class="reveal-box" data-flip-card style="min-width:820px">
+            <div class="rv-body">가공이 어렵고 화재·부패에 취약하며, 고층 건물을 신속하게 대량 건설하기 어렵다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 18. 인공 건축 재료 아이콘 (아이콘만 먼저 → 클릭/→ 로 순차 공개) -->
+      <section class="slide" data-title="주거 · 철근과 콘크리트의 등장">
+        <div class="center-stage">
+          <div class="icon-trio">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64"><path d="M14 14h36v8H37v20h13v8H14v-8h13V22H14v-8Z"/></svg>
+              <b>철근 (H빔)</b>
+            </div>
+            <div class="icon-arrow">+</div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64"><rect x="10" y="34" width="44" height="12" rx="2"/><path d="M16 34l6-16h18l8 16"/><circle cx="20" cy="48" r="5"/><circle cx="44" cy="48" r="5"/></svg>
+              <b>시멘트 · 콘크리트</b>
+            </div>
+          </div>
+          <div class="prompt-q">천연 재료를 대신해 등장한 <span class="ac">인공 건축 재료</span>는?</div>
+        </div>
+      </section>
+
+      <!-- 19. 인공 건축 자재 3대 공정 -->
+      <section class="slide" data-title="주거 · 철의 제련, 시멘트, 유리">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">주거 문제 · 3대 인공 재료</div>
+            <h2>철의 제련 · <span class="ac">시멘트</span> · 유리</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual photo">
+              <span class="tri-origin">철광석 (Fe₂O₃)</span>
+              <img src="../assets/1-1/ai_iron_smelt.webp" alt="용광로 철의 제련" loading="lazy" />
+            </div>
+            <div class="tri-body">
+              <h3>철의 제련</h3>
+              <div class="tri-eq">2C + O₂ → 2CO<br />Fe₂O₃ + 3CO → 2Fe + 3CO₂</div>
+              <p>용광로에서 산화 철을 환원해 순수한 철을 대량 생산.</p>
+            </div>
+            <div class="tri-foot">→ 건축 골조 · 철근 · 교량 제작</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual photo">
+              <span class="tri-origin">석회석 (CaCO₃)</span>
+              <img src="../assets/1-1/ai_cement.webp" alt="시멘트 가루" loading="lazy" />
+            </div>
+            <div class="tri-body">
+              <h3>시멘트</h3>
+              <div class="tri-eq">석회석 가열 → <span class="blank-pill" data-blank>CaO</span> + 점토</div>
+              <p>산화 칼슘(CaO)과 점토를 혼합. 물과 만나면 단단하게 굳음.</p>
+            </div>
+            <div class="tri-foot">→ 모래·자갈과 섞어 콘크리트 제조</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual photo">
+              <span class="tri-origin">모래 (SiO₂)</span>
+              <img src="../assets/1-1/ai_glass.webp" alt="판유리" loading="lazy" />
+            </div>
+            <div class="tri-body">
+              <h3>유리</h3>
+              <div class="tri-eq">주성분: <span class="blank-pill" data-blank>SiO₂</span> (이산화 규소)</div>
+              <p>모래 속 이산화 규소를 고온 용융·가공. 단단하고 투명도가 높음.</p>
+            </div>
+            <div class="tri-foot">→ 채광·단열 건축 내외장 재료</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 20. 철근 콘크리트 인터랙티브 하중 실험 -->
+      <section class="slide" data-title="주거 · 철근 콘크리트 하중 실험">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">주거 문제 · 고층 건물의 원리</div>
+            <h2>왜 콘크리트 속에 <span class="ac">철근</span>을 넣을까?</h2>
+          </div>
+          <div class="beam-modes">
+            <button class="bmode on" data-bmode="plain">콘크리트만</button>
+            <button class="bmode" data-bmode="rebar">철근 콘크리트</button>
+          </div>
+        </div>
+        <div class="beam-wrap">
+          <div class="ed-card beam-stage">
+            <canvas id="beamCanvas" width="840" height="360"></canvas>
+            <div class="load-bar">
+              <span>위쪽 하중</span>
+              <input id="loadRange" type="range" min="0" max="100" value="30" />
+              <span id="loadVal" style="min-width:64px;text-align:right;font-variant-numeric:tabular-nums">30%</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:20px;justify-content:center">
+            <div class="ed-card" style="padding:26px 28px;font-size:21px;font-weight:700;line-height:1.6" id="beamNote">
+              콘크리트는 누르는 힘(<b>압축력</b>)에 강하지만, 당기는 힘(<b>인장력</b>)에 약합니다. 하중을 올려 확인해 보세요.
+            </div>
+            <div class="ed-card" style="padding:26px 28px;display:flex;flex-direction:column;gap:10px;font-size:20px;font-weight:700;line-height:1.55;background:var(--unit-soft)">
+              <div>• <b>상호보완</b>: 콘크리트(압축력) + 철근(인장력)</div>
+              <div>• <b>열팽창 계수 일치</b>: 기온 변화에도 균열 없음</div>
+              <div>• <b>결과</b>: 고층 건물 건설 → 좁은 도시 토지에 많은 인구 수용</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 21. 페니실린 알약 사진 -->
+      <section class="slide" data-title="보건 · 최초의 항생제, 페니실린">
+        <div class="photo-layout">
+          <div class="photo-frame">
+            <img src="../assets/1-1/ai_penicillin_pills.webp" alt="페니실린 항생제 알약" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill unit">보건(질병) 문제</div>
+            <h2>세균 감염병을 이긴 최초의 항생제는?</h2>
+            <p>과거에는 작은 상처의 세균 감염만으로도 수많은 사망자가 발생했다.</p>
+            <div style="font-size:28px;font-weight:900">최초의 항생제: <span class="blank-pill" data-blank>페니실린</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 22. 알렉산더 플레밍 -->
+      <section class="slide" data-title="보건 · 알렉산더 플레밍">
+        <div class="photo-layout">
+          <div class="photo-frame">
+            <img src="../assets/1-1/ai_fleming.webp" alt="배양 접시를 관찰하는 1920년대 연구자" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill">1928년, 실험실의 발견</div>
+            <h2>알렉산더 플레밍이 배양 접시에서 본 것은?</h2>
+            <p>세균을 기르던 배양 접시를 들여다보던 플레밍은 특이한 현상을 발견했다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 23. 푸른곰팡이 배양 접시 -->
+      <section class="slide" data-title="보건 · 푸른곰팡이와 항생제 개량">
+        <div class="photo-layout">
+          <div class="photo-frame">
+            <img src="../assets/1-1/ai_mold_petri.webp" alt="푸른곰팡이 배양 접시와 세균 증식 저지대" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill unit">발견에서 대량 생산으로</div>
+            <h2>배양 접시에서 어떤 특징이 보일까?</h2>
+            <div class="reveal-box" data-flip-card style="justify-content:flex-start">
+              <div class="rv-body">
+                <b>푸른곰팡이 주변에 세균이 자라지 못했다.</b><br />
+                이후 화학자들이 분자 구조를 화학적으로 변형·개량해 대량 생산하면서 인류의 평균 수명이 크게 늘었다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 24. COVID-19 -->
+      <section class="slide dark-photo" data-title="보건 · 바이러스 감염병의 위협">
+        <div class="photo-layout">
+          <div class="photo-frame">
+            <img src="../assets/1-1/ai_covid19.webp" alt="호흡기 바이러스 3D 모형" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill">세균이 아닌 바이러스</div>
+            <h2>새로운 감염병에는 어떻게 대응했을까?</h2>
+            <p>세균을 잡는 항생제는 바이러스에 효과가 없다. 인류가 선택한 해답은 무엇일까?</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 25. 코로나19 백신의 종류 -->
+      <section class="slide" data-title="보건 · 백신의 개발과 화학 기술">
+        <div class="photo-layout">
+          <div class="photo-frame svg-stage">
+            <svg viewBox="0 0 820 620" role="img" aria-label="화학 합성·전달 기술이 적용된 3가지 백신 원리 비교">
+              <rect x="16" y="16" width="788" height="588" rx="22" fill="#F8FAFC" stroke="#141414" stroke-width="3.5" />
+              <text x="410" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#141414">화학 기술로 구현한 백신 3가지 플랫폼</text>
+              <line x1="48" y1="86" x2="772" y2="86" stroke="#CBD5E1" stroke-width="2.5" />
+
+              <!-- Row 1: mRNA Vaccine -->
+              <rect x="44" y="108" width="732" height="146" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3" />
+              <g transform="translate(132, 181)">
+                <circle cx="0" cy="0" r="52" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4" stroke-dasharray="10 6" />
+                <circle cx="0" cy="0" r="38" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" />
+                <path d="M-24 4 Q-12 -18 0 0 T24 -4" fill="none" stroke="#EF4444" stroke-width="5.5" stroke-linecap="round" />
+                <text x="0" y="25" text-anchor="middle" font-size="13" font-weight="900" fill="#1D4ED8">LNP 지질막</text>
+              </g>
+              <rect x="218" y="126" width="160" height="34" rx="10" fill="#1D4ED8" />
+              <text x="298" y="149" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">① mRNA 백신</text>
+              <text x="220" y="190" font-size="22" font-weight="900" fill="#141414">유전 정보(mRNA)를 지질 나노입자(LNP)로 감싸 전달</text>
+              <text x="220" y="226" font-size="18" font-weight="700" fill="#475569">화학 합성 지질막이 불안정한 mRNA를 세포 안까지 안전하게 보호</text>
+
+              <!-- Row 2: Viral Vector Vaccine -->
+              <rect x="44" y="274" width="732" height="146" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3" />
+              <g transform="translate(132, 347)">
+                <polygon points="0,-48 42,-24 42,24 0,48 -42,24 -42,-24" fill="#D1FAE5" stroke="#0F766E" stroke-width="4" />
+                <path d="M-20 -10 C-6 -24 6 24 20 10" fill="none" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M-20 10 C-6 24 6 -24 20 -10" fill="none" stroke="#059669" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="0" cy="-48" r="6" fill="#0F766E" /><circle cx="42" cy="-24" r="6" fill="#0F766E" />
+                <circle cx="42" cy="24" r="6" fill="#0F766E" /><circle cx="0" cy="48" r="6" fill="#0F766E" />
+                <circle cx="-42" cy="24" r="6" fill="#0F766E" /><circle cx="-42" cy="-24" r="6" fill="#0F766E" />
+              </g>
+              <rect x="218" y="292" width="204" height="34" rx="10" fill="#0F766E" />
+              <text x="320" y="315" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">② 바이러스 벡터 백신</text>
+              <text x="220" y="356" font-size="22" font-weight="900" fill="#141414">무해한 전달체 바이러스 속에 항원 유전자 삽입</text>
+              <text x="220" y="392" font-size="18" font-weight="700" fill="#475569">체내 세포가 스파이크 단백질을 만들어 면역 반응을 사전 학습</text>
+
+              <!-- Row 3: Recombinant Protein Vaccine -->
+              <rect x="44" y="440" width="732" height="146" rx="18" fill="#FFF7ED" stroke="#141414" stroke-width="3" />
+              <g transform="translate(132, 513)">
+                <circle cx="-24" cy="-16" r="18" fill="#FED7AA" stroke="#EA580C" stroke-width="3.5" />
+                <circle cx="24" cy="-12" r="20" fill="#FDBA74" stroke="#EA580C" stroke-width="3.5" />
+                <circle cx="0" cy="22" r="22" fill="#FB923C" stroke="#141414" stroke-width="3.5" />
+                <text x="0" y="28" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">항원</text>
+              </g>
+              <rect x="218" y="458" width="212" height="34" rx="10" fill="#EA580C" />
+              <text x="324" y="481" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">③ 재조합 단백질 백신</text>
+              <text x="220" y="522" font-size="22" font-weight="900" fill="#141414">병원체 표면 단백질 일부만 합성·정제하여 직접 투여</text>
+              <text x="220" y="558" font-size="18" font-weight="700" fill="#475569">화학 정제·면역증강제 기술로 부작용을 낮추고 안정성 확보</text>
+            </svg>
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill unit">학습지 1쪽 · 백신</div>
+            <h2><span class="blank-pill" data-blank>백신</span>과 화학 합성 기술</h2>
+            <p>• <span class="blank-pill" data-blank>백신</span>에 쓰이는 생체 물질의 구조 일부를 화학적으로 합성·변형</p>
+            <p>• 인체에 안전하게 전달·적용하는 기술로 신종 감염병에 신속 대응</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 26. 보건 화학 3대 축 정리 -->
+      <section class="slide" data-title="보건 · 아스피린, 페니실린, 백신 정리">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">보건 화학 핵심 정리</div>
+            <h2>인류의 생명을 지킨 <span class="ac">3가지 의약 화학</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual svg-box">
+              <span class="tri-origin">버드나무 껍질 (살리실산)</span>
+              <svg viewBox="0 0 480 215" role="img" aria-label="살리실산에서 아세틸살리실산(아스피린)으로의 화학 구조 변환">
+                <!-- Left: Salicylic Acid -->
+                <g transform="translate(88, 122)">
+                  <polygon points="0,-42 36,-21 36,21 0,42 -36,21 -36,-21" fill="#F8FAFC" stroke="#141414" stroke-width="3.5" />
+                  <circle cx="0" cy="0" r="22" fill="none" stroke="#141414" stroke-width="2.5" />
+                  <!-- -COOH top -->
+                  <line x1="0" y1="-42" x2="0" y2="-62" stroke="#141414" stroke-width="3" />
+                  <text x="0" y="-68" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">COOH</text>
+                  <!-- -OH right-top highlighted -->
+                  <line x1="36" y1="-21" x2="54" y2="-31" stroke="#DC2626" stroke-width="3.5" />
+                  <rect x="52" y="-47" width="46" height="28" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5" />
+                  <text x="75" y="-28" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">OH</text>
+                  <text x="0" y="72" text-anchor="middle" font-size="17" font-weight="900" fill="#334155">살리실산</text>
+                </g>
+
+                <!-- Arrow -->
+                <g transform="translate(226, 118)">
+                  <line x1="-22" y1="0" x2="22" y2="0" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" />
+                  <polyline points="12,-10 24,0 12,10" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="2" y="-16" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1D4ED8">에스터화</text>
+                </g>
+
+                <!-- Right: Acetylsalicylic Acid (Aspirin) -->
+                <g transform="translate(328, 122)">
+                  <polygon points="0,-42 36,-21 36,21 0,42 -36,21 -36,-21" fill="#EFF6FF" stroke="#141414" stroke-width="3.5" />
+                  <circle cx="0" cy="0" r="22" fill="none" stroke="#1D4ED8" stroke-width="2.5" />
+                  <!-- -COOH top -->
+                  <line x1="0" y1="-42" x2="0" y2="-62" stroke="#141414" stroke-width="3" />
+                  <text x="0" y="-68" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">COOH</text>
+                  <!-- -OCOCH3 right-top highlighted -->
+                  <line x1="36" y1="-21" x2="52" y2="-30" stroke="#1D4ED8" stroke-width="3.5" />
+                  <rect x="50" y="-47" width="88" height="28" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5" />
+                  <text x="94" y="-28" text-anchor="middle" font-size="14.5" font-weight="900" fill="#1D4ED8">OCOCH₃</text>
+                  <text x="16" y="72" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">아세틸살리실산</text>
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3><span class="blank-pill" data-blank>아스피린</span></h3>
+              <p>살리실산의 위장 장애를 줄이기 위해 <b>-OH기 에스터화 반응</b>으로 아세틸 살리실산 합성.</p>
+            </div>
+            <div class="tri-foot">→ 최초의 합성 의약품 (부작용 개선)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual photo">
+              <span class="tri-origin">푸른곰팡이 발견</span>
+              <img src="../assets/1-1/ai_penicillin_caps.webp" alt="항생제 캡슐" loading="lazy" />
+            </div>
+            <div class="tri-body">
+              <h3><span class="blank-pill" data-blank>페니실린</span></h3>
+              <p>최초의 항생제 발견 후 <b>분자 구조를 화학적으로 변형·개량</b>하여 대량 생산.</p>
+            </div>
+            <div class="tri-foot">→ 세균 감염병 치료 · 평균 수명 연장</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual photo">
+              <span class="tri-origin">병원체 생체 물질</span>
+              <img src="../assets/1-1/ai_vaccine_vial.webp" alt="백신 바이알과 주사기" loading="lazy" />
+            </div>
+            <div class="tri-body">
+              <h3><span class="blank-pill" data-blank>백신</span></h3>
+              <p>생체 물질 구조 일부를 <b>화학적으로 합성·변형</b>해 인체에 안전하게 적용.</p>
+            </div>
+            <div class="tri-foot">→ 신종 바이러스 감염병 신속 대응</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 27. 지속 가능한 미래 ①: 기후 위기와 태양 전지 -->
+      <section class="slide" data-title="환경 · 기후 변화 위기와 대체 에너지 (학습지 2쪽)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">지속 가능한 미래 ① · 학습지 2쪽</div>
+            <h2>기후 변화 위기와 <span class="ac">온실가스 감축</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="cmp-grid" style="flex:1;align-items:stretch">
+          <div class="ed-card climate-card">
+            <div class="climate-vis photo">
+              <span class="tri-origin">화석 연료 연소</span>
+              <img src="../assets/1-1/ai_fossil_fuel.webp" alt="석유화학 공장과 화석 연료 배출" loading="lazy" />
+            </div>
+            <div class="climate-body">
+              <h3>(1) 기후 변화 위기 발생</h3>
+              <p>
+                <span class="blank-pill" data-blank>화석 연료</span>의 과도한 사용으로<br />
+                이산화 탄소 등 <span class="blank-pill" data-blank>온실가스</span> 배출량 급증
+              </p>
+            </div>
+            <div class="tri-foot soft">→ 지구 온난화 · 급격한 기후 변화 위기 직면</div>
+          </div>
+
+          <div class="ed-card climate-card">
+            <div class="climate-vis photo">
+              <span class="tri-origin">친환경 대체 에너지</span>
+              <img src="../assets/1-1/ai_solar_panel.webp" alt="태양 전지 발전" loading="lazy" />
+            </div>
+            <div class="climate-body">
+              <h3>(2) 해결 ① 배출량 감소</h3>
+              <p>
+                <span class="blank-pill" data-blank>온실가스</span> 배출 감소를 위해<br />
+                화석 연료를 줄이고 대체 에너지 확대
+              </p>
+            </div>
+            <div class="tri-foot">→ 고효율 태양 전지 소재 개발에 화학이 핵심 기여</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 28. 지속 가능한 미래 ②: CCUS 인터랙티브 전환 -->
+      <section class="slide" data-title="환경 · 대기 중 CO₂ 저감, CCUS 기술">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">지속 가능한 미래 ② · CCUS</div>
+            <h2>대기 중 <span class="blank-pill" data-blank>이산화 탄소</span>의 두 가지 경로</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="center-stage" style="gap:20px;justify-content:flex-start">
+          <div class="ccus-switch" id="ccusTabs">
+            <button class="ccus-btn on" data-ccus="ccs">
+              <b>CCS (탄소 포집 · 저장)</b>
+              <span>Carbon Capture &amp; Storage</span>
+            </button>
+            <button class="ccus-btn" data-ccus="ccu">
+              <b>CCU (탄소 포집 · 활용)</b>
+              <span>Carbon Capture &amp; Utilization</span>
+            </button>
+          </div>
+
+          <div class="flow-steps">
+            <div class="fnode"><small>Capture</small><b>CO₂ 포집</b></div>
+            <div class="farr">→</div>
+            <div class="fnode hi"><small id="ccusMidSub">압축 · 수송</small><b id="ccusMidTitle">고압 액화 수송</b></div>
+            <div class="farr">→</div>
+            <div class="fnode"><small id="ccusEndSub">Storage</small><b id="ccusEndTitle">지하 지층 격리 저장</b></div>
+          </div>
+
+          <div class="ccus-lower">
+            <div class="ccus-fig">
+              <!-- CCS SVG Diagram -->
+              <div class="ccus-svg-pane active" id="ccusSvgCcs">
+                <svg viewBox="0 0 760 320" role="img" aria-label="CCS 탄소 포집 및 지하 격리 저장 모식도">
+                  <!-- Sky & Ground Layers -->
+                  <rect x="0" y="0" width="760" height="164" fill="#EFF6FF" />
+                  <rect x="0" y="164" width="760" height="44" fill="#D6D3D1" />
+                  <rect x="0" y="208" width="760" height="46" fill="#A8A29E" />
+                  <rect x="0" y="254" width="760" height="66" fill="#78716C" />
+                  <line x1="0" y1="164" x2="760" y2="164" stroke="#141414" stroke-width="3" />
+                  <!-- Power plant / Factory -->
+                  <rect x="34" y="96" width="96" height="68" rx="6" fill="#475569" stroke="#141414" stroke-width="3" />
+                  <rect x="52" y="42" width="24" height="54" fill="#64748B" stroke="#141414" stroke-width="3" />
+                  <rect x="90" y="56" width="22" height="40" fill="#64748B" stroke="#141414" stroke-width="3" />
+                  <text x="82" y="138" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">발전소·공장</text>
+                  <!-- CO2 Capture Tower -->
+                  <rect x="196" y="72" width="112" height="92" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                  <text x="252" y="108" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">CO₂ 포집</text>
+                  <text x="252" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">흡수제 분리</text>
+                  <!-- Pipe factory -> capture -->
+                  <path d="M112 68 L154 68 L154 112 L194 112" fill="none" stroke="#141414" stroke-width="5" />
+                  <!-- High-pressure pipeline -> injection well -->
+                  <path d="M308 118 L516 118 L516 278" fill="none" stroke="#1D4ED8" stroke-width="9" stroke-linejoin="round" />
+                  <path d="M308 118 L516 118 L516 278" fill="none" stroke="#93C5FD" stroke-width="3" stroke-dasharray="10 8" stroke-linejoin="round" />
+                  <rect x="344" y="80" width="144" height="30" rx="8" fill="#D9FF00" stroke="#141414" stroke-width="2.5" />
+                  <text x="416" y="100" text-anchor="middle" font-size="14.5" font-weight="900" fill="#141414">고압 액화 수송</text>
+                  <!-- Injection Rig -->
+                  <polygon points="494,164 516,120 538,164" fill="#1E293B" stroke="#141414" stroke-width="3" />
+                  <!-- Deep Saline Aquifer / Storage Reservoir -->
+                  <ellipse cx="556" cy="282" rx="146" ry="26" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3.5" />
+                  <text x="556" y="288" text-anchor="middle" font-size="17" font-weight="900" fill="#1E3A8A">깊은 지하 지층 · 고갈 유전 영구 저장</text>
+                  <!-- Cap rock label -->
+                  <text x="160" y="238" font-size="15" font-weight="900" fill="#FFFFFF">치밀한 덮개암층 (외부 유출 차단)</text>
+                  <text x="646" y="238" font-size="14" font-weight="900" fill="#FEF08A">지하 1 km 이상</text>
+                </svg>
+              </div>
+              <!-- CCU SVG Diagram -->
+              <div class="ccus-svg-pane" id="ccusSvgCcu">
+                <svg viewBox="0 0 760 320" role="img" aria-label="CCU 탄소 포집 및 화학적 전환 활용 모식도">
+                  <rect x="0" y="0" width="760" height="320" fill="#F8FAFC" />
+                  <!-- Source CO2 -->
+                  <rect x="24" y="104" width="148" height="112" rx="18" fill="#1E293B" stroke="#141414" stroke-width="3.5" />
+                  <text x="98" y="150" text-anchor="middle" font-size="24" font-weight="900" fill="#D9FF00">포집 CO₂</text>
+                  <text x="98" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="#CBD5E1">발전·산업 배기가스</text>
+
+                  <!-- Catalytic Reactor Center -->
+                  <path d="M172 160 L236 160" stroke="#1D4ED8" stroke-width="5" />
+                  <polygon points="246,160 230,150 230,170" fill="#1D4ED8" />
+                  <rect x="248" y="88" width="176" height="144" rx="22" fill="#D9FF00" stroke="#141414" stroke-width="4" />
+                  <text x="336" y="138" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">화학 촉매</text>
+                  <text x="336" y="168" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">전환 반응</text>
+                  <text x="336" y="202" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">+ CaO / H₂ / 미생물</text>
+
+                  <!-- 3 Output Branches -->
+                  <path d="M424 128 L478 66 L502 66" fill="none" stroke="#141414" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M424 160 L502 160" fill="none" stroke="#141414" stroke-width="4" />
+                  <path d="M424 192 L478 254 L502 254" fill="none" stroke="#141414" stroke-width="4" stroke-linejoin="round" />
+
+                  <!-- Product 1: Mineral Carbonation -->
+                  <rect x="506" y="28" width="232" height="74" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3" />
+                  <text x="622" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">광물 탄산화 (CaCO₃)</text>
+                  <text x="622" y="84" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">친환경 시멘트 · 건축 자재</text>
+
+                  <!-- Product 2: Biomethanation / e-Fuel -->
+                  <rect x="506" y="122" width="232" height="74" rx="14" fill="#ECFDF5" stroke="#0F766E" stroke-width="3" />
+                  <text x="622" y="152" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">바이오메탄화 (CH₄)</text>
+                  <text x="622" y="178" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">청정 기체 연료 · 합성 메탄올</text>
+
+                  <!-- Product 3: Polymer / Fiber -->
+                  <rect x="506" y="216" width="232" height="74" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="3" />
+                  <text x="622" y="246" text-anchor="middle" font-size="18" font-weight="900" fill="#EA580C">고분자 · 기능성 소재</text>
+                  <text x="622" y="272" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">탄소 포집 섬유 · 플라스틱 원료</text>
+                </svg>
+              </div>
+            </div>
+            <div class="ccus-cases" id="ccusCases">
+              <div class="ccase"><b>지하 격리 저장</b><p>고갈된 유전·가스전이나 깊은 지층에 CO₂를 압축 주입해 대기 유출 차단</p></div>
+              <div class="ccase"><b>지속 가능한 미래</b><p><span class="blank-pill" data-blank>화학</span>은 온실가스 감축과 대기 중 CO₂ 저감의 핵심 역할 수행</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 29. 학습지 2쪽 확인 문제 -->
+      <section class="slide" data-title="확인 문제 · 짝짓기 & O/X (학습지 2쪽)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">학습지 2쪽 · 통합 점검</div>
+            <h2>개념 짝짓기 &amp; <span class="ac">O / X 확인</span></h2>
+          </div>
+          <a class="ed-btn ghost" href="../index.html" style="text-decoration:none">전체 목차로</a>
+        </div>
+
+        <div class="s-check">
+          <div class="ed-card match-box">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:21px">1. 화학의 기여와 사례를 짝지어 보자.</strong>
+              <button class="ed-btn ghost" id="resetMatch" style="height:36px;padding:0 14px;font-size:14px">초기화</button>
+            </div>
+            <div class="match-cols">
+              <div class="m-list" id="matchLeft">
+                <button class="m-item" data-key="d"><span>(1) 암모니아의 합성</span></button>
+                <button class="m-item" data-key="c"><span>(2) 합성 섬유의 개발</span></button>
+                <button class="m-item" data-key="b"><span>(3) 철의 제련</span></button>
+                <button class="m-item" data-key="a"><span>(4) 항생제와 백신의 개발</span></button>
+              </div>
+              <div class="m-list" id="matchRight">
+                <button class="m-item" data-val="a"><span>㉠ 감염병 대응</span></button>
+                <button class="m-item" data-val="b"><span>㉡ 고층 건물 건설</span></button>
+                <button class="m-item" data-val="c"><span>㉢ 기능성 의복 개발</span></button>
+                <button class="m-item" data-val="d"><span>㉣ 식량 부족 해결</span></button>
+              </div>
+            </div>
+            <div id="matchFb" style="padding:14px 18px;border-radius:14px;background:var(--bg-subtle);font-size:18px;font-weight:700">왼쪽 항목을 고른 뒤, 맞는 오른쪽 보기를 클릭하세요.</div>
+          </div>
+
+          <div class="ed-card ox-box">
+            <strong style="font-size:21px">2. 옳은 것은 O, 옳지 않은 것은 X를 고르자.</strong>
+            <div class="ox-item" data-ox="O" data-ok="정답(O). 합성 섬유는 대량 생산이 가능하고 수명이 길어 천연 섬유를 대체해 널리 쓰입니다." data-no="다시 확인해 보세요. 합성 섬유는 천연 섬유의 한계를 극복했습니다.">
+              <p>(1) 합성 섬유는 대량으로 생산할 수 있고 섬유의 수명도 길어서 천연 섬유를 대체해 널리 쓰이게 되었다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb">O 또는 X 선택</span>
+              </div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답(O). 주의: 도시의 인구 밀도를 낮춘 것이 아니라, 한정된 토지에 많은 인구를 수용해 주거 부족을 해결한 것입니다." data-no="다시 확인해 보세요. 철근 콘크리트로 고층 건물을 지어 주거 부족을 해결했습니다.">
+              <p>(2) 철의 제련 기술 발달로 철근 콘크리트를 이용한 고층 건물을 지을 수 있게 되면서, 한정된 도시 토지에 많은 인구를 안전하게 수용하여 주거 부족 문제를 해결할 수 있었다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb">O 또는 X 선택</span>
+              </div>
+            </div>
+            <div style="margin-top:auto;padding:14px 18px;border-radius:14px;background:var(--unit-soft);font-size:18px;font-weight:800">
+              다음 차시 · Ⅰ-1-2 몰과 물질의 양
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- 1-1-1 인터랙션 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* ===== SLIDE 1 (index 0): AMBIENT FLOATING N2 MOLECULES ===== */
+      const cCanvas = document.getElementById('coverCanvas');
+      if (cCanvas) {
+        const cCtx = cCanvas.getContext('2d');
+        const n2s = [];
+        for (let i = 0; i < 14; i++) {
+          n2s.push({
+            x: Math.random() * 1920,
+            y: Math.random() * 1080,
+            vx: (Math.random() - 0.5) * 0.75,
+            vy: -0.25 - Math.random() * 0.45,
+            a: Math.random() * 6.28,
+            va: (Math.random() - 0.5) * 0.008,
+            s: 0.75 + Math.random() * 0.65
+          });
+        }
+        window.ChemWidgets.createManagedLoop(0, function () {
+          cCtx.clearRect(0, 0, 1920, 1080);
+          n2s.forEach(function (m) {
+            m.x += m.vx; m.y += m.vy; m.a += m.va;
+            if (m.y < -60) m.y = 1140;
+            if (m.x < -60) m.x = 1980;
+            if (m.x > 1980) m.x = -60;
+            cCtx.save();
+            cCtx.translate(m.x, m.y);
+            cCtx.rotate(m.a);
+            cCtx.scale(m.s, m.s);
+            cCtx.strokeStyle = 'rgba(29, 78, 216, 0.22)';
+            cCtx.lineWidth = 3;
+            [-7, 0, 7].forEach(function (dy) {
+              cCtx.beginPath(); cCtx.moveTo(-18, dy); cCtx.lineTo(18, dy); cCtx.stroke();
+            });
+            [-20, 20].forEach(function (dx) {
+              cCtx.beginPath(); cCtx.arc(dx, 0, 18, 0, Math.PI * 2);
+              cCtx.fillStyle = 'rgba(29, 78, 216, 0.12)';
+              cCtx.fill();
+              cCtx.strokeStyle = 'rgba(29, 78, 216, 0.28)';
+              cCtx.lineWidth = 2.5;
+              cCtx.stroke();
+            });
+            cCtx.restore();
+          });
+        });
+      }
+
+      /* ===== SLIDE 6 (index 5): HABER-BOSCH REACTOR ===== */
+      let hasCat = false, hasCond = false;
+      const btnCat = document.getElementById('btnCat');
+      const btnCond = document.getElementById('btnCond');
+      const nh3Out = document.getElementById('nh3Count');
+
+      const mols = [];
+      for (let i = 0; i < 6; i++) mols.push({ type: 'N2', x: 70 + Math.random() * 620, y: 60 + Math.random() * 260, vx: (Math.random() - 0.5) * 2.4, vy: (Math.random() - 0.5) * 2.4, a: Math.random() * 6.28 });
+      for (let i = 0; i < 18; i++) mols.push({ type: 'H2', x: 70 + Math.random() * 620, y: 60 + Math.random() * 260, vx: (Math.random() - 0.5) * 3.4, vy: (Math.random() - 0.5) * 3.4, a: Math.random() * 6.28 });
+
+      function updateHaber() {
+        btnCat.classList.toggle('on', hasCat);
+        btnCond.classList.toggle('on', hasCond);
+        document.getElementById('catState').textContent = hasCat ? 'ON' : 'OFF';
+        document.getElementById('condState').textContent = hasCond ? 'ON' : 'OFF';
+
+        const targetNH3 = (hasCat && hasCond) ? 10 : (hasCat || hasCond ? 2 : 0);
+        const curNH3 = mols.filter(function (m) { return m.type === 'NH3'; }).length;
+
+        if (targetNH3 > curNH3) {
+          let need = (targetNH3 - curNH3) / 2;
+          while (need > 0) {
+            const ni = mols.findIndex(function (m) { return m.type === 'N2'; });
+            if (ni < 0) break;
+            const nMol = mols.splice(ni, 1)[0];
+            for (let k = 0; k < 3; k++) {
+              const hi = mols.findIndex(function (m) { return m.type === 'H2'; });
+              if (hi >= 0) mols.splice(hi, 1);
+            }
+            mols.push({ type: 'NH3', x: nMol.x, y: nMol.y, vx: (Math.random() - 0.5) * 2.6, vy: (Math.random() - 0.5) * 2.6, a: 0 });
+            mols.push({ type: 'NH3', x: Math.min(700, nMol.x + 28), y: Math.min(320, nMol.y + 18), vx: (Math.random() - 0.5) * 2.6, vy: (Math.random() - 0.5) * 2.6, a: 1.5 });
+            need--;
+          }
+        } else if (targetNH3 < curNH3) {
+          let rem = (curNH3 - targetNH3) / 2;
+          while (rem > 0) {
+            const i1 = mols.findIndex(function (m) { return m.type === 'NH3'; });
+            if (i1 < 0) break;
+            const m1 = mols.splice(i1, 1)[0];
+            const i2 = mols.findIndex(function (m) { return m.type === 'NH3'; });
+            if (i2 >= 0) mols.splice(i2, 1);
+            mols.push({ type: 'N2', x: m1.x, y: m1.y, vx: (Math.random() - 0.5) * 2.4, vy: (Math.random() - 0.5) * 2.4, a: 0 });
+            for (let k = 0; k < 3; k++) mols.push({ type: 'H2', x: 80 + Math.random() * 600, y: 70 + Math.random() * 240, vx: (Math.random() - 0.5) * 3.4, vy: (Math.random() - 0.5) * 3.4, a: k });
+            rem--;
+          }
+        }
+        nh3Out.textContent = mols.filter(function (m) { return m.type === 'NH3'; }).length + '개';
+      }
+
+      btnCat.addEventListener('click', function () { hasCat = !hasCat; updateHaber(); });
+      btnCond.addEventListener('click', function () { hasCond = !hasCond; updateHaber(); });
+
+      const hCanvas = document.getElementById('haberCanvas');
+      const hCtx = hCanvas.getContext('2d');
+
+      function drawHaber() {
+        const W = hCanvas.width, H = hCanvas.height;
+        hCtx.clearRect(0, 0, W, H);
+        if (hasCond) { hCtx.fillStyle = 'rgba(255, 90, 31, 0.07)'; hCtx.fillRect(0, 0, W, H); }
+        if (hasCat) {
+          hCtx.fillStyle = '#475569'; hCtx.fillRect(24, H - 38, W - 48, 22);
+          hCtx.strokeStyle = '#141414'; hCtx.lineWidth = 2.5; hCtx.strokeRect(24, H - 38, W - 48, 22);
+          hCtx.fillStyle = '#D9FF00'; hCtx.font = '900 14px Pretendard, sans-serif';
+          hCtx.fillText('철(Fe) 촉매 표면', 42, H - 22);
+        }
+        const spd = hasCond ? 1.7 : 0.85;
+        const maxY = hasCat ? H - 56 : H - 24;
+        mols.forEach(function (m) {
+          m.x += m.vx * spd; m.y += m.vy * spd; m.a += 0.02 * spd;
+          if (m.x < 34) { m.x = 34; m.vx *= -1; } if (m.x > W - 34) { m.x = W - 34; m.vx *= -1; }
+          if (m.y < 34) { m.y = 34; m.vy *= -1; } if (m.y > maxY) { m.y = maxY; m.vy *= -1; }
+          hCtx.save(); hCtx.translate(m.x, m.y); hCtx.rotate(m.a);
+          if (m.type === 'N2') {
+            hCtx.strokeStyle = '#141414'; hCtx.lineWidth = 2;
+            [-4, 0, 4].forEach(function (dy) { hCtx.beginPath(); hCtx.moveTo(-11, dy); hCtx.lineTo(11, dy); hCtx.stroke(); });
+            [-12, 12].forEach(function (dx) { hCtx.beginPath(); hCtx.arc(dx, 0, 12, 0, Math.PI * 2); hCtx.fillStyle = '#2563EB'; hCtx.fill(); hCtx.stroke(); });
+          } else if (m.type === 'H2') {
+            [-6, 6].forEach(function (dx) { hCtx.beginPath(); hCtx.arc(dx, 0, 7.5, 0, Math.PI * 2); hCtx.fillStyle = '#FFF'; hCtx.fill(); hCtx.strokeStyle = '#141414'; hCtx.lineWidth = 2; hCtx.stroke(); });
+          } else {
+            [[0, -14], [-13, 10], [13, 10]].forEach(function (pos) {
+              hCtx.beginPath(); hCtx.arc(pos[0], pos[1], 8, 0, Math.PI * 2); hCtx.fillStyle = '#FFF'; hCtx.fill(); hCtx.strokeStyle = '#141414'; hCtx.lineWidth = 2; hCtx.stroke();
+            });
+            hCtx.beginPath(); hCtx.arc(0, 0, 13, 0, Math.PI * 2); hCtx.fillStyle = '#1D4ED8'; hCtx.fill(); hCtx.strokeStyle = '#141414'; hCtx.lineWidth = 2.5; hCtx.stroke();
+          }
+          hCtx.restore();
+        });
+        hCtx.fillStyle = '#141414'; hCtx.font = '800 16px Pretendard, sans-serif';
+        hCtx.fillText((hasCat && hasCond) ? '촉매 + 고온·고압 → N≡N 결합이 끊어져 NH₃ 대량 합성' : '강한 N≡N 삼중 결합 → 상온·무촉매에서는 반응 거의 없음', 22, 26);
+      }
+      window.ChemWidgets.createManagedLoop(5, drawHaber);
+
+      /* ===== SLIDE 20 (index 19): CONCRETE BEAM SIM (SMOOTH ANIMATED) ===== */
+      let beamMode = 'plain', loadVal = 30, curSag = 13.5, crackProg = 0, shakeT = 0;
+      const bCanvas = document.getElementById('beamCanvas');
+      const bCtx = bCanvas.getContext('2d');
+      const loadRange = document.getElementById('loadRange');
+
+      function updateBeamNote() {
+        const cracked = (beamMode === 'plain' && loadVal >= 60);
+        const note = document.getElementById('beamNote');
+        if (cracked) {
+          note.style.background = 'var(--err-soft)';
+          note.innerHTML = '<b>균열 발생</b> — 콘크리트만으로는 아래쪽 인장력을 버티지 못해 부러집니다.';
+        } else if (beamMode === 'rebar') {
+          note.style.background = 'var(--ok-soft)';
+          note.innerHTML = '<b>안정 유지</b> — 콘크리트(압축력) + 철근(인장력)의 상호보완으로 큰 하중을 견딥니다.';
+        } else {
+          note.style.background = '#FFFFFF';
+          note.innerHTML = '콘크리트는 누르는 힘(<b>압축력</b>)에 강하지만, 당기는 힘(<b>인장력</b>)에 약합니다. 하중을 60% 이상 올려 보세요.';
+        }
+      }
+
+      function drawBeam() {
+        const W = bCanvas.width, H = bCanvas.height;
+        const cracked = (beamMode === 'plain' && loadVal >= 60);
+        const targetSag = (beamMode === 'plain' ? loadVal * 0.48 : loadVal * 0.14);
+        curSag += (targetSag - curSag) * 0.16;
+        const targetCrack = cracked ? 1 : 0;
+        if (cracked && crackProg < 0.08) shakeT = 14;
+        crackProg += (targetCrack - crackProg) * 0.18;
+
+        bCtx.clearRect(0, 0, W, H);
+        bCtx.save();
+        if (shakeT > 0) {
+          const mag = shakeT * 0.45;
+          bCtx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+          shakeT--;
+        }
+
+        bCtx.fillStyle = '#CBD5E1'; bCtx.strokeStyle = '#141414'; bCtx.lineWidth = 3;
+        bCtx.fillRect(68, 215, 58, 110); bCtx.strokeRect(68, 215, 58, 110);
+        bCtx.fillRect(W - 126, 215, 58, 110); bCtx.strokeRect(W - 126, 215, 58, 110);
+
+        const aLen = 36 + loadVal * 0.5;
+        bCtx.strokeStyle = '#FF5A1F'; bCtx.fillStyle = '#FF5A1F'; bCtx.lineWidth = 6;
+        bCtx.beginPath(); bCtx.moveTo(W / 2, 22); bCtx.lineTo(W / 2, 22 + aLen); bCtx.stroke();
+        bCtx.beginPath(); bCtx.moveTo(W / 2 - 14, 16 + aLen); bCtx.lineTo(W / 2 + 14, 16 + aLen); bCtx.lineTo(W / 2, 36 + aLen); bCtx.closePath(); bCtx.fill();
+        bCtx.font = '900 17px Pretendard, sans-serif';
+        bCtx.fillText('위쪽 압축력 (' + loadVal + '%)', W / 2 + 24, 48);
+
+        bCtx.fillStyle = '#E5E7EB'; bCtx.strokeStyle = '#141414'; bCtx.lineWidth = 3.5;
+        bCtx.beginPath();
+        bCtx.moveTo(68, 148); bCtx.quadraticCurveTo(W / 2, 148 + curSag, W - 68, 148);
+        bCtx.lineTo(W - 68, 216); bCtx.quadraticCurveTo(W / 2, 216 + curSag, 68, 216);
+        bCtx.closePath(); bCtx.fill(); bCtx.stroke();
+
+        if (beamMode === 'rebar') {
+          bCtx.strokeStyle = '#1D4ED8'; bCtx.lineWidth = 8; bCtx.setLineDash([16, 6]);
+          bCtx.beginPath(); bCtx.moveTo(88, 198); bCtx.quadraticCurveTo(W / 2, 198 + curSag, W - 88, 198); bCtx.stroke();
+          bCtx.setLineDash([]);
+          bCtx.fillStyle = '#1D4ED8'; bCtx.font = '900 17px Pretendard, sans-serif';
+          bCtx.fillText('내부 철근 (인장력 방어 · 콘크리트와 열팽창 계수 일치)', 180, 300);
+        } else {
+          bCtx.fillStyle = '#E11D48'; bCtx.font = '900 17px Pretendard, sans-serif';
+          bCtx.fillText('◀─── 아래쪽 인장력(당기는 힘) ───▶', W / 2 - 150, 298);
+        }
+
+        if (crackProg > 0.02) {
+          const pts = [
+            [W / 2, 216 + curSag * 0.5],
+            [W / 2 - 14, 184 + curSag * 0.5],
+            [W / 2 + 12, 166 + curSag * 0.5],
+            [W / 2 - 4, 150 + curSag * 0.5]
+          ];
+          bCtx.strokeStyle = '#E11D48'; bCtx.lineWidth = 5.5; bCtx.lineCap = 'round';
+          bCtx.beginPath();
+          bCtx.moveTo(pts[0][0], pts[0][1]);
+          const segs = crackProg * (pts.length - 1);
+          for (let i = 1; i < pts.length; i++) {
+            const t = Math.max(0, Math.min(1, segs - (i - 1)));
+            if (t <= 0) break;
+            const x = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t;
+            const y = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t;
+            bCtx.lineTo(x, y);
+          }
+          bCtx.stroke();
+        }
+        bCtx.restore();
+      }
+
+      document.querySelectorAll('.bmode').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          beamMode = btn.dataset.bmode;
+          document.querySelectorAll('.bmode').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          updateBeamNote();
+        });
+      });
+      loadRange.addEventListener('input', function () {
+        loadVal = parseInt(loadRange.value, 10);
+        document.getElementById('loadVal').textContent = loadVal + '%';
+        updateBeamNote();
+      });
+      updateBeamNote();
+      window.ChemWidgets.createManagedLoop(19, drawBeam);
+
+      /* ===== SLIDE 28: CCUS (SVG Interactive Switch) ===== */
+      const ccusData = {
+        ccs: {
+          midSub: '압축 · 수송', midTitle: '고압 액화 수송',
+          endSub: 'Storage', endTitle: '지하 지층 격리 저장',
+          cases: [
+            { t: '지하 격리 저장', d: '고갈된 유전·가스전이나 깊은 지층에 CO₂를 압축 주입해 대기 유출 차단' },
+            { t: '지속 가능한 미래', d: '온실가스 감축과 대기 중 이산화 탄소 저감에서 화학이 핵심 역할 수행' }
+          ]
+        },
+        ccu: {
+          midSub: '화학적 전환', midTitle: '유용 물질 합성',
+          endSub: 'Utilization', endTitle: '자원 · 연료로 활용',
+          cases: [
+            { t: '광물 탄산화', d: 'CO₂를 Ca·Mg 산화물과 반응시켜 탄산염 광물(시멘트·건축 자재)로 활용' },
+            { t: '바이오메탄화', d: '미생물·환원제로 CO₂를 유용한 메테인(CH₄) 기체 연료로 전환' }
+          ]
+        }
+      };
+
+      document.querySelectorAll('#ccusTabs .ccus-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#ccusTabs .ccus-btn').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          const mode = btn.dataset.ccus;
+          const d = ccusData[mode];
+          document.getElementById('ccusMidSub').textContent = d.midSub;
+          document.getElementById('ccusMidTitle').textContent = d.midTitle;
+          document.getElementById('ccusEndSub').textContent = d.endSub;
+          document.getElementById('ccusEndTitle').textContent = d.endTitle;
+          const svgCcs = document.getElementById('ccusSvgCcs');
+          const svgCcu = document.getElementById('ccusSvgCcu');
+          if (svgCcs && svgCcu) {
+            svgCcs.classList.toggle('active', mode === 'ccs');
+            svgCcu.classList.toggle('active', mode === 'ccu');
+          }
+          document.getElementById('ccusCases').innerHTML = d.cases.map(function (c) {
+            return '<div class="ccase"><b>' + c.t + '</b><p>' + c.d + '</p></div>';
+          }).join('');
+        });
+      });
+
+      /* ===== SLIDE 29: MATCHING & O/X ===== */
+      let selLeft = null, matchedCount = 0;
+      const matchFb = document.getElementById('matchFb');
+      function resetMatching() {
+        selLeft = null; matchedCount = 0;
+        document.querySelectorAll('#matchLeft .m-item, #matchRight .m-item').forEach(function (b) {
+          b.classList.remove('sel', 'done', 'err');
+          const tag = b.querySelector('.m-tag'); if (tag) tag.remove();
+        });
+        matchFb.textContent = '왼쪽 항목을 고른 뒤, 맞는 오른쪽 보기를 클릭하세요.';
+      }
+      document.querySelectorAll('#matchLeft .m-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.classList.contains('done')) return;
+          document.querySelectorAll('#matchLeft .m-item').forEach(function (b) { b.classList.remove('sel'); });
+          btn.classList.add('sel'); selLeft = btn;
+        });
+      });
+      document.querySelectorAll('#matchRight .m-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!selLeft || btn.classList.contains('done')) return;
+          if (selLeft.dataset.key === btn.dataset.val) {
+            selLeft.classList.remove('sel'); selLeft.classList.add('done'); btn.classList.add('done');
+            matchedCount++;
+            selLeft.insertAdjacentHTML('beforeend', '<span class="m-tag">' + matchedCount + '</span>');
+            btn.insertAdjacentHTML('beforeend', '<span class="m-tag">' + matchedCount + '</span>');
+            selLeft = null;
+            matchFb.textContent = matchedCount === 4 ? '모두 정답! (1)-㉣, (2)-㉢, (3)-㉡, (4)-㉠' : '정답 (' + matchedCount + '/4)';
+          } else {
+            btn.classList.add('err');
+            matchFb.textContent = '연결이 맞지 않습니다. 다시 선택해 보세요.';
+            setTimeout(function () { btn.classList.remove('err'); }, 600);
+          }
+        });
+      });
+      document.getElementById('resetMatch').addEventListener('click', resetMatching);
+
+      document.querySelectorAll('.ox-item').forEach(function (item) {
+        const ans = item.dataset.ox, fb = item.querySelector('.ox-fb');
+        item.querySelectorAll('.ox-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            item.querySelectorAll('.ox-btn').forEach(function (b) { b.classList.remove('ok', 'no'); });
+            const right = btn.dataset.pick === ans;
+            btn.classList.add(right ? 'ok' : 'no');
+            fb.textContent = right ? item.dataset.ok : item.dataset.no;
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="촉매에 따른 활성화 에너지 장벽 감소 도표">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">정촉매의 역할: 새로운 반응 경로로 활성화 에너지(Ea) 장벽 낮추기</text>
+  <line x1="90" y1="422" x2="775" y2="422" stroke="#141414" stroke-width="3.5"/>
+  <line x1="90" y1="422" x2="90" y2="76" stroke="#141414" stroke-width="3.5"/>
+  <text x="778" y="410" text-anchor="end" font-size="16" font-weight="900" fill="#334155">반응 경로 →</text>
+  <text x="44" y="248" text-anchor="middle" font-size="17" font-weight="900" transform="rotate(-90 44 248)">에너지</text>
+
+  <!-- Uncatalyzed (high peak) -->
+  <path d="M 110 280 L 230 280 C 310 280, 355 104, 430 104 C 505 104, 550 364, 630 364 L 748 364" fill="none" stroke="#94A3B8" stroke-width="5" stroke-dasharray="10 6"/>
+  <text x="430" y="88" text-anchor="middle" font-size="17" font-weight="900" fill="#475569">촉매 없음 (높은 장벽 Ea)</text>
+
+  <!-- Catalyzed (low peak, green/teal) -->
+  <path d="M 110 280 L 230 280 C 315 280, 360 198, 430 198 C 500 198, 545 364, 630 364 L 748 364" fill="none" stroke="#059669" stroke-width="6"/>
+  <text x="430" y="184" text-anchor="middle" font-size="18" font-weight="900" fill="#059669">정촉매 사용 (낮은 장벽 Ea')</text>
+
+  <!-- Labels -->
+  <text x="170" y="264" text-anchor="middle" font-size="18" font-weight="900">반응물</text>
+  <text x="690" y="392" text-anchor="middle" font-size="18" font-weight="900">생성물</text>
+  <line x1="230" y1="280" x2="625" y2="280" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <!-- ΔH unchanged callout -->
+  <line x1="600" y1="282" x2="600" y2="360" stroke="#DC2626" stroke-width="4"/>
+  <rect x="612" y="294" width="154" height="44" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="689" y="322" text-anchor="middle" font-size="15.5" font-weight="900" fill="#DC2626">ΔH는 변화 없음!</text>
+
+  <rect x="88" y="466" width="678" height="38" rx="10" fill="#141414"/>
+  <text x="427" y="491" text-anchor="middle" font-size="16.5" font-weight="900" fill="#D9FF00">정촉매: Ea ↓ · 반응 속도 ↑ · ΔH 불변  (예: 물 전기분해 백금·니켈 촉매, 생체 효소)</text>
+
+</svg>

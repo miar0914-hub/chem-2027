@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="어는점 내림의 실생활 4대 활용">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">우리 주변의 어는점 내림(ΔTf = Kf · m) 4대 활용</text>
+  <!-- 2x2 grid -->
+  <rect x="34" y="68" width="374" height="196" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="54" y="88" width="134" height="34" rx="9" fill="#1D4ED8"/>
+  <text x="121" y="111" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">① 자동차 부동액</text>
+  <text x="56" y="156" font-size="20" font-weight="900" fill="#141414">물 + 에틸렌 글리콜</text>
+  <text x="56" y="190" font-size="16" font-weight="700" fill="#334155">냉각수 어는점을 −35℃ 이하로 낮춰</text>
+  <text x="56" y="216" font-size="16" font-weight="700" fill="#334155">한겨울 엔진 동파를 예방</text>
+
+  <rect x="432" y="68" width="374" height="196" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <rect x="452" y="88" width="160" height="34" rx="9" fill="#0F766E"/>
+  <text x="532" y="111" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">② 겨울잠 개구리</text>
+  <text x="454" y="156" font-size="20" font-weight="900" fill="#141414">체액 속 고농도 포도당</text>
+  <text x="454" y="190" font-size="16" font-weight="700" fill="#334155">세포액의 몰랄 농도를 높여 얼음 결정</text>
+  <text x="454" y="216" font-size="16" font-weight="700" fill="#334155">형성과 세포막 손상을 방지</text>
+
+  <rect x="34" y="286" width="374" height="196" rx="18" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <rect x="54" y="306" width="154" height="34" rx="9" fill="#EA580C"/>
+  <text x="131" y="329" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">③ 아이스크림 제조</text>
+  <text x="56" y="374" font-size="20" font-weight="900" fill="#141414">얼음 + 소금(NaCl) 혼합</text>
+  <text x="56" y="408" font-size="16" font-weight="700" fill="#334155">어는점이 −20℃ 가까이 내려가</text>
+  <text x="56" y="434" font-size="16" font-weight="700" fill="#334155">우유 혼합물을 빠르게 얼려 줌</text>
+
+  <rect x="432" y="286" width="374" height="196" rx="18" fill="#F5F3FF" stroke="#141414" stroke-width="3"/>
+  <rect x="452" y="306" width="144" height="34" rx="9" fill="#6D28D9"/>
+  <text x="524" y="329" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">④ 도로 제설제</text>
+  <text x="454" y="374" font-size="20" font-weight="900" fill="#141414">염화 칼슘 (CaCl₂)</text>
+  <text x="454" y="408" font-size="16" font-weight="700" fill="#334155">물에 녹아 3개 이온(Ca²⁺ + 2Cl⁻) 생성</text>
+  <text x="454" y="434" font-size="16" font-weight="700" fill="#334155">→ 눈·빙판의 어는점을 크게 낮춰 녹임</text>
+
+</svg>

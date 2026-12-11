@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅲ-1-1 화학 반응과 엔탈피 · 2022 개정 물질과 에너지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="3-1">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅲ-1-1 화학 반응과 엔탈피">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅲ. 화학 변화의 자발성 · 미래엔 p.72~75</div>
+          <h1 class="cover-title">3-1 <span class="ac">화학 반응과 엔탈피</span></h1>
+          <p class="cover-desc">물질이 지닌 고유한 에너지인 엔탈피(H)와 반응 엔탈피(ΔH)로 발열·흡열 반응을 표현하고, 열화학 반응식과 대체 연료 효율성을 분석합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>엔탈피의 의미를 알고, 반응물과 생성물의 엔탈피 차이로 발열·흡열 반응을 설명할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>상태·계수·역반응 규칙에 맞게 열화학 반응식을 작성하고, 연료 효율성을 비교할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12물에03-01]</span>
+            <span class="cover-tag">학습지 III-1-1 연동</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>흔들면 뜨거워지는 <span class="ac">손난로</span> vs 터뜨리면 차가워지는 <span class="ac">냉찜질 팩</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="겨울철 열을 내는 손난로와 차가워지는 냉찜질 팩">
+            <div class="media-img-wrap">
+              <img src="../assets/media/3-1_motive.webp" alt="겨울철 열을 내는 손난로와 차가워지는 냉찜질 팩" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">겨울철 열을 내는 손난로와 차가워지는 냉찜질 팩</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>전기나 얼음도 없는데 화학 물질이 반응하기만 하면 주변이 뜨거워지거나 순식간에 차가워지는 까닭은?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 모든 물질은 고유한 에너지인 <span class="blank-pill" data-blank>엔탈피(H)</span>를 가지며 반응 전후 차이(ΔH)만큼 열이 출입한다.</p>
+              <p>• 생성물 엔탈피가 더 작으면 <span class="blank-pill" data-blank>발열 반응(ΔH &lt; 0)</span>, 더 크면 <span class="blank-pill" data-blank>흡열 반응(ΔH &gt; 0)</span>이다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: <strong>반응 엔탈피(ΔH)</strong>와 <strong>열화학 반응식</strong>으로 에너지 출입을 정량화합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 엔탈피와 반응 엔탈피 -->
+      <section class="slide" data-title="엔탈피와 발열·흡열 반응">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 반응 엔탈피(ΔH)</div>
+            <h2>손난로는 따뜻하고 냉각 팩은 차가운 <span class="ac">에너지 원리</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="info-stack">
+            <div class="formula-bar dark">
+              <span>ΔH = <span class="blank-pill" data-blank>H<sub>생성물</sub></span> − <span class="blank-pill" data-blank>H<sub>반응물</sub></span></span>
+            </div>
+            <div class="ed-card info-card soft">
+              <small>발열 반응 (ΔH &lt; 0)</small>
+              <h3>H<sub>반응물</sub> &gt; H<sub>생성물</sub> → 열 <span class="blank-pill" data-blank>방출</span></h3>
+              <p>생성물의 엔탈피가 더 낮아 에너지적으로 더 <span class="blank-pill" data-blank>안정</span>하다. (연소, 중화, 손난로)</p>
+            </div>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>흡열 반응 (ΔH &gt; 0)</small>
+              <h3>H<sub>반응물</sub> &lt; H<sub>생성물</sub> → 열 <span class="blank-pill" data-blank>흡수</span></h3>
+              <p>반응물이 주위로부터 열을 흡수해 생성물의 엔탈피가 커진다. (열분해, 광합성, 냉각 팩)</p>
+            </div>
+            <div class="ed-card info-card sand">
+              <small>핵심 기준</small>
+              <p>같은 물질이라도 상태에 따른 엔탈피 크기는 <strong>고체(s) &lt; 액체(l) &lt; 기체(g)</strong> 순이다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 열화학 반응식 4대 규칙 -->
+      <section class="slide" data-title="열화학 반응식 작성 4대 규칙">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 열화학 반응식</div>
+            <h2>열화학 반응식을 쓸 때 반드시 지켜야 할 <span class="ac">4가지 규칙</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="grid-2x2">
+          <div class="ed-card info-card">
+            <small>규칙 1 · 온도·압력 조건</small>
+            <h3>표시가 없으면 <span class="blank-pill" data-blank>25 ℃, 1 기압</span></h3>
+            <p>반응 엔탈피는 온도와 압력에 따라 달라지므로 표준 조건을 기준으로 삼는다.</p>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>규칙 2 · 물질의 상태(s, l, g, aq) 표시</small>
+            <h3>H<sub>2</sub>O(l) vs H<sub>2</sub>O(g)는 ΔH가 다름!</h3>
+            <p>H<sub>2</sub> + ½O<sub>2</sub> → H<sub>2</sub>O(l) (-285.8 kJ) vs H<sub>2</sub>O(g) (-241.8 kJ)</p>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>규칙 3 · 계수 비례</small>
+            <h3>계수를 n배 하면 ΔH도 <span class="blank-pill" data-blank>n배</span></h3>
+            <p>2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(l)  ΔH = <span class="blank-pill" data-blank>-571.6 kJ</span></p>
+          </div>
+          <div class="ed-card info-card">
+            <small>규칙 4 · 역반응 부호 반대</small>
+            <h3>화살표 뒤집으면 ΔH 부호 <span class="blank-pill" data-blank>반대</span></h3>
+            <p>H<sub>2</sub>O(l) → H<sub>2</sub>(g) + ½O<sub>2</sub>(g)  ΔH = <span class="blank-pill" data-blank>+285.8 kJ</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE LAB - THERMOCHEMICAL EQUATION MANIPULATOR -->
+      <section class="slide" data-title="가상 실험실 · 열화학 반응식 & 엔탈피 조작기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">INTERACTIVE LAB · 열화학 반응식</div>
+            <h2>계수 · 역반응 · 상태 변화에 따른 <span class="ac">ΔH 실시간 시뮬레이터</span></h2>
+          </div>
+          <span class="lab-pill" id="thTypePill">발열 반응 (ΔH &lt; 0)</span>
+        </div>
+        <div class="lab-grid">
+          <div class="ed-card lab-canvas-card">
+            <div class="lab-hd">
+              <b id="thEqText">H₂(g) + ½O₂(g) → H₂O(l)   ΔH = -285.8 kJ</b>
+              <span class="lab-pill" id="thDhPill">ΔH = -285.8 kJ</span>
+            </div>
+            <canvas id="thCanvas" class="lab-canvas" width="900" height="500"></canvas>
+          </div>
+          <div class="ed-card lab-ctrl-card">
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>계수 배수 (n배)</span><span class="ctrl-val" id="thMulVal">× 1</span></div>
+              <input id="thMul" class="ctrl-range" type="range" min="1" max="4" step="1" value="1" />
+            </div>
+            <div class="btn-row" style="flex-direction:column">
+              <button class="ed-btn" id="thFlipBtn">정반응 ↔ 역반응 뒤집기</button>
+              <button class="ed-btn ghost" id="thStateBtn">생성물 상태 전환: H₂O(l) ↔ H₂O(g)</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>반응 유형</small><strong id="thOutKind">발열</strong></div>
+              <div class="readout-box"><small>계산된 ΔH</small><strong id="thOutDh">-285.8 kJ</strong></div>
+            </div>
+            <div class="ed-card info-card sand" style="padding:14px 16px;box-shadow:none">
+              <p id="thHint" style="font-size:18px">액체 물(H₂O(l))은 기체 수증기(H₂O(g))보다 엔탈피가 44.0 kJ/mol 낮아 더 많은 열을 방출합니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 대체 연료 효율성 탐구 -->
+      <section class="slide" data-title="탐구 · 대체 연료와 화석 연료의 효율성 비교">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">탐구 · 미래엔 p.74~75</div>
+            <h2>옥테인 · 에탄올 · 수소 중 <span class="ac">가장 효율적인 연료</span>는?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <table class="ed-table">
+          <thead>
+            <tr><th>연료 (화학식)</th><th>몰질량 (g/mol)</th><th>몰당 ΔH (kJ/mol)</th><th>질량당 ΔH (kJ/g)</th><th>부피당 ΔH (kJ/L, 상온)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>옥테인 C<sub>8</sub>H<sub>18</sub>(l)</td><td>114</td><td>-5470</td><td><span class="blank-pill" data-blank>-48.0</span></td><td>-33730</td></tr>
+            <tr><td>에탄올 C<sub>2</sub>H<sub>5</sub>OH(l)</td><td>46</td><td>-1367</td><td><span class="blank-pill" data-blank>-29.7</span></td><td>-23330</td></tr>
+            <tr><td>수소 H<sub>2</sub>(g)</td><td>2</td><td>-285.8</td><td><span class="blank-pill" data-blank>-142.9</span></td><td>-11.6 (기체)</td></tr>
+          </tbody>
+        </table>
+        <div class="ed-card info-card soft" style="margin-top:20px">
+          <small>핵심 해석</small>
+          <p>수소는 <strong>1 g당 방출 열량이 가장 크고</strong> 연소 생성물이 <span class="blank-pill" data-blank>물(H₂O)</span>뿐이라 친환경적이지만, 상온·1기압 기체 부피가 매우 커 고압 탱크·액화 저장 기술이 필수적이다.</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: QUIZ -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 에너지 도표 &amp; 우주 추진</div>
+            <h2>발열·흡열 <span class="ac">엔탈피 도표</span>와 우주 왕복선 추진력</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="발열 반응(ΔH &lt; 0, 열 방출)과 흡열 반응(ΔH &gt; 0, 열 흡수)의 엔탈피 변화 도표">
+            <div class="media-img-wrap">
+              <img src="../assets/media/3-1_fig1.svg" alt="발열 반응(ΔH &lt; 0, 열 방출)과 흡열 반응(ΔH &gt; 0, 열 흡수)의 엔탈피 변화 도표" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">발열 반응(ΔH &lt; 0, 열 방출)과 흡열 반응(ΔH &gt; 0, 열 흡수)의 엔탈피 변화 도표</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="수소·산소 연소의 막대한 발열 엔탈피로 우주로 솟아오르는 우주 왕복선">
+            <div class="media-img-wrap">
+              <img src="../assets/media/3-1_fig2.webp" alt="수소·산소 연소의 막대한 발열 엔탈피로 우주로 솟아오르는 우주 왕복선" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">수소·산소 연소의 막대한 발열 엔탈피로 우주로 솟아오르는 우주 왕복선</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="대표 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 확인 퀴즈</div>
+            <h2>열화학 반응식 <span class="ac">변형과 해석</span> 점검</h2>
+          </div>
+        </div>
+        <div class="ed-card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px" data-quiz>
+          <h3 style="font-size:28px;font-weight:900;line-height:1.45">
+            2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(l) &nbsp; ΔH = -571.6 kJ 일 때, 액체 물(H<sub>2</sub>O(l)) 1 mol이 수소와 산소 기체로 분해될 때의 반응 엔탈피(ΔH)는?
+          </h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false" data-explain="역반응이므로 부호가 양(+)으로 바뀌고, 계수가 절반(1 mol)이므로 크기도 절반이 됩니다.">① -285.8 kJ</button>
+            <button class="quiz-opt" data-correct="true" data-explain="역반응이므로 부호가 (+)가 되고, 물 1 mol 분해이므로 571.6 / 2 = +285.8 kJ입니다.">② +285.8 kJ</button>
+            <button class="quiz-opt" data-correct="false" data-explain="+571.6 kJ은 물 2 mol이 분해될 때의 반응 엔탈피입니다.">③ +571.6 kJ</button>
+            <button class="quiz-opt" data-correct="false" data-explain="분해 반응은 열을 흡수하는 흡열 반응이므로 양(+)의 값입니다.">④ -571.6 kJ</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CLOSING + OX -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>연소 엔탈피로 연료 1 g당 효율 비교하기</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">프로페인(M=44, ΔH=−2220 kJ/mol)과 에탄올(M=46, ΔH=−1367 kJ/mol) 중 1 g당 발열량이 더 큰 연료는?</p>
+            <div class="step-box"><strong>STEP 1</strong> : 프로페인 1 g당 발열량 = 2220 / 44 ≈ <span class="blank-pill" data-blank>50.5 kJ/g</span></div>
+              <div class="step-box"><strong>STEP 2</strong> : 에탄올 1 g당 발열량 = 1367 / 46 ≈ <span class="blank-pill" data-blank>29.7 kJ/g</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : 같은 질량을 태울 때 <span class="blank-pill" data-blank>프로페인</span>이 훨씬 많은 열을 방출한다!</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="3">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">H₂(g) + ½O₂(g) → H₂O(l)  ΔH = −286 kJ 일 때, 액체 물 36 g(2 mol)을 수소와 산소 기체로 완전 분해할 때의 ΔH는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① −572 kJ</button>
+              <button class="q-opt" data-opt="1">② −286 kJ</button>
+              <button class="q-opt" data-opt="2">③ +286 kJ</button>
+              <button class="q-opt" data-opt="3">④ +572 kJ</button>
+            </div>
+            <div class="q-feedback">정답 ④! 역반응이므로 부호가 (+286 kJ)로 바뀌고, 물 2 mol이므로 2배 하여 +572 kJ(흡열)이 됩니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">마무리 · 학습지 확인 문제</div>
+            <h2>Ⅲ-1-1 <span class="ac">화학 반응과 엔탈피</span> 핵심 정리</h2>
+          </div>
+        </div>
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <div class="summary-item"><small>핵심 1 · 반응 엔탈피</small>ΔH = H(생성물) − H(반응물)</div>
+            <div class="summary-item"><small>핵심 2 · 발열 vs 흡열</small>발열(ΔH&lt;0, 생성물 안정) / 흡열(ΔH&gt;0, 반응물 안정)</div>
+            <div class="summary-item"><small>핵심 3 · 열화학 반응식</small>상태(s,l,g,aq) 필수 · 계수 n배→ΔH n배 · 역반응→부호 반대</div>
+            <div class="next-banner">다음 차시 → Ⅲ-1-2 반응 경로와 반응 엔탈피 (헤스 법칙)</div>
+          </div>
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="O" data-ok="정답 · 발열 반응은 반응물의 엔탈피가 생성물보다 크므로 열을 방출하며 ΔH < 0입니다." data-no="오답 · H(반응물) > H(생성물)일 때 ΔH = H(생성물) - H(반응물) < 0입니다.">
+              <p>1. 발열 반응에서는 반응물의 엔탈피 합이 생성물의 엔탈피 합보다 크다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="X" data-ok="정답 · 같은 물질이라도 고체 < 액체 < 기체 순으로 엔탈피가 크므로 상태가 다르면 ΔH도 달라집니다." data-no="오답 · H₂O(l)과 H₂O(g)는 44 kJ/mol의 기화 엔탈피 차이가 납니다.">
+              <p>2. 열화학 반응식에서 생성물의 물질 상태가 액체(l)든 기체(g)든 반응 엔탈피 값은 항상 같다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 수소는 몰질량이 2 g/mol로 매우 작아 단위 질량(1 g)당 연소 엔탈피가 가장 큽니다." data-no="오답 · 수소(-142.9 kJ/g) > 옥테인(-48.0 kJ/g) > 에탄올(-29.7 kJ/g)입니다.">
+              <p>3. 수소(H<sub>2</sub>)는 옥테인이나 에탄올에 비해 단위 질량(1 g)당 방출하는 연소 열량이 가장 크다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const cv = document.getElementById('thCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const mulEl = document.getElementById('thMul');
+      const mulVal = document.getElementById('thMulVal');
+      const flipBtn = document.getElementById('thFlipBtn');
+      const stateBtn = document.getElementById('thStateBtn');
+      const eqText = document.getElementById('thEqText');
+      const dhPill = document.getElementById('thDhPill');
+      const typePill = document.getElementById('thTypePill');
+      const outKind = document.getElementById('thOutKind');
+      const outDh = document.getElementById('thOutDh');
+      const hintEl = document.getElementById('thHint');
+
+      let rev = false;
+      let isGas = false;
+
+      function draw() {
+        const m = parseInt(mulEl.value, 10);
+        const base = isGas ? -241.8 : -285.8;
+        const dh = (rev ? -base : base) * m;
+        const st = isGas ? 'g' : 'l';
+        const cH2 = m === 1 ? '' : m;
+        const cO2 = m === 1 ? '½' : (m === 2 ? '' : (m === 3 ? '3/2' : '2'));
+        const left = cH2 + 'H₂(g) + ' + cO2 + 'O₂(g)';
+        const right = cH2 + 'H₂O(' + st + ')';
+        const eq = rev ? (right + ' → ' + left) : (left + ' → ' + right);
+        const sign = dh > 0 ? '+' : '';
+
+        mulVal.textContent = '× ' + m;
+        eqText.textContent = eq;
+        dhPill.textContent = 'ΔH = ' + sign + dh.toFixed(1) + ' kJ';
+        outDh.textContent = sign + dh.toFixed(1) + ' kJ';
+        outKind.textContent = dh < 0 ? '발열 (열 방출)' : '흡열 (열 흡수)';
+        typePill.textContent = dh < 0 ? '발열 반응 (ΔH < 0)' : '흡열 반응 (ΔH > 0)';
+        hintEl.textContent = rev
+          ? '역반응으로 뒤집으면 반응물과 생성물이 바뀌어 ΔH의 크기는 같고 부호가 (+)로 바뀝니다.'
+          : (isGas ? '기체 수증기 H₂O(g)는 액체 물보다 엔탈피가 높아 방출 열량이 작아집니다.' : '액체 물 H₂O(l) 생성 시 기체보다 44.0 kJ/mol 더 많은 열을 방출합니다.');
+
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+
+        // Axes
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(90, 40); ctx.lineTo(90, 440); ctx.lineTo(840, 440); ctx.stroke();
+        ctx.fillStyle = '#141414'; ctx.font = '900 18px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('엔탈피(H)', 45, 70);
+        ctx.fillText('반응의 진행 →', 760, 476);
+
+        const span = Math.min(260, Math.abs(dh) * 0.22 + 80);
+        const yHigh = 240 - span / 2;
+        const yLow = 240 + span / 2;
+        const yR = dh < 0 ? yHigh : yLow;
+        const yP = dh < 0 ? yLow : yHigh;
+        const col = dh < 0 ? '#DC2626' : '#2563EB';
+
+        // Reactant & Product bars
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(150, yR); ctx.lineTo(390, yR); ctx.stroke();
+        ctx.strokeStyle = col;
+        ctx.beginPath(); ctx.moveTo(540, yP); ctx.lineTo(780, yP); ctx.stroke();
+
+        // Dashed connectors
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+        ctx.beginPath(); ctx.moveTo(390, yR); ctx.lineTo(540, yR); ctx.moveTo(390, yP); ctx.lineTo(540, yP); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Vertical arrow
+        ctx.strokeStyle = col; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(465, yR); ctx.lineTo(465, yP); ctx.stroke();
+        // Arrowhead
+        const dir = yP > yR ? 1 : -1;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(465, yP); ctx.lineTo(453, yP - 18 * dir); ctx.lineTo(477, yP - 18 * dir); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#141414'; ctx.font = '900 20px Pretendard, sans-serif';
+        ctx.fillText('반응물: ' + (rev ? right : left), 270, yR - 18);
+        ctx.fillStyle = col;
+        ctx.fillText('생성물: ' + (rev ? left : right), 660, yP - 18);
+        ctx.font = '900 24px Pretendard, sans-serif';
+        ctx.fillText('ΔH = ' + sign + dh.toFixed(1) + ' kJ', 465, 415);
+      }
+
+      mulEl.addEventListener('input', draw);
+      flipBtn.addEventListener('click', function () { rev = !rev; draw(); });
+      stateBtn.addEventListener('click', function () { isGas = !isGas; draw(); });
+      draw();
+    });
+
+  </script>
+</body>
+</html>

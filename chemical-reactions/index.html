@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2022 개정 화학반응의 세계 · 인터랙티브 수업 아카이브</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="shared/tokens.css" />
+  <link rel="stylesheet" href="shared/portal.css" />
+</head>
+<body class="portal-body">
+  <a href="../index.html" style="position:fixed;top:16px;left:16px;z-index:999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#141414;color:#D9FF00;font-weight:800;font-size:13.5px;text-decoration:none;border:2px solid #141414;box-shadow:0 3px 0 rgba(20,20,20,0.22);font-family:Pretendard,sans-serif">← 전체 과목</a>
+
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">반</div>
+        <div class="brand-text">
+          <strong>화학반응의 세계</strong>
+          <small>마산내서여자고등학교 · 2022 개정</small>
+        </div>
+      </a>
+
+      <div class="top-right">
+        <a class="phet-nav-btn" href="#phetHub">PhET 실험실</a>
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="단원 · 차시 · 개념 검색" aria-label="차시 검색" />
+        </div>
+        <div class="progress-pill" id="progressPill">14 / 14</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">2027 · 2022 개정 진로선택 · 미래엔</div>
+        <h1>
+          고3 <span class="hl-orange">화학반응의 세계</span><br />
+          수업 자료실
+        </h1>
+      </div>
+
+      <!-- Featured / Resume Lesson Card (Rendered by portal.js) -->
+      <aside class="hero-spotlight" id="heroSpotlight"></aside>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <section class="container">
+    <div class="filter-bar">
+      <div class="unit-tabs" id="unitTabs"></div>
+      <label class="ready-toggle">
+        <input id="readyOnlyCheck" type="checkbox" />
+        <span>공개된 차시만 보기</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- UNIT & LESSON LIST -->
+  <main class="container">
+    <div class="units-wrap" id="unitsWrap"></div>
+    <section class="phet-hub" id="phetHub" aria-label="PhET 한국어 가상 실험실"></section>
+  </main>
+
+  <!-- PHET MODAL PLAYER -->
+  <div class="phet-modal" id="phetModal" hidden>
+    <div class="phet-modal-box">
+      <div class="phet-modal-hd">
+        <div class="phet-modal-title">
+          <span class="phet-modal-badge" id="phetModalUnit">PhET</span>
+          <strong id="phetModalName">시뮬레이션</strong>
+        </div>
+        <div class="phet-modal-actions">
+          <button type="button" class="phet-mbtn" id="phetModalFs">전체화면</button>
+          <a class="phet-mbtn" id="phetModalExt" href="#" target="_blank" rel="noopener">새 탭 ↗</a>
+          <button type="button" class="phet-mbtn close" id="phetModalClose">닫기 (ESC)</button>
+        </div>
+      </div>
+      <div class="phet-modal-frame" id="phetModalFrame">
+        <iframe id="phetModalIframe" title="PhET 한국어 시뮬레이션" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="portal-footer">
+    <div class="container footer-inner">
+      <div>마산내서여자고등학교 · 2022 개정 화학반응의 세계</div>
+      <div>← / → 이동 · Space 순차 공개 · D 판서 · G 목차 · M 복습 · F 전체화면</div>
+    </div>
+  </footer>
+
+  <div class="portal-toast" id="portalToast"></div>
+
+  <script defer src="data/curriculum.js"></script>
+  <script defer src="shared/portal.js"></script>
+</body>
+</html>

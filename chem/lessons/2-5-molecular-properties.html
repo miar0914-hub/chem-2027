@@ -1,0 +1,3268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅱ-2-3 분자 구조에 따른 물질의 성질 · 2022 개정 화학</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ==================== LESSON 2-5 CUSTOM STYLES ==================== */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.62;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Shared Splits & Info Stack */
+    .split-46-54 {
+      flex: 1; display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 36px; min-height: 0; align-items: stretch;
+    }
+    .split-50-50 {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; min-height: 0; align-items: stretch;
+    }
+    .split-56-44 {
+      flex: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 34px; min-height: 0; align-items: stretch;
+    }
+    .visual-stage {
+      padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background: #FFFFFF; position: relative;
+    }
+    .visual-stage.tinted { background: #F8FAFC; }
+    .info-stack { display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+    .info-card {
+      padding: 22px 26px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .info-card.highlight { background: var(--unit-soft); }
+    .info-card.warn { background: #FFF7ED; }
+    .info-card.rose { background: #FFF1F2; }
+    .info-card small {
+      font-size: 16px; font-weight: 900; color: var(--unit-ac); letter-spacing: 0.03em;
+    }
+    .info-card.warn small { color: #C2410C; }
+    .info-card.rose small { color: #BE123C; }
+    .info-card h3 { font-size: 29px; font-weight: 900; line-height: 1.25; }
+    .info-card p { font-size: 22px; font-weight: 700; line-height: 1.54; color: var(--ink-2); }
+
+    /* Hook Mystery Layout (Slides 2-3) */
+    .hook-pair {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 34px;
+      width: 100%; max-width: 1600px;
+    }
+    .hook-card {
+      padding: 22px 26px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+    }
+    .hook-tag {
+      padding: 6px 16px; border-radius: 999px; background: var(--unit-soft); color: var(--unit-ac);
+      border: 2px solid var(--ink); font-size: 17px; font-weight: 900;
+    }
+    .hook-tag.warm { background: #FFE7DC; color: #C2410C; }
+    .hook-card h3 { font-size: 30px; font-weight: 900; }
+    .hook-card p { font-size: 20px; font-weight: 700; color: var(--ink-2); line-height: 1.48; }
+    .hook-verdict {
+      width: 100%; padding: 16px 20px; min-height: 118px;
+    }
+    .hook-verdict .rv-body {
+      display: flex; align-items: center; gap: 16px; text-align: left;
+    }
+    .verdict-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+    }
+    .verdict-copy strong {
+      display: block; font-size: 24px; font-weight: 900; margin-bottom: 4px;
+    }
+    .verdict-copy strong.fail { color: #BE123C; }
+    .verdict-copy strong.ok { color: #047857; }
+    .verdict-copy span {
+      display: block; font-size: 18px; font-weight: 700; color: var(--ink-2); line-height: 1.44;
+    }
+    .cap-foot-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%;
+    }
+    .cap-foot-pill {
+      padding: 12px 16px; border-radius: 14px; border: 2.5px solid var(--ink);
+      background: var(--bg-subtle); font-size: 17px; font-weight: 900; text-align: center; color: var(--ink);
+    }
+    .cap-foot-pill.bad { background: #FFF1F2; color: #BE123C; }
+    .cap-foot-pill.good { background: #ECFDF5; color: #065F46; }
+
+    /* Flip Diagram Stage (Slide 4) */
+    .mol-flip-stage {
+      padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      cursor: pointer; position: relative; transition: transform 0.18s, box-shadow 0.18s, background 0.25s;
+    }
+    .mol-flip-stage:hover { transform: translateY(-3px); box-shadow: 9px 9px 0 var(--ink); }
+    .mol-flip-stage .ans-svg { opacity: 0; transition: opacity 0.3s ease; }
+    .mol-flip-stage.open { background: #F0FDFA; }
+    .mol-flip-stage.open .ans-svg { opacity: 1; }
+    .mol-flip-stage .stage-q-tag {
+      position: absolute; top: 18px; right: 20px; width: 42px; height: 42px; border-radius: 12px;
+      background: var(--ink); color: var(--lime); font-size: 24px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mol-flip-stage.open .stage-q-tag { background: var(--ok); color: #FFFFFF; }
+    .mol-flip-stage.open .stage-q-tag::after { content: 'OK'; font-size: 14px; }
+    .mol-flip-stage:not(.open) .stage-q-tag::after { content: '?'; }
+
+    /* 5-Card Polar Molecule Grid (Slide 7) */
+    .five-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; min-height: 0; align-items: stretch;
+    }
+    .mol-mini-card {
+      padding: 0; display: flex; flex-direction: column; overflow: hidden; cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.25s; position: relative;
+    }
+    .mol-mini-card:hover { transform: translateY(-4px); box-shadow: 9px 9px 0 var(--ink); }
+    .mol-mini-vis {
+      height: 280px; background: #FFFFFF; border-bottom: 3px solid var(--ink);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 12px;
+    }
+    .mol-mini-vis .net-layer { opacity: 0; transition: opacity 0.28s ease; }
+    .mol-mini-card.open .mol-mini-vis { background: #F0FDFA; }
+    .mol-mini-card.open .mol-mini-vis .net-layer { opacity: 1; }
+    .mol-mini-body {
+      flex: 1; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .mol-mini-body h3 { font-size: 30px; font-weight: 900; text-align: center; }
+    .mol-mini-body .shape-sub {
+      font-size: 17px; font-weight: 800; color: var(--unit-ac); text-align: center;
+    }
+    .mol-mini-body .reason-txt {
+      font-size: 18px; font-weight: 700; color: var(--ink-2); line-height: 1.48; text-align: center;
+      filter: blur(9px); opacity: 0.16; transition: all 0.28s;
+    }
+    .mol-mini-card.open .mol-mini-body .reason-txt { filter: none; opacity: 1; }
+    .mol-mini-foot {
+      margin-top: auto; padding: 14px 16px; background: var(--ink); color: var(--lime);
+      font-size: 18px; font-weight: 900; text-align: center; position: relative;
+    }
+    .mol-mini-foot .ft-ans { opacity: 0; transition: opacity 0.25s; }
+    .mol-mini-foot::after {
+      content: '?'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font-size: 22px; color: var(--lime);
+    }
+    .mol-mini-card.open .mol-mini-foot { background: #C2410C; color: #FFFFFF; }
+    .mol-mini-card.open .mol-mini-foot::after { opacity: 0; }
+    .mol-mini-card.open .mol-mini-foot .ft-ans { opacity: 1; }
+
+    /* Interactive Molecule Picker (Slide 8) */
+    .mol-picker-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    }
+    .mol-btn {
+      height: 54px; border-radius: 13px; border: 2.5px solid var(--ink); background: #FFFFFF; color: var(--ink);
+      font-size: 20px; font-weight: 900; transition: transform 0.14s, box-shadow 0.14s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mol-btn:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+    .mol-btn.on { background: var(--ink); color: var(--lime); box-shadow: 4px 4px 0 var(--unit-ac); }
+    .filter-pill-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .filter-badge {
+      padding: 14px 16px; border-radius: 14px; border: 2.5px solid var(--ink); background: var(--bg-subtle);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .filter-badge small { font-size: 14px; font-weight: 900; color: var(--ink-muted); }
+    .filter-badge b { font-size: 20px; font-weight: 900; color: var(--ink); }
+    .filter-badge.pass { background: var(--ok-soft); border-color: var(--ok); }
+    .filter-badge.pass b { color: #065F46; }
+    .filter-badge.fail { background: #FFF7ED; border-color: #C2410C; }
+    .filter-badge.fail b { color: #9A3412; }
+
+    /* 5-Column Structure Filter Cards (Slide 9) */
+    .filter-card {
+      padding: 0; display: flex; flex-direction: column; overflow: hidden; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.28s;
+    }
+    .filter-card:hover { transform: translateY(-4px); box-shadow: 9px 9px 0 var(--ink); }
+    .filter-vis {
+      height: 270px; background: #FFFFFF; border-bottom: 3px solid var(--ink);
+      display: flex; align-items: center; justify-content: center; padding: 14px; position: relative;
+      transition: filter 0.3s, opacity 0.3s;
+    }
+    .filter-body {
+      flex: 1; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+    }
+    .filter-body h3 { font-size: 27px; font-weight: 900; }
+    .filter-body p { font-size: 19px; font-weight: 800; color: var(--ink-2); }
+    .filter-verdict {
+      margin-top: auto; width: 100%; padding: 14px 12px; background: var(--ink); color: var(--lime);
+      font-size: 18px; font-weight: 900; text-align: center; position: relative;
+    }
+    .filter-verdict span { opacity: 0; transition: opacity 0.25s; }
+    .filter-verdict::after {
+      content: '?'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font-size: 24px; color: var(--lime);
+    }
+    .filter-card.open .filter-verdict::after { opacity: 0; }
+    .filter-card.open .filter-verdict span { opacity: 1; }
+    .filter-card.pass-card.open { border-color: var(--ok); box-shadow: 7px 7px 0 var(--ok); }
+    .filter-card.pass-card.open .filter-verdict { background: var(--ok); color: #FFFFFF; }
+    .filter-card.fail-card.open .filter-vis { filter: grayscale(0.75) opacity(0.45); }
+    .filter-card.fail-card.open .filter-verdict { background: #C2410C; color: #FFFFFF; }
+
+    /* Flowchart (Slide 10) */
+    .flow-box {
+      padding: 26px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: #FFFFFF;
+    }
+    .flow-node {
+      width: 100%; padding: 18px 22px; border-radius: 16px; border: 3px solid var(--ink);
+      background: var(--bg-subtle); font-size: 21px; font-weight: 900; text-align: center; line-height: 1.45;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .flow-node.gate { background: var(--unit-soft); }
+    .flow-node.result-np { background: var(--ok-soft); border-color: var(--ok); color: #065F46; }
+    .flow-node.result-p { background: #FFF7ED; border-color: #C2410C; color: #9A3412; }
+    .flow-arrow { font-size: 26px; font-weight: 900; color: var(--unit-ac); line-height: 1; }
+    .flow-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+
+    .contrast-stack { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+    .contrast-row {
+      padding: 16px 20px; border-radius: 18px; border: 3px solid var(--ink); background: #FFFFFF;
+      box-shadow: 5px 5px 0 var(--ink); display: grid; grid-template-columns: 120px 1fr 1fr; gap: 14px; align-items: center;
+    }
+    .contrast-shape {
+      padding: 10px 8px; border-radius: 12px; background: var(--ink); color: var(--lime);
+      font-size: 17px; font-weight: 900; text-align: center;
+    }
+    .contrast-cell {
+      padding: 12px 14px; border-radius: 12px; border: 2px solid var(--ink); display: flex; flex-direction: column; gap: 4px;
+    }
+    .contrast-cell.np { background: #F0FDFA; }
+    .contrast-cell.p { background: #FFF7ED; }
+    .contrast-cell b { font-size: 22px; font-weight: 900; }
+    .contrast-cell span { font-size: 16px; font-weight: 800; color: var(--ink-2); }
+
+    /* Dual Canvas Lab (Slide 13) */
+    .lab-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      padding: 14px 22px; border-radius: 18px; border: 3px solid var(--ink); background: #FFFFFF;
+      box-shadow: 5px 5px 0 var(--ink); margin-bottom: 18px;
+    }
+    .lab-group { display: flex; align-items: center; gap: 10px; }
+    .lab-group-label { font-size: 17px; font-weight: 900; color: var(--ink-muted); margin-right: 4px; }
+    .lab-dual {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; min-height: 0; align-items: stretch;
+    }
+    .lab-pane {
+      padding: 18px 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .lab-pane-hd {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .lab-pane-hd h3 { font-size: 24px; font-weight: 900; }
+    .lab-badge {
+      padding: 5px 14px; border-radius: 999px; border: 2px solid var(--ink);
+      background: var(--unit-soft); color: var(--unit-ac); font-size: 15px; font-weight: 900;
+    }
+    .lab-canvas {
+      width: 100%; flex: 1; min-height: 360px; background: #F8FAFC;
+      border: 2.5px solid var(--ink); border-radius: 16px; display: block;
+    }
+    .lab-note {
+      padding: 12px 16px; border-radius: 12px; background: var(--bg-subtle); border: 2px solid var(--ink);
+      font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.45;
+    }
+
+    /* Solubility Interactive Tube (Slide 14) */
+    .tube-stage {
+      padding: 24px 26px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 16px;
+      background: #FFFFFF;
+    }
+    .tube-desc {
+      width: 100%; padding: 14px 18px; border-radius: 14px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+      font-size: 19px; font-weight: 800; line-height: 1.5; text-align: center;
+    }
+
+    /* Boiling Point Chart (Slide 16) */
+    .bp-stage {
+      padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: #FFFFFF;
+    }
+
+    /* Compact Table Tuning (Slides 18, 19) */
+    .chem-table.compact th, .chem-table.compact td {
+      padding: 14px 16px; font-size: 20px;
+    }
+    .chem-table.compact th { font-size: 19px; }
+
+    /* 2-Col OX Layout (Slide 20) */
+    .ox-grid-2 {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-content: center;
+    }
+
+    /* Dipole symbol styling */
+    .dip-sym {
+      font-family: var(--font-mono); font-weight: 900; color: #6D28D9; letter-spacing: -0.02em; white-space: nowrap;
+    }
+
+    /* Mobile / Study Mode Overrides */
+    body.study-mode .split-46-54,
+    body.study-mode .split-50-50,
+    body.study-mode .split-56-44,
+    body.study-mode .hook-pair,
+    body.study-mode .cap-foot-grid,
+    body.study-mode .five-grid,
+    body.study-mode .lab-dual,
+    body.study-mode .ox-grid-2,
+    body.study-mode .filter-pill-row,
+    body.study-mode .flow-split { grid-template-columns: 1fr; gap: 16px; }
+    body.study-mode .mol-picker-grid { grid-template-columns: repeat(2, 1fr); }
+    body.study-mode .contrast-row { grid-template-columns: 1fr; }
+    body.study-mode .mol-flip-stage .ans-svg,
+    body.study-mode .mol-mini-vis .net-layer,
+    body.study-mode .mol-mini-foot .ft-ans,
+    body.study-mode .filter-verdict span { opacity: 1; }
+    body.study-mode .mol-mini-body .reason-txt { filter: none; opacity: 1; }
+    body.study-mode .mol-mini-foot::after,
+    body.study-mode .filter-verdict::after { display: none; }
+    body.study-mode .chem-table.compact th,
+    body.study-mode .chem-table.compact td { font-size: 14px; padding: 8px 6px; }
+  </style>
+</head>
+<body data-lesson-id="2-5" data-unit="u2">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide active" data-title="표지 · 분자 구조에 따른 물질의 성질">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <span class="kicker-pill unit">Ⅱ. 물질의 구조와 성질 · Ⅱ-2-3 · [12화학02-04]</span>
+          <h1 class="h-title" style="font-size:78px;margin-top:8px">분자 구조에 따른 <span class="ac">물질의 성질</span></h1>
+          <p class="h-sub" style="margin-top:0;font-size:28px;font-weight:700">쌍극자 모멘트의 합으로 판정하는 분자의 극성과 전기적 성질 · 용해도 · 끓는점</p>
+          <div class="cover-goals">
+            <div class="goal-pill">
+              <i>1</i>
+              <span>분자 구조와 결합의 극성을 바탕으로 쌍극자 모멘트의 합을 구해 극성 분자와 무극성 분자를 구분할 수 있다.</span>
+            </div>
+            <div class="goal-pill">
+              <i>2</i>
+              <span>분자의 극성에 따른 대전체 유인, 전기장 속 배열, 용해도, 녹는점·끓는점의 차이를 정전기적 인력으로 설명할 수 있다.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: HOOK ① (SPICY TTEOKBOKKI SURVIVAL TEST) ==================== -->
+      <section class="slide" data-title="도입 ① · 매운 떡볶이 생존 테스트">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill">생각 열기 ① · 매운 떡볶이 생존 테스트</span>
+            <h2>입안이 타들어 갈 때, 물(H<sub>2</sub>O) vs 우유·유산균 음료 대결</h2>
+          </div>
+        </div>
+        <div class="center-stage" style="gap:24px">
+          <div class="hook-pair">
+            <!-- Card A: Water -->
+            <div class="ed-card hook-card">
+              <span class="hook-tag">선택 A · 차가운 물 (H<sub>2</sub>O)</span>
+              <svg viewBox="0 0 460 196" width="448" height="188" aria-label="매운 떡볶이 그릇과 차가운 물 유리잔">
+                <!-- Spicy Tteokbokki bowl -->
+                <rect x="20" y="28" width="182" height="140" rx="20" fill="#FFF1F2" stroke="#141414" stroke-width="3.5" />
+                <!-- Bowl silhouette -->
+                <path d="M 48 112 L 174 112 Q 168 148 111 148 Q 54 148 48 112 Z" fill="#141414" />
+                <!-- Red sauce & rice cakes -->
+                <ellipse cx="111" cy="110" rx="60" ry="18" fill="#E11D48" stroke="#141414" stroke-width="2.5" />
+                <rect x="68" y="96" width="38" height="14" rx="7" transform="rotate(-14 87 103)" fill="#FFFDF7" stroke="#141414" stroke-width="2.2" />
+                <rect x="108" y="92" width="40" height="14" rx="7" transform="rotate(12 128 99)" fill="#FFFDF7" stroke="#141414" stroke-width="2.2" />
+                <!-- Heat waves -->
+                <path d="M 84 78 Q 90 66 84 54 M 111 74 Q 117 62 111 50 M 138 78 Q 144 66 138 54" fill="none" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round" />
+                <text x="111" y="160" text-anchor="middle" font-size="14" font-weight="900" fill="#BE123C">극강의 매운 떡볶이</text>
+
+                <!-- Plus -->
+                <text x="234" y="106" text-anchor="middle" font-size="34" font-weight="900" fill="#141414">+</text>
+
+                <!-- Glass of water -->
+                <path d="M 282 34 L 296 160 L 402 160 L 416 34 Z" fill="#E0F2FE" stroke="#141414" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M 288 78 Q 349 68 410 78 L 402 160 L 296 160 Z" fill="#38BDF8" opacity="0.62" />
+                <text x="349" y="124" text-anchor="middle" font-size="25" font-weight="900" fill="#0369A1">H₂O</text>
+                <text x="349" y="148" text-anchor="middle" font-size="14" font-weight="900" fill="#075985">차가운 생수</text>
+              </svg>
+              <h3>물 한 컵을 벌컥벌컥 마신다면?</h3>
+              <div class="reveal-box hook-verdict" data-flip-card>
+                <div class="rv-body">
+                  <svg class="verdict-icon" viewBox="0 0 56 56" aria-label="진정 실패">
+                    <circle cx="28" cy="28" r="24" fill="#E11D48" stroke="#141414" stroke-width="3.5" />
+                    <path d="M 19 19 L 37 37 M 37 19 L 19 37" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" />
+                  </svg>
+                  <div class="verdict-copy">
+                    <strong class="fail">자극 지속 · 진정 실패</strong>
+                    <span>삼키는 순간만 시원할 뿐, 입안의 매운맛 성분이 물에 씻겨 내려가지 않고 그대로 남는다.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card B: Milk / Probiotic drink -->
+            <div class="ed-card hook-card" style="background:#FFFDF0">
+              <span class="hook-tag warm">선택 B · 우유 · 유산균 음료</span>
+              <svg viewBox="0 0 460 196" width="448" height="188" aria-label="매운 떡볶이 그릇과 우유 및 유산균 음료">
+                <!-- Spicy Tteokbokki bowl -->
+                <rect x="20" y="28" width="182" height="140" rx="20" fill="#FFF1F2" stroke="#141414" stroke-width="3.5" />
+                <path d="M 48 112 L 174 112 Q 168 148 111 148 Q 54 148 48 112 Z" fill="#141414" />
+                <ellipse cx="111" cy="110" rx="60" ry="18" fill="#E11D48" stroke="#141414" stroke-width="2.5" />
+                <rect x="68" y="96" width="38" height="14" rx="7" transform="rotate(-14 87 103)" fill="#FFFDF7" stroke="#141414" stroke-width="2.2" />
+                <rect x="108" y="92" width="40" height="14" rx="7" transform="rotate(12 128 99)" fill="#FFFDF7" stroke="#141414" stroke-width="2.2" />
+                <path d="M 84 78 Q 90 66 84 54 M 111 74 Q 117 62 111 50 M 138 78 Q 144 66 138 54" fill="none" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round" />
+                <text x="111" y="160" text-anchor="middle" font-size="14" font-weight="900" fill="#BE123C">극강의 매운 떡볶이</text>
+
+                <text x="234" y="106" text-anchor="middle" font-size="34" font-weight="900" fill="#141414">+</text>
+
+                <!-- Milk carton -->
+                <polygon points="274,60 314,30 354,60 354,160 274,160" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" stroke-linejoin="round" />
+                <line x1="274" y1="64" x2="354" y2="64" stroke="#141414" stroke-width="3" />
+                <circle cx="298" cy="100" r="10" fill="#FDE047" stroke="#141414" stroke-width="2" />
+                <circle cx="330" cy="96" r="12" fill="#FDE047" stroke="#141414" stroke-width="2" />
+                <circle cx="314" cy="126" r="11" fill="#FDE047" stroke="#141414" stroke-width="2" />
+                <text x="314" y="152" text-anchor="middle" font-size="14" font-weight="900" fill="#141414">우유</text>
+
+                <!-- Probiotic bottle -->
+                <path d="M 378 72 L 424 72 L 424 156 Q 424 162 418 162 L 384 162 Q 378 162 378 156 Z" fill="#FEF3C7" stroke="#141414" stroke-width="3.2" />
+                <rect x="386" y="54" width="30" height="18" rx="4" fill="#F59E0B" stroke="#141414" stroke-width="2.8" />
+                <rect x="383" y="96" width="36" height="34" rx="5" fill="#FFFFFF" stroke="#141414" stroke-width="2" />
+                <text x="401" y="118" text-anchor="middle" font-size="12" font-weight="900" fill="#C2410C">유산균</text>
+              </svg>
+              <h3>우유나 유산균 음료를 마신다면?</h3>
+              <div class="reveal-box hook-verdict" data-flip-card>
+                <div class="rv-body">
+                  <svg class="verdict-icon" viewBox="0 0 56 56" aria-label="매운맛 제거 성공">
+                    <circle cx="28" cy="28" r="24" fill="#059669" stroke="#141414" stroke-width="3.5" />
+                    <circle cx="28" cy="28" r="13" fill="none" stroke="#FFFFFF" stroke-width="5.5" />
+                  </svg>
+                  <div class="verdict-copy">
+                    <strong class="ok">매운맛 제거 성공</strong>
+                    <span>음료 속 유지방과 단백질(카제인)이 입안의 매운맛 성분을 녹여 깨끗이 씻어 낸다.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="eq-banner unit" style="width:100%;max-width:1600px;font-size:30px;padding:20px 30px">
+            같은 액체인데, 왜 물(H<sub>2</sub>O)은 실패하고 우유·유산균 음료는 성공했을까?
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: HOOK ② (CAPSAICIN MOLECULAR STRUCTURE) ==================== -->
+      <section class="slide" data-title="도입 ② · 매운맛의 주범, 캡사이신의 분자 구조">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill">생각 열기 ② · 매운맛의 주범</span>
+            <h2>고추 속 알칼로이드: 캡사이신 (C<sub>18</sub>H<sub>27</sub>NO<sub>3</sub>)의 분자 구조</h2>
+          </div>
+        </div>
+        <div class="split-56-44">
+          <div class="ed-card visual-stage">
+            <svg viewBox="0 0 760 440" width="100%" height="385" aria-label="캡사이신 C18H27NO3 분자 구조와 긴 무극성 탄화수소 사슬">
+              <!-- Top metadata pill -->
+              <rect x="20" y="16" width="290" height="40" rx="12" fill="#141414" />
+              <text x="165" y="42" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">Capsaicin · C₁₈H₂₇NO₃</text>
+
+              <!-- Highlight box for Small Polar Head -->
+              <rect x="28" y="84" width="270" height="236" rx="22" fill="#FFF1F2" stroke="#FB7185" stroke-width="2.5" stroke-dasharray="7 5" />
+              <text x="163" y="304" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">작은 극성 부위 (O, N 포함)</text>
+
+              <!-- Highlight box for LONG NONPOLAR HYDROCARBON CHAIN -->
+              <rect x="314" y="84" width="424" height="236" rx="22" fill="#F0FDFA" stroke="#0F766E" stroke-width="4" stroke-dasharray="10 6" />
+              <rect x="352" y="274" width="348" height="36" rx="10" fill="#D9FF00" stroke="#141414" stroke-width="2.5" />
+              <text x="526" y="298" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">긴 무극성 탄화수소 사슬 (C–H 골격)</text>
+
+              <!-- Vanillyl benzene ring -->
+              <polygon points="104,158 140,138 176,158 176,200 140,220 104,200" fill="#FFFFFF" stroke="#141414" stroke-width="4" stroke-linejoin="round" />
+              <!-- Aromatic double bonds inside ring -->
+              <line x1="114" y1="164" x2="140" y2="150" stroke="#141414" stroke-width="3" />
+              <line x1="166" y1="164" x2="166" y2="194" stroke="#141414" stroke-width="3" />
+              <line x1="114" y1="194" x2="140" y2="208" stroke="#141414" stroke-width="3" />
+
+              <!-- -OH substituent on left-top -->
+              <line x1="104" y1="158" x2="74" y2="142" stroke="#141414" stroke-width="3.8" />
+              <text x="56" y="142" text-anchor="middle" font-size="19" font-weight="900" fill="#E11D48">HO</text>
+              <!-- -OCH3 substituent on left-bottom -->
+              <line x1="104" y1="200" x2="76" y2="218" stroke="#141414" stroke-width="3.8" />
+              <text x="64" y="242" text-anchor="middle" font-size="17" font-weight="900" fill="#E11D48">CH₃O</text>
+
+              <!-- CH2-NH-C(=O) amide bridge -->
+              <g stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <polyline points="176,179 212,158 242,176" />
+                <line x1="274" y1="176" x2="306" y2="158" />
+                <!-- C=O double bond -->
+                <line x1="302" y1="158" x2="302" y2="122" />
+                <line x1="310" y1="158" x2="310" y2="122" />
+              </g>
+              <text x="258" y="186" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">NH</text>
+              <text x="306" y="114" text-anchor="middle" font-size="19" font-weight="900" fill="#E11D48">O</text>
+
+              <!-- Long nonpolar zigzag chain: -(CH2)4-CH=CH-CH(CH3)2 -->
+              <g stroke="#0F766E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <polyline points="306,158 346,184 386,158 426,184 466,158 506,184 548,158 590,184 634,158 676,184" />
+                <!-- Trans C=C double bond (between 548,158 and 590,184) -->
+                <line x1="553" y1="147" x2="592" y2="171" stroke="#0F766E" stroke-width="4" />
+                <!-- Isopropyl branch at 634,158 -->
+                <line x1="634" y1="158" x2="664" y2="120" />
+              </g>
+              <!-- Carbon vertex dots on nonpolar tail -->
+              <g fill="#0F766E" stroke="#141414" stroke-width="2">
+                <circle cx="346" cy="184" r="6" /><circle cx="386" cy="158" r="6" /><circle cx="426" cy="184" r="6" />
+                <circle cx="466" cy="158" r="6" /><circle cx="506" cy="184" r="6" /><circle cx="548" cy="158" r="6" />
+                <circle cx="590" cy="184" r="6" /><circle cx="634" cy="158" r="6" /><circle cx="676" cy="184" r="6" />
+                <circle cx="664" cy="120" r="6" />
+              </g>
+              <text x="698" y="124" text-anchor="start" font-size="16" font-weight="900" fill="#0F766E">CH₃</text>
+              <text x="692" y="194" text-anchor="start" font-size="16" font-weight="900" fill="#0F766E">CH₃</text>
+
+              <!-- Uniform charge distribution callout -->
+              <text x="526" y="238" text-anchor="middle" font-size="17" font-weight="900" fill="#0F766E">전하 분포가 고르게 펼쳐진 소수성(친유성) 꼬리</text>
+
+              <!-- Bottom bridge caption inside SVG -->
+              <rect x="28" y="346" width="710" height="72" rx="16" fill="#F8FAFC" stroke="#141414" stroke-width="3" />
+              <text x="383" y="378" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">분자 전체로 볼 때 긴 탄화수소 사슬의 비중이 압도적</text>
+              <text x="383" y="405" text-anchor="middle" font-size="17" font-weight="800" fill="#3F3F46">극성인 물(H₂O)과는 어우러지지 못하고, 무극성 지방 성분(우유)에 잘 녹아 나온다</text>
+            </svg>
+            <div class="cap-foot-grid">
+              <div class="cap-foot-pill bad">극성 용매(물) · 용해 어려움</div>
+              <div class="cap-foot-pill good">무극성 지방(우유) · 잘 용해됨</div>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>매운맛의 정체</small>
+              <h3>고추 속 알칼로이드, 캡사이신</h3>
+              <p>혀의 통각 수용체에 달라붙어 뜨거운 통증(매운맛)을 일으키는 천연 화합물로, 분자식은 <b>C<sub>18</sub>H<sub>27</sub>NO<sub>3</sub></b>이다.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>구조에서 찾는 해답</small>
+              <h3>전하 분포가 균일한 <span class="blank-pill" data-blank>무극성</span> 골격</h3>
+              <p>분자 대부분을 차지하는 긴 <span class="blank-pill" data-blank>탄화수소 사슬</span> 때문에 전체적으로 물과 섞이지 않는 무극성 성질이 강하다.</p>
+            </div>
+            <div class="ed-card info-card warn">
+              <small>오늘의 핵심 질문</small>
+              <h3>분자의 극성과 무극성은 어떻게 결정될까?</h3>
+              <p>어떤 분자는 극성을 띠고, 어떤 분자는 무극성을 띠는지 지금부터 <b>힘의 합성</b>과 <b>쌍극자 모멘트의 합</b>으로 원리를 밝혀 보자.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: FORCE REVIEW 1D ==================== -->
+      <section class="slide" data-title="디딤돌 1 · 일직선상 힘의 합성 복습">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill">디딤돌 복습 1</span>
+            <h2>일직선상에서 반대 방향으로 작용하는 두 힘의 합</h2>
+          </div>
+        </div>
+        <div class="split-46-54">
+          <div class="ed-card visual-stage">
+            <svg viewBox="0 0 640 340" width="100%" height="320" aria-label="1차원 힘의 상쇄 도식">
+              <!-- Ground -->
+              <line x1="40" y1="246" x2="600" y2="246" stroke="#141414" stroke-width="4" />
+              <line x1="70" y1="246" x2="54" y2="268" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="150" y1="246" x2="134" y2="268" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="230" y1="246" x2="214" y2="268" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="310" y1="246" x2="294" y2="268" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="390" y1="246" x2="374" y2="268" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="470" y1="246" x2="454" y2="268" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="550" y1="246" x2="534" y2="268" stroke="#94A3B8" stroke-width="2.5" />
+
+              <!-- Box -->
+              <rect x="260" y="130" width="120" height="114" rx="16" fill="#334155" stroke="#141414" stroke-width="4" />
+              <text x="320" y="196" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">물체</text>
+
+              <!-- Left force arrow -->
+              <g stroke="#EA580C" stroke-width="7" stroke-linecap="round" fill="none">
+                <line x1="256" y1="186" x2="86" y2="186" />
+                <polyline points="112,170 82,186 112,202" />
+              </g>
+              <text x="168" y="156" text-anchor="middle" font-size="26" font-weight="900" fill="#C2410C">F₁ = 10 N</text>
+
+              <!-- Right force arrow -->
+              <g stroke="#EA580C" stroke-width="7" stroke-linecap="round" fill="none">
+                <line x1="384" y1="186" x2="554" y2="186" />
+                <polyline points="528,170 558,186 528,202" />
+              </g>
+              <text x="472" y="156" text-anchor="middle" font-size="26" font-weight="900" fill="#C2410C">F₂ = 10 N</text>
+
+              <!-- 180 deg arc -->
+              <path d="M 224 106 Q 320 68 416 106" fill="none" stroke="#0F766E" stroke-width="3.5" stroke-dasharray="8 6" />
+              <rect x="272" y="54" width="96" height="38" rx="10" fill="#D6F5F0" stroke="#0F766E" stroke-width="2.5" />
+              <text x="320" y="80" text-anchor="middle" font-size="21" font-weight="900" fill="#0F766E">180°</text>
+
+              <text x="320" y="308" text-anchor="middle" font-size="21" font-weight="800" fill="#3F3F46">마찰이 없는 수평면 위에서 양쪽으로 같은 크기로 당기는 상황</text>
+            </svg>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>물리적 상황</small>
+              <h3>크기가 같고 방향이 정반대(180°)인 두 힘</h3>
+              <p>왼쪽과 오른쪽으로 각각 10 N의 힘이 동시에 작용하면, 두 힘의 효과가 서로 완전히 지워진다.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>합력 판정</small>
+              <h3>알짜 합력 = <span class="blank-pill" data-blank>0 N (상쇄)</span></h3>
+              <p>합력이 0이므로 물체는 좌우 어느 쪽으로도 <span class="blank-pill" data-blank>움직이지 않는다</span>.</p>
+            </div>
+            <div class="ed-card info-card warn">
+              <small>화학으로 연결</small>
+              <h3>공유 전자쌍을 당기는 힘(쌍극자 모멘트)도 같다</h3>
+              <p>크기가 같은 두 결합의 쌍극자 모멘트(<span class="dip-sym">+───&gt;</span>)가 180° 정반대로 작용하면 합이 <span class="blank-pill" data-blank style="min-width:74px">0</span>이 된다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: FORCE REVIEW 2D ==================== -->
+      <section class="slide" data-title="디딤돌 2 · 비스듬한 두 힘의 합성 (평행사변형법)">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill">디딤돌 복습 2</span>
+            <h2>비스듬히 작용하는 두 힘은 서로 상쇄될 수 있을까?</h2>
+          </div>
+        </div>
+        <div class="split-46-54">
+          <div class="ed-card mol-flip-stage" data-flip-card>
+            <span class="stage-q-tag"></span>
+            <svg viewBox="0 0 640 420" width="100%" height="390" aria-label="2차원 힘의 합성 평행사변형법">
+              <!-- Origin block -->
+              <rect x="278" y="42" width="84" height="62" rx="14" fill="#334155" stroke="#141414" stroke-width="4" />
+              <text x="320" y="81" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">물체</text>
+
+              <!-- F1 & F2 oblique arrows (angle ~104.5 deg) -->
+              <g stroke="#EA580C" stroke-width="7" stroke-linecap="round" fill="none">
+                <line x1="320" y1="104" x2="178" y2="214" />
+                <polyline points="192,188 176,216 208,210" />
+                <line x1="320" y1="104" x2="462" y2="214" />
+                <polyline points="432,210 464,216 448,188" />
+              </g>
+              <text x="170" y="156" text-anchor="middle" font-size="25" font-weight="900" fill="#C2410C">F₁</text>
+              <text x="470" y="156" text-anchor="middle" font-size="25" font-weight="900" fill="#C2410C">F₂</text>
+              <path d="M 278 136 Q 320 162 362 136" fill="none" stroke="#0F766E" stroke-width="3" />
+              <text x="320" y="176" text-anchor="middle" font-size="19" font-weight="900" fill="#0F766E">104.5°</text>
+
+              <!-- Revealed Parallelogram + Resultant -->
+              <g class="ans-svg">
+                <line x1="178" y1="214" x2="320" y2="324" stroke="#64748B" stroke-width="3.5" stroke-dasharray="9 7" />
+                <line x1="462" y1="214" x2="320" y2="324" stroke="#64748B" stroke-width="3.5" stroke-dasharray="9 7" />
+                <g stroke="#E11D48" stroke-width="9" stroke-linecap="round" fill="none">
+                  <line x1="320" y1="108" x2="320" y2="322" />
+                  <polyline points="302,294 320,326 338,294" />
+                </g>
+                <rect x="216" y="344" width="208" height="44" rx="12" fill="#FFE4E6" stroke="#E11D48" stroke-width="3" />
+                <text x="320" y="373" text-anchor="middle" font-size="22" font-weight="900" fill="#BE123C">합력 (알짜힘) ≠ 0</text>
+              </g>
+            </svg>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>평행사변형법</small>
+              <h3>나란하지 않은 두 힘의 합력 구하기</h3>
+              <p>두 힘을 이웃한 두 변으로 하는 평행사변형을 그렸을 때, <span class="blank-pill" data-blank>대각선</span>이 두 힘의 합력이 된다.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>상쇄 여부 판정</small>
+              <h3>방향이 180°가 아니므로 <span class="blank-pill" data-blank>상쇄되지 않음</span></h3>
+              <p>좌우 성분은 서로 상쇄되지만, 아래쪽 성분은 하나로 합쳐져 알짜 합력이 <span class="blank-pill" data-blank style="min-width:86px">≠ 0</span>이 된다.</p>
+            </div>
+            <div class="ed-card info-card warn">
+              <small>화학으로 연결</small>
+              <h3>굽은 형 분자(H<sub>2</sub>O)의 쌍극자 모멘트 합성</h3>
+              <p>결합각이 104.5°로 꺾여 있으면 두 결합의 <span class="dip-sym">+───&gt;</span>가 상쇄되지 않고 한 방향으로 합쳐진다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: MOLECULAR POLARITY DEFINITION ==================== -->
+      <section class="slide" data-title="핵심 개념 1 · 쌍극자 모멘트 합과 분자의 극성">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 1</span>
+            <h2>결합의 극성에서 분자의 극성으로: 쌍극자 모멘트의 합 (Σμ)</h2>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:22px;flex:1;min-height:0">
+          <div class="eq-banner lime" style="width:100%;font-size:32px;padding:20px 30px">
+            <span>분자 전체의 쌍극자 모멘트 합 (Σμ)</span>
+            <span style="color:var(--unit-ac)">=</span>
+            <span>각 결합의 <span class="dip-sym">+───&gt;</span>를 힘처럼 모두 합성한 값</span>
+          </div>
+          <div class="two-grid">
+            <div class="ed-card tri-card">
+              <div class="tri-visual" style="height:220px;background:#F0FDFA">
+                <span class="tri-origin">Σμ = 0</span>
+                <svg viewBox="0 0 540 165" width="520" height="160" aria-label="무극성 분자 CO2 대칭 상쇄">
+                  <!-- O=C=O -->
+                  <line x1="126" y1="68" x2="250" y2="68" stroke="#141414" stroke-width="5" />
+                  <line x1="126" y1="82" x2="250" y2="82" stroke="#141414" stroke-width="5" />
+                  <line x1="290" y1="68" x2="414" y2="68" stroke="#141414" stroke-width="5" />
+                  <line x1="290" y1="82" x2="414" y2="82" stroke="#141414" stroke-width="5" />
+                  <circle cx="110" cy="75" r="34" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                  <text x="110" y="85" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                  <circle cx="270" cy="75" r="38" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                  <text x="270" y="85" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">C</text>
+                  <circle cx="430" cy="75" r="34" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                  <text x="430" y="85" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                  <!-- Exact <---+ and +---> dipole arrows -->
+                  <g stroke="#6D28D9" stroke-width="5" stroke-linecap="round" fill="none">
+                    <!-- Left arrow: C -> O -->
+                    <line x1="246" y1="138" x2="112" y2="138" />
+                    <line x1="232" y1="126" x2="232" y2="150" />
+                    <polyline points="128,128 110,138 128,148" />
+                    <!-- Right arrow: C -> O -->
+                    <line x1="294" y1="138" x2="428" y2="138" />
+                    <line x1="308" y1="126" x2="308" y2="150" />
+                    <polyline points="412,128 430,138 412,148" />
+                  </g>
+                </svg>
+              </div>
+              <div class="tri-body" style="padding:22px 28px">
+                <h3><span class="blank-pill" data-blank>무극성 분자</span></h3>
+                <p>분자 내 전하 분포가 대칭적이고 고르므로, 각 결합의 쌍극자 모멘트가 서로 상쇄되어 <b>Σμ = 0</b>이다.</p>
+                <div class="tri-eq">예: H<sub>2</sub>, O<sub>2</sub>, CO<sub>2</sub>, BF<sub>3</sub>, CH<sub>4</sub>, CCl<sub>4</sub></div>
+              </div>
+            </div>
+
+            <div class="ed-card tri-card">
+              <div class="tri-visual" style="height:220px;background:#FFF7ED">
+                <span class="tri-origin" style="background:#C2410C;color:#FFFFFF">Σμ ≠ 0</span>
+                <svg viewBox="0 0 540 165" width="520" height="160" aria-label="극성 분자 H2O 합성">
+                  <!-- H2O bent -->
+                  <line x1="270" y1="54" x2="180" y2="128" stroke="#141414" stroke-width="6" />
+                  <line x1="270" y1="54" x2="360" y2="128" stroke="#141414" stroke-width="6" />
+                  <circle cx="270" cy="54" r="34" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                  <text x="270" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                  <circle cx="176" cy="130" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                  <text x="176" y="138" text-anchor="middle" font-size="22" font-weight="900">H</text>
+                  <circle cx="364" cy="130" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                  <text x="364" y="138" text-anchor="middle" font-size="22" font-weight="900">H</text>
+                  <!-- Bond +---> arrows parallel to H->O -->
+                  <g stroke="#6D28D9" stroke-width="4.5" stroke-linecap="round" fill="none">
+                    <!-- Left H->O -->
+                    <line x1="142" y1="106" x2="218" y2="44" />
+                    <line x1="145" y1="88" x2="161" y2="106" />
+                    <polyline points="200,45 219,43 212,60" />
+                    <!-- Right H->O -->
+                    <line x1="398" y1="106" x2="322" y2="44" />
+                    <line x1="395" y1="88" x2="379" y2="106" />
+                    <polyline points="340,45 321,43 328,60" />
+                  </g>
+                  <!-- Net dipole +---> arrow upward on right -->
+                  <g stroke="#E11D48" stroke-width="6" stroke-linecap="round" fill="none">
+                    <line x1="468" y1="142" x2="468" y2="28" />
+                    <line x1="456" y1="126" x2="480" y2="126" />
+                    <polyline points="456,46 468,26 480,46" />
+                  </g>
+                  <text x="468" y="160" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">알짜 Σμ</text>
+                </svg>
+              </div>
+              <div class="tri-body" style="padding:22px 28px">
+                <h3><span class="blank-pill" data-blank>극성 분자</span></h3>
+                <p>분자 내 전하 분포가 비대칭적이어서 쌍극자 모멘트가 상쇄되지 않고 <b>Σμ ≠ 0</b>이다. 한쪽은 δ⁺, 다른 쪽은 δ⁻를 띤다.</p>
+                <div class="tri-eq">예: HCl, HF, H<sub>2</sub>O, NH<sub>3</sub>, HCN, CH<sub>2</sub>O, CH<sub>3</sub>Cl</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px 26px;border-radius:16px;background:#FFF7ED;border:3px solid #C2410C;font-size:21px;font-weight:900;color:#9A3412;text-align:center">
+            핵심 주의: 극성 공유 결합을 포함하더라도, 분자 구조가 대칭이어서 Σμ = 0이면 무극성 분자이다.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: POLAR BONDS BUT NONPOLAR MOLECULE ==================== -->
+      <section class="slide" data-title="극성 결합이 있어도 무극성 분자 (3대 대칭)">
+        <div class="slide-head" style="margin-bottom:22px">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 2</span>
+            <h2>극성 결합이 있어도 무극성 분자: 대칭 상쇄 3대 대표 구조</h2>
+          </div>
+        </div>
+        <div class="tri-grid">
+          <!-- CO2 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:285px;background:#FFFFFF">
+              <span class="tri-origin">선형 · 180°</span>
+              <svg viewBox="0 0 460 220" width="430" height="210" aria-label="이산화 탄소 선형 상쇄">
+                <line x1="92" y1="96" x2="206" y2="96" stroke="#141414" stroke-width="5" />
+                <line x1="92" y1="110" x2="206" y2="110" stroke="#141414" stroke-width="5" />
+                <line x1="254" y1="96" x2="368" y2="96" stroke="#141414" stroke-width="5" />
+                <line x1="254" y1="110" x2="368" y2="110" stroke="#141414" stroke-width="5" />
+                <circle cx="80" cy="103" r="34" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                <text x="80" y="113" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                <circle cx="230" cy="103" r="38" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="230" y="113" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="380" cy="103" r="34" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                <text x="380" y="113" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                <!-- +---> arrows -->
+                <g stroke="#6D28D9" stroke-width="5" stroke-linecap="round" fill="none">
+                  <line x1="204" y1="170" x2="80" y2="170" />
+                  <line x1="190" y1="158" x2="190" y2="182" />
+                  <polyline points="96,160 78,170 96,180" />
+                  <line x1="256" y1="170" x2="380" y2="170" />
+                  <line x1="270" y1="158" x2="270" y2="182" />
+                  <polyline points="364,160 382,170 364,180" />
+                </g>
+                <text x="80" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">δ⁻</text>
+                <text x="230" y="50" text-anchor="middle" font-size="18" font-weight="900" fill="#E11D48">δ⁺</text>
+                <text x="380" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">δ⁻</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>CO<sub>2</sub> (이산화 탄소)</h3>
+              <p>C=O 결합은 극성 공유 결합이지만, 두 <span class="dip-sym">+───&gt;</span>가 180° 정반대로 작용해 완전히 상쇄된다.</p>
+              <div class="tri-eq">쌍극자 합: <span class="blank-pill" data-blank>Σμ = 0 (무극성)</span></div>
+            </div>
+            <div class="tri-foot">같은 유형: BeF<sub>2</sub>, CS<sub>2</sub></div>
+          </div>
+
+          <!-- BF3 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:285px;background:#FFFFFF">
+              <span class="tri-origin">평면 삼각형 · 120°</span>
+              <svg viewBox="0 0 460 220" width="430" height="210" aria-label="삼플루오린화 붕소 평면 삼각형 상쇄">
+                <line x1="230" y1="122" x2="230" y2="42" stroke="#141414" stroke-width="5.5" />
+                <line x1="230" y1="122" x2="146" y2="170" stroke="#141414" stroke-width="5.5" />
+                <line x1="230" y1="122" x2="314" y2="170" stroke="#141414" stroke-width="5.5" />
+                <circle cx="230" cy="122" r="30" fill="#EC4899" stroke="#141414" stroke-width="3.5" />
+                <text x="230" y="131" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">B</text>
+                <circle cx="230" cy="40" r="24" fill="#10B981" stroke="#141414" stroke-width="3.5" />
+                <text x="230" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">F</text>
+                <circle cx="144" cy="172" r="24" fill="#10B981" stroke="#141414" stroke-width="3.5" />
+                <text x="144" y="180" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">F</text>
+                <circle cx="316" cy="172" r="24" fill="#10B981" stroke="#141414" stroke-width="3.5" />
+                <text x="316" y="180" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">F</text>
+                <!-- 3 radial +---> arrows offset beside bonds -->
+                <g stroke="#6D28D9" stroke-width="4.5" stroke-linecap="round" fill="none">
+                  <!-- Up arrow (right of vertical bond) -->
+                  <line x1="274" y1="112" x2="274" y2="38" />
+                  <line x1="264" y1="98" x2="284" y2="98" />
+                  <polyline points="265,52 274,36 283,52" />
+                  <!-- Bottom-left arrow -->
+                  <line x1="186" y1="114" x2="122" y2="151" />
+                  <line x1="170" y1="111" x2="180" y2="128" />
+                  <polyline points="131,135 121,152 140,151" />
+                  <!-- Bottom-right arrow -->
+                  <line x1="274" y1="158" x2="338" y2="195" />
+                  <line x1="290" y1="156" x2="280" y2="173" />
+                  <polyline points="320,195 339,196 329,179" />
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>BF<sub>3</sub> (삼플루오린화 붕소)</h3>
+              <p>세 B—F 결합이 120° 간격의 정삼각형 꼭짓점으로 대칭 배열되어 세 <span class="dip-sym">+───&gt;</span>가 상쇄된다.</p>
+              <div class="tri-eq">쌍극자 합: <span class="blank-pill" data-blank>Σμ = 0 (무극성)</span></div>
+            </div>
+            <div class="tri-foot">같은 유형: BCl<sub>3</sub>, SO<sub>3</sub></div>
+          </div>
+
+          <!-- CH4 / CCl4 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:285px;background:#FFFFFF">
+              <span class="tri-origin">정사면체 · 109.5°</span>
+              <svg viewBox="0 0 460 220" width="430" height="210" aria-label="메테인 정사면체 상쇄">
+                <!-- Tetrahedral outline -->
+                <polygon points="230,36 138,170 322,170" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5" />
+                <!-- Bonds -->
+                <line x1="230" y1="118" x2="230" y2="42" stroke="#141414" stroke-width="5.5" />
+                <line x1="230" y1="118" x2="144" y2="168" stroke="#141414" stroke-width="5.5" />
+                <!-- Front wedge -->
+                <polygon points="230,118 296,174 316,158" fill="#141414" />
+                <!-- Back dashed -->
+                <line x1="230" y1="118" x2="294" y2="96" stroke="#64748B" stroke-width="4.5" stroke-dasharray="6 5" />
+
+                <circle cx="230" cy="118" r="30" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="230" y="127" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="230" cy="38" r="21" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="230" y="45" text-anchor="middle" font-size="19" font-weight="900">H</text>
+                <circle cx="140" cy="170" r="21" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="140" y="177" text-anchor="middle" font-size="19" font-weight="900">H</text>
+                <circle cx="312" cy="170" r="21" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="312" y="177" text-anchor="middle" font-size="19" font-weight="900">H</text>
+                <circle cx="300" cy="94" r="18" fill="#F1F5F9" stroke="#475569" stroke-width="2.5" />
+                <text x="300" y="100" text-anchor="middle" font-size="17" font-weight="900" fill="#475569">H</text>
+
+                <!-- Inward H +---> C arrows -->
+                <g stroke="#6D28D9" stroke-width="4" stroke-linecap="round" fill="none">
+                  <!-- Top H -> C (offset left) -->
+                  <line x1="194" y1="42" x2="194" y2="104" />
+                  <line x1="186" y1="53" x2="202" y2="53" />
+                  <polyline points="187,92 194,106 201,92" />
+                  <!-- Bottom-left H -> C -->
+                  <line x1="158" y1="194" x2="210" y2="162" />
+                  <line x1="165" y1="181" x2="173" y2="194" />
+                  <polyline points="196,161 211,161 204,174" />
+                  <!-- Bottom-right H -> C -->
+                  <line x1="342" y1="152" x2="292" y2="128" />
+                  <line x1="328" y1="154" x2="336" y2="140" />
+                  <polyline points="306,126 291,127 299,140" />
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>CH<sub>4</sub> · CCl<sub>4</sub></h3>
+              <p>네 결합이 3차원 정사면체 꼭짓점으로 대칭 분포하므로 모든 <span class="dip-sym">+───&gt;</span>가 완벽히 상쇄된다.</p>
+              <div class="tri-eq">쌍극자 합: <span class="blank-pill" data-blank>Σμ = 0 (무극성)</span></div>
+            </div>
+            <div class="tri-foot">같은 유형: CF<sub>4</sub>, SiH<sub>4</sub></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: ASYMMETRIC POLAR MOLECULES ==================== -->
+      <section class="slide" data-title="비대칭 구조와 극성 분자 5종">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 3</span>
+            <h2>쌍극자 모멘트가 상쇄되지 않는 비대칭 극성 분자 5종</h2>
+          </div>
+          <div class="ed-chip">원인 ① 중심 원자의 비공유 전자쌍 · 원인 ② 서로 다른 주변 원자</div>
+        </div>
+        <div class="five-grid">
+          <!-- 1. H2O -->
+          <div class="ed-card mol-mini-card" data-flip-card>
+            <div class="mol-mini-vis">
+              <svg viewBox="0 0 260 230" width="240" height="220" aria-label="물 분자 극성">
+                <!-- Lone pairs -->
+                <ellipse cx="106" cy="54" rx="16" ry="24" transform="rotate(-30 106 54)" fill="#FEF08A" stroke="#CA8A04" stroke-width="2" />
+                <ellipse cx="154" cy="54" rx="16" ry="24" transform="rotate(30 154 54)" fill="#FEF08A" stroke="#CA8A04" stroke-width="2" />
+                <line x1="130" y1="92" x2="72" y2="156" stroke="#141414" stroke-width="5.5" />
+                <line x1="130" y1="92" x2="188" y2="156" stroke="#141414" stroke-width="5.5" />
+                <circle cx="130" cy="92" r="26" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <text x="130" y="100" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">O</text>
+                <circle cx="70" cy="158" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="70" y="165" text-anchor="middle" font-size="18" font-weight="900">H</text>
+                <circle cx="190" cy="158" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="190" y="165" text-anchor="middle" font-size="18" font-weight="900">H</text>
+                <!-- Bond +---> -->
+                <g stroke="#6D28D9" stroke-width="3.8" stroke-linecap="round" fill="none">
+                  <line x1="46" y1="138" x2="94" y2="86" />
+                  <line x1="47" y1="122" x2="61" y2="135" />
+                  <polyline points="80,88 95,85 92,100" />
+                  <line x1="214" y1="138" x2="166" y2="86" />
+                  <line x1="213" y1="122" x2="199" y2="135" />
+                  <polyline points="180,88 165,85 168,100" />
+                </g>
+                <!-- Net dipole -->
+                <g class="net-layer">
+                  <g stroke="#E11D48" stroke-width="5.5" stroke-linecap="round" fill="none">
+                    <line x1="130" y1="214" x2="130" y2="134" />
+                    <line x1="120" y1="201" x2="140" y2="201" />
+                    <polyline points="120,149 130,132 140,149" />
+                  </g>
+                  <text x="172" y="206" font-size="16" font-weight="900" fill="#BE123C">Σμ ≠ 0</text>
+                </g>
+              </svg>
+            </div>
+            <div class="mol-mini-body">
+              <h3>H<sub>2</sub>O</h3>
+              <div class="shape-sub">굽은 형 · 104.5°</div>
+              <div class="reason-txt">O의 비공유 전자쌍 2개로 꺾여 두 O—H 쌍극자가 위쪽으로 합쳐짐</div>
+            </div>
+            <div class="mol-mini-foot"><span class="ft-ans">극성 분자</span></div>
+          </div>
+
+          <!-- 2. NH3 -->
+          <div class="ed-card mol-mini-card" data-flip-card>
+            <div class="mol-mini-vis">
+              <svg viewBox="0 0 260 230" width="240" height="220" aria-label="암모니아 분자 극성">
+                <ellipse cx="130" cy="48" rx="18" ry="22" fill="#FEF08A" stroke="#CA8A04" stroke-width="2" />
+                <line x1="130" y1="90" x2="66" y2="152" stroke="#141414" stroke-width="5" />
+                <line x1="130" y1="90" x2="194" y2="152" stroke="#141414" stroke-width="5" />
+                <polygon points="130,90 120,164 140,164" fill="#141414" />
+                <circle cx="130" cy="90" r="26" fill="#2563EB" stroke="#141414" stroke-width="3" />
+                <text x="130" y="98" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">N</text>
+                <circle cx="64" cy="154" r="19" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="64" y="161" text-anchor="middle" font-size="17" font-weight="900">H</text>
+                <circle cx="130" cy="166" r="19" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="130" y="173" text-anchor="middle" font-size="17" font-weight="900">H</text>
+                <circle cx="196" cy="154" r="19" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="196" y="161" text-anchor="middle" font-size="17" font-weight="900">H</text>
+                <g stroke="#6D28D9" stroke-width="3.8" stroke-linecap="round" fill="none">
+                  <line x1="42" y1="132" x2="92" y2="84" />
+                  <line x1="44" y1="117" x2="57" y2="131" />
+                  <polyline points="78,86 93,83 89,98" />
+                  <line x1="218" y1="132" x2="168" y2="84" />
+                  <line x1="216" y1="117" x2="203" y2="131" />
+                  <polyline points="182,86 167,83 171,98" />
+                </g>
+                <g class="net-layer">
+                  <g stroke="#E11D48" stroke-width="5.5" stroke-linecap="round" fill="none">
+                    <line x1="226" y1="198" x2="226" y2="70" />
+                    <line x1="216" y1="184" x2="236" y2="184" />
+                    <polyline points="216,85 226,68 236,85" />
+                  </g>
+                  <text x="130" y="214" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">알짜 Σμ (N 쪽)</text>
+                </g>
+              </svg>
+            </div>
+            <div class="mol-mini-body">
+              <h3>NH<sub>3</sub></h3>
+              <div class="shape-sub">삼각뿔형 · 107°</div>
+              <div class="reason-txt">N의 비공유 전자쌍 1개로 입체 비대칭 → 세 N—H 쌍극자가 위로 합쳐짐</div>
+            </div>
+            <div class="mol-mini-foot"><span class="ft-ans">극성 분자</span></div>
+          </div>
+
+          <!-- 3. HCN -->
+          <div class="ed-card mol-mini-card" data-flip-card>
+            <div class="mol-mini-vis">
+              <svg viewBox="0 0 260 230" width="240" height="220" aria-label="사이안화 수소 극성">
+                <line x1="48" y1="108" x2="112" y2="108" stroke="#141414" stroke-width="5" />
+                <line x1="136" y1="98" x2="204" y2="98" stroke="#141414" stroke-width="3.8" />
+                <line x1="136" y1="108" x2="204" y2="108" stroke="#141414" stroke-width="3.8" />
+                <line x1="136" y1="118" x2="204" y2="118" stroke="#141414" stroke-width="3.8" />
+                <circle cx="44" cy="108" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="44" y="115" text-anchor="middle" font-size="18" font-weight="900">H</text>
+                <circle cx="122" cy="108" r="25" fill="#475569" stroke="#141414" stroke-width="3" />
+                <text x="122" y="116" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="212" cy="108" r="25" fill="#2563EB" stroke="#141414" stroke-width="3" />
+                <text x="212" y="116" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">N</text>
+                <g stroke="#6D28D9" stroke-width="4" stroke-linecap="round" fill="none">
+                  <line x1="42" y1="62" x2="112" y2="62" />
+                  <line x1="53" y1="53" x2="53" y2="71" />
+                  <polyline points="99,54 114,62 99,70" />
+                  <line x1="134" y1="62" x2="212" y2="62" />
+                  <line x1="145" y1="53" x2="145" y2="71" />
+                  <polyline points="199,54 214,62 199,70" />
+                </g>
+                <g class="net-layer">
+                  <g stroke="#E11D48" stroke-width="5.5" stroke-linecap="round" fill="none">
+                    <line x1="44" y1="172" x2="218" y2="172" />
+                    <line x1="58" y1="162" x2="58" y2="182" />
+                    <polyline points="200,162 220,172 200,182" />
+                  </g>
+                  <text x="130" y="206" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">같은 방향 누적 (N 쪽)</text>
+                </g>
+              </svg>
+            </div>
+            <div class="mol-mini-body">
+              <h3>HCN</h3>
+              <div class="shape-sub">선형 · 180°</div>
+              <div class="reason-txt">선형이지만 주변 원자(H, N)가 달라 H → C → N으로 한 방향 누적</div>
+            </div>
+            <div class="mol-mini-foot"><span class="ft-ans">극성 분자</span></div>
+          </div>
+
+          <!-- 4. CH2O -->
+          <div class="ed-card mol-mini-card" data-flip-card>
+            <div class="mol-mini-vis">
+              <svg viewBox="0 0 260 230" width="240" height="220" aria-label="폼알데하이드 극성">
+                <line x1="125" y1="118" x2="125" y2="48" stroke="#141414" stroke-width="4.5" />
+                <line x1="135" y1="118" x2="135" y2="48" stroke="#141414" stroke-width="4.5" />
+                <line x1="130" y1="118" x2="70" y2="164" stroke="#141414" stroke-width="5" />
+                <line x1="130" y1="118" x2="190" y2="164" stroke="#141414" stroke-width="5" />
+                <circle cx="130" cy="46" r="24" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <text x="130" y="54" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">O</text>
+                <circle cx="130" cy="118" r="24" fill="#475569" stroke="#141414" stroke-width="3" />
+                <text x="130" y="126" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="68" cy="166" r="19" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="68" y="173" text-anchor="middle" font-size="17" font-weight="900">H</text>
+                <circle cx="192" cy="166" r="19" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="192" y="173" text-anchor="middle" font-size="17" font-weight="900">H</text>
+                <g stroke="#6D28D9" stroke-width="3.8" stroke-linecap="round" fill="none">
+                  <line x1="168" y1="108" x2="168" y2="44" />
+                  <line x1="160" y1="96" x2="176" y2="96" />
+                  <polyline points="160,57 168,42 176,57" />
+                  <line x1="56" y1="142" x2="104" y2="106" />
+                  <line x1="60" y1="128" x2="70" y2="142" />
+                  <polyline points="90,106 105,105 99,119" />
+                </g>
+                <g class="net-layer">
+                  <g stroke="#E11D48" stroke-width="5.5" stroke-linecap="round" fill="none">
+                    <line x1="224" y1="184" x2="224" y2="46" />
+                    <line x1="214" y1="170" x2="234" y2="170" />
+                    <polyline points="214,61 224,44 234,61" />
+                  </g>
+                  <text x="130" y="212" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">알짜 Σμ (O 쪽)</text>
+                </g>
+              </svg>
+            </div>
+            <div class="mol-mini-body">
+              <h3>CH<sub>2</sub>O</h3>
+              <div class="shape-sub">평면 삼각형 · ~120°</div>
+              <div class="reason-txt">평면 삼각형이지만 O와 H가 달라 산소(O) 쪽으로 전하가 강하게 치우침</div>
+            </div>
+            <div class="mol-mini-foot"><span class="ft-ans">극성 분자</span></div>
+          </div>
+
+          <!-- 5. CH3Cl -->
+          <div class="ed-card mol-mini-card" data-flip-card>
+            <div class="mol-mini-vis">
+              <svg viewBox="0 0 260 230" width="240" height="220" aria-label="클로로메테인 극성">
+                <line x1="130" y1="118" x2="130" y2="48" stroke="#141414" stroke-width="5" />
+                <line x1="130" y1="118" x2="68" y2="164" stroke="#141414" stroke-width="5" />
+                <polygon points="130,118 176,170 192,156" fill="#141414" />
+                <line x1="130" y1="118" x2="122" y2="166" stroke="#64748B" stroke-width="4" stroke-dasharray="5 4" />
+                <circle cx="130" cy="44" r="26" fill="#14B8A6" stroke="#141414" stroke-width="3" />
+                <text x="130" y="52" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">Cl</text>
+                <circle cx="130" cy="118" r="24" fill="#475569" stroke="#141414" stroke-width="3" />
+                <text x="130" y="126" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="66" cy="166" r="18" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="66" y="172" text-anchor="middle" font-size="16" font-weight="900">H</text>
+                <circle cx="122" cy="172" r="16" fill="#F1F5F9" stroke="#475569" stroke-width="2.5" />
+                <text x="122" y="178" text-anchor="middle" font-size="15" font-weight="900" fill="#475569">H</text>
+                <circle cx="188" cy="166" r="18" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="188" y="172" text-anchor="middle" font-size="16" font-weight="900">H</text>
+                <g stroke="#6D28D9" stroke-width="3.8" stroke-linecap="round" fill="none">
+                  <line x1="168" y1="108" x2="168" y2="44" />
+                  <line x1="160" y1="96" x2="176" y2="96" />
+                  <polyline points="160,57 168,42 176,57" />
+                </g>
+                <g class="net-layer">
+                  <g stroke="#E11D48" stroke-width="5.5" stroke-linecap="round" fill="none">
+                    <line x1="224" y1="184" x2="224" y2="44" />
+                    <line x1="214" y1="170" x2="234" y2="170" />
+                    <polyline points="214,59 224,42 234,59" />
+                  </g>
+                  <text x="130" y="212" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">알짜 Σμ (Cl 쪽)</text>
+                </g>
+              </svg>
+            </div>
+            <div class="mol-mini-body">
+              <h3>CH<sub>3</sub>Cl</h3>
+              <div class="shape-sub">사면체 · ~109.5°</div>
+              <div class="reason-txt">사면체이지만 Cl이 1개 치환되어 염소(Cl) 꼭짓점 쪽으로 치우침</div>
+            </div>
+            <div class="mol-mini-foot"><span class="ft-ans">극성 분자</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: INTERACTIVE DIPOLE SUM & POLARITY ANALYZER ==================== -->
+      <section class="slide" data-title="탐구 시뮬레이션 1 · 쌍극자 모멘트 합 & 극성 판정기">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill unit">탐구 시뮬레이션 1</span>
+            <h2>분자별 쌍극자 모멘트 (<span class="dip-sym">+───&gt;</span>) 합과 극성 판정기</h2>
+          </div>
+          <div class="ctrl-row" id="vecToggleRow">
+            <button type="button" class="pill-btn on" data-vopt="bonds">결합 +───&gt;</button>
+            <button type="button" class="pill-btn on" data-vopt="net">알짜 합 Σμ</button>
+            <button type="button" class="pill-btn on" data-vopt="charges">부분 전하 δ</button>
+          </div>
+        </div>
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <canvas id="dipoleSimCanvas" class="sim-canvas" width="880" height="540"></canvas>
+            <div class="stat-row">
+              <div class="stat-box">
+                <small>분자 구조 · 결합각</small>
+                <b id="vStatShape">굽은 형 (104.5°)</b>
+              </div>
+              <div class="stat-box">
+                <small>결합의 극성</small>
+                <b id="vStatBond">극성 공유 결합</b>
+              </div>
+              <div class="stat-box">
+                <small>최종 판정 (Σμ)</small>
+                <b id="vStatNet">극성 분자 (Σμ ≠ 0)</b>
+              </div>
+            </div>
+          </div>
+          <div class="ed-card sim-panel" style="justify-content:space-between">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="font-size:18px;font-weight:900;color:var(--ink)">분석할 분자 선택 (10종)</div>
+              <div class="mol-picker-grid" id="molPickerGrid"></div>
+            </div>
+            <div class="filter-pill-row">
+              <div class="filter-badge" id="vFilter1">
+                <small>1단계 · 구조 필터 (대칭)</small>
+                <b id="vFilter1Text">탈락 (굽은 형)</b>
+              </div>
+              <div class="filter-badge" id="vFilter2">
+                <small>2단계 · 원소 필터 (동일)</small>
+                <b id="vFilter2Text">주변 원자 동일 (H)</b>
+              </div>
+            </div>
+            <div style="padding:20px 22px;border-radius:16px;border:3px solid var(--ink);background:var(--bg-subtle);display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+                <h3 id="vSummaryTitle" style="font-size:26px;font-weight:900;color:var(--unit-ac)">물 (H₂O) · 비대칭 굽은 형</h3>
+                <span id="vEnChip" style="padding:4px 12px;border-radius:999px;background:#FFFFFF;border:2px solid var(--ink);font-size:15px;font-weight:900">H 2.1 · O 3.5</span>
+              </div>
+              <p id="vSummaryBody" style="font-size:20px;font-weight:700;line-height:1.55;color:var(--ink-2)">
+                산소 원자에 비공유 전자쌍 2쌍이 있어 104.5°로 꺾인 굽은 형 구조이다. 두 O—H 결합의 쌍극자 모멘트(+───&gt;)가 산소 쪽으로 합쳐지므로 Σμ ≠ 0인 극성 분자이다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: ALGORITHM STEP 1 (STRUCTURE FILTER) ==================== -->
+      <section class="slide" data-title="판정 알고리즘 · 1단계 구조 필터">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">무극성 판정 알고리즘 1</span>
+            <h2>1단계 [구조 필터]: 대칭 상쇄가 가능한 기하 구조 3가지는?</h2>
+          </div>
+        </div>
+        <div class="five-grid">
+          <!-- 1. Linear -->
+          <div class="ed-card filter-card pass-card" data-flip-card>
+            <div class="filter-vis">
+              <svg viewBox="0 0 220 180" width="205" height="170" aria-label="선형 CO2">
+                <line x1="42" y1="86" x2="178" y2="86" stroke="#141414" stroke-width="5" />
+                <line x1="42" y1="96" x2="178" y2="96" stroke="#141414" stroke-width="5" />
+                <circle cx="42" cy="91" r="22" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <circle cx="110" cy="91" r="25" fill="#475569" stroke="#141414" stroke-width="3" />
+                <circle cx="178" cy="91" r="22" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <text x="110" y="152" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">180°</text>
+              </svg>
+            </div>
+            <div class="filter-body">
+              <h3>선형 (직선형)</h3>
+              <p>예: CO<sub>2</sub></p>
+              <p style="font-size:16px;color:var(--ink-muted)">중심 비공유 0쌍</p>
+            </div>
+            <div class="filter-verdict"><span>구조 필터 통과 (후보)</span></div>
+          </div>
+
+          <!-- 2. Trigonal planar -->
+          <div class="ed-card filter-card pass-card" data-flip-card>
+            <div class="filter-vis">
+              <svg viewBox="0 0 220 180" width="205" height="170" aria-label="평면 삼각형 BF3">
+                <line x1="110" y1="96" x2="110" y2="32" stroke="#141414" stroke-width="5" />
+                <line x1="110" y1="96" x2="52" y2="132" stroke="#141414" stroke-width="5" />
+                <line x1="110" y1="96" x2="168" y2="132" stroke="#141414" stroke-width="5" />
+                <circle cx="110" cy="96" r="23" fill="#EC4899" stroke="#141414" stroke-width="3" />
+                <circle cx="110" cy="32" r="19" fill="#10B981" stroke="#141414" stroke-width="3" />
+                <circle cx="52" cy="132" r="19" fill="#10B981" stroke="#141414" stroke-width="3" />
+                <circle cx="168" cy="132" r="19" fill="#10B981" stroke="#141414" stroke-width="3" />
+                <text x="110" y="166" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">120°</text>
+              </svg>
+            </div>
+            <div class="filter-body">
+              <h3>평면 삼각형</h3>
+              <p>예: BF<sub>3</sub></p>
+              <p style="font-size:16px;color:var(--ink-muted)">중심 비공유 0쌍</p>
+            </div>
+            <div class="filter-verdict"><span>구조 필터 통과 (후보)</span></div>
+          </div>
+
+          <!-- 3. Tetrahedral -->
+          <div class="ed-card filter-card pass-card" data-flip-card>
+            <div class="filter-vis">
+              <svg viewBox="0 0 220 180" width="205" height="170" aria-label="정사면체 CH4">
+                <line x1="110" y1="94" x2="110" y2="30" stroke="#141414" stroke-width="5" />
+                <line x1="110" y1="94" x2="52" y2="132" stroke="#141414" stroke-width="5" />
+                <polygon points="110,94 156,136 168,122" fill="#141414" />
+                <line x1="110" y1="94" x2="160" y2="74" stroke="#64748B" stroke-width="4" stroke-dasharray="5 4" />
+                <circle cx="110" cy="94" r="24" fill="#475569" stroke="#141414" stroke-width="3" />
+                <circle cx="110" cy="30" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="52" cy="132" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="164" cy="132" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="162" cy="72" r="15" fill="#F1F5F9" stroke="#475569" stroke-width="2.5" />
+                <text x="110" y="166" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">109.5°</text>
+              </svg>
+            </div>
+            <div class="filter-body">
+              <h3>정사면체</h3>
+              <p>예: CH<sub>4</sub></p>
+              <p style="font-size:16px;color:var(--ink-muted)">중심 비공유 0쌍</p>
+            </div>
+            <div class="filter-verdict"><span>구조 필터 통과 (후보)</span></div>
+          </div>
+
+          <!-- 4. Bent -->
+          <div class="ed-card filter-card fail-card" data-flip-card>
+            <div class="filter-vis">
+              <svg viewBox="0 0 220 180" width="205" height="170" aria-label="굽은 형 H2O">
+                <ellipse cx="90" cy="46" rx="13" ry="18" transform="rotate(-28 90 46)" fill="#FEF08A" stroke="#CA8A04" stroke-width="2" />
+                <ellipse cx="130" cy="46" rx="13" ry="18" transform="rotate(28 130 46)" fill="#FEF08A" stroke="#CA8A04" stroke-width="2" />
+                <line x1="110" y1="80" x2="62" y2="134" stroke="#141414" stroke-width="5" />
+                <line x1="110" y1="80" x2="158" y2="134" stroke="#141414" stroke-width="5" />
+                <circle cx="110" cy="80" r="24" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <circle cx="62" cy="134" r="18" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="158" cy="134" r="18" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="110" y="166" text-anchor="middle" font-size="18" font-weight="900" fill="#C2410C">104.5°</text>
+              </svg>
+            </div>
+            <div class="filter-body">
+              <h3>굽은 형</h3>
+              <p>예: H<sub>2</sub>O</p>
+              <p style="font-size:16px;color:#C2410C">중심 비공유 2쌍</p>
+            </div>
+            <div class="filter-verdict"><span>탈락 → 항상 극성</span></div>
+          </div>
+
+          <!-- 5. Trigonal pyramidal -->
+          <div class="ed-card filter-card fail-card" data-flip-card>
+            <div class="filter-vis">
+              <svg viewBox="0 0 220 180" width="205" height="170" aria-label="삼각뿔형 NH3">
+                <ellipse cx="110" cy="42" rx="15" ry="18" fill="#FEF08A" stroke="#CA8A04" stroke-width="2" />
+                <line x1="110" y1="78" x2="58" y2="130" stroke="#141414" stroke-width="5" />
+                <line x1="110" y1="78" x2="162" y2="130" stroke="#141414" stroke-width="5" />
+                <polygon points="110,78 102,138 118,138" fill="#141414" />
+                <circle cx="110" cy="78" r="24" fill="#2563EB" stroke="#141414" stroke-width="3" />
+                <circle cx="58" cy="130" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="110" cy="140" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="162" cy="130" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="110" y="170" text-anchor="middle" font-size="18" font-weight="900" fill="#C2410C">107°</text>
+              </svg>
+            </div>
+            <div class="filter-body">
+              <h3>삼각뿔형</h3>
+              <p>예: NH<sub>3</sub></p>
+              <p style="font-size:16px;color:#C2410C">중심 비공유 1쌍</p>
+            </div>
+            <div class="filter-verdict"><span>탈락 → 항상 극성</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: ALGORITHM STEP 2 & FLOWCHART ==================== -->
+      <section class="slide" data-title="판정 알고리즘 · 2단계 원소 필터 & 최종 흐름도">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">무극성 판정 알고리즘 2</span>
+            <h2>2단계 [원소 필터]까지 모두 통과해야 무극성 분자!</h2>
+          </div>
+        </div>
+        <div class="split-46-54">
+          <div class="ed-card flow-box">
+            <div class="flow-node" style="background:var(--ink);color:var(--lime)">다원자 분자의 극성 빠른 판정 (2대 필터)</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node gate">
+              1단계 [구조 필터]<br />
+              <span class="blank-pill" data-blank>선형 · 평면 삼각형 · 정사면체</span> 중 하나인가?
+            </div>
+            <div class="flow-arrow">YES ↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (NO → 극성 분자)</div>
+            <div class="flow-node gate">
+              2단계 [원소 필터]<br />
+              중심 원자에 결합한 <span class="blank-pill" data-blank>주변 원자의 종류</span>가 모두 같은가?
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-split">
+              <div class="flow-node result-np">YES (모두 통과)<br />Σμ = 0 · 무극성 분자</div>
+              <div class="flow-node result-p">NO (하나라도 탈락)<br />Σμ ≠ 0 · 극성 분자</div>
+            </div>
+          </div>
+
+          <div class="contrast-stack">
+            <div class="contrast-row">
+              <div class="contrast-shape">선형<br />180°</div>
+              <div class="contrast-cell np">
+                <b>CO<sub>2</sub> · 무극성</b>
+                <span>O <span class="dip-sym">&lt;───+</span> C <span class="dip-sym">+───&gt;</span> O</span>
+                <span style="color:#059669">주변 원자 동일 (O, O) → 상쇄</span>
+              </div>
+              <div class="contrast-cell p">
+                <b>HCN · 극성</b>
+                <span>H <span class="dip-sym">+───&gt;</span> C <span class="dip-sym">+───&gt;</span> N</span>
+                <span style="color:#C2410C">주변 원자 다름 (H, N) → 누적</span>
+              </div>
+            </div>
+
+            <div class="contrast-row">
+              <div class="contrast-shape">평면<br />삼각형</div>
+              <div class="contrast-cell np">
+                <b>BF<sub>3</sub> · 무극성</b>
+                <span>세 방향 B <span class="dip-sym">+───&gt;</span> F (120°)</span>
+                <span style="color:#059669">주변 원자 동일 (F × 3) → 상쇄</span>
+              </div>
+              <div class="contrast-cell p">
+                <b>CH<sub>2</sub>O · 극성</b>
+                <span>C <span class="dip-sym">+───&gt;</span> O 방향 우세</span>
+                <span style="color:#C2410C">주변 원자 다름 (H, H, O) → 탈락</span>
+              </div>
+            </div>
+
+            <div class="contrast-row">
+              <div class="contrast-shape">정사면체<br />109.5°</div>
+              <div class="contrast-cell np">
+                <b>CH<sub>4</sub> · 무극성</b>
+                <span>네 방향 H <span class="dip-sym">+───&gt;</span> C 대칭</span>
+                <span style="color:#059669">주변 원자 동일 (H × 4) → 상쇄</span>
+              </div>
+              <div class="contrast-cell p">
+                <b>CH<sub>3</sub>Cl · 극성</b>
+                <span>C <span class="dip-sym">+───&gt;</span> Cl 꼭짓점 치우침</span>
+                <span style="color:#C2410C">주변 원자 다름 (H × 3, Cl) → 탈락</span>
+              </div>
+            </div>
+
+            <div style="padding:14px 20px;border-radius:14px;background:var(--lime);border:2.5px solid var(--ink);font-size:19px;font-weight:900;text-align:center">
+              이원자 분자(2개 원자): 같은 원소(H<sub>2</sub>, Cl<sub>2</sub>) → 무극성 · 다른 원소(HCl, HF, CO) → 극성
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: PROPERTY 1 - BURETTE & CHARGED ROD ==================== -->
+      <!-- ==================== 실험 영상: 대전체에 휘어지는 물줄기 ==================== -->
+      <section class="slide" data-title="실험 영상 · 대전체에 휘어지는 물줄기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실제 실험 영상</div>
+            <h2>대전체를 가까이 대면 <span class="ac">물줄기는 어떻게 움직일까?</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-shell">
+            <video controls preload="none" playsinline poster="../assets/videos/2-5_polar_stream_poster.webp">
+              <source src="../assets/videos/2-5_polar_stream.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-side">
+            <div class="ed-card video-note" style="background:var(--unit-soft)">
+              <small>관찰 포인트</small>
+              <h3>털가죽에 문지른 풍선과 뷰렛 물줄기</h3>
+              <p>마찰로 전하를 띤 풍선을 가느다란 물줄기에 가까이 가져갈 때 물줄기의 궤적을 관찰해 보자.</p>
+            </div>
+            <div class="ed-card video-note">
+              <small>핵심 발문</small>
+              <h3>왜 물줄기가 <span class="blank-pill" data-blank>대전체 쪽으로 끌려</span> 휘어질까?</h3>
+              <p>물 분자가 전기적 성질을 띠는 <span class="blank-pill" data-blank>극성 분자</span>이기 때문이다. 반대로 무극성 액체(헥세인)는 휘어지지 않는다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="성질 ① · 뷰렛 물줄기와 대전체 실험">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">분자 극성에 따른 성질 ①</span>
+            <h2>대전체를 가까이 가져갈 때 액체 줄기는 어떻게 될까?</h2>
+          </div>
+        </div>
+        <div class="split-46-54">
+          <div class="ed-card visual-stage" style="padding:20px">
+            <svg viewBox="0 0 640 500" width="100%" height="470" aria-label="뷰렛 하단 팁 클로즈업 물줄기와 헥세인 비교">
+              <!-- Left Panel: Water (polar) -->
+              <rect x="18" y="16" width="290" height="466" rx="18" fill="#F8FAFC" stroke="#141414" stroke-width="2.5" />
+              <text x="163" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#0F766E">물 (H₂O · 극성)</text>
+
+              <!-- Lower Burette Stopcock + Narrow Tip ONLY (Left) -->
+              <rect x="116" y="64" width="28" height="42" fill="#E0F2FE" stroke="#141414" stroke-width="3" />
+              <!-- Stopcock valve -->
+              <rect x="104" y="102" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+              <circle cx="130" cy="113" r="6" fill="#0F766E" />
+              <line x1="156" y1="113" x2="180" y2="113" stroke="#141414" stroke-width="5" stroke-linecap="round" />
+              <!-- Tapered glass tip -->
+              <polygon points="118,124 142,124 134,174 126,174" fill="#E0F2FE" stroke="#141414" stroke-width="3" stroke-linejoin="round" />
+
+              <!-- Water stream: strictly from nozzle tip (130, 174), vertical first, then smooth parabola toward rod -->
+              <path d="M 130 174 L 130 218 Q 130 314 202 432" fill="none" stroke="#0284C7" stroke-width="7" stroke-linecap="round" />
+
+              <!-- Charged rod (-) on right -->
+              <rect x="214" y="256" width="76" height="32" rx="14" fill="#1E293B" stroke="#141414" stroke-width="3" />
+              <text x="252" y="279" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">− − −</text>
+              <text x="252" y="308" text-anchor="middle" font-size="14" font-weight="900" fill="#334155">(−) 대전체</text>
+
+              <!-- Beaker (left) -->
+              <path d="M 96 384 L 104 458 L 228 458 L 236 384" fill="none" stroke="#141414" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M 102 430 L 230 430 L 228 458 L 104 458 Z" fill="#38BDF8" opacity="0.45" />
+
+              <!-- Magnified orientation hint -->
+              <circle cx="80" cy="310" r="44" fill="#FFFFFF" stroke="#0284C7" stroke-width="3" stroke-dasharray="6 4" />
+              <!-- Bent H2O facing right rod: H(δ+) right, O(δ-) left -->
+              <line x1="68" y1="310" x2="94" y2="294" stroke="#141414" stroke-width="3.5" />
+              <line x1="68" y1="310" x2="94" y2="326" stroke="#141414" stroke-width="3.5" />
+              <circle cx="68" cy="310" r="14" fill="#EF4444" stroke="#141414" stroke-width="2.5" />
+              <circle cx="96" cy="294" r="9" fill="#FFFFFF" stroke="#141414" stroke-width="2" />
+              <circle cx="96" cy="326" r="9" fill="#FFFFFF" stroke="#141414" stroke-width="2" />
+              <text x="68" y="346" text-anchor="middle" font-size="13" font-weight="900" fill="#2563EB">δ⁻</text>
+              <text x="108" y="314" text-anchor="middle" font-size="13" font-weight="900" fill="#E11D48">δ⁺</text>
+
+              <!-- Right Panel: Hexane (nonpolar) -->
+              <rect x="332" y="16" width="290" height="466" rx="18" fill="#F8FAFC" stroke="#141414" stroke-width="2.5" />
+              <text x="477" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#64748B">헥세인 (C₆H₁₄ · 무극성)</text>
+
+              <!-- Lower Burette Stopcock + Narrow Tip ONLY (Right) -->
+              <rect x="430" y="64" width="28" height="42" fill="#F1F5F9" stroke="#141414" stroke-width="3" />
+              <rect x="418" y="102" width="52" height="22" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+              <circle cx="444" cy="113" r="6" fill="#64748B" />
+              <line x1="470" y1="113" x2="494" y2="113" stroke="#141414" stroke-width="5" stroke-linecap="round" />
+              <polygon points="432,124 456,124 448,174 440,174" fill="#F1F5F9" stroke="#141414" stroke-width="3" stroke-linejoin="round" />
+
+              <!-- Straight vertical stream strictly from tip -->
+              <line x1="444" y1="174" x2="444" y2="428" stroke="#94A3B8" stroke-width="6.5" stroke-linecap="round" />
+
+              <!-- Charged rod (-) on right -->
+              <rect x="528" y="256" width="76" height="32" rx="14" fill="#1E293B" stroke="#141414" stroke-width="3" />
+              <text x="566" y="279" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">− − −</text>
+              <text x="566" y="308" text-anchor="middle" font-size="14" font-weight="900" fill="#334155">(−) 대전체</text>
+
+              <!-- Beaker (right) -->
+              <path d="M 382 384 L 390 458 L 514 458 L 522 384" fill="none" stroke="#141414" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M 388 430 L 516 430 L 514 458 L 390 458 Z" fill="#CBD5E1" opacity="0.55" />
+              <text x="477" y="366" text-anchor="middle" font-size="17" font-weight="900" fill="#64748B">휘어짐 없이 수직 낙하</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card highlight">
+              <small>물 (H<sub>2</sub>O · 극성 분자)</small>
+              <h3>대전체 쪽으로 <span class="blank-pill" data-blank>매끄럽게 휘어짐</span></h3>
+              <p>액체 속 물 분자는 자유롭게 회전할 수 있어, 대전체와 반대 부호의 부분 전하가 대전체 쪽을 향해 정렬하며 <b>정전기적 인력</b>이 작용한다.</p>
+            </div>
+            <div class="ed-card info-card warn">
+              <small>핵심 질문 · (+) 대전체를 가까이 대면?</small>
+              <h3>전하 종류와 관계없이 <span class="blank-pill" data-blank>항상 끌려온다</span></h3>
+              <p><b>(−) 대전체</b> 접근 → H(δ⁺)가 대전체 쪽으로 회전<br /><b>(+) 대전체</b> 접근 → O(δ⁻)가 대전체 쪽으로 회전</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>헥세인 (C<sub>6</sub>H<sub>14</sub> · 무극성 분자)</small>
+              <h3>어느 대전체를 대어도 <span class="blank-pill" data-blank>휘어지지 않음</span></h3>
+              <p>분자 내 전하 치우침이 없으므로 외부 대전체와 정전기적 인력이 작용하지 않아 수직으로 곧게 떨어진다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: PROPERTY 1B - ELECTRIC FIELD ALIGNMENT ==================== -->
+      <section class="slide" data-title="성질 ① · 외부 전기장 속 분자의 배열">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">분자 극성에 따른 성질 ①</span>
+            <h2>외부 전기장(전극판) 속에서 극성 분자는 어떻게 배열될까?</h2>
+          </div>
+        </div>
+        <div class="two-grid">
+          <!-- Electric field OFF -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:310px;background:#F8FAFC">
+              <span class="tri-origin" style="background:#64748B;color:#FFFFFF">전기장 OFF</span>
+              <svg viewBox="0 0 620 240" width="580" height="230" aria-label="전기장 OFF 무질서 배열">
+                <!-- Inactive plates -->
+                <rect x="44" y="28" width="22" height="184" rx="6" fill="#CBD5E1" stroke="#141414" stroke-width="3" />
+                <rect x="554" y="28" width="22" height="184" rx="6" fill="#CBD5E1" stroke="#141414" stroke-width="3" />
+                <!-- Random HF molecules (H: small white, F: large emerald) -->
+                <g transform="translate(170,76) rotate(35)">
+                  <line x1="-18" y1="0" x2="16" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                </g>
+                <g transform="translate(310,68) rotate(-130)">
+                  <line x1="-18" y1="0" x2="16" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                </g>
+                <g transform="translate(450,82) rotate(112)">
+                  <line x1="-18" y1="0" x2="16" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                </g>
+                <g transform="translate(210,168) rotate(-42)">
+                  <line x1="-18" y1="0" x2="16" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                </g>
+                <g transform="translate(390,166) rotate(165)">
+                  <line x1="-18" y1="0" x2="16" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                </g>
+                <text x="310" y="232" text-anchor="middle" font-size="17" font-weight="900" fill="#64748B">흰색: H (δ⁺) · 녹색: F (δ⁻) · 사방으로 무질서하게 회전</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>전원이 꺼져 있을 때 (OFF)</h3>
+              <p>외부 전기장이 없으면 극성 분자(HF)도 열운동에 의해 일정한 방향 없이 <span class="blank-pill" data-blank>무질서하게</span> 배열되어 있다.</p>
+            </div>
+            <div class="tri-foot soft">무극성 분자(H<sub>2</sub>)는 전원을 켜도 계속 무질서 상태 유지</div>
+          </div>
+
+          <!-- Electric field ON -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:310px;background:#F0FDFA">
+              <span class="tri-origin" style="background:var(--unit-ac);color:#FFFFFF">전기장 ON</span>
+              <svg viewBox="0 0 620 240" width="580" height="230" aria-label="전기장 ON 극성 분자 일정 배열">
+                <!-- Left (+) plate -->
+                <rect x="44" y="28" width="26" height="184" rx="6" fill="#FB7185" stroke="#141414" stroke-width="3" />
+                <text x="57" y="76" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">+</text>
+                <text x="57" y="126" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">+</text>
+                <text x="57" y="176" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">+</text>
+                <!-- Right (-) plate -->
+                <rect x="550" y="28" width="26" height="184" rx="6" fill="#38BDF8" stroke="#141414" stroke-width="3" />
+                <text x="563" y="76" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">−</text>
+                <text x="563" y="126" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">−</text>
+                <text x="563" y="176" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">−</text>
+
+                <!-- Aligned HF molecules: F(δ-) faces left (+), H(δ+) faces right (-) -->
+                <g transform="translate(185,78)">
+                  <line x1="-18" y1="0" x2="20" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                  <text x="-18" y="6" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">δ⁻</text>
+                  <circle cx="20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <text x="20" y="5" text-anchor="middle" font-size="11" font-weight="900" fill="#E11D48">δ⁺</text>
+                  <!-- Exact +---> pointing from H(right) to F(left) -->
+                  <g stroke="#6D28D9" stroke-width="3.2" stroke-linecap="round" fill="none">
+                    <line x1="28" y1="30" x2="-28" y2="30" />
+                    <line x1="20" y1="23" x2="20" y2="37" />
+                    <polyline points="-18,24 -29,30 -18,36" />
+                  </g>
+                </g>
+                <g transform="translate(310,78)">
+                  <line x1="-18" y1="0" x2="20" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                  <text x="-18" y="6" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">δ⁻</text>
+                  <circle cx="20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <text x="20" y="5" text-anchor="middle" font-size="11" font-weight="900" fill="#E11D48">δ⁺</text>
+                  <g stroke="#6D28D9" stroke-width="3.2" stroke-linecap="round" fill="none">
+                    <line x1="28" y1="30" x2="-28" y2="30" />
+                    <line x1="20" y1="23" x2="20" y2="37" />
+                    <polyline points="-18,24 -29,30 -18,36" />
+                  </g>
+                </g>
+                <g transform="translate(435,78)">
+                  <line x1="-18" y1="0" x2="20" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                  <text x="-18" y="6" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">δ⁻</text>
+                  <circle cx="20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <text x="20" y="5" text-anchor="middle" font-size="11" font-weight="900" fill="#E11D48">δ⁺</text>
+                  <g stroke="#6D28D9" stroke-width="3.2" stroke-linecap="round" fill="none">
+                    <line x1="28" y1="30" x2="-28" y2="30" />
+                    <line x1="20" y1="23" x2="20" y2="37" />
+                    <polyline points="-18,24 -29,30 -18,36" />
+                  </g>
+                </g>
+                <!-- Row 2 -->
+                <g transform="translate(245,164)">
+                  <line x1="-18" y1="0" x2="20" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                  <text x="-18" y="6" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">δ⁻</text>
+                  <circle cx="20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <text x="20" y="5" text-anchor="middle" font-size="11" font-weight="900" fill="#E11D48">δ⁺</text>
+                  <g stroke="#6D28D9" stroke-width="3.2" stroke-linecap="round" fill="none">
+                    <line x1="28" y1="30" x2="-28" y2="30" />
+                    <line x1="20" y1="23" x2="20" y2="37" />
+                    <polyline points="-18,24 -29,30 -18,36" />
+                  </g>
+                </g>
+                <g transform="translate(375,164)">
+                  <line x1="-18" y1="0" x2="20" y2="0" stroke="#141414" stroke-width="4" />
+                  <circle cx="-18" cy="0" r="20" fill="#10B981" stroke="#141414" stroke-width="2.5" />
+                  <text x="-18" y="6" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">δ⁻</text>
+                  <circle cx="20" cy="0" r="13" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                  <text x="20" y="5" text-anchor="middle" font-size="11" font-weight="900" fill="#E11D48">δ⁺</text>
+                  <g stroke="#6D28D9" stroke-width="3.2" stroke-linecap="round" fill="none">
+                    <line x1="28" y1="30" x2="-28" y2="30" />
+                    <line x1="20" y1="23" x2="20" y2="37" />
+                    <polyline points="-18,24 -29,30 -18,36" />
+                  </g>
+                </g>
+                <text x="310" y="232" text-anchor="middle" font-size="17" font-weight="900" fill="#0F766E">F (δ⁻) → (+)극판 · H (δ⁺) → (−)극판 일정 정렬</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>전기장을 걸어 주었을 때 (ON)</h3>
+              <p>정전기적 인력에 의해 부분 양전하(δ⁺) 쪽은 <span class="blank-pill" data-blank>(−)극판</span>을, 부분 음전하(δ⁻) 쪽은 <span class="blank-pill" data-blank>(+)극판</span>을 향해 일정하게 배열된다.</p>
+            </div>
+            <div class="tri-foot">쌍극자 화살표 (+───&gt;)는 모두 (+)극판 쪽을 향한다</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: INTERACTIVE BURETTE & ELECTRIC FIELD SIMULATOR ==================== -->
+      <section class="slide" data-title="탐구 시뮬레이션 2 · 뷰렛 대전체 & 전기장 배열">
+        <div class="slide-head" style="margin-bottom:14px">
+          <div>
+            <span class="kicker-pill unit">탐구 시뮬레이션 2</span>
+            <h2>뷰렛 대전체 실험 &amp; 전기장 속 분자 배열 시뮬레이터</h2>
+          </div>
+        </div>
+
+        <div class="lab-toolbar">
+          <div class="lab-group" id="labLiquidBtns">
+            <span class="lab-group-label">물질</span>
+            <button type="button" class="pill-btn on" data-liquid="water">물 (H₂O · 극성)</button>
+            <button type="button" class="pill-btn" data-liquid="hexane">헥세인 (C₆H₁₄ · 무극성)</button>
+          </div>
+          <div class="lab-group" id="labRodBtns">
+            <span class="lab-group-label">대전체</span>
+            <button type="button" class="pill-btn" data-rod="none">없음</button>
+            <button type="button" class="pill-btn on" data-rod="neg">(−) 대전체</button>
+            <button type="button" class="pill-btn" data-rod="pos">(+) 대전체</button>
+          </div>
+          <div class="lab-group" id="labFieldBtns">
+            <span class="lab-group-label">전기장</span>
+            <button type="button" class="pill-btn" data-field="off">OFF</button>
+            <button type="button" class="pill-btn on" data-field="on">ON</button>
+          </div>
+        </div>
+
+        <div class="lab-dual">
+          <div class="ed-card lab-pane">
+            <div class="lab-pane-hd">
+              <h3>뷰렛 하단 팁 &amp; 대전체 접근</h3>
+              <span class="lab-badge" id="buretteBadge">포물선 휘어짐</span>
+            </div>
+            <canvas id="buretteCanvas" class="lab-canvas" width="760" height="460"></canvas>
+            <div class="lab-note" id="buretteNote">
+              물(극성)은 (−) 대전체 쪽으로 H(δ⁺)가 회전 정렬하여 정전기적 인력으로 매끄럽게 끌려 휘어집니다.
+            </div>
+          </div>
+
+          <div class="ed-card lab-pane">
+            <div class="lab-pane-hd">
+              <h3>평행판 전기장 속 미시적 분자 배열</h3>
+              <span class="lab-badge" id="fieldBadge">일정 방향 정렬</span>
+            </div>
+            <canvas id="fieldCanvas" class="lab-canvas" width="760" height="460"></canvas>
+            <div class="lab-note" id="fieldNote">
+              전기장 ON: 극성 분자의 δ⁻는 (+)극판 쪽, δ⁺는 (−)극판 쪽으로 일제히 회전 정렬합니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 14: PROPERTY 2 - SOLUBILITY EXPERIMENT ==================== -->
+      <!-- ==================== PhET 가상 실험: 전기장 속 분자 극성과 배열 ==================== -->
+      <section class="slide" data-title="PhET 가상 실험 · 3원자 분자 극성과 전기장 배열">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">PhET 한국어 시뮬레이션</div>
+            <h2>전기장 스위치를 켜면 <span class="ac">극성·무극성 분자는 어떻게 회전할까?</span></h2>
+          </div>
+          <div class="phet-bar">
+            <button type="button" class="phet-btn dark" data-phet-fs>전체화면</button>
+            <button type="button" class="phet-btn" data-phet-reset>초기화</button>
+            <a class="phet-btn" href="https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_ko.html" target="_blank" rel="noopener">새 탭 ↗</a>
+          </div>
+        </div>
+        <div class="phet-shell">
+          <iframe data-phet-src="https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_ko.html" title="PhET 분자 극성과 전기장" allowfullscreen></iframe>
+        </div>
+        <div class="phet-tip">
+          <span>수업 활용: <b>3원자</b> 탭에서 분자를 직선형(180°)↔굽은형으로 꺾고 <b>분자 쌍극자 · 전기장 ON</b>을 켜 비교한 뒤, <b>실제 분자</b> 탭에서 CO₂·H₂O·NH₃를 확인하세요.</span>
+          <span style="font-size:15px;color:var(--ink-2)">PhET Interactive Simulations · CC-BY 4.0</span>
+        </div>
+      </section>
+
+      <section class="slide" data-title="성질 ② · 물과 헥세인의 용해도 실험">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">분자 극성에 따른 성질 ②</span>
+            <h2>용해도 실험: 물과 헥세인 층에 CuSO<sub>4</sub>와 I<sub>2</sub>를 넣으면?</h2>
+          </div>
+          <div class="ctrl-row" id="tubeBtns">
+            <button type="button" class="pill-btn on" data-tube="init">분리 상태</button>
+            <button type="button" class="pill-btn" data-tube="cuso4">CuSO₄ 투하</button>
+            <button type="button" class="pill-btn" data-tube="i2">I₂ 투하</button>
+            <button type="button" class="pill-btn" data-tube="both">모두 흔든 후</button>
+          </div>
+        </div>
+        <div class="split-46-54">
+          <div class="ed-card tube-stage">
+            <svg viewBox="0 0 460 410" width="440" height="390" aria-label="물과 헥세인 분리 시험관">
+              <!-- Cylinder base -->
+              <rect x="130" y="370" width="200" height="16" rx="6" fill="#141414" />
+              <!-- Upper layer: Hexane (density 0.66) -->
+              <rect id="tubeHexane" x="166" y="88" width="128" height="136" fill="#F1F5F9" />
+              <!-- Lower layer: Water (density 1.00) -->
+              <rect id="tubeWater" x="166" y="224" width="128" height="146" fill="#E0F2FE" />
+              <!-- Interface line -->
+              <line x1="166" y1="224" x2="294" y2="224" stroke="#0F766E" stroke-width="3.5" stroke-dasharray="7 5" />
+
+              <!-- Dissolved particles / crystals -->
+              <g id="tubeCuGroup" opacity="0">
+                <circle cx="196" cy="272" r="7" fill="#1D4ED8" />
+                <circle cx="242" cy="296" r="7" fill="#1D4ED8" />
+                <circle cx="212" cy="330" r="7" fill="#1D4ED8" />
+                <circle cx="264" cy="340" r="7" fill="#1D4ED8" />
+                <circle cx="230" cy="260" r="7" fill="#1D4ED8" />
+              </g>
+              <g id="tubeI2Group" opacity="0">
+                <circle cx="198" cy="134" r="7" fill="#7E22CE" />
+                <circle cx="250" cy="156" r="7" fill="#7E22CE" />
+                <circle cx="216" cy="186" r="7" fill="#7E22CE" />
+                <circle cx="262" cy="126" r="7" fill="#7E22CE" />
+                <circle cx="234" cy="198" r="7" fill="#7E22CE" />
+              </g>
+
+              <!-- Cylinder glass outline -->
+              <path d="M 156 44 L 166 56 L 166 370 L 294 370 L 294 56 L 304 44" fill="none" stroke="#141414" stroke-width="4" stroke-linejoin="round" />
+
+              <!-- Labels -->
+              <line x1="298" y1="154" x2="334" y2="154" stroke="#141414" stroke-width="2.5" />
+              <text x="342" y="148" font-size="19" font-weight="900" fill="#141414">헥세인 (C₆H₁₄)</text>
+              <text id="tubeHexLabel" x="342" y="172" font-size="16" font-weight="800" fill="#64748B">무극성 · 위층 (밀도 0.66)</text>
+
+              <line x1="298" y1="296" x2="334" y2="296" stroke="#141414" stroke-width="2.5" />
+              <text x="342" y="290" font-size="19" font-weight="900" fill="#141414">물 (H₂O)</text>
+              <text id="tubeWatLabel" x="342" y="314" font-size="16" font-weight="800" fill="#0369A1">극성 · 아래층 (밀도 1.00)</text>
+
+              <text x="90" y="229" text-anchor="middle" font-size="15" font-weight="900" fill="#0F766E">경계면 분리</text>
+              <line x1="134" y1="224" x2="160" y2="224" stroke="#0F766E" stroke-width="2.5" />
+            </svg>
+            <div class="tube-desc" id="tubeDesc">
+              극성 용매인 물(아래층)과 무극성 용매인 헥세인(위층)은 섞이지 않고 두 층으로 분리된다.
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>관찰 결과</small>
+              <h3>황산 구리(Ⅱ) → <span class="blank-pill" data-blank>물 층 (푸른색)</span></h3>
+              <p>이온 결합 물질인 CuSO<sub>4</sub>는 헥세인 층을 그대로 지나 아래쪽 물 층에 용해된다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>관찰 결과</small>
+              <h3>아이오딘 (I<sub>2</sub>) → <span class="blank-pill" data-blank>헥세인 층 (보라색)</span></h3>
+              <p>무극성 분자인 I<sub>2</sub>는 물에 거의 녹지 않고 위쪽 무극성 헥세인 층에 용해된다.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>미시적 원리 (정전기적 인력)</small>
+              <h3>왜 극성은 극성에, 무극성은 무극성에 녹을까?</h3>
+              <p>극성 물 분자들 사이에는 부분 전하(δ⁺, δ⁻)에 의한 강한 <span class="blank-pill" data-blank>정전기적 인력</span>이 작용한다. 이온이나 극성 용질은 물 분자와 강한 정전기적 인력을 형성해 녹지만, 전하 치우침이 없는 무극성 분자(I<sub>2</sub>, 헥세인)는 물 분자들 사이의 강한 인력을 끊고 들어가지 못해 분리된다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: SOLVING THE CAPSAICIN HOOK & BETA-CAROTENE ==================== -->
+      <section class="slide" data-title="실생활 적용 · 캡사이신과 베타카로틴">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">실생활 적용 · 도입 해결</span>
+            <h2>용해 원리로 해결하는 캡사이신과 당근의 베타카로틴</h2>
+          </div>
+        </div>
+        <div class="two-grid">
+          <!-- Capsaicin -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:260px;background:#FFF7ED">
+              <span class="tri-origin" style="background:#C2410C;color:#FFFFFF">도입 질문 해결</span>
+              <svg viewBox="0 0 560 205" width="530" height="196" aria-label="캡사이신의 긴 무극성 탄소 사슬과 유지방 용해">
+                <!-- Left: Capsaicin simplified nonpolar tail + ring -->
+                <polygon points="56,96 80,82 104,96 104,124 80,138 56,124" fill="#FED7AA" stroke="#141414" stroke-width="3" />
+                <polyline points="104,110 132,96 160,110 188,96 216,110 244,96 272,110 300,96 328,110" fill="none" stroke="#141414" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" />
+                <rect x="118" y="132" width="214" height="32" rx="10" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.5" />
+                <text x="225" y="154" text-anchor="middle" font-size="16" font-weight="900" fill="#C2410C">긴 무극성 탄소-수소 사슬</text>
+
+                <!-- Arrow -->
+                <text x="364" y="114" text-anchor="middle" font-size="28" font-weight="900" fill="#0F766E">→</text>
+
+                <!-- Right: Milk fat droplet absorbing capsaicin -->
+                <circle cx="464" cy="108" r="68" fill="#FEF08A" stroke="#141414" stroke-width="3.5" />
+                <polyline points="424,108 442,96 460,110 478,96 496,110" fill="none" stroke="#C2410C" stroke-width="4.5" stroke-linecap="round" />
+                <text x="464" y="148" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">우유 속 지방</text>
+                <text x="464" y="196" text-anchor="middle" font-size="16" font-weight="900" fill="#0F766E">무극성 지방 입자에 용해</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>캡사이신 (C<sub>18</sub>H<sub>27</sub>NO<sub>3</sub>)</h3>
+              <p>분자의 대부분이 무극성 탄소 사슬이므로, 물 분자들 사이의 강한 <span class="blank-pill" data-blank>정전기적 인력</span>을 끊고 물에 녹지 못한다.</p>
+              <div class="tri-eq">해결: 우유의 <span class="blank-pill" data-blank>무극성 지방</span> 성분에 녹아 씻겨 나감</div>
+            </div>
+            <div class="tri-foot">물(극성)에는 불용 · 우유 속 지방(무극성)에 용해</div>
+          </div>
+
+          <!-- Beta-carotene -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:260px;background:#F0FDFA">
+              <span class="tri-origin">교과 탐구 · 지용성 영양소</span>
+              <svg viewBox="0 0 560 205" width="530" height="196" aria-label="당근 베타카로틴 탄소-수소 대칭 골격">
+                <!-- Symmetric beta-carotene skeleton -->
+                <polygon points="48,96 72,82 96,96 96,124 72,138 48,124" fill="#FB923C" stroke="#141414" stroke-width="3" />
+                <polyline points="96,110 124,96 152,110 180,96 208,110 236,96 264,110 292,96 320,110 348,96 376,110 404,96 432,110 460,96" fill="none" stroke="#EA580C" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" />
+                <polygon points="460,96 484,82 508,96 508,124 484,138 460,124" fill="#FB923C" stroke="#141414" stroke-width="3" />
+                <rect x="130" y="142" width="300" height="34" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5" />
+                <text x="280" y="165" text-anchor="middle" font-size="17" font-weight="900" fill="#0F766E">탄소(C)와 수소(H)로만 이루어진 대칭 골격</text>
+                <text x="280" y="54" text-anchor="middle" font-size="22" font-weight="900" fill="#C2410C">β-카로틴 (C₄₀H₅₆ · 무극성 분자)</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>당근의 베타카로틴 (C<sub>40</sub>H<sub>56</sub>)</h3>
+              <p>탄소와 수소로만 이루어진 대칭형 무극성 분자이므로, 물에 삶을 때보다 기름에 볶을 때 더 잘 녹아 나온다.</p>
+              <div class="tri-eq">용해 조건: <span class="blank-pill" data-blank>무극성 용매 (식용유)</span>에서 높은 용해도</div>
+            </div>
+            <div class="tri-foot">비타민 A·D·E·K도 무극성(지용성) · 비타민 B·C는 극성(수용성)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: PROPERTY 3 - MELTING & BOILING POINTS ==================== -->
+      <section class="slide" data-title="성질 ③ · 분자의 극성과 녹는점·끓는점">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">분자 극성에 따른 성질 ③</span>
+            <h2>분자량이 비슷할 때, 끓는점은 어느 쪽이 더 높을까?</h2>
+          </div>
+          <div class="ed-chip">변인 통제: 분자량이 비슷한 물질끼리 비교</div>
+        </div>
+        <div class="split-56-44">
+          <div class="ed-card bp-stage">
+            <svg viewBox="0 0 840 500" width="100%" height="465" aria-label="분자량이 비슷한 극성과 무극성 분자의 끓는점 비교 막대 그래프">
+              <!-- Baseline 0 C -->
+              <line x1="76" y1="230" x2="808" y2="230" stroke="#141414" stroke-width="3" />
+              <text x="64" y="236" text-anchor="end" font-size="17" font-weight="900" fill="#141414">0 ℃</text>
+
+              <!-- Grid lines -->
+              <line x1="76" y1="100" x2="808" y2="100" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 5" />
+              <text x="64" y="106" text-anchor="end" font-size="15" font-weight="800" fill="#64748B">+100</text>
+              <line x1="76" y1="360" x2="808" y2="360" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 5" />
+              <text x="64" y="366" text-anchor="end" font-size="15" font-weight="800" fill="#64748B">−100</text>
+              <line x1="76" y1="490" x2="808" y2="490" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 5" />
+              <text x="64" y="488" text-anchor="end" font-size="15" font-weight="800" fill="#64748B">−200</text>
+
+              <!-- Group 1 box: Mass 28 -->
+              <rect x="96" y="24" width="246" height="44" rx="12" fill="#F1F5F9" stroke="#141414" stroke-width="2.5" />
+              <text x="219" y="53" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">비교 A · 분자량 28</text>
+
+              <!-- N2: -196 C (scale: 1.3px per deg, y = 230 - T*1.3 -> 230 + 254.8 = 484.8) -->
+              <rect x="122" y="230" width="84" height="254" rx="8" fill="#94A3B8" stroke="#141414" stroke-width="3" />
+              <text x="164" y="214" text-anchor="middle" font-size="21" font-weight="900" fill="#475569">N₂</text>
+              <text x="164" y="356" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">무극성</text>
+              <text x="164" y="472" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">−196 ℃</text>
+
+              <!-- CO: -192 C (height 249.6 -> 244 for clear visual step) -->
+              <rect x="232" y="230" width="84" height="244" rx="8" fill="#0F766E" stroke="#141414" stroke-width="3" />
+              <text x="274" y="214" text-anchor="middle" font-size="21" font-weight="900" fill="#0F766E">CO</text>
+              <text x="274" y="356" text-anchor="middle" font-size="17" font-weight="900" fill="#D9FF00">극성</text>
+              <text x="274" y="462" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">−192 ℃</text>
+
+              <!-- Divider -->
+              <line x1="380" y1="30" x2="380" y2="492" stroke="#141414" stroke-width="2.5" stroke-dasharray="8 8" />
+
+              <!-- Group 2 box: Mass 16~18 -->
+              <rect x="414" y="24" width="376" height="44" rx="12" fill="#D6F5F0" stroke="#141414" stroke-width="2.5" />
+              <text x="602" y="53" text-anchor="middle" font-size="20" font-weight="900" fill="#0F766E">비교 B · 분자량 16 ~ 18</text>
+
+              <!-- CH4 (16): -161.5 C (y=230 to 440) -->
+              <rect x="424" y="230" width="96" height="210" rx="8" fill="#94A3B8" stroke="#141414" stroke-width="3" />
+              <text x="472" y="214" text-anchor="middle" font-size="21" font-weight="900" fill="#475569">CH₄ (16)</text>
+              <text x="472" y="330" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">무극성</text>
+              <text x="472" y="426" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">−161.5 ℃</text>
+
+              <!-- NH3 (17): -33.3 C (y=230 to 273) -->
+              <rect x="554" y="230" width="96" height="48" rx="8" fill="#14B8A6" stroke="#141414" stroke-width="3" />
+              <text x="602" y="214" text-anchor="middle" font-size="21" font-weight="900" fill="#0F766E">NH₃ (17)</text>
+              <text x="602" y="261" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">−33.3 ℃</text>
+              <text x="602" y="304" text-anchor="middle" font-size="16" font-weight="900" fill="#0F766E">극성 분자</text>
+
+              <!-- H2O (18): +100.0 C (y=100 to 230) -->
+              <rect x="684" y="100" width="96" height="130" rx="8" fill="#0F766E" stroke="#141414" stroke-width="3" />
+              <text x="732" y="90" text-anchor="middle" font-size="21" font-weight="900" fill="#0F766E">H₂O (18)</text>
+              <text x="732" y="156" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">극성</text>
+              <text x="732" y="186" text-anchor="middle" font-size="19" font-weight="900" fill="#FFFFFF">+100 ℃</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card highlight">
+              <small>핵심 원리</small>
+              <h3>극성 분자 간 강한 <span class="blank-pill" data-blank>정전기적 인력</span></h3>
+              <p>극성 분자는 이웃한 분자의 δ⁺와 δ⁻ 사이에 정전기적 인력이 추가로 작용하여 분자끼리 더 강하게 끌어당긴다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>녹는점·끓는점 비교</small>
+              <h3>분자량이 비슷할 때 극성 분자가 <span class="blank-pill" data-blank>더 높다</span></h3>
+              <p>강한 분자 간 인력을 끊고 액체·기체로 상태 변화시키는 데 더 많은 열에너지가 필요하기 때문이다.<br /><b>N<sub>2</sub> &lt; CO</b> · <b>CH<sub>4</sub> &lt; NH<sub>3</sub> &lt; H<sub>2</sub>O</b></p>
+            </div>
+            <div class="ed-card info-card warn">
+              <small>비교 조건 주의</small>
+              <h3>반드시 '분자량이 비슷한' 조건 확인</h3>
+              <p>분자량 자체가 매우 큰 무극성 분자(예: I<sub>2</sub>, 분자량 254, 상온 고체)는 분자량이 작은 극성 분자보다 끓는점이 높을 수 있다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: MISCONCEPTION GUARD ==================== -->
+      <section class="slide" data-title="오개념 점검 · 내신·수능 단골 함정 3가지">
+        <div class="slide-head" style="margin-bottom:22px">
+          <div>
+            <span class="kicker-pill">오개념 단속</span>
+            <h2>시험에서 자주 틀리는 함정 3가지 점검</h2>
+          </div>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:210px;background:#FFF1F2">
+              <span class="tri-origin" style="background:#E11D48;color:#FFFFFF">함정 1</span>
+              <div style="font-size:30px;font-weight:900;text-align:center;line-height:1.35;color:#141414">
+                “극성 공유 결합이 있으면<br />모두 극성 분자이다?”
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>판정: <span class="blank-pill" data-blank>거짓 (X)</span></h3>
+              <p>CO<sub>2</sub>, BF<sub>3</sub>, CH<sub>4</sub>, CCl<sub>4</sub>는 모두 극성 공유 결합으로 이루어져 있지만, 대칭 구조로 쌍극자 모멘트가 상쇄되어 <b>무극성 분자</b>이다.</p>
+            </div>
+            <div class="tri-foot">결합의 극성(ΔEN)과 분자의 극성(Σμ)을 구분!</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:210px;background:#FFF7ED">
+              <span class="tri-origin" style="background:#C2410C;color:#FFFFFF">함정 2</span>
+              <div style="font-size:30px;font-weight:900;text-align:center;line-height:1.35;color:#141414">
+                “(+) 대전체를 대면<br />물줄기가 밀려난다?”
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>판정: <span class="blank-pill" data-blank>거짓 (X)</span></h3>
+              <p>액체 물 분자는 자유롭게 회전하므로 (+) 대전체에는 O(δ⁻)가, (−) 대전체에는 H(δ⁺)가 향해 <b>어느 부호든 항상 끌려온다</b>.</p>
+            </div>
+            <div class="tri-foot">극성 액체는 (+)·(−) 대전체 모두에 인력 작용!</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:210px;background:#F0FDFA">
+              <span class="tri-origin">함정 3</span>
+              <div style="font-size:30px;font-weight:900;text-align:center;line-height:1.35;color:#141414">
+                “비공유 전자쌍이 있으면<br />모두 극성 분자이다?”
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>판정: <span class="blank-pill" data-blank>거짓 (X)</span></h3>
+              <p>CO<sub>2</sub>, BF<sub>3</sub>, CCl<sub>4</sub>는 <b>주변 원자</b>에 비공유 전자쌍이 있지만 무극성 분자이다. 대칭을 깨는 것은 <b>중심 원자</b>의 비공유 전자쌍이다.</p>
+            </div>
+            <div class="tri-foot">반드시 중심 원자의 비공유 전자쌍 유무 확인!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 18: 6-MOLECULE ALGORITHM PRACTICE TABLE ==================== -->
+      <section class="slide" data-title="실전 연습 · 6가지 분자 극성 판정표">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill">실전 연습</span>
+            <h2>2단계 필터로 6가지 분자의 극성 빠르게 판정하기</h2>
+          </div>
+          <div class="ed-chip">1단계 구조 필터 → 2단계 원소 필터</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <table class="chem-table compact">
+            <thead>
+              <tr>
+                <th style="width:13%">분자</th>
+                <th style="width:19%">분자 구조</th>
+                <th style="width:16%">1단계 · 구조 필터</th>
+                <th style="width:18%">2단계 · 원소 필터</th>
+                <th style="width:16%">결합의 극성</th>
+                <th style="width:18%">분자의 극성 (Σμ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CO<sub>2</sub></td>
+                <td>선형 (180°)</td>
+                <td>통과 (O)</td>
+                <td>동일 (O, O) · O</td>
+                <td>극성 공유 결합</td>
+                <td><span class="blank-pill" data-blank>무극성 (0)</span></td>
+              </tr>
+              <tr>
+                <td>HCN</td>
+                <td>선형 (180°)</td>
+                <td>통과 (O)</td>
+                <td>다름 (H, N) · X</td>
+                <td>극성 공유 결합</td>
+                <td><span class="blank-pill" data-blank>극성 (≠ 0)</span></td>
+              </tr>
+              <tr>
+                <td>BF<sub>3</sub></td>
+                <td>평면 삼각형 (120°)</td>
+                <td>통과 (O)</td>
+                <td>동일 (F × 3) · O</td>
+                <td>극성 공유 결합</td>
+                <td><span class="blank-pill" data-blank>무극성 (0)</span></td>
+              </tr>
+              <tr>
+                <td>CH<sub>2</sub>O</td>
+                <td>평면 삼각형 (~120°)</td>
+                <td>통과 (O)</td>
+                <td>다름 (H, O) · X</td>
+                <td>극성 공유 결합</td>
+                <td><span class="blank-pill" data-blank>극성 (≠ 0)</span></td>
+              </tr>
+              <tr>
+                <td>CCl<sub>4</sub></td>
+                <td>정사면체 (109.5°)</td>
+                <td>통과 (O)</td>
+                <td>동일 (Cl × 4) · O</td>
+                <td>극성 공유 결합</td>
+                <td><span class="blank-pill" data-blank>무극성 (0)</span></td>
+              </tr>
+              <tr>
+                <td>CH<sub>3</sub>Cl</td>
+                <td>사면체 (~109.5°)</td>
+                <td>통과 (O)</td>
+                <td>다름 (H, Cl) · X</td>
+                <td>극성 공유 결합</td>
+                <td><span class="blank-pill" data-blank>극성 (≠ 0)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 24: MASTER SUMMARY TABLE ==================== -->
+      <section class="slide" data-title="핵심 정리 · 극성 분자 vs 무극성 분자 종합 비교">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">단원 종합 정리</span>
+            <h2>극성 분자와 무극성 분자의 구조·성질 한눈에 비교</h2>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <table class="chem-table compact">
+            <thead>
+              <tr>
+                <th style="width:24%">비교 항목</th>
+                <th style="width:38%">무극성 분자</th>
+                <th style="width:38%">극성 분자</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>분자 내 전하 분포</td>
+                <td>대칭적 · 고르게 분포</td>
+                <td>비대칭적 · δ⁺와 δ⁻로 치우침</td>
+              </tr>
+              <tr>
+                <td>쌍극자 모멘트 합 (Σμ)</td>
+                <td><span class="blank-pill" data-blank>Σμ = 0</span></td>
+                <td><span class="blank-pill" data-blank>Σμ ≠ 0</span></td>
+              </tr>
+              <tr>
+                <td>대전체 접근 (액체 줄기)</td>
+                <td>휘어지지 않고 수직 낙하</td>
+                <td><span class="blank-pill" data-blank>전하 종류와 무관하게 끌려 휨</span></td>
+              </tr>
+              <tr>
+                <td>외부 전기장 인가 (ON)</td>
+                <td>무질서 배열 유지</td>
+                <td>δ⁺ → <span class="blank-pill" data-blank style="min-width:96px">(−)극판</span> · δ⁻ → <span class="blank-pill" data-blank style="min-width:96px">(+)극판</span></td>
+              </tr>
+              <tr>
+                <td>용해성 (정전기적 인력)</td>
+                <td>무극성 용매(헥세인·기름)에 잘 용해</td>
+                <td>극성 용매(물)에 잘 용해</td>
+              </tr>
+              <tr>
+                <td>녹는점 · 끓는점 (분자량 유사 시)</td>
+                <td>상대적으로 낮음 (예: N<sub>2</sub>, CH<sub>4</sub>)</td>
+                <td><span class="blank-pill" data-blank>상대적으로 높음</span> (예: CO, NH<sub>3</sub>, H<sub>2</sub>O)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 20: CLOSING O/X CHECK ==================== -->
+      <section class="slide" data-title="형성 평가 · O/X 최종 점검">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill">형성 평가</span>
+            <h2>분자의 극성과 성질 · O/X 최종 점검</h2>
+          </div>
+        </div>
+        <div class="ox-grid-2">
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O). CO₂는 극성 공유 결합(C=O)으로 이루어져 있으나, 180° 직선형 대칭 구조여서 Σμ = 0인 무극성 분자입니다."
+               data-no="다시 확인해 보세요. 두 C=O 결합의 쌍극자 모멘트(+───>)가 정반대 방향으로 완전히 상쇄됩니다.">
+            <p>(1) 이산화 탄소(CO<sub>2</sub>)는 극성 공유 결합으로 이루어져 있지만, 직선형 대칭 구조이므로 쌍극자 모멘트의 합이 0인 무극성 분자이다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X). 물 분자는 자유롭게 회전하므로 (+) 대전체를 대면 O(δ⁻)가 대전체 쪽을 향해 역시 끌려 휘어집니다."
+               data-no="다시 확인해 보세요. 극성 액체 줄기는 대전체의 전하 부호(+, −)에 관계없이 항상 대전체 쪽으로 끌립니다.">
+            <p>(2) 뷰렛에서 흘러내리는 물줄기에 (−) 대전체를 대면 끌려오지만, (+) 대전체를 대면 척력이 작용하여 반대쪽으로 밀려난다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X). 전기음성도가 큰 F 원자는 부분 음전하(δ⁻)를 띠므로 반대 전하인 (+)극판 쪽을 향하도록 배열됩니다."
+               data-no="다시 확인해 보세요. HF에서 F는 δ⁻, H는 δ⁺이므로 정전기적 인력에 의해 F는 (+)극판 쪽을 향합니다.">
+            <p>(3) 기체 상태의 HF 분자에 외부 전기장을 걸어 주면, 부분 음전하(δ⁻)를 띠는 F 원자는 (−)극판 쪽을 향하도록 배열된다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O). 분자량이 비슷할 때 극성 분자(H₂O)는 부분 전하 사이의 정전기적 인력이 강해 무극성 분자(CH₄)보다 끓는점이 훨씬 높습니다."
+               data-no="다시 확인해 보세요. CH₄(−161.5 ℃)는 무극성 분자, H₂O(100 ℃)는 극성 분자로 정전기적 인력 차이가 큽니다.">
+            <p>(4) 분자량이 비슷한 CH<sub>4</sub>(16)과 H<sub>2</sub>O(18) 중 H<sub>2</sub>O의 끓는점이 훨씬 높은 까닭은 극성 분자 사이에 강한 정전기적 인력이 작용하기 때문이다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:16px 24px;border-radius:16px;background:var(--unit-soft);border:2.5px solid var(--ink);font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:center">
+          <span>Ⅱ단원 마무리 · 다음 단원: Ⅲ-1-1 가역 반응과 화학 평형</span>
+          <span style="color:var(--unit-ac)">물질의 구조와 성질 완료 → 화학 평형 탐구로 이어짐</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- 2-5 인터랙션 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* Polyfill CanvasRenderingContext2D.roundRect for older classroom browsers */
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+          var rad = Math.min(r || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+          this.moveTo(x + rad, y);
+          this.arcTo(x + w, y, x + w, y + h, rad);
+          this.arcTo(x + w, y + h, x, y + h, rad);
+          this.arcTo(x, y + h, x, y, rad);
+          this.arcTo(x, y, x + w, y, rad);
+          this.closePath();
+          return this;
+        };
+      }
+
+      /* ===== HELPER: DRAW EXACT +---> DIPOLE ARROW AT ANY 2D ANGLE ===== */
+      function drawDipoleVec(ctx, x1, y1, x2, y2, color, lineW, scale) {
+        var dx = x2 - x1;
+        var dy = y2 - y1;
+        var len = Math.sqrt(dx * dx + dy * dy);
+        if (len < 22) return;
+        var s = scale || 1;
+        var ux = dx / len;
+        var uy = dy / len;
+        var px = -uy;
+        var py = ux;
+
+        var crossOffset = Math.min(len * 0.28, 13 * s);
+        var crossHalf = 9.5 * s;
+        var headLen = 14 * s;
+        var headHalf = 9 * s;
+
+        var cx = x1 + ux * crossOffset;
+        var cy = y1 + uy * crossOffset;
+
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineW || 4.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Main shaft starting before the cross bar so tail is a true "+"
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2 - ux * 2, y2 - uy * 2);
+        ctx.stroke();
+
+        // Cross bar forming "+"
+        ctx.beginPath();
+        ctx.moveTo(cx - px * crossHalf, cy - py * crossHalf);
+        ctx.lineTo(cx + px * crossHalf, cy + py * crossHalf);
+        ctx.stroke();
+
+        // Arrowhead pointing to delta-
+        ctx.beginPath();
+        ctx.moveTo(x2 - ux * headLen + px * headHalf, y2 - uy * headLen + py * headHalf);
+        ctx.lineTo(x2, y2);
+        ctx.lineTo(x2 - ux * headLen - px * headHalf, y2 - uy * headLen - py * headHalf);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      /* ===== SLIDE 1 (index 0): AMBIENT POLAR / NONPOLAR DIPOLE ALIGNMENT CANVAS ===== */
+      var coverCanvas = document.getElementById('coverCanvas');
+      if (coverCanvas) {
+        var cCtx = coverCanvas.getContext('2d');
+        var ambMols = [
+          { x: 220,  y: 200, vx: 0.28,  vy: 0.14,  a: 0.4,  baseA: 0.4,  kind: 'polar',    s: 1.05 },
+          { x: 1680, y: 210, vx: -0.25, vy: 0.18,  a: -0.7, baseA: -0.7, kind: 'polar',    s: 1.1  },
+          { x: 260,  y: 860, vx: 0.24,  vy: -0.15, a: 1.1,  baseA: 1.1,  kind: 'nonpolar', s: 1.0  },
+          { x: 1660, y: 840, vx: -0.26, vy: -0.14, a: -0.5, baseA: -0.5, kind: 'polar',    s: 1.0  },
+          { x: 960,  y: 135, vx: 0.18,  vy: 0.10,  a: 0.2,  baseA: 0.2,  kind: 'nonpolar', s: 0.92 },
+          { x: 960,  y: 935, vx: -0.20, vy: -0.10, a: 0.8,  baseA: 0.8,  kind: 'polar',    s: 0.96 },
+          { x: 160,  y: 540, vx: 0.20,  vy: 0.12,  a: -1.2, baseA: -1.2, kind: 'polar',    s: 0.9  },
+          { x: 1760, y: 540, vx: -0.20, vy: -0.12, a: 0.9,  baseA: 0.9,  kind: 'nonpolar', s: 0.92 }
+        ];
+
+        var coverSlideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(coverCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(coverSlideIdx >= 0 ? coverSlideIdx : 0, function (frame) {
+          cCtx.clearRect(0, 0, 1920, 1080);
+          // Smooth periodic alignment wave (0 -> 1 -> 0)
+          var wave = 0.5 - 0.5 * Math.cos(frame * 0.012);
+
+          ambMols.forEach(function (m, idx) {
+            m.x += m.vx;
+            m.y += m.vy;
+            if (m.x < -140) m.x = 2060;
+            if (m.x > 2060) m.x = -140;
+            if (m.y < -120) m.y = 1200;
+            if (m.y > 1200) m.y = -120;
+
+            m.baseA += (idx % 2 === 0 ? 0.004 : -0.0035);
+            var targetA = m.kind === 'polar' ? (m.baseA * (1 - wave * 0.85)) : m.baseA;
+            m.a += (targetA - m.a) * 0.08;
+
+            cCtx.save();
+            cCtx.translate(m.x, m.y);
+            cCtx.rotate(m.a);
+            cCtx.scale(m.s, m.s);
+            cCtx.globalAlpha = 0.44;
+
+            if (m.kind === 'polar') {
+              // Bent H2O silhouette with dipole +---> arrow
+              cCtx.strokeStyle = '#141414';
+              cCtx.lineWidth = 4;
+              cCtx.beginPath();
+              cCtx.moveTo(-18, 0); cCtx.lineTo(18, -22);
+              cCtx.moveTo(-18, 0); cCtx.lineTo(18, 22);
+              cCtx.stroke();
+
+              cCtx.fillStyle = '#EF4444';
+              cCtx.beginPath(); cCtx.arc(-20, 0, 20, 0, Math.PI * 2); cCtx.fill(); cCtx.stroke();
+              cCtx.fillStyle = '#FFFFFF';
+              cCtx.beginPath(); cCtx.arc(20, -22, 12, 0, Math.PI * 2); cCtx.fill(); cCtx.stroke();
+              cCtx.beginPath(); cCtx.arc(20, 22, 12, 0, Math.PI * 2); cCtx.fill(); cCtx.stroke();
+
+              cCtx.globalAlpha = 0.38;
+              drawDipoleVec(cCtx, 38, 42, -38, 42, '#6D28D9', 3.5, 0.85);
+            } else {
+              // Symmetric linear CO2
+              cCtx.strokeStyle = '#141414';
+              cCtx.lineWidth = 4;
+              cCtx.beginPath();
+              cCtx.moveTo(-46, -4); cCtx.lineTo(46, -4);
+              cCtx.moveTo(-46, 4); cCtx.lineTo(46, 4);
+              cCtx.stroke();
+              cCtx.fillStyle = '#EF4444';
+              cCtx.beginPath(); cCtx.arc(-48, 0, 16, 0, Math.PI * 2); cCtx.fill(); cCtx.stroke();
+              cCtx.beginPath(); cCtx.arc(48, 0, 16, 0, Math.PI * 2); cCtx.fill(); cCtx.stroke();
+              cCtx.fillStyle = '#475569';
+              cCtx.beginPath(); cCtx.arc(0, 0, 19, 0, Math.PI * 2); cCtx.fill(); cCtx.stroke();
+            }
+            cCtx.restore();
+          });
+        });
+      }
+
+      /* ===== SLIDE 8 (index 7): INTERACTIVE DIPOLE SUM & POLARITY ANALYZER ===== */
+      var molData = [
+        {
+          id: 'H2', label: 'H₂', name: '수소 (H₂)', shape: '선형 (이원자)', bondType: '무극성 공유 결합',
+          polar: false, f1: { ok: true, txt: '통과 (선형)' }, f2: { ok: true, txt: '같은 원자 (H, H)' },
+          enText: 'H 2.1 · ΔEN = 0',
+          summary: '같은 수소 원자 사이의 결합이므로 공유 전자쌍이 치우치지 않는다. 결합 자체의 쌍극자 모멘트가 0이므로 Σμ = 0인 무극성 분자이다.',
+          atoms: [
+            { sym: 'H', x: -115, y: 0, r: 36, fill: '#FFFFFF', txt: '#141414', chg: '' },
+            { sym: 'H', x: 115,  y: 0, r: 36, fill: '#FFFFFF', txt: '#141414', chg: '' }
+          ],
+          bonds: [{ a: 0, b: 1, order: 1 }],
+          dipoles: [],
+          net: null,
+          angleLabel: 'ΔEN = 0 · 전자 구름 완벽 대칭'
+        },
+        {
+          id: 'HCl', label: 'HCl', name: '염화 수소 (HCl)', shape: '선형 (이원자)', bondType: '극성 공유 결합',
+          polar: true, f1: { ok: true, txt: '선형 (이원자)' }, f2: { ok: false, txt: '다른 원자 (H, Cl)' },
+          enText: 'H 2.1 · Cl 3.0',
+          summary: '염소(3.0)가 수소(2.1)보다 전기음성도가 커서 공유 전자쌍이 Cl 쪽으로 치우친다. 반대 방향에서 상쇄할 결합이 없으므로 Σμ ≠ 0인 극성 분자이다.',
+          atoms: [
+            { sym: 'H',  x: -115, y: 0, r: 34, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: -115, cy: -58 },
+            { sym: 'Cl', x: 115,  y: 0, r: 50, fill: '#14B8A6', txt: '#FFFFFF', chg: 'δ⁻', cx: 115,  cy: -72 }
+          ],
+          bonds: [{ a: 0, b: 1, order: 1 }],
+          dipoles: [{ x1: -102, y1: 86, x2: 108, y2: 86 }],
+          net: { x1: -102, y1: 146, x2: 108, y2: 146, label: '알짜 Σμ (Cl 쪽)' },
+          angleLabel: 'H +───> Cl (상쇄 불가)'
+        },
+        {
+          id: 'CO2', label: 'CO₂', name: '이산화 탄소 (CO₂)', shape: '선형 (180°)', bondType: '극성 공유 결합',
+          polar: false, f1: { ok: true, txt: '통과 (선형)' }, f2: { ok: true, txt: '통과 (주변 O 동일)' },
+          enText: 'C 2.5 · O 3.5',
+          summary: '두 C=O 결합은 극성 공유 결합이지만, 180° 직선형 대칭 구조여서 크기가 같은 두 쌍극자 모멘트(+───>)가 정반대 방향으로 완전히 상쇄되어 Σμ = 0인 무극성 분자이다.',
+          atoms: [
+            { sym: 'O', x: -170, y: 0, r: 40, fill: '#EF4444', txt: '#FFFFFF', chg: 'δ⁻', cx: -170, cy: -64 },
+            { sym: 'C', x: 0,    y: 0, r: 44, fill: '#475569', txt: '#FFFFFF', chg: 'δ⁺', cx: 0,    cy: -68 },
+            { sym: 'O', x: 170,  y: 0, r: 40, fill: '#EF4444', txt: '#FFFFFF', chg: 'δ⁻', cx: 170,  cy: -64 }
+          ],
+          bonds: [{ a: 0, b: 1, order: 2 }, { a: 1, b: 2, order: 2 }],
+          dipoles: [
+            { x1: -26, y1: 86, x2: -176, y2: 86 },
+            { x1: 26,  y1: 86, x2: 176,  y2: 86 }
+          ],
+          net: null,
+          angleLabel: '180° 대칭 · 양방향 +───> 완전 상쇄'
+        },
+        {
+          id: 'H2O', label: 'H₂O', name: '물 (H₂O)', shape: '굽은 형 (104.5°)', bondType: '극성 공유 결합',
+          polar: true, f1: { ok: false, txt: '탈락 (굽은 형)' }, f2: { ok: true, txt: '주변 원자 동일 (H)' },
+          enText: 'H 2.1 · O 3.5',
+          summary: '중심 산소 원자에 비공유 전자쌍 2쌍이 있어 104.5°로 꺾인 굽은 형 구조이다. 두 O—H 결합의 쌍극자 모멘트(+───>)가 산소 쪽으로 합쳐져 Σμ ≠ 0인 극성 분자이다.',
+          atoms: [
+            { sym: 'O', x: 0,    y: -36, r: 44, fill: '#EF4444', txt: '#FFFFFF', chg: '2δ⁻', cx: 0,    cy: -108 },
+            { sym: 'H', x: -120, y: 84,  r: 32, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺',  cx: -164, cy: 102 },
+            { sym: 'H', x: 120,  y: 84,  r: 32, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺',  cx: 164,  cy: 102 }
+          ],
+          lonePairs: [{ x: -34, y: -80, rot: -0.6 }, { x: 34, y: -80, rot: 0.6 }],
+          bonds: [{ a: 0, b: 1, order: 1 }, { a: 0, b: 2, order: 1 }],
+          dipoles: [
+            { x1: -158, y1: 42, x2: -60, y2: -56 },
+            { x1: 158,  y1: 42, x2: 60,  y2: -56 }
+          ],
+          net: { x1: 270, y1: 112, x2: 270, y2: -94, label: '알짜 Σμ (O 쪽)' },
+          angleLabel: '104.5° 굽은 형 · 두 +───>가 위쪽으로 합산'
+        },
+        {
+          id: 'BF3', label: 'BF₃', name: '삼플루오린화 붕소 (BF₃)', shape: '평면 삼각형 (120°)', bondType: '극성 공유 결합',
+          polar: false, f1: { ok: true, txt: '통과 (평면 삼각형)' }, f2: { ok: true, txt: '통과 (주변 F 동일)' },
+          enText: 'B 2.0 · F 4.0',
+          summary: '세 B—F 결합은 매우 강한 극성 공유 결합이지만, 120° 평면 삼각형으로 완벽하게 대칭을 이루어 세 쌍극자 모멘트의 합이 0(Σμ = 0)인 무극성 분자이다.',
+          atoms: [
+            { sym: 'B', x: 0,    y: 16,   r: 40, fill: '#EC4899', txt: '#FFFFFF', chg: 'δ⁺', cx: 0,    cy: 76 },
+            { sym: 'F', x: 0,    y: -136, r: 34, fill: '#10B981', txt: '#FFFFFF', chg: 'δ⁻', cx: 0,    cy: -188 },
+            { sym: 'F', x: -132, y: 92,   r: 34, fill: '#10B981', txt: '#FFFFFF', chg: 'δ⁻', cx: -184, cy: 114 },
+            { sym: 'F', x: 132,  y: 92,   r: 34, fill: '#10B981', txt: '#FFFFFF', chg: 'δ⁻', cx: 184,  cy: 114 }
+          ],
+          bonds: [{ a: 0, b: 1, order: 1 }, { a: 0, b: 2, order: 1 }, { a: 0, b: 3, order: 1 }],
+          dipoles: [
+            { x1: 54,  y1: 0,   x2: 54,   y2: -134 },
+            { x1: -50, y1: -10, x2: -154, y2: 50 },
+            { x1: 50,  y1: 86,  x2: 154,  y2: 146 }
+          ],
+          net: null,
+          angleLabel: '120° 정삼각형 대칭 · 세 +───> 완전 상쇄'
+        },
+        {
+          id: 'NH3', label: 'NH₃', name: '암모니아 (NH₃)', shape: '삼각뿔형 (107°)', bondType: '극성 공유 결합',
+          polar: true, f1: { ok: false, txt: '탈락 (삼각뿔형)' }, f2: { ok: true, txt: '주변 원자 동일 (H)' },
+          enText: 'H 2.1 · N 3.0',
+          summary: '중심 질소 원자에 비공유 전자쌍 1쌍이 있어 107° 삼각뿔형 입체 비대칭 구조를 이룬다. 세 N—H 결합의 쌍극자 모멘트가 질소 쪽으로 합쳐져 Σμ ≠ 0인 극성 분자이다.',
+          atoms: [
+            { sym: 'N', x: 0,    y: -36, r: 42, fill: '#2563EB', txt: '#FFFFFF', chg: 'δ⁻', cx: 56,   cy: -72 },
+            { sym: 'H', x: -124, y: 78,  r: 30, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: -168, cy: 96 },
+            { sym: 'H', x: 0,    y: 102, r: 30, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: 0,    cy: 154 },
+            { sym: 'H', x: 124,  y: 78,  r: 30, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: 168,  cy: 96 }
+          ],
+          lonePairs: [{ x: 0, y: -96, rot: 0 }],
+          bonds: [{ a: 0, b: 1, order: 1 }, { a: 0, b: 2, order: 'wedge' }, { a: 0, b: 3, order: 1 }],
+          dipoles: [
+            { x1: -158, y1: 38, x2: -62, y2: -50 },
+            { x1: 158,  y1: 38, x2: 62,  y2: -50 }
+          ],
+          net: { x1: 270, y1: 112, x2: 270, y2: -94, label: '알짜 Σμ (N 쪽)' },
+          angleLabel: '107° 삼각뿔형 · 세 +───>가 위쪽 N 방향으로 합산'
+        },
+        {
+          id: 'CH4', label: 'CH₄', name: '메테인 (CH₄)', shape: '정사면체 (109.5°)', bondType: '극성 공유 결합',
+          polar: false, f1: { ok: true, txt: '통과 (정사면체)' }, f2: { ok: true, txt: '통과 (주변 H 동일)' },
+          enText: 'H 2.1 · C 2.5',
+          summary: '네 C—H 결합이 109.5° 정사면체의 네 꼭짓점으로 완벽히 대칭 배열되어 있어, 중심 탄소 쪽으로 향하는 네 쌍극자 모멘트가 모두 상쇄(Σμ = 0)되는 무극성 분자이다.',
+          atoms: [
+            { sym: 'C', x: 0,    y: 12,   r: 42, fill: '#475569', txt: '#FFFFFF', chg: '', cx: 0, cy: 0 },
+            { sym: 'H', x: 0,    y: -140, r: 29, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: 0,    cy: -188 },
+            { sym: 'H', x: -136, y: 92,   r: 29, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: -182, cy: 112 },
+            { sym: 'H', x: 126,  y: 98,   r: 30, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: 174,  cy: 116 },
+            { sym: 'H', x: 118,  y: -34,  r: 24, fill: '#F1F5F9', txt: '#475569', chg: 'δ⁺', cx: 160,  cy: -48 }
+          ],
+          bonds: [{ a: 0, b: 1, order: 1 }, { a: 0, b: 2, order: 1 }, { a: 0, b: 3, order: 'wedge' }, { a: 0, b: 4, order: 'dash' }],
+          dipoles: [
+            { x1: -50,  y1: -130, x2: -50, y2: -18 },
+            { x1: -120, y1: 138,  x2: -32, y2: 86 },
+            { x1: 162,  y1: 60,   x2: 76,  y2: 18 }
+          ],
+          net: null,
+          angleLabel: '109.5° 정사면체 대칭 · 네 +───> 완전 상쇄'
+        },
+        {
+          id: 'CH3Cl', label: 'CH₃Cl', name: '클로로메테인 (CH₃Cl)', shape: '사면체 (~109.5°)', bondType: '극성 공유 결합',
+          polar: true, f1: { ok: true, txt: '통과 (사면체)' }, f2: { ok: false, txt: '탈락 (H, Cl 다름)' },
+          enText: 'H 2.1 · C 2.5 · Cl 3.0',
+          summary: '사면체 구조이지만 주변 원자 중 1개가 염소(Cl)로 달라 원소 필터에서 탈락한다. H → C 방향과 C → Cl 방향 쌍극자가 모두 위쪽 Cl 꼭짓점으로 합쳐져 Σμ ≠ 0인 극성 분자이다.',
+          atoms: [
+            { sym: 'C',  x: 0,    y: 16,   r: 40, fill: '#475569', txt: '#FFFFFF', chg: '',   cx: 0,    cy: 0 },
+            { sym: 'Cl', x: 0,    y: -134, r: 44, fill: '#14B8A6', txt: '#FFFFFF', chg: 'δ⁻', cx: 64,   cy: -148 },
+            { sym: 'H',  x: -132, y: 94,   r: 28, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: -178, cy: 112 },
+            { sym: 'H',  x: 124,  y: 100,  r: 29, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: 170,  cy: 116 },
+            { sym: 'H',  x: 112,  y: -26,  r: 23, fill: '#F1F5F9', txt: '#475569', chg: 'δ⁺', cx: 150,  cy: -42 }
+          ],
+          bonds: [{ a: 0, b: 1, order: 1 }, { a: 0, b: 2, order: 1 }, { a: 0, b: 3, order: 'wedge' }, { a: 0, b: 4, order: 'dash' }],
+          dipoles: [
+            { x1: -56,  y1: 0,   x2: -56, y2: -132 },
+            { x1: -120, y1: 140, x2: -34, y2: 88 },
+            { x1: 160,  y1: 62,  x2: 74,  y2: 20 }
+          ],
+          net: { x1: 270, y1: 116, x2: 270, y2: -116, label: '알짜 Σμ (Cl 쪽)' },
+          angleLabel: '사면체이지만 Cl 치환 → 위쪽 Cl 방향으로 치우침'
+        },
+        {
+          id: 'CH2O', label: 'CH₂O', name: '폼알데하이드 (CH₂O)', shape: '평면 삼각형 (~120°)', bondType: '극성 공유 결합',
+          polar: true, f1: { ok: true, txt: '통과 (평면 삼각형)' }, f2: { ok: false, txt: '탈락 (H, O 다름)' },
+          enText: 'H 2.1 · C 2.5 · O 3.5',
+          summary: '평면 삼각형 구조이지만 주변 원자가 H 2개와 O 1개로 다르다. 전기음성도가 큰 산소(3.5) 쪽으로 전하가 강하게 치우쳐 Σμ ≠ 0인 극성 분자이다.',
+          atoms: [
+            { sym: 'C', x: 0,    y: 16,   r: 40, fill: '#475569', txt: '#FFFFFF', chg: 'δ⁺', cx: 0,    cy: 74 },
+            { sym: 'O', x: 0,    y: -132, r: 42, fill: '#EF4444', txt: '#FFFFFF', chg: 'δ⁻', cx: 64,   cy: -146 },
+            { sym: 'H', x: -130, y: 96,   r: 29, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: -178, cy: 114 },
+            { sym: 'H', x: 130,  y: 96,   r: 29, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: 178,  cy: 114 }
+          ],
+          bonds: [{ a: 0, b: 1, order: 2 }, { a: 0, b: 2, order: 1 }, { a: 0, b: 3, order: 1 }],
+          dipoles: [
+            { x1: -56,  y1: 0,   x2: -56, y2: -132 },
+            { x1: -116, y1: 142, x2: -32, y2: 90 },
+            { x1: 116,  y1: 142, x2: 32,  y2: 90 }
+          ],
+          net: { x1: 270, y1: 116, x2: 270, y2: -116, label: '알짜 Σμ (O 쪽)' },
+          angleLabel: '평면 삼각형이지만 O 쪽으로 강한 쌍극자 누적'
+        },
+        {
+          id: 'HCN', label: 'HCN', name: '사이안화 수소 (HCN)', shape: '선형 (180°)', bondType: '극성 공유 결합',
+          polar: true, f1: { ok: true, txt: '통과 (선형)' }, f2: { ok: false, txt: '탈락 (H, N 다름)' },
+          enText: 'H 2.1 · C 2.5 · N 3.0',
+          summary: '180° 직선형 구조이지만 주변 원자가 H와 N으로 다르다. H +───> C와 C +───> N이 같은 오른쪽 방향으로 누적되므로 Σμ ≠ 0인 극성 분자이다.',
+          atoms: [
+            { sym: 'H', x: -170, y: 0, r: 30, fill: '#FFFFFF', txt: '#141414', chg: 'δ⁺', cx: -170, cy: -54 },
+            { sym: 'C', x: -10,  y: 0, r: 42, fill: '#475569', txt: '#FFFFFF', chg: '',   cx: -10,  cy: -62 },
+            { sym: 'N', x: 165,  y: 0, r: 42, fill: '#2563EB', txt: '#FFFFFF', chg: 'δ⁻', cx: 165,  cy: -64 }
+          ],
+          bonds: [{ a: 0, b: 1, order: 1 }, { a: 1, b: 2, order: 3 }],
+          dipoles: [
+            { x1: -168, y1: 80, x2: -22, y2: 80 },
+            { x1: 4,    y1: 80, x2: 168, y2: 80 }
+          ],
+          net: { x1: -166, y1: 144, x2: 170, y2: 144, label: '알짜 Σμ (N 쪽 누적)' },
+          angleLabel: '180° 선형이지만 같은 방향으로 +───> 누적'
+        }
+      ];
+
+      var curMolIdx = 3; // H2O default
+      var vOpts = { bonds: true, net: true, charges: true };
+      var molPickerGrid = document.getElementById('molPickerGrid');
+      var dipoleSimCanvas = document.getElementById('dipoleSimCanvas');
+
+      function syncDipoleUI() {
+        var m = molData[curMolIdx];
+        document.getElementById('vStatShape').textContent = m.shape;
+        document.getElementById('vStatBond').textContent = m.bondType;
+        var netEl = document.getElementById('vStatNet');
+        netEl.textContent = m.polar ? '극성 분자 (Σμ ≠ 0)' : '무극성 분자 (Σμ = 0)';
+        netEl.style.color = m.polar ? '#C2410C' : '#059669';
+
+        var f1Box = document.getElementById('vFilter1');
+        var f2Box = document.getElementById('vFilter2');
+        f1Box.className = 'filter-badge ' + (m.f1.ok ? 'pass' : 'fail');
+        f2Box.className = 'filter-badge ' + (m.f2.ok ? 'pass' : 'fail');
+        document.getElementById('vFilter1Text').textContent = m.f1.txt;
+        document.getElementById('vFilter2Text').textContent = m.f2.txt;
+
+        document.getElementById('vSummaryTitle').textContent = m.name + ' · ' + (m.polar ? '극성 분자' : '무극성 분자');
+        document.getElementById('vEnChip').textContent = m.enText;
+        document.getElementById('vSummaryBody').textContent = m.summary;
+
+        if (molPickerGrid) {
+          molPickerGrid.querySelectorAll('.mol-btn').forEach(function (b, idx) {
+            b.classList.toggle('on', idx === curMolIdx);
+          });
+        }
+      }
+
+      if (molPickerGrid && dipoleSimCanvas) {
+        molData.forEach(function (m, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mol-btn';
+          btn.textContent = m.label;
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            curMolIdx = idx;
+            syncDipoleUI();
+          });
+          molPickerGrid.appendChild(btn);
+        });
+
+        document.querySelectorAll('#vecToggleRow .pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var k = btn.dataset.vopt;
+            vOpts[k] = !vOpts[k];
+            btn.classList.toggle('on', vOpts[k]);
+          });
+        });
+
+        syncDipoleUI();
+
+        var dCtx = dipoleSimCanvas.getContext('2d');
+        var dipoleSlideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(dipoleSimCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(dipoleSlideIdx >= 0 ? dipoleSlideIdx : 8, function (frame) {
+          var W = dipoleSimCanvas.width, H = dipoleSimCanvas.height;
+          var cx = W / 2 - 20;
+          var cy = H / 2 - 4;
+          var m = molData[curMolIdx];
+          var pulse = 1 + Math.sin(frame * 0.06) * 0.03;
+
+          dCtx.clearRect(0, 0, W, H);
+
+          // Grid background
+          dCtx.strokeStyle = 'rgba(20, 20, 20, 0.05)';
+          dCtx.lineWidth = 1;
+          for (var gx = 40; gx < W; gx += 40) {
+            dCtx.beginPath(); dCtx.moveTo(gx, 0); dCtx.lineTo(gx, H); dCtx.stroke();
+          }
+          for (var gy = 40; gy < H; gy += 40) {
+            dCtx.beginPath(); dCtx.moveTo(0, gy); dCtx.lineTo(W, gy); dCtx.stroke();
+          }
+
+          // Top angle/info pill
+          dCtx.save();
+          dCtx.fillStyle = m.polar ? '#FFF7ED' : '#F0FDFA';
+          dCtx.strokeStyle = m.polar ? '#C2410C' : '#0F766E';
+          dCtx.lineWidth = 2.5;
+          dCtx.beginPath();
+          dCtx.roundRect(24, 20, 460, 44, 12);
+          dCtx.fill(); dCtx.stroke();
+          dCtx.fillStyle = m.polar ? '#9A3412' : '#0F766E';
+          dCtx.font = '900 19px Pretendard, sans-serif';
+          dCtx.textAlign = 'left';
+          dCtx.textBaseline = 'middle';
+          dCtx.fillText(m.angleLabel, 42, 42);
+          dCtx.restore();
+
+          // Lone pairs (if any)
+          if (m.lonePairs) {
+            m.lonePairs.forEach(function (lp) {
+              dCtx.save();
+              dCtx.translate(cx + lp.x, cy + lp.y);
+              dCtx.rotate(lp.rot);
+              dCtx.fillStyle = 'rgba(254, 240, 138, 0.82)';
+              dCtx.strokeStyle = '#CA8A04';
+              dCtx.lineWidth = 2.5;
+              dCtx.beginPath();
+              dCtx.ellipse(0, 0, 20, 30, 0, 0, Math.PI * 2);
+              dCtx.fill(); dCtx.stroke();
+              dCtx.fillStyle = '#854D0E';
+              dCtx.beginPath(); dCtx.arc(-6, -8, 3.8, 0, Math.PI * 2); dCtx.fill();
+              dCtx.beginPath(); dCtx.arc(6, -8, 3.8, 0, Math.PI * 2); dCtx.fill();
+              dCtx.restore();
+            });
+          }
+
+          // Bonds
+          m.bonds.forEach(function (bd) {
+            var a = m.atoms[bd.a];
+            var b = m.atoms[bd.b];
+            var x1 = cx + a.x, y1 = cy + a.y;
+            var x2 = cx + b.x, y2 = cy + b.y;
+            var dx = x2 - x1, dy = y2 - y1;
+            var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            var nx = -dy / dist, ny = dx / dist;
+
+            dCtx.save();
+            if (bd.order === 'wedge') {
+              dCtx.fillStyle = '#141414';
+              dCtx.beginPath();
+              dCtx.moveTo(x1, y1);
+              dCtx.lineTo(x2 + nx * 13, y2 + ny * 13);
+              dCtx.lineTo(x2 - nx * 13, y2 - ny * 13);
+              dCtx.closePath();
+              dCtx.fill();
+            } else if (bd.order === 'dash') {
+              dCtx.strokeStyle = '#64748B';
+              dCtx.lineWidth = 5;
+              dCtx.setLineDash([7, 6]);
+              dCtx.beginPath(); dCtx.moveTo(x1, y1); dCtx.lineTo(x2, y2); dCtx.stroke();
+            } else if (bd.order === 2) {
+              dCtx.strokeStyle = '#141414';
+              dCtx.lineWidth = 5.5;
+              [-7, 7].forEach(function (off) {
+                dCtx.beginPath();
+                dCtx.moveTo(x1 + nx * off, y1 + ny * off);
+                dCtx.lineTo(x2 + nx * off, y2 + ny * off);
+                dCtx.stroke();
+              });
+            } else if (bd.order === 3) {
+              dCtx.strokeStyle = '#141414';
+              dCtx.lineWidth = 4.2;
+              [-11, 0, 11].forEach(function (off) {
+                dCtx.beginPath();
+                dCtx.moveTo(x1 + nx * off, y1 + ny * off);
+                dCtx.lineTo(x2 + nx * off, y2 + ny * off);
+                dCtx.stroke();
+              });
+            } else {
+              dCtx.strokeStyle = '#141414';
+              dCtx.lineWidth = 6.5;
+              dCtx.beginPath(); dCtx.moveTo(x1, y1); dCtx.lineTo(x2, y2); dCtx.stroke();
+            }
+            dCtx.restore();
+          });
+
+          // Atoms
+          m.atoms.forEach(function (at) {
+            var ax = cx + at.x, ay = cy + at.y;
+            dCtx.save();
+            dCtx.fillStyle = at.fill;
+            dCtx.strokeStyle = '#141414';
+            dCtx.lineWidth = 4;
+            dCtx.beginPath();
+            dCtx.arc(ax, ay, at.r, 0, Math.PI * 2);
+            dCtx.fill(); dCtx.stroke();
+
+            dCtx.fillStyle = at.txt;
+            dCtx.font = '900 ' + Math.round(at.r * 0.72) + 'px Pretendard, sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.textBaseline = 'middle';
+            dCtx.fillText(at.sym, ax, ay + 1);
+
+            if (vOpts.charges && at.chg) {
+              var isPos = at.chg.indexOf('⁺') >= 0;
+              dCtx.fillStyle = isPos ? '#E11D48' : '#2563EB';
+              dCtx.font = '900 24px Pretendard, sans-serif';
+              dCtx.fillText(at.chg, cx + at.cx, cy + at.cy);
+            }
+            dCtx.restore();
+          });
+
+          // Bond Dipole Vectors (+--->)
+          if (vOpts.bonds && m.dipoles.length) {
+            m.dipoles.forEach(function (dp) {
+              drawDipoleVec(dCtx, cx + dp.x1, cy + dp.y1, cx + dp.x2, cy + dp.y2, '#6D28D9', 5, 1);
+            });
+          }
+
+          // Net Dipole Vector or Cancellation Badge
+          if (vOpts.net) {
+            if (m.net) {
+              dCtx.save();
+              var nx1 = cx + m.net.x1, ny1 = cy + m.net.y1;
+              var nx2 = cx + m.net.x2, ny2 = cy + m.net.y2;
+              drawDipoleVec(dCtx, nx1, ny1, nx2, ny2, '#E11D48', 7.5 * pulse, 1.25);
+              dCtx.fillStyle = '#BE123C';
+              dCtx.font = '900 20px Pretendard, sans-serif';
+              dCtx.textAlign = 'center';
+              dCtx.fillText(m.net.label, (nx1 + nx2) / 2, Math.max(ny1, ny2) + 34);
+              dCtx.restore();
+            } else {
+              dCtx.save();
+              dCtx.fillStyle = '#D1FAE5';
+              dCtx.strokeStyle = '#059669';
+              dCtx.lineWidth = 3;
+              dCtx.beginPath();
+              dCtx.roundRect(W - 266, 20, 242, 48, 14);
+              dCtx.fill(); dCtx.stroke();
+              dCtx.fillStyle = '#065F46';
+              dCtx.font = '900 20px Pretendard, sans-serif';
+              dCtx.textAlign = 'center';
+              dCtx.textBaseline = 'middle';
+              dCtx.fillText('Σμ = 0 (완벽 상쇄)', W - 145, 44);
+              dCtx.restore();
+            }
+          }
+        });
+      }
+
+      /* ===== SLIDE 13 (index 12): BURETTE & ELECTRIC FIELD DUAL SIMULATOR ===== */
+      var buretteCanvas = document.getElementById('buretteCanvas');
+      var fieldCanvas = document.getElementById('fieldCanvas');
+      var labState = { liquid: 'water', rod: 'neg', field: 'on' };
+      var curDeflect = 96; // animated horizontal stream bend in px
+
+      // Field molecules state
+      var fieldMols = [];
+      for (var row = 0; row < 3; row++) {
+        for (var col = 0; col < 4; col++) {
+          var seedA = ((row * 4 + col) * 1.37) % (Math.PI * 2);
+          fieldMols.push({
+            homeX: 190 + col * 126 + (row % 2 === 1 ? 24 : -12),
+            homeY: 112 + row * 118,
+            angle: seedA,
+            randSpeed: (col % 2 === 0 ? 1 : -1) * (0.018 + (row + 1) * 0.005),
+            phase: row * 1.9 + col * 1.1
+          });
+        }
+      }
+
+      function syncLabUI() {
+        document.querySelectorAll('#labLiquidBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', b.dataset.liquid === labState.liquid);
+        });
+        document.querySelectorAll('#labRodBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', b.dataset.rod === labState.rod);
+        });
+        document.querySelectorAll('#labFieldBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', b.dataset.field === labState.field);
+        });
+
+        var bBadge = document.getElementById('buretteBadge');
+        var bNote = document.getElementById('buretteNote');
+        var fBadge = document.getElementById('fieldBadge');
+        var fNote = document.getElementById('fieldNote');
+
+        if (labState.liquid === 'water') {
+          if (labState.rod === 'none') {
+            bBadge.textContent = '수직 낙하 (대전체 없음)';
+            bNote.textContent = '대전체가 없으면 물(극성) 줄기도 중력에 의해 뷰렛 팁에서 곧게 수직으로 떨어집니다.';
+          } else if (labState.rod === 'neg') {
+            bBadge.textContent = '포물선 휘어짐 (인력)';
+            bNote.textContent = '물(극성)은 (−) 대전체 쪽으로 H(δ⁺)가 회전 정렬하여 정전기적 인력으로 매끄럽게 끌려 휘어집니다.';
+          } else {
+            bBadge.textContent = '포물선 휘어짐 (인력)';
+            bNote.textContent = '물(극성)은 (+) 대전체 쪽으로 O(δ⁻)가 180° 회전 정렬하므로 역시 대전체 쪽으로 끌려 휘어집니다.';
+          }
+
+          if (labState.field === 'on') {
+            fBadge.textContent = '일정 방향 정렬 (ON)';
+            fNote.textContent = '전기장 ON: 극성 분자(H₂O)의 O(δ⁻)는 왼쪽 (+)극판, H(δ⁺)는 오른쪽 (−)극판 쪽으로 정렬합니다.';
+          } else {
+            fBadge.textContent = '무질서 배열 (OFF)';
+            fNote.textContent = '전기장 OFF: 극성 분자도 외부 전기력이 없으면 열운동으로 사방에 무질서하게 배열됩니다.';
+          }
+        } else {
+          bBadge.textContent = '휘어지지 않음 (무극성)';
+          bNote.textContent = '헥세인(무극성)은 전하 치우침이 없으므로 (+)/(−) 어느 대전체를 가져가도 수직으로 곧게 떨어집니다.';
+
+          fBadge.textContent = '항상 무질서 (무극성)';
+          fNote.textContent = labState.field === 'on'
+            ? '전기장 ON이어도 무극성 분자(C₆H₁₄)는 전하 치우침이 없어 회전 정렬하지 않고 무질서하게 유지됩니다.'
+            : '전기장 OFF: 무극성 분자(C₆H₁₄)가 무질서하게 운동하고 있습니다.';
+        }
+      }
+
+      if (buretteCanvas && fieldCanvas) {
+        document.querySelectorAll('#labLiquidBtns .pill-btn').forEach(function (b) {
+          b.addEventListener('click', function (e) {
+            e.stopPropagation();
+            labState.liquid = b.dataset.liquid;
+            syncLabUI();
+          });
+        });
+        document.querySelectorAll('#labRodBtns .pill-btn').forEach(function (b) {
+          b.addEventListener('click', function (e) {
+            e.stopPropagation();
+            labState.rod = b.dataset.rod;
+            syncLabUI();
+          });
+        });
+        document.querySelectorAll('#labFieldBtns .pill-btn').forEach(function (b) {
+          b.addEventListener('click', function (e) {
+            e.stopPropagation();
+            labState.field = b.dataset.field;
+            syncLabUI();
+          });
+        });
+        syncLabUI();
+
+        var bCtx = buretteCanvas.getContext('2d');
+        var fCtx = fieldCanvas.getContext('2d');
+
+        function drawMiniH2O(ctx, x, y, rot, scale) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.scale(scale, scale);
+          // O at (-10, 0), two H at (+12, -13) and (+12, +13) -> dipole points from +x (H, δ+) to -x (O, δ-)
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(-10, 0); ctx.lineTo(12, -13);
+          ctx.moveTo(-10, 0); ctx.lineTo(12, 13);
+          ctx.stroke();
+
+          ctx.fillStyle = '#EF4444';
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(-10, 0, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.arc(13, -13, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(13, 13, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '900 11px Pretendard, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('δ⁻', -10, 1);
+
+          ctx.fillStyle = '#E11D48';
+          ctx.font = '900 9px Pretendard, sans-serif';
+          ctx.fillText('δ⁺', 13, -13);
+          ctx.fillText('δ⁺', 13, 13);
+          ctx.restore();
+        }
+
+        function drawMiniHexane(ctx, x, y, rot, scale) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.scale(scale, scale);
+          // Neutral nonpolar symmetric capsule with carbon zigzag
+          ctx.fillStyle = '#E2E8F0';
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.roundRect(-28, -11, 56, 22, 11);
+          ctx.fill(); ctx.stroke();
+
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-18, 3); ctx.lineTo(-9, -4); ctx.lineTo(0, 3); ctx.lineTo(9, -4); ctx.lineTo(18, 3);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        var labSlideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(buretteCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(labSlideIdx >= 0 ? labSlideIdx : 13, function (frame) {
+          /* ---- LEFT CANVAS: LOWER BURETTE TIP & STREAM ---- */
+          var BW = buretteCanvas.width, BH = buretteCanvas.height;
+          bCtx.clearRect(0, 0, BW, BH);
+
+          var isWater = labState.liquid === 'water';
+          var targetDeflect = (isWater && labState.rod !== 'none') ? 102 : 0;
+          curDeflect += (targetDeflect - curDeflect) * 0.12;
+
+          var tipX = 290;
+          var tipTopY = 24;
+          var valveY = 76;
+          var tipBottomY = 140;
+          var beakerTopY = 358;
+          var beakerBotY = 438;
+
+          // Subtle background grid
+          bCtx.strokeStyle = 'rgba(20, 20, 20, 0.04)';
+          bCtx.lineWidth = 1;
+          for (var gx = 38; gx < BW; gx += 38) {
+            bCtx.beginPath(); bCtx.moveTo(gx, 0); bCtx.lineTo(gx, BH); bCtx.stroke();
+          }
+
+          // Lower Burette Close-Up ONLY (tube stub + stopcock valve + narrow glass nozzle tip)
+          var liqColor = isWater ? '#38BDF8' : '#CBD5E1';
+          var streamColor = isWater ? '#0284C7' : '#94A3B8';
+
+          // Liquid inside lower tube stub
+          bCtx.fillStyle = isWater ? '#BAE6FD' : '#E2E8F0';
+          bCtx.fillRect(tipX - 15, tipTopY, 30, valveY - tipTopY);
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 3;
+          bCtx.beginPath();
+          bCtx.moveTo(tipX - 15, tipTopY); bCtx.lineTo(tipX - 15, valveY);
+          bCtx.moveTo(tipX + 15, tipTopY); bCtx.lineTo(tipX + 15, valveY);
+          bCtx.stroke();
+
+          // Stopcock body & open handle
+          bCtx.fillStyle = '#FFFFFF';
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 3;
+          bCtx.beginPath();
+          bCtx.roundRect(tipX - 28, valveY, 56, 22, 6);
+          bCtx.fill(); bCtx.stroke();
+
+          // Valve handle (vertical = open)
+          bCtx.fillStyle = '#0F766E';
+          bCtx.beginPath();
+          bCtx.roundRect(tipX + 28, valveY + 5, 26, 12, 5);
+          bCtx.fill(); bCtx.stroke();
+          bCtx.fillStyle = '#0F766E';
+          bCtx.beginPath(); bCtx.arc(tipX, valveY + 11, 6, 0, Math.PI * 2); bCtx.fill();
+
+          // Tapered narrow glass tip (ends strictly at tipX, tipBottomY)
+          bCtx.fillStyle = isWater ? '#BAE6FD' : '#E2E8F0';
+          bCtx.beginPath();
+          bCtx.moveTo(tipX - 13, valveY + 22);
+          bCtx.lineTo(tipX + 13, valveY + 22);
+          bCtx.lineTo(tipX + 4.5, tipBottomY);
+          bCtx.lineTo(tipX - 4.5, tipBottomY);
+          bCtx.closePath();
+          bCtx.fill(); bCtx.stroke();
+
+          // Stream strictly from (tipX, tipBottomY): straight vertical segment first, then smooth parabolic curve
+          var straightEndY = tipBottomY + 46;
+          var curveSpanY = (beakerBotY - 26) - straightEndY;
+
+          function streamXAt(y) {
+            if (y <= straightEndY) return tipX;
+            var t = (y - straightEndY) / curveSpanY;
+            return tipX + curDeflect * t * t;
+          }
+
+          bCtx.save();
+          bCtx.strokeStyle = streamColor;
+          bCtx.lineWidth = 7.5;
+          bCtx.lineCap = 'round';
+          bCtx.beginPath();
+          bCtx.moveTo(tipX, tipBottomY);
+          bCtx.lineTo(tipX, straightEndY);
+          for (var sy = straightEndY + 6; sy <= beakerBotY - 26; sy += 6) {
+            bCtx.lineTo(streamXAt(sy), sy);
+          }
+          bCtx.stroke();
+
+          // Animated flow highlights along exact stream trajectory
+          bCtx.fillStyle = '#FFFFFF';
+          for (var d = 0; d < 7; d++) {
+            var frac = ((frame * 0.022 + d / 7) % 1);
+            var dy = tipBottomY + frac * (beakerBotY - 30 - tipBottomY);
+            var dx = streamXAt(dy);
+            bCtx.globalAlpha = 0.65;
+            bCtx.beginPath();
+            bCtx.arc(dx - 1, dy, 2.2, 0, Math.PI * 2);
+            bCtx.fill();
+          }
+          bCtx.restore();
+
+          // Beaker catching the stream
+          bCtx.save();
+          bCtx.fillStyle = liqColor;
+          bCtx.globalAlpha = 0.42;
+          bCtx.fillRect(tipX - 72, beakerBotY - 34, 240, 34);
+          bCtx.globalAlpha = 1;
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 3.5;
+          bCtx.beginPath();
+          bCtx.moveTo(tipX - 80, beakerTopY);
+          bCtx.lineTo(tipX - 72, beakerBotY);
+          bCtx.lineTo(tipX + 168, beakerBotY);
+          bCtx.lineTo(tipX + 176, beakerTopY);
+          bCtx.stroke();
+          bCtx.restore();
+
+          // Charged Rod on the right (when active)
+          if (labState.rod !== 'none') {
+            var rodX = tipX + 168;
+            var rodY = 236;
+            var isNeg = labState.rod === 'neg';
+            bCtx.save();
+            bCtx.fillStyle = isNeg ? '#1E293B' : '#E11D48';
+            bCtx.strokeStyle = '#141414';
+            bCtx.lineWidth = 3.5;
+            bCtx.beginPath();
+            bCtx.roundRect(rodX, rodY - 20, 148, 40, 20);
+            bCtx.fill(); bCtx.stroke();
+
+            bCtx.fillStyle = '#FFFFFF';
+            bCtx.font = '900 26px Pretendard, sans-serif';
+            bCtx.textAlign = 'center';
+            bCtx.textBaseline = 'middle';
+            bCtx.fillText(isNeg ? '−   −   −' : '+   +   +', rodX + 74, rodY + 1);
+
+            bCtx.fillStyle = isNeg ? '#1E293B' : '#BE123C';
+            bCtx.font = '900 17px Pretendard, sans-serif';
+            bCtx.fillText(isNeg ? '(−) 대전체' : '(+) 대전체', rodX + 74, rodY + 40);
+
+            // Attraction dashed arrows when polar water
+            if (isWater) {
+              var sxMid = streamXAt(rodY);
+              bCtx.strokeStyle = isNeg ? '#0284C7' : '#E11D48';
+              bCtx.lineWidth = 2.5;
+              bCtx.setLineDash([6, 5]);
+              bCtx.beginPath();
+              bCtx.moveTo(sxMid + 14, rodY);
+              bCtx.lineTo(rodX - 10, rodY);
+              bCtx.stroke();
+              bCtx.setLineDash([]);
+              bCtx.fillStyle = '#0F766E';
+              bCtx.font = '900 15px Pretendard, sans-serif';
+              bCtx.fillText('정전기적 인력', (sxMid + rodX) / 2, rodY - 14);
+            }
+            bCtx.restore();
+          }
+
+          // Magnified Loupe (left side) inspecting molecular orientation inside the stream
+          var loupeX = 122, loupeY = 266, loupeR = 88;
+          bCtx.save();
+          // Connector line to stream
+          bCtx.strokeStyle = '#0F766E';
+          bCtx.lineWidth = 2.5;
+          bCtx.setLineDash([5, 5]);
+          bCtx.beginPath();
+          bCtx.moveTo(loupeX + loupeR, loupeY);
+          bCtx.lineTo(streamXAt(255) - 10, 255);
+          bCtx.stroke();
+          bCtx.setLineDash([]);
+
+          bCtx.fillStyle = '#FFFFFF';
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 3.5;
+          bCtx.beginPath(); bCtx.arc(loupeX, loupeY, loupeR, 0, Math.PI * 2); bCtx.fill(); bCtx.stroke();
+
+          bCtx.fillStyle = '#0F766E';
+          bCtx.font = '900 15px Pretendard, sans-serif';
+          bCtx.textAlign = 'center';
+          bCtx.fillText('줄기 내부 확대', loupeX, loupeY - loupeR - 14);
+
+          if (isWater) {
+            // Target rotation toward rod on right:
+            // default miniH2O has H(δ+) on +x (right), O(δ-) on -x (left).
+            // So for (-) rod on right -> rot = 0 (H faces right); for (+) rod on right -> rot = PI (O faces right)
+            var loupeOffsets = [{ dx: 0, dy: -36 }, { dx: -26, dy: 22 }, { dx: 26, dy: 22 }];
+            loupeOffsets.forEach(function (off, idx) {
+              var rot;
+              if (labState.rod === 'neg') {
+                rot = Math.sin(frame * 0.06 + idx) * 0.1;
+              } else if (labState.rod === 'pos') {
+                rot = Math.PI + Math.sin(frame * 0.06 + idx) * 0.1;
+              } else {
+                rot = frame * 0.02 * (idx % 2 === 0 ? 1 : -1) + idx * 2.1;
+              }
+              drawMiniH2O(bCtx, loupeX + off.dx, loupeY + off.dy, rot, 0.85);
+            });
+          } else {
+            var hOffsets = [{ dx: 0, dy: -34 }, { dx: -16, dy: 10 }, { dx: 18, dy: 40 }];
+            hOffsets.forEach(function (off, idx) {
+              var rot = frame * 0.015 * (idx % 2 === 0 ? 1 : -1) + idx * 1.4;
+              drawMiniHexane(bCtx, loupeX + off.dx, loupeY + off.dy, rot, 0.78);
+            });
+          }
+          bCtx.restore();
+
+          // Close-up label at top-left
+          bCtx.save();
+          bCtx.fillStyle = '#141414';
+          bCtx.font = '900 16px Pretendard, sans-serif';
+          bCtx.textAlign = 'left';
+          bCtx.fillText('하단 코크 · 유리 팁 확대', 18, 28);
+          bCtx.restore();
+
+          /* ---- RIGHT CANVAS: PARALLEL PLATE ELECTRIC FIELD ---- */
+          var FW = fieldCanvas.width, FH = fieldCanvas.height;
+          fCtx.clearRect(0, 0, FW, FH);
+
+          var fieldOn = labState.field === 'on';
+
+          // Electric field lines when ON
+          if (fieldOn) {
+            fCtx.save();
+            fCtx.strokeStyle = 'rgba(15, 118, 110, 0.16)';
+            fCtx.lineWidth = 2;
+            fCtx.setLineDash([10, 8]);
+            for (var fy = 80; fy <= 380; fy += 60) {
+              fCtx.beginPath(); fCtx.moveTo(92, fy); fCtx.lineTo(FW - 92, fy); fCtx.stroke();
+            }
+            fCtx.restore();
+          }
+
+          // Left electrode plate (+)
+          fCtx.save();
+          fCtx.fillStyle = fieldOn ? '#FB7185' : '#CBD5E1';
+          fCtx.strokeStyle = '#141414';
+          fCtx.lineWidth = 3.5;
+          fCtx.beginPath(); fCtx.roundRect(36, 46, 36, FH - 92, 10); fCtx.fill(); fCtx.stroke();
+
+          // Right electrode plate (-)
+          fCtx.fillStyle = fieldOn ? '#38BDF8' : '#CBD5E1';
+          fCtx.beginPath(); fCtx.roundRect(FW - 72, 46, 36, FH - 92, 10); fCtx.fill(); fCtx.stroke();
+
+          fCtx.font = '900 26px Pretendard, sans-serif';
+          fCtx.textAlign = 'center';
+          fCtx.textBaseline = 'middle';
+          fCtx.fillStyle = fieldOn ? '#FFFFFF' : '#64748B';
+          [116, 230, 344].forEach(function (py) {
+            fCtx.fillText(fieldOn ? '+' : '·', 54, py);
+            fCtx.fillText(fieldOn ? '−' : '·', FW - 54, py);
+          });
+
+          fCtx.font = '900 17px Pretendard, sans-serif';
+          fCtx.fillStyle = fieldOn ? '#BE123C' : '#64748B';
+          fCtx.fillText(fieldOn ? '(+)극판' : '전극 (OFF)', 54, 24);
+          fCtx.fillStyle = fieldOn ? '#0369A1' : '#64748B';
+          fCtx.fillText(fieldOn ? '(−)극판' : '전극 (OFF)', FW - 54, 24);
+          fCtx.restore();
+
+          // Animate 12 molecules
+          fieldMols.forEach(function (m) {
+            var jx = Math.sin(frame * 0.03 + m.phase) * (fieldOn && isWater ? 2.5 : 7);
+            var jy = Math.cos(frame * 0.025 + m.phase) * (fieldOn && isWater ? 2.5 : 7);
+
+            if (isWater && fieldOn) {
+              // Align smoothly to angle = 0 (O δ- on left toward (+) plate, H δ+ on right toward (-) plate)
+              var targetA = Math.sin(frame * 0.05 + m.phase) * 0.05;
+              // Shortest angular difference to targetA
+              var diff = ((targetA - m.angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+              m.angle += diff * 0.14;
+            } else {
+              m.angle += m.randSpeed;
+            }
+
+            if (isWater) {
+              drawMiniH2O(fCtx, m.homeX + jx, m.homeY + jy, m.angle, 1.05);
+              if (fieldOn) {
+                // Draw crisp +---> dipole arrow below molecule pointing toward left (+) plate
+                drawDipoleVec(fCtx, m.homeX + jx + 26, m.homeY + jy + 32, m.homeX + jx - 28, m.homeY + jy + 32, '#6D28D9', 3.2, 0.72);
+              }
+            } else {
+              drawMiniHexane(fCtx, m.homeX + jx, m.homeY + jy, m.angle, 1.05);
+            }
+          });
+
+          // Bottom legend strip inside canvas
+          fCtx.save();
+          fCtx.fillStyle = '#141414';
+          fCtx.font = '900 16px Pretendard, sans-serif';
+          fCtx.textAlign = 'center';
+          fCtx.fillText(
+            isWater
+              ? (fieldOn ? '정렬 완료: O(δ⁻) → (+)극판 · H(δ⁺) → (−)극판 · 쌍극자 +───> 방향 일치' : '열운동으로 인한 무질서 회전 (전기장 OFF)')
+              : '무극성 분자(C₆H₁₄): 전하 치우침 없음 · 전기장 유무와 무관하게 무질서',
+            FW / 2, FH - 18
+          );
+          fCtx.restore();
+        });
+      }
+
+      /* ===== SLIDE 14 (index 13): INTERACTIVE SOLUBILITY CYLINDER ===== */
+      var tubeBtns = document.getElementById('tubeBtns');
+      if (tubeBtns) {
+        var hexRect = document.getElementById('tubeHexane');
+        var watRect = document.getElementById('tubeWater');
+        var cuGrp = document.getElementById('tubeCuGroup');
+        var i2Grp = document.getElementById('tubeI2Group');
+        var hexLbl = document.getElementById('tubeHexLabel');
+        var watLbl = document.getElementById('tubeWatLabel');
+        var tubeDesc = document.getElementById('tubeDesc');
+
+        var tubeConfigs = {
+          init: {
+            hex: '#F1F5F9', wat: '#E0F2FE', cu: '0', i2: '0',
+            hl: '무극성 · 위층 (무색)', wl: '극성 · 아래층 (무색)',
+            desc: '극성 용매인 물(아래층)과 무극성 용매인 헥세인(위층)은 섞이지 않고 두 층으로 분리된다.'
+          },
+          cuso4: {
+            hex: '#F1F5F9', wat: '#38BDF8', cu: '1', i2: '0',
+            hl: '무극성 · 위층 (변화 없음)', wl: '극성 · 아래층 (푸른색 용해)',
+            desc: '이온 결합 물질인 CuSO₄는 헥세인 층을 통과해 아래쪽 물 층에서만 정전기적 인력으로 용해되어 푸른색을 띤다.'
+          },
+          i2: {
+            hex: '#C084FC', wat: '#E0F2FE', cu: '0', i2: '1',
+            hl: '무극성 · 위층 (보라색 용해)', wl: '극성 · 아래층 (변화 없음)',
+            desc: '무극성 분자인 아이오딘(I₂)은 물 분자 사이의 강한 정전기적 인력을 끊지 못해 위쪽 무극성 헥세인 층에만 녹아 보라색을 띤다.'
+          },
+          both: {
+            hex: '#C084FC', wat: '#38BDF8', cu: '1', i2: '1',
+            hl: '무극성 · I₂ 용해 (보라색)', wl: '극성 · CuSO₄ 용해 (푸른색)',
+            desc: '두 물질을 모두 넣고 흔든 뒤 가만히 두면, 위층은 I₂가 녹은 보라색, 아래층은 CuSO₄가 녹은 푸른색으로 뚜렷하게 분리된다.'
+          }
+        };
+
+        tubeBtns.querySelectorAll('.pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var key = btn.dataset.tube;
+            var cfg = tubeConfigs[key];
+            if (!cfg) return;
+            tubeBtns.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.toggle('on', b === btn); });
+            hexRect.setAttribute('fill', cfg.hex);
+            watRect.setAttribute('fill', cfg.wat);
+            cuGrp.setAttribute('opacity', cfg.cu);
+            i2Grp.setAttribute('opacity', cfg.i2);
+            hexLbl.textContent = cfg.hl;
+            watLbl.textContent = cfg.wl;
+            tubeDesc.textContent = cfg.desc;
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

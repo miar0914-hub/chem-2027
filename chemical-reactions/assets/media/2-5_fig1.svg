@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="수소 연료 전지 광합성 세포 호흡 산화 환원 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">자연과 기술의 3대 산화·환원 에너지 변환 비교</text>
+  <!-- 3 Columns -->
+  <rect x="26" y="70" width="252" height="418" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="46" y="90" width="166" height="34" rx="9" fill="#1D4ED8"/>
+  <text x="129" y="113" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">① 수소 연료 전지</text>
+  <text x="152" y="166" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">2H₂ + O₂ → 2H₂O</text>
+  <rect x="44" y="190" width="216" height="96" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="152" y="222" text-anchor="middle" font-size="15.5" font-weight="900" fill="#DC2626">산화: H₂ → 2H⁺ + 2e⁻</text>
+  <text x="152" y="256" text-anchor="middle" font-size="15.5" font-weight="900" fill="#1D4ED8">환원: O₂ + 4H⁺ + 4e⁻ → 2H₂O</text>
+  <text x="152" y="330" text-anchor="middle" font-size="17" font-weight="900" fill="#1E40AF">화학 E → 전기 E</text>
+  <text x="152" y="366" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">배출물이 물뿐인 친환경 발전</text>
+  <rect x="44" y="424" width="216" height="42" rx="10" fill="#1D4ED8"/>
+  <text x="152" y="451" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">수소 전기차 · 청정 발전</text>
+
+  <rect x="294" y="70" width="252" height="418" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <rect x="314" y="90" width="166" height="34" rx="9" fill="#059669"/>
+  <text x="397" y="113" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">② 식물의 광합성</text>
+  <text x="420" y="166" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">6CO₂+6H₂O → C₆H₁₂O₆+6O₂</text>
+  <rect x="312" y="190" width="216" height="96" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="222" text-anchor="middle" font-size="15.5" font-weight="900" fill="#DC2626">산화: H₂O → O₂ (O: −2→0)</text>
+  <text x="420" y="256" text-anchor="middle" font-size="15.5" font-weight="900" fill="#059669">환원: CO₂ → 포도당 (C: +4→0)</text>
+  <text x="420" y="330" text-anchor="middle" font-size="17" font-weight="900" fill="#065F46">빛 E → 화학 E (흡열)</text>
+  <text x="420" y="366" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">엽록체에서 지구 산소 공급</text>
+  <rect x="312" y="424" width="216" height="42" rx="10" fill="#059669"/>
+  <text x="420" y="451" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">탄소 고정 · 생태계 기반</text>
+
+  <rect x="562" y="70" width="252" height="418" rx="18" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <rect x="582" y="90" width="166" height="34" rx="9" fill="#EA580C"/>
+  <text x="665" y="113" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">③ 세포 호흡</text>
+  <text x="688" y="166" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">C₆H₁₂O₆+6O₂ → 6CO₂+6H₂O</text>
+  <rect x="580" y="190" width="216" height="96" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="688" y="222" text-anchor="middle" font-size="15.5" font-weight="900" fill="#DC2626">산화: 포도당 → CO₂ (C: 0→+4)</text>
+  <text x="688" y="256" text-anchor="middle" font-size="15.5" font-weight="900" fill="#1D4ED8">환원: O₂ → H₂O (O: 0→−2)</text>
+  <text x="688" y="330" text-anchor="middle" font-size="17" font-weight="900" fill="#9A3412">화학 E → ATP + 열 (발열)</text>
+  <text x="688" y="366" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">미토콘드리아 생명 에너지</text>
+  <rect x="580" y="424" width="216" height="42" rx="10" fill="#EA580C"/>
+  <text x="688" y="451" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">광합성의 정확히 역반응!</text>
+
+</svg>

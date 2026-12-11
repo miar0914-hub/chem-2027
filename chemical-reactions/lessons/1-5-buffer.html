@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅰ-1-5 완충 작용 · 2022 개정 화학반응의 세계</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="1-5">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅰ-1-5 완충 작용">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅰ. 산 염기 평형 · 미래엔 p.24~27</div>
+          <h1 class="cover-title">1-5 <span class="ac">완충 작용</span></h1>
+          <p class="cover-desc">산이나 염기를 가해도 pH가 거의 변하지 않는 완충 용액의 원리를 르샤틀리에 평형 이동으로 이해하고, 혈액의 완충 작용을 탐구합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>완충 용액의 조성과 산·염기 첨가 시 pH가 유지되는 원리를 평형 이동으로 설명할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>혈액 속 탄산(H₂CO₃)과 탄산수소 이온(HCO₃⁻)의 완충 작용을 설명할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12화반01-05]</span>
+            <span class="cover-tag">학습지 I-1-5 연동</span>
+            <span class="cover-tag">증류수 vs 완충 용액 pH 비교기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>콜라(pH 2.5)를 마셔도 <span class="ac">혈액 pH 7.4</span>가 끄떡없는 비결은?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="산성 음료를 마셔도 일정하게 유지되는 우리 혈액의 pH (7.35~7.45)">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-5_motive.webp" alt="산성 음료를 마셔도 일정하게 유지되는 우리 혈액의 pH (7.35~7.45)" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">산성 음료를 마셔도 일정하게 유지되는 우리 혈액의 pH (7.35~7.45)</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>증류수에 염산 몇 방울만 떨어뜨려도 pH가 2 이하로 뚝 떨어지는데, 우리 혈액은 산성 음식을 먹거나 격렬히 운동해도 pH가 거의 변하지 않는다. 왜 그럴까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 약산과 그 짝염기가 함께 녹아 있는 <span class="blank-pill" data-blank>완충 용액</span>이 외부 산·염기를 흡수해 상쇄하기 때문이다.</p>
+              <p>• 혈액 속 <span class="blank-pill" data-blank>H₂CO₃ / HCO₃⁻</span> 완충계와 폐의 호흡 조절이 생명의 항상성을 지킨다!</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: <strong>완충 용액의 구성 조건</strong>과 <strong>르샤틀리에 평형 이동 원리</strong>를 시각적으로 확인합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 완충 용액의 구성 -->
+      <section class="slide" data-title="완충 용액의 정의와 조성">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 완충 용액</div>
+            <h2>pH를 지키는 방패: <span class="ac">완충 용액</span>의 조건</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>① 산성 완충 용액 (약산 + 짝염기 염)</small>
+            <h3>CH₃COOH + CH₃COONa 혼합 용액</h3>
+            <p>• <span class="blank-pill" data-blank>약산(HA)</span>과 그 <span class="blank-pill" data-blank>짝염기(A⁻)</span>가 충분한 농도로 함께 존재해야 한다.</p>
+            <p>• 예: H₂CO₃ + NaHCO₃, HF + NaF</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>② 염기성 완충 용액 (약염기 + 짝산 염)</small>
+            <h3>NH₃ + NH₄Cl 혼합 용액</h3>
+            <p>• <span class="blank-pill" data-blank>약염기(B)</span>와 그 <span class="blank-pill" data-blank>짝산(BH⁺)</span>이 충분한 농도로 함께 존재.</p>
+            <p>• 주의: 강산(HCl) + NaCl 조합은 완충 용액이 <strong>아니다</strong>!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 완충 작용의 원리 -->
+      <section class="slide" data-title="완충 작용과 평형 이동">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 르샤틀리에 원리</div>
+            <h2>강산·강염기를 넣어도 <span class="ac">pH가 버티는 원리</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="info-stack">
+          <div class="ed-card info-card soft">
+            <small>평형식</small>
+            <div class="formula-box">CH₃COOH(aq) + H₂O(l) ⇌ H₃O⁺(aq) + CH₃COO⁻(aq)</div>
+          </div>
+          <div class="split-50">
+            <div class="ed-card info-card">
+              <small>소량의 강산(H₃O⁺) 첨가 시</small>
+              <p>• 짝염기 <span class="blank-pill" data-blank>CH₃COO⁻</span>이 들어온 H₃O⁺을 흡수!</p>
+              <p>• 평형이 <span class="blank-pill" data-blank>역반응(왼쪽)</span>으로 이동 → H₃O⁺ 증가 상쇄</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>소량의 강염기(OH⁻) 첨가 시</small>
+              <p>• 약산 <span class="blank-pill" data-blank>CH₃COOH</span>이 들어온 OH⁻을 중화!</p>
+              <p>• 평형이 <span class="blank-pill" data-blank>정반응(오른쪽)</span>으로 이동 → OH⁻ 증가 상쇄</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE BUFFER SIMULATOR -->
+      <section class="slide" data-title="실습 · 증류수 vs 완충 용액 pH 비교 실험기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 탐구 · 완충 효과 실험</div>
+            <h2>같은 산·염기를 넣었을 때 <span class="ac">증류수 vs 완충 용액</span></h2>
+          </div>
+        </div>
+        <div class="sim-layout">
+          <div class="ed-card sim-controls">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>강산(HCl) / 강염기(NaOH) 첨가 (100 mL 기준)</span></div>
+              <div class="preset-row">
+                <button class="ed-btn primary" id="btn15Acid">+ 강산 1 mmol</button>
+                <button class="ed-btn primary" id="btn15Base">+ 강염기 1 mmol</button>
+                <button class="ed-btn ghost" id="btn15Reset">초기화</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>증류수 pH</small><strong id="ro15Water">7.00</strong></div>
+              <div class="readout-box"><small>완충 용액 pH</small><strong id="ro15Buf">4.74</strong></div>
+              <div class="readout-box"><small>CH₃COOH 잔량</small><strong id="ro15HA">10.0 mmol</strong></div>
+              <div class="readout-box"><small>CH₃COO⁻ 잔량</small><strong id="ro15A">10.0 mmol</strong></div>
+            </div>
+            <div class="ed-card" style="padding:13px;background:#EFF6FF;font-size:16px;line-height:1.5" id="ro15Msg">
+              초기 상태: 0.1 M CH₃COOH + 0.1 M CH₃COONa 완충 용액 (각 10 mmol). 산이나 염기를 넣어 비교해 보세요!
+            </div>
+          </div>
+          <div class="ed-card sim-canvas-wrap">
+            <canvas id="cv15" width="760" height="430"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 혈액의 완충 작용 -->
+      <section class="slide" data-title="생명 현상 · 혈액의 탄산 완충계">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생활 속 화학 · 교과서 p.26</div>
+            <h2>우리 혈액의 <span class="ac">pH 7.35~7.45</span>를 지키는 완충계</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="info-stack">
+          <div class="ed-card info-card soft">
+            <small>혈액 속 핵심 탄산 완충 평형 (폐·혈액 연계)</small>
+            <div class="formula-box">CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq) + H₂O(l) ⇌ H₃O⁺(aq) + HCO₃⁻(aq)</div>
+          </div>
+          <div class="split-50">
+            <div class="ed-card info-card">
+              <small>상황 ① · 격렬한 운동 (젖산 · H₃O⁺ 증가)</small>
+              <p>• 짝염기 <span class="blank-pill" data-blank>HCO₃⁻</span>이 H₃O⁺을 흡수 → 역반응으로 H₂CO₃·CO₂ 생성!</p>
+              <p>• 숨이 가빠지며 폐에서 <strong>CO₂를 빠르게 배출</strong>해 혈액 산성화를 막는다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>상황 ② · 과다 호흡 증후군 (CO₂ 과다 배출)</small>
+              <p>• 혈중 CO₂가 급감 → 평형이 왼쪽으로 이동해 <span class="blank-pill" data-blank>H₃O⁺ 감소(pH 상승)</span>!</p>
+              <p>• 호흡을 천천히 조절해 CO₂ 농도를 회복하면 정상 pH 7.4로 돌아온다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 퀴즈 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 도식 &amp; 탐구 실험 비교</div>
+            <h2><span class="ac">완충 작용 메커니즘</span>과 증류수 vs 완충 용액 탐구</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="CH₃COOH/CH₃COO⁻ 완충 용액에 H₃O⁺ 또는 OH⁻을 첨가했을 때 농도·평형 이동 도식">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-5_fig1.svg" alt="CH₃COOH/CH₃COO⁻ 완충 용액에 H₃O⁺ 또는 OH⁻을 첨가했을 때 농도·평형 이동 도식" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">CH₃COOH/CH₃COO⁻ 완충 용액에 H₃O⁺ 또는 OH⁻을 첨가했을 때 농도·평형 이동 도식</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="증류수, 아세트산, 아세트산 나트륨, 완충 용액의 pH 변화 비교 실험 구성">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-5_fig2.svg" alt="증류수, 아세트산, 아세트산 나트륨, 완충 용액의 pH 변화 비교 실험 구성" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">증류수, 아세트산, 아세트산 나트륨, 완충 용액의 pH 변화 비교 실험 구성</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="개념 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">형성 평가</div>
+            <h2>Ⅰ-1-5 <span class="ac">개념 확인 퀴즈</span></h2>
+          </div>
+        </div>
+        <div class="split-50">
+          <div class="ed-card quiz-card" data-quiz data-answer="1">
+            <div class="q-badge">Q1</div>
+            <p class="q-stem">다음 중 완충 용액으로 작용할 수 있는 혼합 수용액은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① HCl + NaCl</button>
+              <button class="q-opt" data-opt="1">② CH₃COOH + CH₃COONa</button>
+              <button class="q-opt" data-opt="2">③ NaOH + NaCl</button>
+              <button class="q-opt" data-opt="3">④ HNO₃ + KNO₃</button>
+            </div>
+            <div class="q-feedback">정답 ②! 약산(CH₃COOH)과 그 짝염기(CH₃COO⁻)가 함께 존재해야 완충 작용을 합니다.</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="0">
+            <div class="q-badge">Q2</div>
+            <p class="q-stem">혈액(H₂CO₃/HCO₃⁻ 완충계)에 대사 작용으로 H₃O⁺이 증가했을 때 일어나는 변화는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① HCO₃⁻이 H₃O⁺을 흡수하여 H₂CO₃이 생성된다.</button>
+              <button class="q-opt" data-opt="1">② H₂CO₃이 더 많이 이온화하여 H₃O⁺을 만든다.</button>
+              <button class="q-opt" data-opt="2">③ 혈액의 pH가 즉시 2.0 이하로 급락한다.</button>
+              <button class="q-opt" data-opt="3">④ 호흡을 멈추어 CO₂ 배출을 줄인다.</button>
+            </div>
+            <div class="q-feedback">정답 ①! HCO₃⁻이 H₃O⁺과 결합해 H₂CO₃ → CO₂로 변환되어 호흡으로 배출됩니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Ⅰ단원 마무리 -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>과다 호흡 증후군과 혈액 완충 평형 이동 (교과서 p.33 Q11)</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">혈액 평형 ① CO₂+H₂O ⇌ H₂CO₃, ② H₂CO₃+H₂O ⇌ H₃O⁺+HCO₃⁻ 에서 과다 호흡 시 혈액 pH 변화를 예측하시오.</p>
+            <div class="step-box"><strong>STEP 1</strong> : 과다 호흡으로 CO₂ 과다 배출 → ① <span class="blank-pill" data-blank>역반응 우세</span> ([H₂CO₃] 감소)</div>
+              <div class="step-box"><strong>STEP 2</strong> : [H₂CO₃] 감소 → ② <span class="blank-pill" data-blank>역반응 우세</span> ([H₃O⁺] 감소)</div>
+              <div class="step-box"><strong>STEP 3</strong> : 혈액 pH <span class="blank-pill" data-blank>상승(알칼리증)</span> → 호흡을 천천히 하여 CO₂ 농도 회복!</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="1">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">다음 중 혼합했을 때 완충 용액이 만들어지는 조합을 고르면? (단, 각 용액의 농도는 0.1 M로 동일)</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① HCl 50 mL + NaOH 50 mL</button>
+              <button class="q-opt" data-opt="1">② CH₃COOH 100 mL + NaOH 50 mL</button>
+              <button class="q-opt" data-opt="2">③ CH₃COOH 50 mL + NaOH 100 mL</button>
+              <button class="q-opt" data-opt="3">④ HCl 100 mL + NaCl 50 mL</button>
+            </div>
+            <div class="q-feedback">정답 ②! CH₃COOH 절반이 NaOH와 반응해 CH₃COO⁻이 되므로 반응 후 CH₃COOH과 CH₃COO⁻이 1:1로 공존하는 완충 용액이 됩니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="Ⅰ단원 총정리">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">Ⅰ. 산 염기 평형 완료</div>
+            <h2>Ⅰ단원 핵심 정리 &amp; <span class="ac">대단원 마무리</span></h2>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="ed-card summary-item"><div class="s-num">01</div><h3>완충 용액 조건</h3><p>약산+짝염기(또는 약염기+짝산)가 충분량 공존해야 산·염기를 모두 방어한다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">02</div><h3>평형 이동</h3><p>외부 H₃O⁺은 짝염기가, OH⁻은 약산이 소모하여 pH 변화를 최소화한다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">03</div><h3>혈액 완충계</h3><p>H₂CO₃ / HCO₃⁻ 쌍과 폐의 호흡 조절이 혈액 pH를 7.4 부근으로 유지한다.</p></div>
+        </div>
+        <div class="ed-card next-banner">
+          <span>Ⅰ단원 완주 &amp; 다음 단원</span>
+          <strong>Ⅰ. 산 염기 평형 대단원 마무리 (미래엔 p.30~33)</strong>
+          <div style="display:flex;gap:10px">
+            <a class="ed-btn primary" href="2-1-redox.html">Ⅱ단원 시작 →</a>
+          </div>
+        </div>
+      </section>
+    
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    (function(){
+      const cv = document.getElementById('cv15');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      let netH = 0; // mmol added (+ acid, - base), range -9..+9
+
+      function render() {
+        const ha = 10 + netH, a = 10 - netH;
+        let wPH = 7.0;
+        if (netH > 0) wPH = -Math.log10(netH / 100);
+        else if (netH < 0) wPH = 14 + Math.log10((-netH) / 100);
+        const bPH = 4.7447 + Math.log10(a / ha);
+
+        document.getElementById('ro15Water').textContent = wPH.toFixed(2);
+        document.getElementById('ro15Buf').textContent = bPH.toFixed(2);
+        document.getElementById('ro15HA').textContent = ha.toFixed(1) + ' mmol';
+        document.getElementById('ro15A').textContent = a.toFixed(1) + ' mmol';
+        if (netH === 0) document.getElementById('ro15Msg').textContent = '초기 상태: 증류수(pH 7.00) vs 완충 용액(pH 4.74). 산·염기를 첨가해 pH 변화 폭을 비교하세요!';
+        else if (netH > 0) document.getElementById('ro15Msg').textContent = `강산 ${netH} mmol 첨가: 증류수는 pH ${(wPH-7).toFixed(2)} 급락! 완충 용액은 CH₃COO⁻이 H₃O⁺을 흡수해 pH ${(bPH-4.74).toFixed(2)}만 변화!`;
+        else document.getElementById('ro15Msg').textContent = `강염기 ${-netH} mmol 첨가: 증류수는 pH +${(wPH-7).toFixed(2)} 급등! 완충 용액은 CH₃COOH이 OH⁻을 중화해 pH +${(bPH-4.74).toFixed(2)}만 변화!`;
+
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = '#FAF8F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+
+        // Two vertical pH gauges
+        function drawGauge(cx, title, ph, basePh, color) {
+          ctx.fillStyle = '#0F172A'; ctx.font = '900 18px Pretendard'; ctx.textAlign = 'center';
+          ctx.fillText(title, cx, 48);
+          const x = cx - 44, y = 74, w = 88, h = 250;
+          ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill(); ctx.stroke();
+          const fillH = (ph / 14) * h;
+          ctx.fillStyle = color;
+          ctx.beginPath(); ctx.roundRect(x+3, y + h - fillH, w-6, Math.max(4, fillH-3), 10); ctx.fill();
+          ctx.fillStyle = '#0F172A'; ctx.font = '900 22px Pretendard';
+          ctx.fillText(`pH ${ph.toFixed(2)}`, cx, 358);
+          const d = ph - basePh;
+          ctx.fillStyle = Math.abs(d) > 1 ? '#DC2626' : '#0F766E'; ctx.font = '800 15px Pretendard';
+          ctx.fillText(`ΔpH = ${d >= 0 ? '+' : ''}${d.toFixed(2)}`, cx, 386);
+        }
+        drawGauge(155, '증류수 (100 mL)', wPH, 7.0, '#60A5FA');
+        drawGauge(355, '완충 용액 (100 mL)', bPH, 4.7447, '#34D399');
+
+        // Right: Buffer reservoir bar chart
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 17px Pretendard'; ctx.textAlign = 'center';
+        ctx.fillText('완충 성분 저장고 (mmol)', 595, 48);
+        function drawBar(cx, label, val, col) {
+          const maxH = 220, bh = (val / 20) * maxH;
+          ctx.fillStyle = '#E2E8F0'; ctx.fillRect(cx - 32, 85, 64, maxH);
+          ctx.fillStyle = col; ctx.fillRect(cx - 32, 85 + maxH - bh, 64, bh);
+          ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.5; ctx.strokeRect(cx - 32, 85, 64, maxH);
+          ctx.fillStyle = '#0F172A'; ctx.font = '800 14px Pretendard';
+          ctx.fillText(label, cx, 330);
+          ctx.fillText(`${val.toFixed(0)} mmol`, cx, 352);
+        }
+        drawBar(540, 'CH₃COOH', ha, '#F97316');
+        drawBar(650, 'CH₃COO⁻', a, '#1D4ED8');
+      }
+
+      document.getElementById('btn15Acid').addEventListener('click', () => { netH = Math.min(9, netH + 1); render(); });
+      document.getElementById('btn15Base').addEventListener('click', () => { netH = Math.max(-9, netH - 1); render(); });
+      document.getElementById('btn15Reset').addEventListener('click', () => { netH = 0; render(); });
+      render();
+    })();
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅰ-2-1 화학 반응식의 의미와 양적 관계</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ================= LESSON 1-3 CUSTOM STYLES ================= */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.58;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Hook comparison layout */
+    .lang-stack {
+      display: flex; flex-direction: column; gap: 16px; justify-content: center;
+    }
+    .lang-card {
+      padding: 20px 26px; border-radius: 18px; border: 3px solid var(--ink);
+      background: #fff; box-shadow: 6px 6px 0 var(--ink);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .lang-tag {
+      display: inline-block; width: fit-content; padding: 4px 12px; border-radius: 999px;
+      background: var(--bg-subtle); border: 2px solid var(--ink);
+      font-size: 14px; font-weight: 900; color: var(--ink-2);
+    }
+    .lang-card p { font-size: 21px; font-weight: 700; line-height: 1.48; color: var(--ink-2); }
+
+    .univ-box {
+      padding: 36px 38px; display: flex; flex-direction: column; justify-content: center; gap: 24px;
+      background: var(--unit-soft);
+    }
+    .univ-eq {
+      padding: 28px 32px; border-radius: 22px; background: #fff; border: 4px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink); font-size: 44px; font-weight: 900;
+      text-align: center; letter-spacing: -0.02em;
+    }
+    .univ-eq sub { font-size: 0.66em; }
+    .univ-eq .st { font-size: 0.62em; color: var(--unit-ac); font-weight: 900; }
+
+    /* 4-column state icon row */
+    .state-quad {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; width: 100%; max-width: 1580px;
+    }
+    .state-quad .icon-box {
+      width: 100%; height: 290px; padding: 18px;
+    }
+    .state-quad .icon-box svg { width: 124px; height: 124px; }
+    .state-quad .icon-box b { font-size: 32px; }
+    .state-quad .icon-box .sub-en {
+      display: block; font-size: 16px; font-weight: 800; color: var(--ink-2); margin-top: 2px;
+    }
+    .state-quad .icon-box.mystery.open b { max-height: 92px; }
+
+    .state-trap {
+      width: 100%; max-width: 1580px; padding: 24px 32px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      background: #fff;
+    }
+    .trap-item {
+      padding: 18px 22px; border-radius: 16px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+      font-size: 22px; font-weight: 800; line-height: 1.5; text-align: left;
+    }
+    .trap-item small { display: block; font-size: 15px; font-weight: 900; color: var(--unit-ac); margin-bottom: 4px; }
+
+    /* Step-by-step Practice Layout */
+    .step-layout {
+      flex: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 34px; min-height: 0; align-items: stretch;
+    }
+    .step-card {
+      padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; justify-content: space-between;
+    }
+    .step-row {
+      padding: 18px 22px; border-radius: 16px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+      display: flex; align-items: center; gap: 18px; font-size: 23px; font-weight: 800; line-height: 1.5;
+    }
+    .step-num {
+      width: 50px; height: 50px; border-radius: 14px; background: var(--ink); color: var(--lime);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; flex-shrink: 0;
+    }
+    .step-num.unit { background: var(--unit-ac); color: #fff; }
+    .step-num.warm { background: var(--u3-ac); color: #fff; }
+
+    .formula-hero {
+      padding: 24px 28px; border-radius: 20px; border: 3.5px solid var(--ink); background: #fff;
+      box-shadow: 7px 7px 0 var(--ink); font-size: 34px; font-weight: 900; text-align: center;
+      line-height: 1.45;
+    }
+    .formula-hero sub { font-size: 0.66em; }
+    .formula-hero .ac { color: var(--unit-ac); }
+
+    /* Equation Balancer Simulation */
+    .bal-eq-bar {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;
+      padding: 16px 20px; border-radius: 18px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+    }
+    .coeff-unit {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: 14px; background: #fff; border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .coeff-btn {
+      width: 34px; height: 34px; border-radius: 9px; border: 2px solid var(--ink);
+      background: var(--bg-subtle); color: var(--ink); font-size: 22px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    .coeff-btn:hover { background: var(--lime); }
+    .coeff-val {
+      min-width: 28px; text-align: center; font-size: 28px; font-weight: 900;
+      color: var(--unit-ac); font-variant-numeric: tabular-nums;
+    }
+    .coeff-chem { font-size: 26px; font-weight: 900; margin-left: 2px; }
+    .coeff-chem sub { font-size: 0.66em; }
+    .coeff-op { font-size: 30px; font-weight: 900; color: var(--ink); padding: 0 2px; }
+
+    .atom-bars { display: flex; flex-direction: column; gap: 14px; }
+    .atom-row {
+      padding: 14px 18px; border-radius: 16px; border: 2.5px solid var(--ink); background: #fff;
+      display: grid; grid-template-columns: 74px 1fr 48px 1fr; align-items: center; gap: 12px;
+    }
+    .atom-badge {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 900;
+    }
+    .atom-dot {
+      width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--ink); flex-shrink: 0;
+    }
+    .bar-track {
+      height: 28px; border-radius: 9px; background: var(--bg-subtle); border: 2px solid var(--ink);
+      overflow: hidden; position: relative; display: flex; align-items: center;
+    }
+    .bar-fill {
+      height: 100%; background: var(--unit-ac); transition: width 0.22s ease;
+    }
+    .bar-fill.right { background: var(--u3-ac); }
+    .bar-fill.ok { background: var(--ok); }
+    .bar-num {
+      position: absolute; right: 10px; font-size: 16px; font-weight: 900; color: var(--ink);
+      background: rgba(255,255,255,0.85); padding: 1px 6px; border-radius: 6px;
+    }
+    .eq-sign {
+      text-align: center; font-size: 26px; font-weight: 900;
+      width: 42px; height: 42px; border-radius: 11px; border: 2.5px solid var(--ink);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .eq-sign.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+    .eq-sign.no { background: var(--err-soft); color: var(--err); border-color: var(--err); }
+
+    .bal-status {
+      padding: 18px 22px; border-radius: 16px; border: 3px solid var(--ink);
+      font-size: 21px; font-weight: 900; line-height: 1.45; text-align: center;
+      background: var(--bg-subtle);
+    }
+    .bal-status.ok { background: var(--ok-soft); border-color: var(--ok); color: #065F46; }
+    .bal-status.warn { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+
+    /* Meaning / Stoichiometry visual cards */
+    .visual-box {
+      background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 7px 7px 0 var(--ink);
+      padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    }
+    .quad-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; min-height: 0;
+    }
+    .quad-card {
+      padding: 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .quad-top {
+      height: 148px; padding: 18px 20px; border-bottom: 3px solid var(--ink);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      background: var(--unit-soft); text-align: center;
+    }
+    .quad-top.ok { background: var(--ok-soft); }
+    .quad-top.warn { background: #FEF3C7; }
+    .quad-top.err { background: var(--err-soft); }
+    .quad-top .big-sym { font-size: 46px; font-weight: 900; line-height: 1; }
+    .quad-top b { font-size: 24px; font-weight: 900; }
+    .quad-body {
+      flex: 1; padding: 22px 22px; display: flex; flex-direction: column; gap: 14px;
+      font-size: 21px; font-weight: 700; line-height: 1.5; color: var(--ink-2);
+    }
+
+    /* 3-Step Roadmap Hub */
+    .hub-flow {
+      display: grid; grid-template-columns: 1fr 54px 1.15fr 54px 1fr; align-items: stretch; gap: 8px; flex: 1; min-height: 0;
+    }
+    .hub-card {
+      padding: 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .hub-hd {
+      padding: 20px 24px; background: var(--ink); color: var(--lime);
+      font-size: 24px; font-weight: 900; border-bottom: 3px solid var(--ink);
+    }
+    .hub-hd.unit { background: var(--unit-ac); color: #fff; }
+    .hub-body {
+      flex: 1; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; justify-content: center;
+    }
+    .hub-body h3 { font-size: 32px; font-weight: 900; line-height: 1.25; }
+    .hub-body p { font-size: 21px; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
+    .unit-cancel {
+      padding: 14px 18px; border-radius: 14px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+      font-size: 20px; font-weight: 900; line-height: 1.5; color: var(--ink);
+    }
+    .unit-cancel s { color: var(--err); text-decoration-thickness: 2.5px; }
+    .hub-arr {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 46px; font-weight: 900; color: var(--unit-ac);
+    }
+
+    /* Worked Problems */
+    .prob-card {
+      padding: 26px 30px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .prob-q {
+      padding: 18px 22px; border-radius: 16px; background: var(--unit-soft); border: 2.5px solid var(--ink);
+      font-size: 22px; font-weight: 900; line-height: 1.48; color: var(--ink);
+    }
+    .prob-eq {
+      padding: 12px 18px; border-radius: 12px; background: var(--ink); color: var(--lime);
+      font-size: 23px; font-weight: 900; text-align: center; letter-spacing: 0.01em;
+    }
+    .prob-eq sub { font-size: 0.68em; }
+    .prob-steps {
+      flex: 1; display: flex; flex-direction: column; gap: 12px; justify-content: center;
+    }
+    .pstep {
+      padding: 14px 18px; border-radius: 14px; background: var(--bg-subtle); border: 2px solid var(--border-soft);
+      font-size: 21px; font-weight: 800; line-height: 1.5;
+    }
+    .pstep b { color: var(--unit-ac); }
+
+    /* Limiting Reactant Simulator */
+    .slider-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .slider-box {
+      padding: 14px 18px; border-radius: 16px; border: 2.5px solid var(--ink); background: var(--bg-subtle);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .slider-hd {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 19px; font-weight: 900;
+    }
+    .slider-hd b { font-size: 24px; color: var(--unit-ac); font-variant-numeric: tabular-nums; }
+    .slider-box input[type="range"] { width: 100%; height: 9px; accent-color: var(--unit-ac); cursor: pointer; }
+
+    .lr-verdict {
+      padding: 18px 22px; border-radius: 16px; border: 3px solid var(--ink);
+      background: var(--unit-soft); display: flex; flex-direction: column; gap: 6px;
+    }
+    .lr-verdict.exact { background: var(--ok-soft); border-color: var(--ok); }
+    .lr-verdict b { font-size: 23px; font-weight: 900; color: var(--ink); }
+    .lr-verdict span { font-size: 18px; font-weight: 700; color: var(--ink-2); line-height: 1.45; }
+
+    .chem-table.compact th, .chem-table.compact td {
+      padding: 13px 12px; font-size: 20px;
+    }
+    .chem-table td.lim-cell { background: var(--err-soft); color: var(--err); font-weight: 900; }
+    .chem-table td.prod-cell { background: var(--ok-soft); color: #065F46; font-weight: 900; }
+    .chem-table td.rem-cell { background: #FEF3C7; color: #92400E; font-weight: 900; }
+
+    /* Animated Reaction Gallery Hook Slides */
+    .rxn-gallery {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .rxn-card {
+      padding: 0; display: flex; flex-direction: column; overflow: hidden;
+      background: #141414; border: 3.5px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+    .rxn-media {
+      position: relative; flex: 1; min-height: 0;
+      background: #0B0F19; border-bottom: 3px solid var(--ink);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .rxn-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .rxn-num {
+      position: absolute; top: 12px; left: 14px; z-index: 2;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--ink); color: var(--lime); border: 2px solid var(--lime);
+      font-size: 14px; font-weight: 900; letter-spacing: 0.04em;
+    }
+    .rxn-cap {
+      padding: 12px 20px; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      min-height: 64px;
+    }
+    .rxn-cap .rxn-hint {
+      font-size: 17px; font-weight: 900; color: var(--ink-muted); white-space: nowrap;
+    }
+    .rxn-cap .blank-pill {
+      font-size: 21px; padding: 5px 18px; min-width: 220px;
+    }
+    .rxn-hook-bar {
+      margin-top: 18px; padding: 16px 28px; border-radius: 18px;
+      background: var(--ink); color: #F8FAFC;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      font-size: 23px; font-weight: 900; line-height: 1.38;
+      box-shadow: 6px 6px 0 var(--unit-ac);
+    }
+    .rxn-hook-bar em { font-style: normal; color: var(--lime); }
+    .rxn-hook-bar .blank-pill {
+      background: var(--unit-ac); min-width: 240px; font-size: 23px; padding: 6px 20px;
+    }
+    .rxn-hook-bar .blank-pill.open { background: var(--lime); color: var(--ink); }
+
+    /* Compact table inside .drill-group-card */
+    .drill-table {
+      width: 100%; border-collapse: collapse;
+      border: 2px solid var(--ink); border-radius: 12px; overflow: hidden;
+      font-size: 17px; font-weight: 800; background: #FFFFFF;
+    }
+    .drill-table th, .drill-table td {
+      padding: 7px 10px; text-align: center;
+      border-bottom: 1.5px solid var(--border-soft);
+      border-right: 1.5px solid var(--border-soft);
+    }
+    .drill-table th { background: var(--ink); color: var(--lime); font-size: 16px; }
+    .drill-table tr:last-child td { border-bottom: 0; }
+    .drill-table th:last-child, .drill-table td:last-child { border-right: 0; }
+    .drill-q-pane.dense { gap: 10px; }
+    .drill-q-pane.dense .drill-group-card { padding: 14px 20px; gap: 8px; }
+    .drill-q-pane.dense .drill-group-hd { padding-bottom: 7px; }
+    .drill-q-pane.dense .drill-group-hd b { font-size: 19px; }
+    .drill-q-pane.dense .drill-list { gap: 7px; }
+    .drill-q-pane.dense .drill-row { padding: 8px 14px; font-size: 18.5px; }
+    .drill-q-pane.dense .drill-row .blank-pill { font-size: 17.5px; min-width: 104px; }
+
+    /* Study Mode Overrides */
+    body.study-mode #coverCanvas { display: none; }
+    body.study-mode .rxn-gallery,
+    body.study-mode .state-quad,
+    body.study-mode .state-trap,
+    body.study-mode .step-layout,
+    body.study-mode .quad-grid,
+    body.study-mode .hub-flow,
+    body.study-mode .slider-grid { grid-template-columns: 1fr; gap: 16px; }
+    body.study-mode .rxn-gallery { grid-template-rows: auto; }
+    body.study-mode .rxn-media { height: 220px; flex: none; }
+    body.study-mode .rxn-cap { flex-direction: column; align-items: flex-start; gap: 8px; }
+    body.study-mode .rxn-cap .blank-pill { min-width: 180px; font-size: 17px; }
+    body.study-mode .rxn-hook-bar { flex-direction: column; align-items: flex-start; font-size: 18px; padding: 16px 18px; }
+    body.study-mode .rxn-hook-bar .blank-pill { min-width: 170px; font-size: 18px; }
+    body.study-mode .hub-arr { transform: rotate(90deg); height: 42px; }
+    body.study-mode .univ-eq { font-size: 24px; padding: 18px; }
+    body.study-mode .formula-hero { font-size: 22px; padding: 16px; }
+    body.study-mode .state-quad .icon-box { height: auto; min-height: 170px; }
+    body.study-mode .atom-row { grid-template-columns: 64px 1fr 38px 1fr; gap: 8px; padding: 10px 12px; }
+  </style>
+</head>
+<body data-lesson-id="1-3" data-unit="u1">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- 1. 표지 & 핵심 화두 -->
+      <section class="slide active" data-title="표지 · 화학 반응식의 의미와 양적 관계">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <div class="kicker-pill unit">Ⅰ-2-1 · 화학 반응식의 의미와 양적 관계</div>
+          <h1 class="h-title" style="font-size:74px;margin-top:0">
+            단 한 줄의 기호 속에 담긴<br />
+            <span class="ac">반응의 설계도와 양적 법칙</span>
+          </h1>
+          <div class="eq-banner" style="margin-top:4px">
+            <span>2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(l)</span>
+          </div>
+          <div class="cover-goals">
+            <div class="goal-pill"><i>1</i><span>화학 반응식을 완성하고, 계수가 나타내는 분자 수·몰수·기체 부피 관계를 설명할 수 있다.</span></div>
+            <div class="goal-pill"><i>2</i><span>화학 반응식의 양적 관계와 한계 반응물을 이용해 반응물과 생성물의 양을 구할 수 있다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 도입 ①: 눈으로 보는 화학 반응 갤러리 1~4 -->
+      <section class="slide" data-title="도입 ① · 눈으로 보는 화학 반응 (1/2)">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">도입 ① · 화학 반응 갤러리</div>
+            <h2>무엇과 무엇이 만났을까? <span class="ac">눈으로 보는 화학 반응</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">반응 공개</button>
+        </div>
+        <div class="rxn-gallery">
+          <div class="ed-card rxn-card">
+            <div class="rxn-media">
+              <span class="rxn-num">SCENE 01</span>
+              <img src="../assets/1-3/ai_rxn_01_soda_cl.webp" alt="탄산음료와 염소의 격렬한 반응" />
+            </div>
+            <div class="rxn-cap">
+              <span class="rxn-hint">폭발적인 기체 분출</span>
+              <span class="blank-pill" data-blank>탄산음료 + 염소</span>
+            </div>
+          </div>
+
+          <div class="ed-card rxn-card">
+            <div class="rxn-media">
+              <span class="rxn-num">SCENE 02</span>
+              <img src="../assets/1-3/ai_rxn_02_cs_water.webp" alt="세슘과 물의 폭발 반응" />
+            </div>
+            <div class="rxn-cap">
+              <span class="rxn-hint">알칼리 금속의 격렬한 폭발</span>
+              <span class="blank-pill" data-blank>세슘 + 물 폭발</span>
+            </div>
+          </div>
+
+          <div class="ed-card rxn-card">
+            <div class="rxn-media">
+              <span class="rxn-num">SCENE 03</span>
+              <img src="../assets/1-3/ai_rxn_03_cu_feso4.webp" alt="구리와 황산 철의 반응" />
+            </div>
+            <div class="rxn-cap">
+              <span class="rxn-hint">금속과 용액의 변화</span>
+              <span class="blank-pill" data-blank>구리 + 황산 철</span>
+            </div>
+          </div>
+
+          <div class="ed-card rxn-card">
+            <div class="rxn-media">
+              <span class="rxn-num">SCENE 04</span>
+              <img src="../assets/1-3/ai_rxn_05_milk_soap.webp" alt="우유와 색소, 세제의 계면활성 퍼짐" />
+            </div>
+            <div class="rxn-cap">
+              <span class="rxn-hint">순식간에 퍼지는 색소 파동</span>
+              <span class="blank-pill" data-blank>우유 + 색소 + 세제</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 도입 ②: 눈으로 보는 화학 반응 갤러리 5~8 + 만국 공통 이모티콘 훅 -->
+      <section class="slide" data-title="도입 ② · 눈으로 보는 화학 반응 (2/2)">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">도입 ② · 화학 반응 갤러리</div>
+            <h2>놀랍고 복잡한 반응, <span class="ac">1초 만에 전달하는 법</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">반응 공개</button>
+        </div>
+        <div class="rxn-gallery">
+          <div class="ed-card rxn-card">
+            <div class="rxn-media">
+              <span class="rxn-num">SCENE 05</span>
+              <img src="../assets/1-3/ai_rxn_06_pharaoh_serpent.webp" alt="싸이오사이안산 수은 열분해 파라오의 뱀" />
+            </div>
+            <div class="rxn-cap">
+              <span class="rxn-hint">파라오의 뱀</span>
+              <span class="blank-pill" data-blank>싸이오사이안산 수은 + 불</span>
+            </div>
+          </div>
+
+          <div class="ed-card rxn-card">
+            <div class="rxn-media">
+              <span class="rxn-num">SCENE 06</span>
+              <img src="../assets/1-3/ai_rxn_07_li_fire.webp" alt="리튬의 붉은 불꽃 연소 반응" />
+            </div>
+            <div class="rxn-cap">
+              <span class="rxn-hint">선명한 붉은 불꽃</span>
+              <span class="blank-pill" data-blank>리튬 + 불</span>
+            </div>
+          </div>
+
+          <div class="ed-card rxn-card">
+            <div class="rxn-media">
+              <span class="rxn-num">SCENE 07</span>
+              <img src="../assets/1-3/ai_rxn_09_volcano.webp" alt="다이크로뮴산 암모늄 화학 화산 반응" />
+            </div>
+            <div class="rxn-cap">
+              <span class="rxn-hint">화학 화산</span>
+              <span class="blank-pill" data-blank>다이크로뮴산 암모늄 + 불</span>
+            </div>
+          </div>
+
+          <div class="ed-card rxn-card">
+            <div class="rxn-media">
+              <span class="rxn-num">SCENE 08</span>
+              <img src="../assets/1-3/ai_rxn_10_cuttlefish_soy.webp" alt="오징어 덮밥에 간장 나트륨 이온 반응" />
+            </div>
+            <div class="rxn-cap">
+              <span class="rxn-hint">춤추는 오징어 다리</span>
+              <span class="blank-pill" data-blank>오징어 덮밥 + 간장 Na⁺</span>
+            </div>
+          </div>
+        </div>
+        <div class="ed-card rxn-hook-bar">
+          <div>이 놀랍고 복잡한 반응들을 언어가 다른 전 세계 과학자들이 1초 만에 주고받는 <em>만국 공통 이모티콘</em>은?</div>
+          <span class="blank-pill" data-blank>바로 화학 반응식!</span>
+        </div>
+      </section>
+
+      <!-- 4. 도입: 만국 공통의 언어, 화학 반응식 -->
+      <section class="slide" data-title="도입 · 만국 공통의 언어, 화학 반응식">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">도입 · 왜 화학 반응식을 쓸까?</div>
+            <h2>말로 쓰면 한 문단, <span class="ac">화학 반응식이면 단 한 줄</span></h2>
+          </div>
+        </div>
+        <div class="two-grid">
+          <div class="lang-stack">
+            <div class="lang-card">
+              <span class="lang-tag">한국어 설명</span>
+              <p>"수소 기체 두 분자와 산소 기체 한 분자가 만나 불꽃을 일으키며 반응하면 액체 상태의 물 두 분자가 생성된다."</p>
+            </div>
+            <div class="lang-card">
+              <span class="lang-tag">English</span>
+              <p>"Two molecules of hydrogen gas react with one molecule of oxygen gas to form two molecules of liquid water."</p>
+            </div>
+            <div class="lang-card">
+              <span class="lang-tag">Deutsch</span>
+              <p>"Zwei Moleküle Wasserstoffgas reagieren mit einem Molekül Sauerstoffgas zu zwei Molekülen flüssigem Wasser."</p>
+            </div>
+          </div>
+
+          <div class="ed-card univ-box">
+            <div class="kicker-pill unit">전 세계 과학자의 공통 기호</div>
+            <div class="univ-eq">
+              2H<sub>2</sub><span class="st">(g)</span> + O<sub>2</sub><span class="st">(g)</span> → 2H<sub>2</sub>O<span class="st">(l)</span>
+            </div>
+            <div style="font-size:26px;font-weight:900;line-height:1.4">
+              Q. 줄글 설명 대신 단 한 줄의 화학 반응식을 쓰면 무엇이 편리할까?
+            </div>
+            <div class="reveal-box" data-flip-card style="justify-content:flex-start">
+              <div class="rv-body">
+                1) 언어 장벽 없이 전 세계가 즉시 소통 가능<br />
+                2) 반응물·생성물의 <b>종류, 물리적 상태, 반응 개수비(몰비)</b>를 한눈에 파악
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 물질의 상태 기호 (s), (l), (g), (aq) -->
+      <section class="slide" data-title="물질의 상태 기호 · (s), (l), (g), (aq)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">화학 반응식의 꼬리표</div>
+            <h2>물질의 상태를 나타내는 <span class="ac">4가지 괄호 기호</span></h2>
+          </div>
+          <button class="ed-btn" data-flip-all>기호 공개</button>
+        </div>
+        <div class="center-stage" style="gap:24px">
+          <div class="state-quad">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <polygon points="32,10 52,21 52,43 32,54 12,43 12,21" />
+                <polyline points="12,21 32,32 52,21" />
+                <line x1="32" y1="32" x2="32" y2="54" />
+              </svg>
+              <b>(s) 고체<span class="sub-en">solid</span></b>
+            </div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <path d="M32 10 C32 10 15 30 15 41 a17 17 0 0 0 34 0 C49 30 32 10 32 10 Z" />
+                <path d="M23 41 a9 9 0 0 0 9 9" />
+              </svg>
+              <b>(l) 액체<span class="sub-en">liquid</span></b>
+            </div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <circle cx="20" cy="20" r="5" />
+                <circle cx="44" cy="18" r="5" />
+                <circle cx="30" cy="36" r="5" />
+                <circle cx="48" cy="42" r="5" />
+                <line x1="25" y1="16" x2="31" y2="12" />
+                <line x1="48" y1="24" x2="53" y2="29" />
+                <line x1="24" y1="40" x2="18" y2="46" />
+                <line x1="42" y1="44" x2="36" y2="48" />
+              </svg>
+              <b>(g) 기체<span class="sub-en">gas</span></b>
+            </div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <path d="M16 14 h32 l-4 38 a4 4 0 0 1 -4 4 h-16 a4 4 0 0 1 -4 -4 Z" />
+                <path d="M18 30 q7 -4 14 0 t14 0" />
+                <circle cx="26" cy="40" r="2.5" fill="#141414" />
+                <circle cx="37" cy="43" r="2.5" fill="#141414" />
+                <circle cx="32" cy="48" r="2.5" fill="#141414" />
+              </svg>
+              <b>(aq) 수용액<span class="sub-en">aqueous</span></b>
+            </div>
+          </div>
+
+          <div class="ed-card state-trap">
+            <div class="trap-item">
+              <small>오개념 주의 ① · 순수한 용융액</small>
+              800 ℃ 가마에서 소금(NaCl) 자체를 열로 녹여 흐르게 만든 상태 → NaCl<span class="blank-pill" data-blank>(l)</span>
+            </div>
+            <div class="trap-item">
+              <small>오개념 주의 ② · 물에 녹인 용액</small>
+              비커의 물(H<sub>2</sub>O)에 소금을 넣어 투명하게 녹인 소금물 → NaCl<span class="blank-pill" data-blank>(aq)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 화학 반응식 작성 3단계 원칙 -->
+      <section class="slide" data-title="화학 반응식 작성 3단계 원칙">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">작성 규칙 · 3단계</div>
+            <h2>화학 반응식을 완성하는 <span class="ac">3가지 절대 원칙</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual">
+              <span class="tri-origin">STEP 01</span>
+              <svg viewBox="0 0 180 110" style="width:240px;height:130px">
+                <rect x="8" y="28" width="58" height="52" rx="12" fill="#fff" stroke="#141414" stroke-width="3.5" />
+                <text x="37" y="61" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">반응물</text>
+                <line x1="76" y1="54" x2="104" y2="54" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round" />
+                <polygon points="102,43 116,54 102,65" fill="#1D4ED8" />
+                <rect x="118" y="28" width="56" height="52" rx="12" fill="#D9FF00" stroke="#141414" stroke-width="3.5" />
+                <text x="146" y="61" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">생성물</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>반응물 → 생성물</h3>
+              <p>등호(=) 대신 <b>화살표(→)</b>로 화학 반응이 진행되는 <span class="blank-pill" data-blank>방향성</span>을 나타낸다.</p>
+              <div class="tri-eq">왼쪽: 반응물 &nbsp;/&nbsp; 오른쪽: 생성물<br />물질이 2종 이상이면 <b>+</b>로 연결</div>
+            </div>
+            <div class="tri-foot">H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O (뼈대 식 작성)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFE7DC">
+              <span class="tri-origin">STEP 02</span>
+              <svg viewBox="0 0 180 110" style="width:240px;height:130px">
+                <polygon points="90,82 72,102 108,102" fill="#141414" />
+                <line x1="24" y1="74" x2="156" y2="74" stroke="#141414" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="48" cy="48" r="14" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <circle cx="32" cy="58" r="9" fill="#fff" stroke="#141414" stroke-width="2.5" />
+                <circle cx="64" cy="58" r="9" fill="#fff" stroke="#141414" stroke-width="2.5" />
+                <circle cx="132" cy="48" r="14" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <circle cx="116" cy="58" r="9" fill="#fff" stroke="#141414" stroke-width="2.5" />
+                <circle cx="148" cy="58" r="9" fill="#fff" stroke="#141414" stroke-width="2.5" />
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>원자 수 보존</h3>
+              <p>반응 전후 <b>원자의 종류와 개수</b>는 변하지 않는다(<span class="blank-pill" data-blank>질량 보존</span>).</p>
+              <div class="tri-eq">화학식의 <span class="blank-pill" data-blank>아래첨자</span>는 수정 금지!<br />오직 식 앞의 <b>계수</b>만 조절한다.</div>
+            </div>
+            <div class="tri-foot">2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O (H 4개, O 2개 일치)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#D1FAE5">
+              <span class="tri-origin">STEP 03</span>
+              <svg viewBox="0 0 180 110" style="width:240px;height:130px">
+                <rect x="16" y="22" width="148" height="66" rx="16" fill="#fff" stroke="#141414" stroke-width="3.5" />
+                <text x="90" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#1D4ED8">2 : 1 : 2</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>간단한 정수비</h3>
+              <p>계수는 <span class="blank-pill" data-blank>가장 간단한 정수</span>로 맞추며, 계수 <b>1</b>은 생략한다.</p>
+              <div class="tri-eq">분수 계수가 나오면 분모를 곱해 정수화<br />화학식 뒤에 상태 기호 <b>(s, l, g, aq)</b> 표기</div>
+            </div>
+            <div class="tri-foot">2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(l)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 계수 맞추기 실전 ①: 메테인 연소 (C -> H -> O 법칙) -->
+      <section class="slide" data-title="계수 맞추기 ① · 메테인(CH₄)의 연소">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">작성 연습 ① · 탄화수소 연소</div>
+            <h2>메테인(CH<sub>4</sub>) 연소: <span class="ac">C → H → O</span> 순서로 맞추기</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="step-layout">
+          <div class="ed-card step-card">
+            <div class="formula-hero">
+              (<span class="blank-pill" data-blank>1</span>) CH<sub>4</sub>(g) + (<span class="blank-pill" data-blank>2</span>) O<sub>2</sub>(g) → (<span class="blank-pill" data-blank>1</span>) CO<sub>2</sub>(g) + (<span class="blank-pill" data-blank>2</span>) H<sub>2</sub>O(l)
+            </div>
+            <div class="step-row">
+              <div class="step-num">C</div>
+              <div>반응물 C 원자 1개 → 생성물 CO<sub>2</sub>의 계수 = <span class="blank-pill" data-blank>1</span></div>
+            </div>
+            <div class="step-row">
+              <div class="step-num unit">H</div>
+              <div>반응물 H 원자 4개 → 생성물 H<sub>2</sub>O의 계수 = <span class="blank-pill" data-blank>2</span></div>
+            </div>
+            <div class="step-row">
+              <div class="step-num warm">O</div>
+              <div>생성물 O 원자 총합 = 2 + 2 = <span class="blank-pill" data-blank>4</span>개 → 반응물 O<sub>2</sub> 계수 = <span class="blank-pill" data-blank>2</span></div>
+            </div>
+          </div>
+
+          <div class="ed-card step-card" style="background:var(--unit-soft)">
+            <div>
+              <div class="kicker-pill">왜 C → H → O 순서일까?</div>
+              <h3 style="font-size:34px;font-weight:900;margin-top:14px;line-height:1.3">
+                홑원소 물질(O<sub>2</sub>)은<br />가장 마지막에 조절한다!
+              </h3>
+            </div>
+            <p style="font-size:22px;font-weight:700;line-height:1.56;color:var(--ink-2)">
+              O<sub>2</sub> 앞의 계수를 바꿔도 다른 원소(C, H)의 개수가 전혀 흔들리지 않는다. 따라서 연료 속 <b>C → H</b>를 먼저 고정하고 <b>O<sub>2</sub></b>를 마지막에 맞추면 연립방정식 없이 바로 풀린다.
+            </p>
+            <div class="reveal-box" data-flip-card style="justify-content:center">
+              <div class="rv-body" style="text-align:center">
+                완성식: <b>CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)</b><br />
+                <span style="font-size:21px;color:var(--unit-ac)">계수비 = 1 : 2 : 1 : 2 (계수 1 생략)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 계수 맞추기 실전 ②: 에테인 연소와 분수 계수 정수화 -->
+      <section class="slide" data-title="계수 맞추기 ② · 에테인(C₂H₆)과 분수 계수 정수화">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">작성 연습 ② · 분수 계수 돌파</div>
+            <h2>산소 원자가 홀수일 때: <span class="ac">임시 분수 → 전체 × 2</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="step-layout">
+          <div class="ed-card step-card">
+            <div class="formula-hero" style="font-size:30px">
+              C<sub>2</sub>H<sub>6</sub>(g) + O<sub>2</sub>(g) → CO<sub>2</sub>(g) + H<sub>2</sub>O(l)
+            </div>
+            <div class="step-row">
+              <div class="step-num">1</div>
+              <div><b>[C · H 고정]</b> C가 2개 → <b>2</b>CO<sub>2</sub>, &nbsp; H가 6개 → <span class="blank-pill" data-blank>3</span>H<sub>2</sub>O</div>
+            </div>
+            <div class="step-row">
+              <div class="step-num warm">2</div>
+              <div><b>[O 임시 분수]</b> 오른쪽 O 총합 = 4 + 3 = 7개 → O<sub>2</sub> 계수 = <span class="blank-pill" data-blank>7/2</span></div>
+            </div>
+            <div class="step-row">
+              <div class="step-num unit">3</div>
+              <div><b>[정수화]</b> 분모 2를 없애기 위해 반응식 전체에 <span class="blank-pill" data-blank>× 2</span></div>
+            </div>
+          </div>
+
+          <div class="ed-card step-card" style="background:#fff">
+            <div class="kicker-pill">최종 완성 화학 반응식</div>
+            <div class="eq-banner lime" style="width:100%;font-size:32px">
+              <span class="blank-pill" data-blank>2</span>C<sub>2</sub>H<sub>6</sub>(g) + <span class="blank-pill" data-blank>7</span>O<sub>2</sub>(g) → <span class="blank-pill" data-blank>4</span>CO<sub>2</sub>(g) + <span class="blank-pill" data-blank>6</span>H<sub>2</sub>O(l)
+            </div>
+            <table class="chem-table compact">
+              <thead>
+                <tr><th>원자 종류</th><th>반응 전 (좌변)</th><th>반응 후 (우변)</th><th>검산</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>탄소 (C)</td><td>2 × 2 = 4개</td><td>4 × 1 = 4개</td><td class="prod-cell">일치</td></tr>
+                <tr><td>수소 (H)</td><td>2 × 6 = 12개</td><td>6 × 2 = 12개</td><td class="prod-cell">일치</td></tr>
+                <tr><td>산소 (O)</td><td>7 × 2 = 14개</td><td>4×2 + 6×1 = 14개</td><td class="prod-cell">일치</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 인터랙티브 시뮬레이션 ①: 화학 반응식 계수 맞추기 밸런서 -->
+      <section class="slide" data-title="시뮬레이션 · 화학 반응식 계수 맞추기 밸런서">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 시뮬레이션 ①</div>
+            <h2>원자 저울로 맞추는 <span class="ac">화학 반응식 밸런서</span></h2>
+          </div>
+          <div class="ctrl-row" id="balTabs">
+            <button class="pill-btn on" data-rxn="water">물 생성</button>
+            <button class="pill-btn" data-rxn="ammonia">암모니아 합성</button>
+            <button class="pill-btn" data-rxn="methane">메테인 연소</button>
+            <button class="pill-btn" data-rxn="propane">프로페인 연소</button>
+            <button class="ed-btn ghost" id="balReset" style="height:48px">초기화</button>
+          </div>
+        </div>
+
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <div class="bal-eq-bar" id="balEqBar"></div>
+            <canvas class="sim-canvas" id="balCanvas" width="880" height="430"></canvas>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:800;color:var(--ink-muted)">
+              <span>표준 원자 색: ● C(회색) · ○ H(흰색) · ● O(빨강) · ● N(파랑)</span>
+              <span id="balRatioHint">가장 간단한 정수비로 맞추기</span>
+            </div>
+          </div>
+
+          <div class="ed-card sim-panel" style="justify-content:space-between">
+            <div>
+              <div style="font-size:22px;font-weight:900;margin-bottom:14px">원소별 원자 수 실시간 비교 (반응물 vs 생성물)</div>
+              <div class="atom-bars" id="balAtomBars"></div>
+            </div>
+            <div class="bal-status" id="balStatus">계수를 조절해 반응물과 생성물의 원자 수를 일치시키세요.</div>
+            <div style="padding:18px 22px;border-radius:16px;background:var(--unit-soft);border:2.5px solid var(--ink);font-size:19px;font-weight:800;line-height:1.5">
+              핵심 관찰: 화학식 속 작은 <b>아래첨자</b>는 변하지 않고, 앞의 <b>계수</b>가 바뀔 때 분자 덩어리 통째로 개수가 늘어납니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. 양적 관계 도입: 샌드위치 레시피 (2:1:1) -->
+      <!-- ==================== PhET 가상 실험 ①: 화학 반응식 균형 맞추기 ==================== -->
+      <section class="slide" data-title="PhET 가상 실험 ① · 화학 반응식 균형 맞추기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">PhET 한국어 시뮬레이션</div>
+            <h2>저울과 입자 모형으로 <span class="ac">화학 반응식 균형 맞추기</span></h2>
+          </div>
+          <div class="phet-bar">
+            <button type="button" class="phet-btn dark" data-phet-fs>전체화면</button>
+            <button type="button" class="phet-btn" data-phet-reset>초기화</button>
+            <a class="phet-btn" href="https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_ko.html" target="_blank" rel="noopener">새 탭 ↗</a>
+          </div>
+        </div>
+        <div class="phet-shell">
+          <iframe data-phet-src="https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_ko.html" title="PhET 화학 반응식 균형 맞추기" allowfullscreen></iframe>
+        </div>
+        <div class="phet-tip">
+          <span>수업 활용: <b>소개</b> 탭에서 도구(저울/막대그래프)를 켜고 계수를 조절한 뒤, <b>게임</b> 탭으로 1~3단계 계수 맞추기 대결!</span>
+          <span style="font-size:15px;color:var(--ink-2)">PhET Interactive Simulations · Univ. of Colorado Boulder (CC-BY 4.0)</span>
+        </div>
+      </section>
+
+      <section class="slide" data-title="양적 관계 도입 · 샌드위치 레시피와 고정 비례">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">화학 반응식의 의미 · 도입</div>
+            <h2>단 한 칸의 단서로 완성하는 <span class="ac">레시피 비례</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="visual-box" style="background:var(--bg-subtle)">
+            <div class="kicker-pill">고정 레시피 비율 = 2 : 1 : 1</div>
+            <svg viewBox="0 0 540 260" style="width:100%;max-width:540px;height:auto">
+              <!-- 2 Bread -->
+              <rect x="20" y="65" width="76" height="92" rx="16" fill="#FDE68A" stroke="#141414" stroke-width="3.5" />
+              <rect x="44" y="80" width="76" height="92" rx="16" fill="#FCD34D" stroke="#141414" stroke-width="3.5" />
+              <text x="70" y="208" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">식빵 2장</text>
+              <text x="152" y="132" text-anchor="middle" font-size="36" font-weight="900" fill="#1D4ED8">+</text>
+              <!-- 1 Cheese -->
+              <polygon points="184,158 268,158 252,82 198,82" fill="#FB923C" stroke="#141414" stroke-width="3.5" />
+              <circle cx="215" cy="118" r="7" fill="#FFFDF7" stroke="#141414" stroke-width="2" />
+              <circle cx="238" cy="136" r="5" fill="#FFFDF7" stroke="#141414" stroke-width="2" />
+              <text x="226" y="208" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">치즈 1장</text>
+              <text x="312" y="132" text-anchor="middle" font-size="40" font-weight="900" fill="#1D4ED8">→</text>
+              <!-- 1 Sandwich -->
+              <rect x="358" y="84" width="146" height="24" rx="10" fill="#FCD34D" stroke="#141414" stroke-width="3.5" />
+              <rect x="366" y="110" width="130" height="16" rx="6" fill="#FB923C" stroke="#141414" stroke-width="3" />
+              <rect x="358" y="128" width="146" height="24" rx="10" fill="#FDE68A" stroke="#141414" stroke-width="3.5" />
+              <text x="431" y="208" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">샌드위치 1개</text>
+            </svg>
+            <p style="font-size:21px;font-weight:800;color:var(--ink-2);text-align:center">
+              치즈 50장을 모두 사용했다면, 식빵과 샌드위치는 각각 몇 개일까?
+            </p>
+          </div>
+
+          <div class="ed-card step-card">
+            <table class="chem-table">
+              <thead>
+                <tr><th>구분</th><th>식빵</th><th>치즈</th><th>샌드위치</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>레시피 비율</td><td><b>2</b></td><td><b>1</b></td><td><b>1</b></td></tr>
+                <tr>
+                  <td>실제 사용량</td>
+                  <td><span class="blank-pill" data-blank>100 장</span></td>
+                  <td style="background:var(--unit-soft);color:var(--unit-ac)"><b>50 장</b></td>
+                  <td><span class="blank-pill" data-blank>50 개</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="reveal-box" data-flip-card style="justify-content:flex-start">
+              <div class="rv-body">
+                <b>한 물질의 양(단서 1칸)</b>과 <b>고정된 반응 비율(계수비)</b>만 알면 나머지 모든 물질의 양을 정확하게 구할 수 있다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. 계수비의 의미 ①: 분자 수 비 = 몰수 비 -->
+      <section class="slide" data-title="계수비의 의미 ① · 분자 수 비 = 몰수 비">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">계수비의 의미 ①</div>
+            <h2>계수비 = <span class="ac">분자 수 비 = 몰(mol) 수 비</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="visual-box">
+            <div class="eq-banner unit" style="font-size:32px;padding:18px 26px">
+              2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(g)
+            </div>
+            <svg viewBox="0 0 540 220" style="width:100%;max-width:540px;height:auto">
+              <!-- 2 H2 -->
+              <g transform="translate(65,70)">
+                <circle cx="-13" cy="0" r="13" fill="#fff" stroke="#141414" stroke-width="3" />
+                <circle cx="13" cy="0" r="13" fill="#fff" stroke="#141414" stroke-width="3" />
+              </g>
+              <g transform="translate(65,126)">
+                <circle cx="-13" cy="0" r="13" fill="#fff" stroke="#141414" stroke-width="3" />
+                <circle cx="13" cy="0" r="13" fill="#fff" stroke="#141414" stroke-width="3" />
+              </g>
+              <text x="65" y="185" text-anchor="middle" font-size="22" font-weight="900" fill="#1D4ED8">2분자 · 2 mol</text>
+              <text x="142" y="108" text-anchor="middle" font-size="36" font-weight="900" fill="#141414">+</text>
+              <!-- 1 O2 -->
+              <g transform="translate(226,98)">
+                <circle cx="-17" cy="0" r="19" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <circle cx="17" cy="0" r="19" fill="#EF4444" stroke="#141414" stroke-width="3" />
+              </g>
+              <text x="226" y="185" text-anchor="middle" font-size="22" font-weight="900" fill="#E11D48">1분자 · 1 mol</text>
+              <text x="314" y="108" text-anchor="middle" font-size="40" font-weight="900" fill="#1D4ED8">→</text>
+              <!-- 2 H2O -->
+              <g transform="translate(425,68)">
+                <circle cx="0" cy="0" r="18" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <circle cx="-20" cy="14" r="12" fill="#fff" stroke="#141414" stroke-width="3" />
+                <circle cx="20" cy="14" r="12" fill="#fff" stroke="#141414" stroke-width="3" />
+              </g>
+              <g transform="translate(425,134)">
+                <circle cx="0" cy="0" r="18" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <circle cx="-20" cy="14" r="12" fill="#fff" stroke="#141414" stroke-width="3" />
+                <circle cx="20" cy="14" r="12" fill="#fff" stroke="#141414" stroke-width="3" />
+              </g>
+              <text x="425" y="185" text-anchor="middle" font-size="22" font-weight="900" fill="#059669">2분자 · 2 mol</text>
+            </svg>
+            <p style="font-size:20px;font-weight:800;color:var(--ink-2)">
+              1 mol = 6.02 × 10<sup>23</sup>개의 묶음이므로 개수비가 그대로 몰수비가 된다.
+            </p>
+          </div>
+
+          <div class="ed-card step-card">
+            <table class="chem-table">
+              <thead>
+                <tr><th>구분</th><th>2H<sub>2</sub>(g)</th><th>O<sub>2</sub>(g)</th><th>2H<sub>2</sub>O(g)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>계수비</td><td><b>2</b></td><td><b>1</b></td><td><b>2</b></td></tr>
+                <tr>
+                  <td>분자 수 (개)</td>
+                  <td><span class="blank-pill" data-blank>2 × N<sub>A</sub></span></td>
+                  <td style="background:var(--unit-soft)"><b>1 × N<sub>A</sub></b></td>
+                  <td><span class="blank-pill" data-blank>2 × N<sub>A</sub></span></td>
+                </tr>
+                <tr>
+                  <td>몰수 (mol)</td>
+                  <td><span class="blank-pill" data-blank>2.0 mol</span></td>
+                  <td style="background:var(--unit-soft)"><b>1.0 mol</b></td>
+                  <td><span class="blank-pill" data-blank>2.0 mol</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="tri-eq" style="text-align:center;font-size:25px">
+              계수비 = <span class="blank-pill" data-blank>분자 수 비</span> = <span class="blank-pill" data-blank>몰수 비</span> = 2 : 1 : 2
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 계수비의 의미 ②: 기체의 부피 비 (아보가드로 법칙) -->
+      <section class="slide" data-title="계수비의 의미 ② · 기체의 부피 비">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">계수비의 의미 ② · 아보가드로 법칙</div>
+            <h2>같은 온도·압력에서 <span class="ac">계수비 = 기체의 부피 비</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="visual-box" style="background:var(--unit-soft)">
+            <div style="font-size:23px;font-weight:900">0 ℃, 1기압 · 기체 1 mol의 부피 = 22.4 L</div>
+            <svg viewBox="0 0 540 240" style="width:100%;max-width:540px;height:auto">
+              <!-- 2 boxes H2 -->
+              <rect x="20" y="34" width="62" height="128" rx="12" fill="#fff" stroke="#141414" stroke-width="3" />
+              <rect x="88" y="34" width="62" height="128" rx="12" fill="#fff" stroke="#141414" stroke-width="3" />
+              <text x="85" y="106" text-anchor="middle" font-size="22" font-weight="900" fill="#1D4ED8">2칸</text>
+              <text x="85" y="196" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">H₂(g)</text>
+              <text x="176" y="108" text-anchor="middle" font-size="34" font-weight="900">+</text>
+              <!-- 1 box O2 -->
+              <rect x="204" y="34" width="62" height="128" rx="12" fill="#FFE4E6" stroke="#141414" stroke-width="3" />
+              <text x="235" y="106" text-anchor="middle" font-size="22" font-weight="900" fill="#E11D48">1칸</text>
+              <text x="235" y="196" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">O₂(g)</text>
+              <text x="304" y="108" text-anchor="middle" font-size="38" font-weight="900" fill="#1D4ED8">→</text>
+              <!-- 2 boxes H2O(g) -->
+              <rect x="342" y="34" width="62" height="128" rx="12" fill="#D1FAE5" stroke="#141414" stroke-width="3" />
+              <rect x="410" y="34" width="62" height="128" rx="12" fill="#D1FAE5" stroke="#141414" stroke-width="3" />
+              <text x="407" y="106" text-anchor="middle" font-size="22" font-weight="900" fill="#059669">2칸</text>
+              <text x="407" y="196" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">H₂O(g)</text>
+            </svg>
+            <div style="padding:14px 20px;border-radius:14px;background:#fff;border:2.5px solid var(--ink);font-size:20px;font-weight:900;color:var(--err)">
+              주의 조건: 반드시 같은 온도·압력의 <span class="blank-pill" data-blank>기체(g)</span> 상태에만 성립!
+            </div>
+          </div>
+
+          <div class="ed-card step-card">
+            <div class="prob-eq">2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(g) &nbsp;(온도·압력 일정)</div>
+            <table class="chem-table">
+              <thead>
+                <tr><th>구분</th><th>2H<sub>2</sub>(g)</th><th>O<sub>2</sub>(g)</th><th>2H<sub>2</sub>O(g)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>계수비 (= 몰비)</td><td><b>2</b></td><td><b>1</b></td><td><b>2</b></td></tr>
+                <tr>
+                  <td>0 ℃, 1기압 부피</td>
+                  <td><span class="blank-pill" data-blank>44.8 L</span></td>
+                  <td style="background:var(--unit-soft)"><b>22.4 L</b></td>
+                  <td><span class="blank-pill" data-blank>44.8 L</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="reveal-box" data-flip-card style="justify-content:flex-start">
+              <div class="rv-body">
+                만약 생성물이 수증기 <b>H<sub>2</sub>O(g)</b>가 아니라 액체 물 <b>H<sub>2</sub>O(l)</b>라면?<br />
+                액체는 기체 부피비(22.4 L/mol)를 적용할 수 없다!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. 계수비 ≠ 질량비! (핵심 오개념 점검) -->
+      <section class="slide" data-title="핵심 오개념 · 계수비는 왜 질량비가 아닐까?">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill" style="background:var(--err);color:#fff">핵심 오개념 경고</div>
+            <h2>계수비 2 : 1 : 2 ≠ <span class="warm">질량비</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card step-card">
+            <div class="prob-eq">2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(g)</div>
+            <div style="font-size:20px;font-weight:800;color:var(--ink-2);text-align:center">
+              몰질량: H<sub>2</sub> = 2 g/mol, &nbsp; O<sub>2</sub> = 32 g/mol, &nbsp; H<sub>2</sub>O = 18 g/mol
+            </div>
+            <table class="chem-table">
+              <thead>
+                <tr><th>구분</th><th>2H<sub>2</sub></th><th>O<sub>2</sub></th><th>2H<sub>2</sub>O</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>반응 몰수</td><td>2 mol</td><td>1 mol</td><td>2 mol</td></tr>
+                <tr>
+                  <td>실제 질량 (g)</td>
+                  <td><span class="blank-pill" data-blank>4 g</span></td>
+                  <td><span class="blank-pill" data-blank>32 g</span></td>
+                  <td><span class="blank-pill" data-blank>36 g</span></td>
+                </tr>
+                <tr>
+                  <td>가장 간단한 질량비</td>
+                  <td colspan="3" style="background:var(--err-soft);color:var(--err)">
+                    <span class="blank-pill" data-blank>1 : 8 : 9</span> &nbsp; (≠ 2 : 1 : 2)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ed-card step-card" style="background:var(--bg-subtle)">
+            <div style="font-size:30px;font-weight:900;line-height:1.35">
+              Q. 반응 전후 질량은 보존되는데,<br />왜 질량비는 계수비와 다를까?
+            </div>
+            <div class="reveal-box" data-flip-card style="justify-content:flex-start">
+              <div class="rv-body">
+                물질마다 <b>입자 1 mol당 질량(몰질량)</b>이 다르기 때문이다.<br />
+                • H<sub>2</sub> 1 mol = 2 g vs O<sub>2</sub> 1 mol = 32 g (무게 16배 차이!)<br />
+                • 단, <b>총질량 합계(4 g + 32 g = 36 g)</b>는 항상 보존된다.
+              </div>
+            </div>
+            <div class="tri-eq" style="background:var(--ink);color:var(--lime);text-align:center;font-size:24px">
+              질량(g)은 절대 계수비에 바로 대입 금지 → 반드시 몰(mol)로 환산!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. 계수비의 진실 한눈에 정리 -->
+      <section class="slide" data-title="개념 정리 · 화학 반응식 계수비의 진실">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">핵심 정리</div>
+            <h2>화학 반응식의 <span class="ac">계수비가 뜻하는 것 vs 아닌 것</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px;flex:1;min-height:0">
+          <div class="eq-banner" style="width:100%;font-size:31px;padding:20px 28px">
+            <span>계수비</span>
+            <span style="color:var(--ok)">=</span><span>분자 수 비</span>
+            <span style="color:var(--ok)">=</span><span>몰(mol) 수 비</span>
+            <span style="color:var(--unit-ac)">=</span><span>기체 부피 비(같은 T, P)</span>
+            <span style="color:var(--err)">≠</span><span style="color:var(--err)">질량비</span>
+          </div>
+
+          <div class="quad-grid">
+            <div class="ed-card quad-card">
+              <div class="quad-top ok"><div class="big-sym" style="color:var(--ok)">=</div><b>분자 수 비</b></div>
+              <div class="quad-body">
+                <p>화학 반응식은 입자가 반응하고 생성되는 <b>개수 비율</b>을 나타낸다.</p>
+                <div style="margin-top:auto">항상 <span class="blank-pill" data-blank>성립</span></div>
+              </div>
+            </div>
+            <div class="ed-card quad-card">
+              <div class="quad-top ok"><div class="big-sym" style="color:var(--ok)">=</div><b>몰(mol) 수 비</b></div>
+              <div class="quad-body">
+                <p>모든 계산의 중심! 입자 수에 아보가드로 수(N<sub>A</sub>)로 묶은 비와 같다.</p>
+                <div style="margin-top:auto">항상 <span class="blank-pill" data-blank>성립</span></div>
+              </div>
+            </div>
+            <div class="ed-card quad-card">
+              <div class="quad-top warn"><div class="big-sym" style="color:#D97706">조건</div><b>기체 부피 비</b></div>
+              <div class="quad-body">
+                <p><b>같은 온도·압력</b>에서 <b>기체(g)</b> 물질끼리 비교할 때만 계수비와 같다.</p>
+                <div style="margin-top:auto">고체·액체 <span class="blank-pill" data-blank>적용 불가</span></div>
+              </div>
+            </div>
+            <div class="ed-card quad-card">
+              <div class="quad-top err"><div class="big-sym" style="color:var(--err)">≠</div><b>질량(g) 비</b></div>
+              <div class="quad-body">
+                <p>물질마다 <b>몰질량(g/mol)</b>이 달라 계수비와 일치하지 않는다.</p>
+                <div style="margin-top:auto">질량 = 몰수 × <span class="blank-pill" data-blank>몰질량</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. 양적 관계 3단계 만능 알고리즘 (몰 정거장) -->
+      <section class="slide" data-title="양적 관계 계산 · 3단계 몰(mol) 환산 알고리즘">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">양적 관계 알고리즘</div>
+            <h2>모든 양적 계산은 <span class="ac">몰(mol) 정거장</span>을 거친다</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:22px;flex:1;min-height:0">
+          <div class="hub-flow">
+            <div class="ed-card hub-card">
+              <div class="hub-hd">1단계 · 주어진 양 → 몰</div>
+              <div class="hub-body">
+                <h3>물질 A를 <span class="blank-pill" data-blank>몰(mol)</span>로</h3>
+                <p>질량(g), 부피(L), 입자 수를 <b>단위 약분</b>으로 A의 몰수로 바꾼다.</p>
+                <div class="unit-cancel">
+                  • 질량: w <s>g</s> ÷ M (<s>g</s>/mol) = n mol<br />
+                  • 기체: V <s>L</s> ÷ 22.4 (<s>L</s>/mol) = n mol<br />
+                  • 개수: N <s>개</s> ÷ N<sub>A</sub> (<s>개</s>/mol) = n mol
+                </div>
+              </div>
+            </div>
+
+            <div class="hub-arr">→</div>
+
+            <div class="ed-card hub-card">
+              <div class="hub-hd unit">2단계 · 계수비 적용 (핵심 다리)</div>
+              <div class="hub-body" style="background:var(--unit-soft)">
+                <h3>aA → bB 의 <span class="blank-pill" data-blank>계수비</span></h3>
+                <p>화학 반응식의 계수비 <b>a : b</b>를 이용해 구하려는 물질 B의 몰수를 얻는다.</p>
+                <div class="unit-cancel" style="background:#fff;text-align:center;font-size:23px">
+                  n(B) = n(A) × ( <span class="blank-pill" data-blank>b / a</span> )
+                </div>
+              </div>
+            </div>
+
+            <div class="hub-arr">→</div>
+
+            <div class="ed-card hub-card">
+              <div class="hub-hd">3단계 · 몰 → 원하는 양</div>
+              <div class="hub-body">
+                <h3>물질 B의 <span class="blank-pill" data-blank>목표 단위</span>로</h3>
+                <p>구한 B의 몰수에 B의 몰질량이나 몰 부피를 곱해 최종 답을 구한다.</p>
+                <div class="unit-cancel">
+                  • 질량: n <s>mol</s> × M (g/<s>mol</s>) = w g<br />
+                  • 기체: n <s>mol</s> × 22.4 (L/<s>mol</s>) = V L<br />
+                  • 개수: n <s>mol</s> × N<sub>A</sub> (개/<s>mol</s>) = N 개
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card" style="padding:18px 28px;background:var(--lime);display:flex;align-items:center;justify-content:space-between;gap:20px">
+            <span style="font-size:22px;font-weight:900">1초 직행 예외 규칙 (같은 온도·압력, 모두 기체일 때):</span>
+            <span style="font-size:22px;font-weight:900">기체 A의 부피(L) × (계수 b / 계수 a) = <span class="blank-pill" data-blank>기체 B의 부피(L)</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. 실전 예제 ①: 기체 부피 & 입자 수 계산 -->
+      <section class="slide" data-title="실전 예제 ① · 기체 부피와 입자 수 계산">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">양적 관계 실전 ①</div>
+            <h2>기체 부피와 입자 수에서 <span class="ac">몰(mol)로 풀기</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card prob-card">
+            <div class="prob-q">예제 1. 0 ℃, 1기압에서 암모니아(NH<sub>3</sub>) 기체 44.8 L를 생성하는 데 필요한 수소(H<sub>2</sub>)의 부피는?</div>
+            <div class="prob-eq">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)</div>
+            <div class="prob-steps">
+              <div class="pstep"><b>1단계(mol 환산):</b> NH<sub>3</sub>의 양 = 44.8 L ÷ 22.4 L/mol = <span class="blank-pill" data-blank>2.0 mol</span></div>
+              <div class="pstep"><b>2단계(계수비 3 : 2):</b> 필요한 H<sub>2</sub>의 양 = 2.0 × (3/2) = <span class="blank-pill" data-blank>3.0 mol</span></div>
+              <div class="pstep"><b>3단계(부피 환산):</b> H<sub>2</sub>의 부피 = 3.0 mol × 22.4 L/mol = <span class="blank-pill" data-blank>67.2 L</span></div>
+              <div class="pstep" style="background:var(--lime);border-color:var(--ink)"><b>1초 직행:</b> 모두 기체 → 44.8 L × (3 / 2) = <b>67.2 L</b></div>
+            </div>
+          </div>
+
+          <div class="ed-card prob-card">
+            <div class="prob-q">예제 2. 0 ℃, 1기압에서 일산화 탄소(CO) 기체 3.01 × 10<sup>23</sup>개를 완전 연소할 때 생성되는 CO<sub>2</sub>의 부피는?</div>
+            <div class="prob-eq">2CO(g) + O<sub>2</sub>(g) → 2CO<sub>2</sub>(g)</div>
+            <div class="prob-steps">
+              <div class="pstep"><b>1단계(개수 → mol):</b> CO의 양 = (3.01×10<sup>23</sup>) ÷ (6.02×10<sup>23</sup>) = <span class="blank-pill" data-blank>0.5 mol</span></div>
+              <div class="pstep"><b>2단계(계수비 2 : 2 = 1 : 1):</b> 생성되는 CO<sub>2</sub>의 양 = <span class="blank-pill" data-blank>0.5 mol</span></div>
+              <div class="pstep"><b>3단계(mol → 부피):</b> CO<sub>2</sub> 부피 = 0.5 mol × 22.4 L/mol = <span class="blank-pill" data-blank>11.2 L</span></div>
+              <div class="pstep" style="background:var(--unit-soft);border-color:var(--ink)"><b>함께 확인:</b> 이 반응에 소모된 O<sub>2</sub>의 양은 <span class="blank-pill" data-blank>0.25 mol (5.6 L)</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. 실전 예제 ②: 질량 ↔ 질량 / 질량 ↔ 부피 (단위 약분) -->
+      <section class="slide" data-title="실전 예제 ② · 몰질량과 단위 약분으로 질량 계산">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">양적 관계 실전 ②</div>
+            <h2>질량이 주어졌을 때: <span class="ac">몰질량(g/mol)으로 환산</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card prob-card">
+            <div class="prob-q">예제 3. 염소(Cl<sub>2</sub>) 35.5 g이 충분한 수소와 반응할 때 생성되는 HCl의 질량은? (원자량: H=1, Cl=35.5)</div>
+            <div class="prob-eq">H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2HCl(g)</div>
+            <div class="prob-steps">
+              <div class="pstep" style="background:var(--err-soft);border-color:var(--err)"><b>오답 주의:</b> 계수비가 1 : 2라고 35.5 g × 2 = 71 g으로 풀면 안 된다!</div>
+              <div class="pstep"><b>1단계:</b> Cl<sub>2</sub> 몰수 = 35.5 g ÷ 71 g/mol = <span class="blank-pill" data-blank>0.5 mol</span></div>
+              <div class="pstep"><b>2단계(1 : 2):</b> 생성된 HCl 몰수 = 0.5 mol × 2 = <span class="blank-pill" data-blank>1.0 mol</span></div>
+              <div class="pstep"><b>3단계:</b> HCl 질량 = 1.0 mol × 36.5 g/mol = <span class="blank-pill" data-blank>36.5 g</span></div>
+            </div>
+          </div>
+
+          <div class="ed-card prob-card">
+            <div class="prob-q">예제 4. 메테인(CH<sub>4</sub>) 8 g을 완전 연소할 때 생성되는 CO<sub>2</sub> 부피(0 ℃, 1기압)와 H<sub>2</sub>O 질량은? (C=12, H=1, O=16)</div>
+            <div class="prob-eq">CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)</div>
+            <div class="prob-steps">
+              <div class="pstep"><b>1단계:</b> CH<sub>4</sub> 몰수 = 8 g ÷ 16 g/mol = <span class="blank-pill" data-blank>0.5 mol</span></div>
+              <div class="pstep"><b>2단계(계수비 1 : 1 : 2):</b> CO<sub>2</sub> = <span class="blank-pill" data-blank>0.5 mol</span>, &nbsp; H<sub>2</sub>O = <span class="blank-pill" data-blank>1.0 mol</span></div>
+              <div class="pstep"><b>3단계(CO<sub>2</sub> 부피):</b> 0.5 mol × 22.4 L/mol = <span class="blank-pill" data-blank>11.2 L</span></div>
+              <div class="pstep"><b>3단계(H<sub>2</sub>O 질량):</b> 1.0 mol × 18 g/mol = <span class="blank-pill" data-blank>18 g</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. 실전 예제 ③: 실험실 기체 발생 반응 (CaCO3 + HCl, Mg + HCl) -->
+      <section class="slide" data-title="실전 예제 ③ · 탄산 칼슘·마그네슘과 묽은 염산">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">양적 관계 실전 ③ · 실험실 기체 발생</div>
+            <h2>고체와 수용액의 반응에서 <span class="ac">발생 기체 구하기</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card prob-card">
+            <div class="prob-q">예제 5. 탄산 칼슘(CaCO<sub>3</sub>, 화학식량 100) 25 g이 충분한 묽은 염산과 모두 반응할 때 발생하는 CO<sub>2</sub>(g)는? (0 ℃, 1기압)</div>
+            <div class="prob-eq" style="font-size:20px">CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</div>
+            <div class="prob-steps">
+              <div class="pstep"><b>1단계:</b> CaCO<sub>3</sub> 몰수 = 25 g ÷ 100 g/mol = <span class="blank-pill" data-blank>0.25 mol</span></div>
+              <div class="pstep"><b>2단계(계수비 1 : 1):</b> 발생한 CO<sub>2</sub> 몰수 = <span class="blank-pill" data-blank>0.25 mol</span></div>
+              <div class="pstep"><b>3단계(기체 부피):</b> 0.25 mol × 22.4 L/mol = <span class="blank-pill" data-blank>5.6 L</span></div>
+              <div class="pstep" style="background:var(--unit-soft);border-color:var(--ink)"><b>열린 플라스크 질량 감소량</b> (= 빠져나간 CO<sub>2</sub> 질량): <span class="blank-pill" data-blank>11 g</span></div>
+            </div>
+          </div>
+
+          <div class="ed-card prob-card">
+            <div class="prob-q">예제 6. 마그네슘(Mg, 원자량 24) 4.8 g이 충분한 묽은 염산과 모두 반응할 때 발생하는 H<sub>2</sub>(g)는? (0 ℃, 1기압)</div>
+            <div class="prob-eq" style="font-size:21px">Mg(s) + 2HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</div>
+            <div class="prob-steps">
+              <div class="pstep"><b>1단계:</b> Mg 몰수 = 4.8 g ÷ 24 g/mol = <span class="blank-pill" data-blank>0.2 mol</span></div>
+              <div class="pstep"><b>2단계(계수비 1 : 2 : 1):</b> 소모된 HCl = <span class="blank-pill" data-blank>0.4 mol</span>, 생성된 H<sub>2</sub> = <span class="blank-pill" data-blank>0.2 mol</span></div>
+              <div class="pstep"><b>3단계(H<sub>2</sub> 부피):</b> 0.2 mol × 22.4 L/mol = <span class="blank-pill" data-blank>4.48 L</span></div>
+              <div class="pstep" style="background:var(--lime);border-color:var(--ink)"><b>체크:</b> Mg(s)은 고체이므로 부피비 비교 대상이 아닌 <b>몰수</b>로 연결한다.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17. 한계 반응물과 전·반·후 표 도입 -->
+      <section class="slide" data-title="한계 반응물 · 먼저 다 쓰이는 반응물과 전·반·후 표">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">심화 개념 · 한계 반응물</div>
+            <h2>두 반응물이 모두 주어졌을 때: <span class="ac">누가 반응을 멈추는가?</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card step-card">
+            <div class="kicker-pill">직관 비유 · 식빵 6장 + 치즈 5장</div>
+            <div class="tri-eq" style="text-align:center;font-size:26px">
+              식빵 <b>2</b> + 치즈 <b>1</b> → 샌드위치 <b>1</b>
+            </div>
+            <table class="chem-table compact">
+              <thead>
+                <tr><th>구분</th><th>식빵 (계수 2)</th><th>치즈 (계수 1)</th><th>샌드위치 (계수 1)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>반응 전</td><td>6장</td><td>5장</td><td>0개</td></tr>
+                <tr><td>반응량</td><td>-6장</td><td>-3장</td><td>+3개</td></tr>
+                <tr>
+                  <td>반응 후</td>
+                  <td class="lim-cell"><span class="blank-pill" data-blank>0장 (소진)</span></td>
+                  <td class="rem-cell"><span class="blank-pill" data-blank>2장 남음</span></td>
+                  <td class="prod-cell"><span class="blank-pill" data-blank>3개 생성</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="font-size:21px;font-weight:800;color:var(--ink-2)">
+              식빵(6장)이 치즈(5장)보다 처음엔 많았지만, 2장씩 쓰이므로 <b>식빵이 먼저 바닥난다!</b>
+            </p>
+          </div>
+
+          <div class="ed-card step-card" style="background:var(--unit-soft)">
+            <div>
+              <div class="kicker-pill unit">한계 반응물 판별 공식</div>
+              <h3 style="font-size:36px;font-weight:900;margin-top:14px">
+                <span class="blank-pill" data-blank>한계 반응물</span> (Limiting Reactant)
+              </h3>
+            </div>
+            <p style="font-size:22px;font-weight:800;line-height:1.58;color:var(--ink)">
+              화학 반응에서 <b>먼저 모두 소모되어 반응을 끝내는 반응물</b>.<br />
+              생성물의 최대 양은 오직 <span class="blank-pill" data-blank>한계 반응물</span>의 양으로 결정된다.
+            </p>
+            <div class="tri-eq" style="background:#fff;font-size:23px">
+              <b>빠른 판별법:</b> 각 반응물의 <b>(초기 몰수 ÷ 계수)</b>를 비교해<br />
+              값이 <span class="blank-pill" data-blank>더 작은 물질</span>이 한계 반응물!
+            </div>
+            <div class="tri-eq" style="background:var(--ink);color:var(--lime);text-align:center">
+              전(초기) · 반(계수비대로 증감) · 후(최종 남은 양) 3줄 표로 정리
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 18. 인터랙티브 시뮬레이션 ②: 한계 반응물 & 전·반·후 시뮬레이터 -->
+      <section class="slide" data-title="시뮬레이션 · 한계 반응물 & 전·반·후 시뮬레이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 시뮬레이션 ②</div>
+            <h2><span class="ac">한계 반응물</span> &amp; 반응 전·중·후 실시간 시뮬레이터</h2>
+          </div>
+          <div class="ctrl-row" id="lrTabs">
+            <button class="pill-btn on" data-lr="h2o">2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</button>
+            <button class="pill-btn" data-lr="nh3">N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub></button>
+            <button class="ed-btn" id="lrReactBtn" style="height:48px">반응 진행</button>
+            <button class="ed-btn ghost" id="lrResetBtn" style="height:48px">반응 전으로</button>
+          </div>
+        </div>
+
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <canvas class="sim-canvas" id="lrCanvas" width="880" height="400"></canvas>
+            <div class="slider-grid">
+              <div class="slider-box">
+                <div class="slider-hd">
+                  <span id="lrLabelA">초기 H₂(g) 양</span>
+                  <b id="lrValA">6 mol</b>
+                </div>
+                <input type="range" id="lrSliderA" min="0" max="10" step="1" value="6" />
+              </div>
+              <div class="slider-box">
+                <div class="slider-hd">
+                  <span id="lrLabelB">초기 O₂(g) 양</span>
+                  <b id="lrValB">4 mol</b>
+                </div>
+                <input type="range" id="lrSliderB" min="0" max="10" step="1" value="4" />
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card sim-panel" style="justify-content:space-between">
+            <div class="lr-verdict" id="lrVerdict">
+              <b id="lrVerdictTitle">한계 반응물: H₂ (먼저 소진)</b>
+              <span id="lrVerdictSub">H₂: 6÷2 = 3회 vs O₂: 4÷1 = 4회 → 반응이 3회 진행되면 H₂가 0 mol이 되어 종료</span>
+            </div>
+
+            <table class="chem-table compact" id="lrTable">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th id="lrThA">2H<sub>2</sub></th>
+                  <th id="lrThB">O<sub>2</sub></th>
+                  <th id="lrThC">2H<sub>2</sub>O</th>
+                  <th>전체</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>전 (mol)</b></td>
+                  <td id="lrPreA">6</td>
+                  <td id="lrPreB">4</td>
+                  <td id="lrPreC">0</td>
+                  <td id="lrPreTot">10</td>
+                </tr>
+                <tr>
+                  <td><b>반 (mol)</b></td>
+                  <td id="lrChgA">-6</td>
+                  <td id="lrChgB">-3</td>
+                  <td id="lrChgC">+6</td>
+                  <td id="lrChgTot">-3</td>
+                </tr>
+                <tr>
+                  <td><b>후 (mol)</b></td>
+                  <td id="lrPostA">0</td>
+                  <td id="lrPostB">1</td>
+                  <td id="lrPostC">6</td>
+                  <td id="lrPostTot">7</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="stat-row">
+              <div class="stat-box"><small>한계 반응물</small><b id="lrStatLim">H₂</b></div>
+              <div class="stat-box"><small>남는 반응물</small><b id="lrStatRem">O₂ 1 mol</b></div>
+              <div class="stat-box"><small>생성물 양</small><b id="lrStatProd">H₂O 6 mol</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 19. 실전 예제 ④: 한계 반응물 전·반·후 풀이 -->
+      <!-- ==================== PhET 가상 실험 ②: 반응물, 생성물과 남은 물질 ==================== -->
+      <section class="slide" data-title="PhET 가상 실험 ② · 샌드위치 & 한계 반응물">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">PhET 한국어 시뮬레이션</div>
+            <h2>샌드위치부터 화학 반응까지 — <span class="ac">한계 반응물과 남은 물질</span></h2>
+          </div>
+          <div class="phet-bar">
+            <button type="button" class="phet-btn dark" data-phet-fs>전체화면</button>
+            <button type="button" class="phet-btn" data-phet-reset>초기화</button>
+            <a class="phet-btn" href="https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_ko.html" target="_blank" rel="noopener">새 탭 ↗</a>
+          </div>
+        </div>
+        <div class="phet-shell">
+          <iframe data-phet-src="https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_ko.html" title="PhET 반응물, 생성물과 남은 물질" allowfullscreen></iframe>
+        </div>
+        <div class="phet-tip">
+          <span>수업 활용: <b>샌드위치</b> 탭에서 식빵·치즈 개수를 바꾼 뒤, <b>분자</b> 탭에서 물·암모니아·메테인 연소의 남은 반응물을 직접 확인하세요.</span>
+          <span style="font-size:15px;color:var(--ink-2)">PhET Interactive Simulations · CC-BY 4.0</span>
+        </div>
+      </section>
+
+      <section class="slide" data-title="실전 예제 ④ · 한계 반응물과 전·반·후 풀이">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">양적 관계 실전 ④ · 한계 반응물</div>
+            <h2>전 · 반 · 후 표로 끝내는 <span class="ac">한계 반응물 계산</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card prob-card">
+            <div class="prob-q">예제 7. H<sub>2</sub> 6 mol과 O<sub>2</sub> 4 mol을 반응시켜 수증기 H<sub>2</sub>O(g)를 만들 때, 반응 후 기체의 종류와 전체 몰수는?</div>
+            <div class="prob-eq">2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(g)</div>
+            <table class="chem-table compact">
+              <thead><tr><th>구분</th><th>2H<sub>2</sub></th><th>O<sub>2</sub></th><th>2H<sub>2</sub>O</th></tr></thead>
+              <tbody>
+                <tr><td>전 (mol)</td><td>6</td><td>4</td><td>0</td></tr>
+                <tr><td>반 (mol)</td><td>-6</td><td><span class="blank-pill" data-blank>-3</span></td><td><span class="blank-pill" data-blank>+6</span></td></tr>
+                <tr>
+                  <td>후 (mol)</td>
+                  <td class="lim-cell">0</td>
+                  <td class="rem-cell"><span class="blank-pill" data-blank>1</span></td>
+                  <td class="prod-cell"><span class="blank-pill" data-blank>6</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pstep" style="background:var(--unit-soft);border-color:var(--ink)">
+              한계 반응물: <b>H<sub>2</sub></b> &nbsp;|&nbsp; 반응 후 전체 기체 = O<sub>2</sub> 1 mol + H<sub>2</sub>O 6 mol = <span class="blank-pill" data-blank>7 mol</span>
+            </div>
+          </div>
+
+          <div class="ed-card prob-card">
+            <div class="prob-q">예제 8. N<sub>2</sub> 28 g과 H<sub>2</sub> 10 g이 반응할 때 생성되는 NH<sub>3</sub> 질량과 남는 기체는? (원자량: N=14, H=1)</div>
+            <div class="prob-eq">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)</div>
+            <table class="chem-table compact">
+              <thead><tr><th>구분</th><th>N<sub>2</sub> (28)</th><th>3H<sub>2</sub> (2)</th><th>2NH<sub>3</sub> (17)</th></tr></thead>
+              <tbody>
+                <tr><td>전 (mol)</td><td><span class="blank-pill" data-blank>1</span></td><td><span class="blank-pill" data-blank>5</span></td><td>0</td></tr>
+                <tr><td>반 (mol)</td><td>-1</td><td>-3</td><td>+2</td></tr>
+                <tr>
+                  <td>후 (mol)</td>
+                  <td class="lim-cell">0</td>
+                  <td class="rem-cell"><span class="blank-pill" data-blank>2</span></td>
+                  <td class="prod-cell"><span class="blank-pill" data-blank>2</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pstep" style="background:var(--lime);border-color:var(--ink)">
+              생성 NH<sub>3</sub> = <span class="blank-pill" data-blank>34 g</span>, 남는 H<sub>2</sub> = <span class="blank-pill" data-blank>4 g</span> &nbsp;(총질량 28+10 = 34+4 = 38 g 보존)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 22. 형성평가 · 화학 반응식과 한계 반응물 종합 -->
+      <!-- 23. 마무리 개념 점검 O / X 퀴즈 -->
+      <section class="slide" data-title="확인 문제 · 오개념 O / X 최종 점검">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">Ⅰ-2-1 마무리 점검</div>
+            <h2>화학 반응식과 양적 관계 <span class="ac">O / X 확인</span></h2>
+          </div>
+          <a class="ed-btn ghost" href="../index.html" style="text-decoration:none">전체 목차로</a>
+        </div>
+
+        <div class="ox-list">
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X). 화학식의 아래첨자는 물질의 고유 성질을 뜻하므로 절대 바꿀 수 없고, 식 앞의 계수만 조절해야 합니다."
+               data-no="다시 확인해 보세요. 아래첨자를 바꾸면 완전히 다른 물질이 되므로(H₂O → H₂O₂) 계수만 조절해야 합니다.">
+            <p>(1) 화학 반응식의 양변 원자 수가 맞지 않을 때는, 화학식 뒤의 아래첨자를 고쳐서 원자의 개수를 맞출 수 있다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X). 순수한 고체를 열로 녹인 용융액은 (l), 물에 녹인 소금물은 수용액이므로 (aq)로 구별해 표기합니다."
+               data-no="다시 확인해 보세요. 물에 녹아 있는 소금물은 NaCl(aq)이고, 열로 녹인 순수한 소금 용융액이 NaCl(l)입니다.">
+            <p>(2) 물에 소금을 녹인 소금물과 800 ℃에서 소금 자체를 녹인 용융액은 모두 액체처럼 흐르므로 NaCl(l)로 같게 표기한다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X). 계수비 = 부피비는 같은 온도·압력의 기체(g) 물질끼리만 성립하며, 고체(s)나 액체(l)에는 적용할 수 없습니다."
+               data-no="다시 확인해 보세요. 아보가드로 법칙은 기체 상태(g)에만 적용됩니다. 고체나 액체의 부피비는 계수비와 같지 않습니다.">
+            <p>(3) 같은 온도와 압력에서는 고체·액체·기체 상태와 관계없이 화학 반응식의 계수비가 곧 모든 물질의 부피비와 같다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O). 물질마다 몰질량이 달라 질량비는 계수비와 다르지만, 반응 전후 원자의 개수가 같으므로 전체 질량 합은 항상 보존됩니다."
+               data-no="다시 확인해 보세요. 질량비 ≠ 계수비이지만, 반응 전 반응물의 총질량과 반응 후 생성물(및 남은 물질)의 총질량은 항상 같습니다.">
+            <p>(4) 화학 반응식의 계수비는 질량비와 다르지만, 반응 전후 전체 물질의 총질량은 항상 보존된다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div style="margin-top:4px;padding:16px 24px;border-radius:16px;background:var(--unit-soft);border:2.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:900">
+            <span>Ⅰ단원 「화학의 언어」 완료 · 성취기준 [12화학01-03]</span>
+            <span style="color:var(--unit-ac)">다음 단원 · Ⅱ-1-1 화학 결합의 전기적 성질 →</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- 1-3 차시 전용 인터랙션 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+      }
+
+      /* ===== SHARED ATOM / MOLECULE RENDERING HELPER ===== */
+      const ATOM_STYLE = {
+        C: { fill: '#374151', r: 12, label: 'C', text: '#FFFFFF' },
+        H: { fill: '#FFFFFF', r: 7.5, label: 'H', text: '#141414' },
+        O: { fill: '#EF4444', r: 11, label: 'O', text: '#FFFFFF' },
+        N: { fill: '#2563EB', r: 11.5, label: 'N', text: '#FFFFFF' }
+      };
+
+      function drawAtomBall(ctx, x, y, el, scale) {
+        const st = ATOM_STYLE[el] || ATOM_STYLE.C;
+        const r = st.r * (scale || 1);
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = st.fill;
+        ctx.fill();
+        ctx.lineWidth = 2.2 * (scale || 1);
+        ctx.strokeStyle = '#141414';
+        ctx.stroke();
+        // subtle highlight
+        ctx.beginPath();
+        ctx.arc(x - r * 0.3, y - r * 0.3, r * 0.26, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fill();
+      }
+
+      function drawBond(ctx, x1, y1, x2, y2, order, scale) {
+        const s = scale || 1;
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 2.4 * s;
+        ctx.lineCap = 'round';
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const offsets = order === 3 ? [-4 * s, 0, 4 * s] : (order === 2 ? [-2.6 * s, 2.6 * s] : [0]);
+        offsets.forEach(function (off) {
+          ctx.beginPath();
+          ctx.moveTo(x1 + nx * off, y1 + ny * off);
+          ctx.lineTo(x2 + nx * off, y2 + ny * off);
+          ctx.stroke();
+        });
+      }
+
+      function drawMolecule(ctx, type, x, y, scale, rot) {
+        const s = scale || 1;
+        ctx.save();
+        ctx.translate(x, y);
+        if (rot) ctx.rotate(rot);
+        if (type === 'H2') {
+          drawBond(ctx, -7 * s, 0, 7 * s, 0, 1, s);
+          drawAtomBall(ctx, -7 * s, 0, 'H', s);
+          drawAtomBall(ctx, 7 * s, 0, 'H', s);
+        } else if (type === 'O2') {
+          drawBond(ctx, -11 * s, 0, 11 * s, 0, 2, s);
+          drawAtomBall(ctx, -11 * s, 0, 'O', s);
+          drawAtomBall(ctx, 11 * s, 0, 'O', s);
+        } else if (type === 'N2') {
+          drawBond(ctx, -12 * s, 0, 12 * s, 0, 3, s);
+          drawAtomBall(ctx, -12 * s, 0, 'N', s);
+          drawAtomBall(ctx, 12 * s, 0, 'N', s);
+        } else if (type === 'H2O') {
+          drawBond(ctx, 0, -2 * s, -12 * s, 9 * s, 1, s);
+          drawBond(ctx, 0, -2 * s, 12 * s, 9 * s, 1, s);
+          drawAtomBall(ctx, -12 * s, 9 * s, 'H', s);
+          drawAtomBall(ctx, 12 * s, 9 * s, 'H', s);
+          drawAtomBall(ctx, 0, -2 * s, 'O', s);
+        } else if (type === 'NH3') {
+          const pts = [[0, -14 * s], [-13 * s, 9 * s], [13 * s, 9 * s]];
+          pts.forEach(function (p) { drawBond(ctx, 0, 0, p[0], p[1], 1, s); });
+          pts.forEach(function (p) { drawAtomBall(ctx, p[0], p[1], 'H', s); });
+          drawAtomBall(ctx, 0, 0, 'N', s);
+        } else if (type === 'CH4') {
+          const pts = [[0, -15 * s], [0, 15 * s], [-15 * s, 0], [15 * s, 0]];
+          pts.forEach(function (p) { drawBond(ctx, 0, 0, p[0], p[1], 1, s); });
+          pts.forEach(function (p) { drawAtomBall(ctx, p[0], p[1], 'H', s); });
+          drawAtomBall(ctx, 0, 0, 'C', s);
+        } else if (type === 'CO2') {
+          drawBond(ctx, -18 * s, 0, 0, 0, 2, s);
+          drawBond(ctx, 0, 0, 18 * s, 0, 2, s);
+          drawAtomBall(ctx, -18 * s, 0, 'O', s);
+          drawAtomBall(ctx, 18 * s, 0, 'O', s);
+          drawAtomBall(ctx, 0, 0, 'C', s);
+        } else if (type === 'C3H8') {
+          const cPts = [[-18 * s, 4 * s], [0, -6 * s], [18 * s, 4 * s]];
+          drawBond(ctx, cPts[0][0], cPts[0][1], cPts[1][0], cPts[1][1], 1, s);
+          drawBond(ctx, cPts[1][0], cPts[1][1], cPts[2][0], cPts[2][1], 1, s);
+          const hPts = [
+            [-28 * s, -4 * s, 0], [-28 * s, 13 * s, 0], [-14 * s, 17 * s, 0],
+            [-7 * s, -18 * s, 1], [7 * s, -18 * s, 1],
+            [28 * s, -4 * s, 2], [28 * s, 13 * s, 2], [14 * s, 17 * s, 2]
+          ];
+          hPts.forEach(function (h) {
+            drawBond(ctx, cPts[h[2]][0], cPts[h[2]][1], h[0], h[1], 1, s);
+          });
+          hPts.forEach(function (h) { drawAtomBall(ctx, h[0], h[1], 'H', s * 0.85); });
+          cPts.forEach(function (c) { drawAtomBall(ctx, c[0], c[1], 'C', s * 0.9); });
+        }
+        ctx.restore();
+      }
+
+      /* ===== SLIDE 1 (index 0): AMBIENT FLOATING REACTION MOLECULES ===== */
+      const coverCanvas = document.getElementById('coverCanvas');
+      if (coverCanvas) {
+        const cCtx = coverCanvas.getContext('2d');
+        const types = ['H2', 'O2', 'H2O', 'CH4', 'CO2', 'NH3', 'N2'];
+        const floaters = [];
+        for (let i = 0; i < 18; i++) {
+          floaters.push({
+            type: types[i % types.length],
+            x: Math.random() * 1920,
+            y: Math.random() * 1080,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: -0.25 - Math.random() * 0.45,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.008,
+            scale: 1.05 + Math.random() * 0.65
+          });
+        }
+        window.ChemWidgets.createManagedLoop(
+          Array.from(document.querySelectorAll('.slide')).indexOf(coverCanvas.closest('.slide')),
+          function () {
+          cCtx.clearRect(0, 0, 1920, 1080);
+          floaters.forEach(function (m) {
+            m.x += m.vx; m.y += m.vy; m.rot += m.vr;
+            if (m.y < -80) m.y = 1160;
+            if (m.x < -80) m.x = 2000;
+            if (m.x > 2000) m.x = -80;
+            cCtx.save();
+            cCtx.globalAlpha = 0.28;
+            drawMolecule(cCtx, m.type, m.x, m.y, m.scale, m.rot);
+            cCtx.restore();
+          });
+        });
+      }
+
+      /* ===== SLIDE 7 (index 6): INTERACTIVE EQUATION BALANCER ===== */
+      const BAL_RXNS = {
+        water: {
+          name: '물 생성',
+          elements: ['H', 'O'],
+          reactants: [
+            { type: 'H2', html: 'H<sub>2</sub>(g)', atoms: { H: 2 } },
+            { type: 'O2', html: 'O<sub>2</sub>(g)', atoms: { O: 2 } }
+          ],
+          products: [
+            { type: 'H2O', html: 'H<sub>2</sub>O(l)', atoms: { H: 2, O: 1 } }
+          ],
+          coeffs: [1, 1, 1]
+        },
+        ammonia: {
+          name: '암모니아 합성',
+          elements: ['N', 'H'],
+          reactants: [
+            { type: 'N2', html: 'N<sub>2</sub>(g)', atoms: { N: 2 } },
+            { type: 'H2', html: 'H<sub>2</sub>(g)', atoms: { H: 2 } }
+          ],
+          products: [
+            { type: 'NH3', html: 'NH<sub>3</sub>(g)', atoms: { N: 1, H: 3 } }
+          ],
+          coeffs: [1, 1, 1]
+        },
+        methane: {
+          name: '메테인 연소',
+          elements: ['C', 'H', 'O'],
+          reactants: [
+            { type: 'CH4', html: 'CH<sub>4</sub>(g)', atoms: { C: 1, H: 4 } },
+            { type: 'O2', html: 'O<sub>2</sub>(g)', atoms: { O: 2 } }
+          ],
+          products: [
+            { type: 'CO2', html: 'CO<sub>2</sub>(g)', atoms: { C: 1, O: 2 } },
+            { type: 'H2O', html: 'H<sub>2</sub>O(l)', atoms: { H: 2, O: 1 } }
+          ],
+          coeffs: [1, 1, 1, 1]
+        },
+        propane: {
+          name: '프로페인 연소',
+          elements: ['C', 'H', 'O'],
+          reactants: [
+            { type: 'C3H8', html: 'C<sub>3</sub>H<sub>8</sub>(g)', atoms: { C: 3, H: 8 } },
+            { type: 'O2', html: 'O<sub>2</sub>(g)', atoms: { O: 2 } }
+          ],
+          products: [
+            { type: 'CO2', html: 'CO<sub>2</sub>(g)', atoms: { C: 1, O: 2 } },
+            { type: 'H2O', html: 'H<sub>2</sub>O(l)', atoms: { H: 2, O: 1 } }
+          ],
+          coeffs: [1, 1, 1, 1]
+        }
+      };
+
+      let curRxnKey = 'water';
+      let balCoeffs = [1, 1, 1];
+      let balAngle = 0;
+
+      function gcdTwo(a, b) { return b === 0 ? a : gcdTwo(b, a % b); }
+      function gcdArr(arr) { return arr.reduce(function (acc, v) { return gcdTwo(acc, v); }); }
+
+      function getBalCounts() {
+        const rxn = BAL_RXNS[curRxnKey];
+        const left = {}, right = {};
+        rxn.elements.forEach(function (el) { left[el] = 0; right[el] = 0; });
+        const rLen = rxn.reactants.length;
+        rxn.reactants.forEach(function (sp, idx) {
+          const c = balCoeffs[idx];
+          Object.keys(sp.atoms).forEach(function (el) { left[el] += sp.atoms[el] * c; });
+        });
+        rxn.products.forEach(function (sp, idx) {
+          const c = balCoeffs[rLen + idx];
+          Object.keys(sp.atoms).forEach(function (el) { right[el] += sp.atoms[el] * c; });
+        });
+        let allEqual = true, leftSum = 0, rightSum = 0;
+        rxn.elements.forEach(function (el) {
+          if (left[el] !== right[el]) allEqual = false;
+          leftSum += left[el];
+          rightSum += right[el];
+        });
+        const g = gcdArr(balCoeffs);
+        return { left: left, right: right, allEqual: allEqual, simplest: allEqual && g === 1, gcd: g, leftSum: leftSum, rightSum: rightSum };
+      }
+
+      function renderBalControls() {
+        const rxn = BAL_RXNS[curRxnKey];
+        const bar = document.getElementById('balEqBar');
+        const rLen = rxn.reactants.length;
+        let html = '';
+        rxn.reactants.forEach(function (sp, idx) {
+          if (idx > 0) html += '<span class="coeff-op">+</span>';
+          html +=
+            '<div class="coeff-unit">' +
+              '<button class="coeff-btn" data-cidx="' + idx + '" data-delta="-1">−</button>' +
+              '<span class="coeff-val">' + balCoeffs[idx] + '</span>' +
+              '<button class="coeff-btn" data-cidx="' + idx + '" data-delta="1">+</button>' +
+              '<span class="coeff-chem">' + sp.html + '</span>' +
+            '</div>';
+        });
+        html += '<span class="coeff-op" style="color:var(--unit-ac)">→</span>';
+        rxn.products.forEach(function (sp, idx) {
+          if (idx > 0) html += '<span class="coeff-op">+</span>';
+          const gi = rLen + idx;
+          html +=
+            '<div class="coeff-unit">' +
+              '<button class="coeff-btn" data-cidx="' + gi + '" data-delta="-1">−</button>' +
+              '<span class="coeff-val">' + balCoeffs[gi] + '</span>' +
+              '<button class="coeff-btn" data-cidx="' + gi + '" data-delta="1">+</button>' +
+              '<span class="coeff-chem">' + sp.html + '</span>' +
+            '</div>';
+        });
+        bar.innerHTML = html;
+        bar.querySelectorAll('.coeff-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = parseInt(btn.dataset.cidx, 10);
+            const delta = parseInt(btn.dataset.delta, 10);
+            const next = Math.max(1, Math.min(8, balCoeffs[idx] + delta));
+            balCoeffs[idx] = next;
+            updateBalUI();
+          });
+        });
+      }
+
+      function updateBalUI() {
+        renderBalControls();
+        const rxn = BAL_RXNS[curRxnKey];
+        const res = getBalCounts();
+        const barsEl = document.getElementById('balAtomBars');
+        const maxCount = Math.max(10, rxn.elements.reduce(function (mx, el) {
+          return Math.max(mx, res.left[el], res.right[el]);
+        }, 1));
+
+        barsEl.innerHTML = rxn.elements.map(function (el) {
+          const l = res.left[el], r = res.right[el];
+          const ok = l === r;
+          const st = ATOM_STYLE[el];
+          const lp = Math.min(100, (l / maxCount) * 100);
+          const rp = Math.min(100, (r / maxCount) * 100);
+          return '<div class="atom-row">' +
+            '<div class="atom-badge"><span class="atom-dot" style="background:' + st.fill + '"></span>' + el + '</div>' +
+            '<div class="bar-track"><div class="bar-fill ' + (ok ? 'ok' : '') + '" style="width:' + lp + '%"></div><span class="bar-num">좌 ' + l + '</span></div>' +
+            '<div class="eq-sign ' + (ok ? 'ok' : 'no') + '">' + (ok ? '=' : '≠') + '</div>' +
+            '<div class="bar-track"><div class="bar-fill right ' + (ok ? 'ok' : '') + '" style="width:' + rp + '%"></div><span class="bar-num">우 ' + r + '</span></div>' +
+          '</div>';
+        }).join('');
+
+        const statusEl = document.getElementById('balStatus');
+        statusEl.classList.remove('ok', 'warn');
+        if (res.simplest) {
+          statusEl.classList.add('ok');
+          statusEl.textContent = '균형 완성! 양변의 원자 수가 일치하고 가장 간단한 정수비(' + balCoeffs.join(' : ') + ')입니다.';
+        } else if (res.allEqual) {
+          statusEl.classList.add('warn');
+          statusEl.textContent = '원자 수는 일치하지만 계수를 ' + res.gcd + '로 약분할 수 있습니다. 가장 간단한 정수비로 줄여 보세요.';
+        } else {
+          statusEl.textContent = '아직 양변의 원자 수가 다릅니다. 각 물질의 계수(+, −)를 조절해 저울을 수평으로 맞추세요.';
+        }
+      }
+
+      document.querySelectorAll('#balTabs .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          curRxnKey = btn.dataset.rxn;
+          balCoeffs = BAL_RXNS[curRxnKey].coeffs.slice();
+          document.querySelectorAll('#balTabs .pill-btn').forEach(function (b) {
+            b.classList.toggle('on', b === btn);
+          });
+          updateBalUI();
+        });
+      });
+
+      document.getElementById('balReset').addEventListener('click', function () {
+        balCoeffs = BAL_RXNS[curRxnKey].coeffs.slice();
+        updateBalUI();
+      });
+
+      updateBalUI();
+
+      const balCanvas = document.getElementById('balCanvas');
+      if (balCanvas) {
+        const bCtx = balCanvas.getContext('2d');
+        window.ChemWidgets.createManagedLoop(
+          Array.from(document.querySelectorAll('.slide')).indexOf(balCanvas.closest('.slide')),
+          function (frame) {
+          const W = balCanvas.width, H = balCanvas.height;
+          const rxn = BAL_RXNS[curRxnKey];
+          const res = getBalCounts();
+          const diff = Math.max(-10, Math.min(10, res.rightSum - res.leftSum));
+          const targetAngle = res.allEqual ? 0 : diff * 0.017;
+          balAngle += (targetAngle - balAngle) * 0.14;
+
+          bCtx.clearRect(0, 0, W, H);
+
+          // Soft header pill inside canvas
+          bCtx.fillStyle = res.simplest ? '#D1FAE5' : (res.allEqual ? '#FEF3C7' : '#E6ECFF');
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 2.5;
+          drawRoundRect(bCtx, 22, 16, W - 44, 42, 12);
+          bCtx.fill(); bCtx.stroke();
+          bCtx.fillStyle = '#141414';
+          bCtx.font = '900 18px Pretendard, sans-serif';
+          bCtx.textAlign = 'center';
+          const bannerTxt = res.simplest
+            ? '원자 수 보존 · 수평 균형 완성 (' + balCoeffs.join(' : ') + ')'
+            : (res.allEqual ? '수평 달성! 공약수 ' + res.gcd + '로 약분해 보세요' : '반응물 총 원자 ' + res.leftSum + '개   vs   생성물 총 원자 ' + res.rightSum + '개');
+          bCtx.fillText(bannerTxt, W / 2, 43);
+
+          // Fulcrum & beam geometry
+          const cx = W / 2, cy = H - 72;
+          const halfSpan = 265;
+          const lx = cx - Math.cos(balAngle) * halfSpan;
+          const ly = cy - Math.sin(balAngle) * halfSpan;
+          const rx = cx + Math.cos(balAngle) * halfSpan;
+          const ry = cy + Math.sin(balAngle) * halfSpan;
+
+          // Fulcrum base
+          bCtx.fillStyle = '#141414';
+          bCtx.beginPath();
+          bCtx.moveTo(cx, cy);
+          bCtx.lineTo(cx - 34, H - 16);
+          bCtx.lineTo(cx + 34, H - 16);
+          bCtx.closePath();
+          bCtx.fill();
+
+          // Beam
+          bCtx.strokeStyle = res.simplest ? '#059669' : '#141414';
+          bCtx.lineWidth = 10;
+          bCtx.lineCap = 'round';
+          bCtx.beginPath();
+          bCtx.moveTo(lx, ly);
+          bCtx.lineTo(rx, ry);
+          bCtx.stroke();
+
+          // Center pivot pin
+          bCtx.beginPath();
+          bCtx.arc(cx, cy, 11, 0, Math.PI * 2);
+          bCtx.fillStyle = '#D9FF00';
+          bCtx.fill();
+          bCtx.lineWidth = 3;
+          bCtx.strokeStyle = '#141414';
+          bCtx.stroke();
+
+          // Draw Left & Right Pans and Molecules
+          function drawPan(px, py, speciesList, coeffOffset, label, accent) {
+            const panW = 340, panY = py - 24;
+            // stem
+            bCtx.strokeStyle = '#141414'; bCtx.lineWidth = 5;
+            bCtx.beginPath(); bCtx.moveTo(px, py); bCtx.lineTo(px, panY); bCtx.stroke();
+            // tray
+            bCtx.fillStyle = '#FFFFFF'; bCtx.strokeStyle = '#141414'; bCtx.lineWidth = 3.5;
+            drawRoundRect(bCtx, px - panW / 2, panY - 14, panW, 18, 8);
+            bCtx.fill(); bCtx.stroke();
+            // label under pan
+            bCtx.fillStyle = accent;
+            bCtx.font = '900 17px Pretendard, sans-serif';
+            bCtx.textAlign = 'center';
+            bCtx.fillText(label, px, py + 28);
+
+            // gather individual molecules
+            const list = [];
+            speciesList.forEach(function (sp, sIdx) {
+              const cnt = balCoeffs[coeffOffset + sIdx];
+              for (let k = 0; k < cnt; k++) list.push(sp.type);
+            });
+            const cols = list.length <= 4 ? Math.max(1, list.length) : (list.length <= 9 ? 4 : 5);
+            const spacingX = Math.min(72, (panW - 36) / Math.max(1, cols));
+            const spacingY = list.length > 8 ? 50 : 62;
+            const mScale = list.length > 8 ? 0.72 : (list.length > 5 ? 0.85 : 0.98);
+
+            list.forEach(function (mType, i) {
+              const row = Math.floor(i / cols);
+              const col = i % cols;
+              const rowCount = Math.min(cols, list.length - row * cols);
+              const mx = px + (col - (rowCount - 1) / 2) * spacingX;
+              const bob = Math.sin(frame * 0.05 + i * 0.9) * 2.8;
+              const my = panY - 40 - row * spacingY + bob;
+              drawMolecule(bCtx, mType, mx, my, mScale, 0);
+            });
+          }
+
+          drawPan(lx, ly, rxn.reactants, 0, '반응물 (좌변)', '#1D4ED8');
+          drawPan(rx, ry, rxn.products, rxn.reactants.length, '생성물 (우변)', '#FF5A1F');
+        });
+      }
+
+      /* ===== SLIDE 18 (index 17): LIMITING REACTANT & 전-반-후 SIMULATOR ===== */
+      const LR_RXNS = {
+        h2o: {
+          aName: 'H₂', aHtml: '2H<sub>2</sub>', aType: 'H2', aCoeff: 2,
+          bName: 'O₂', bHtml: 'O<sub>2</sub>', bType: 'O2', bCoeff: 1,
+          cName: 'H₂O', cHtml: '2H<sub>2</sub>O', cType: 'H2O', cCoeff: 2,
+          defA: 6, defB: 4
+        },
+        nh3: {
+          aName: 'N₂', aHtml: 'N<sub>2</sub>', aType: 'N2', aCoeff: 1,
+          bName: 'H₂', bHtml: '3H<sub>2</sub>', bType: 'H2', bCoeff: 3,
+          cName: 'NH₃', cHtml: '2NH<sub>3</sub>', cType: 'NH3', cCoeff: 2,
+          defA: 3, defB: 6
+        }
+      };
+
+      let lrKey = 'h2o';
+      let lrInitA = 6, lrInitB = 4;
+      let lrPhase = 'pre'; // 'pre' | 'anim' | 'post'
+      let lrProg = 0; // 0 -> 1
+      let lrParticles = [];
+      let lrGroups = [];
+      let lrLeftovers = [];
+
+      const lrSliderA = document.getElementById('lrSliderA');
+      const lrSliderB = document.getElementById('lrSliderB');
+
+      function computeLR() {
+        const r = LR_RXNS[lrKey];
+        const rxnA = lrInitA / r.aCoeff;
+        const rxnB = lrInitB / r.bCoeff;
+        const x = Math.min(rxnA, rxnB);
+        const usedA = x * r.aCoeff;
+        const usedB = x * r.bCoeff;
+        const prodC = x * r.cCoeff;
+        const postA = lrInitA - usedA;
+        const postB = lrInitB - usedB;
+        let lim = 'none';
+        if (lrInitA === 0 && lrInitB === 0) lim = 'zero';
+        else if (Math.abs(rxnA - rxnB) < 1e-9) lim = 'both';
+        else if (rxnA < rxnB) lim = 'A';
+        else lim = 'B';
+        return {
+          x: x, rxnA: rxnA, rxnB: rxnB,
+          usedA: usedA, usedB: usedB, prodC: prodC,
+          postA: postA, postB: postB, lim: lim,
+          preTot: lrInitA + lrInitB,
+          postTot: postA + postB + prodC
+        };
+      }
+
+      function fmtMol(v) {
+        const rounded = Math.round(v * 100) / 100;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/0$/, '');
+      }
+
+      function rebuildLRScene() {
+        const r = LR_RXNS[lrKey];
+        const st = computeLR();
+        lrPhase = 'pre';
+        lrProg = 0;
+        lrGroups = [];
+        lrLeftovers = [];
+
+        const W = 880, H = 400;
+        function randPos() {
+          return {
+            x: 70 + Math.random() * (W - 140),
+            y: 78 + Math.random() * (H - 130),
+            vx: (Math.random() - 0.5) * 2.1,
+            vy: (Math.random() - 0.5) * 2.1,
+            rot: Math.random() * Math.PI * 2
+          };
+        }
+
+        // Integer visual reaction groups for crisp particle conservation
+        const intGroups = Math.floor(st.x + 1e-9);
+        const usedAVis = intGroups * r.aCoeff;
+        const usedBVis = intGroups * r.bCoeff;
+
+        for (let g = 0; g < intGroups; g++) {
+          const cx = 130 + ((g + 0.5) / Math.max(1, intGroups)) * (W - 260);
+          const cy = 120 + (g % 2) * 145 + (Math.random() - 0.5) * 30;
+          const rA = [], rB = [], pC = [];
+          for (let i = 0; i < r.aCoeff; i++) rA.push(Object.assign({ type: r.aType }, randPos()));
+          for (let i = 0; i < r.bCoeff; i++) rB.push(Object.assign({ type: r.bType }, randPos()));
+          for (let i = 0; i < r.cCoeff; i++) {
+            pC.push({
+              type: r.cType,
+              x: cx + (i - (r.cCoeff - 1) / 2) * 38,
+              y: cy + (Math.random() - 0.5) * 18,
+              vx: (Math.random() - 0.5) * 2.0,
+              vy: (Math.random() - 0.5) * 2.0,
+              rot: Math.random() * Math.PI * 2
+            });
+          }
+          lrGroups.push({ cx: cx, cy: cy, rA: rA, rB: rB, pC: pC });
+        }
+
+        const remAVis = Math.max(0, lrInitA - usedAVis);
+        const remBVis = Math.max(0, lrInitB - usedBVis);
+        for (let i = 0; i < remAVis; i++) lrLeftovers.push(Object.assign({ type: r.aType, kind: 'A' }, randPos()));
+        for (let i = 0; i < remBVis; i++) lrLeftovers.push(Object.assign({ type: r.bType, kind: 'B' }, randPos()));
+
+        updateLRUI();
+      }
+
+      function updateLRUI() {
+        const r = LR_RXNS[lrKey];
+        const st = computeLR();
+
+        document.getElementById('lrLabelA').textContent = '초기 ' + r.aName + '(g) 양';
+        document.getElementById('lrLabelB').textContent = '초기 ' + r.bName + '(g) 양';
+        document.getElementById('lrValA').textContent = lrInitA + ' mol';
+        document.getElementById('lrValB').textContent = lrInitB + ' mol';
+
+        document.getElementById('lrThA').innerHTML = r.aHtml;
+        document.getElementById('lrThB').innerHTML = r.bHtml;
+        document.getElementById('lrThC').innerHTML = r.cHtml;
+
+        document.getElementById('lrPreA').textContent = fmtMol(lrInitA);
+        document.getElementById('lrPreB').textContent = fmtMol(lrInitB);
+        document.getElementById('lrPreC').textContent = '0';
+        document.getElementById('lrPreTot').textContent = fmtMol(st.preTot);
+
+        document.getElementById('lrChgA').textContent = st.usedA > 0 ? '−' + fmtMol(st.usedA) : '0';
+        document.getElementById('lrChgB').textContent = st.usedB > 0 ? '−' + fmtMol(st.usedB) : '0';
+        document.getElementById('lrChgC').textContent = st.prodC > 0 ? '+' + fmtMol(st.prodC) : '0';
+        const dTot = st.postTot - st.preTot;
+        document.getElementById('lrChgTot').textContent = dTot < 0 ? '−' + fmtMol(-dTot) : (dTot > 0 ? '+' + fmtMol(dTot) : '0');
+
+        const postAEl = document.getElementById('lrPostA');
+        const postBEl = document.getElementById('lrPostB');
+        const postCEl = document.getElementById('lrPostC');
+        postAEl.textContent = fmtMol(st.postA);
+        postBEl.textContent = fmtMol(st.postB);
+        postCEl.textContent = fmtMol(st.prodC);
+        document.getElementById('lrPostTot').textContent = fmtMol(st.postTot);
+
+        postAEl.className = st.lim === 'A' || st.lim === 'both' ? 'lim-cell' : (st.postA > 0 ? 'rem-cell' : '');
+        postBEl.className = st.lim === 'B' || st.lim === 'both' ? 'lim-cell' : (st.postB > 0 ? 'rem-cell' : '');
+        postCEl.className = st.prodC > 0 ? 'prod-cell' : '';
+
+        const vBox = document.getElementById('lrVerdict');
+        const vTitle = document.getElementById('lrVerdictTitle');
+        const vSub = document.getElementById('lrVerdictSub');
+        vBox.classList.toggle('exact', st.lim === 'both');
+
+        if (st.lim === 'zero') {
+          vTitle.textContent = '반응물을 넣어 주세요 (0 mol)';
+          vSub.textContent = '슬라이더로 두 반응물의 초기 몰수를 설정한 뒤 반응 진행 버튼을 누르세요.';
+          document.getElementById('lrStatLim').textContent = '없음';
+          document.getElementById('lrStatRem').textContent = '없음';
+          document.getElementById('lrStatProd').textContent = '0 mol';
+        } else if (st.lim === 'both') {
+          vTitle.textContent = '완전 반응 (남는 반응물 없음!)';
+          vSub.textContent = r.aName + '(' + fmtMol(st.rxnA) + '회) = ' + r.bName + '(' + fmtMol(st.rxnB) + '회)로 계수비에 딱 맞게 모두 소진됩니다.';
+          document.getElementById('lrStatLim').textContent = '둘 다 소진';
+          document.getElementById('lrStatRem').textContent = '없음 (0)';
+          document.getElementById('lrStatProd').textContent = r.cName + ' ' + fmtMol(st.prodC) + ' mol';
+        } else if (st.lim === 'A') {
+          vTitle.textContent = '한계 반응물: ' + r.aName + ' (먼저 모두 소모)';
+          vSub.textContent = r.aName + ': ' + lrInitA + '÷' + r.aCoeff + '=' + fmtMol(st.rxnA) + '회  <  ' + r.bName + ': ' + lrInitB + '÷' + r.bCoeff + '=' + fmtMol(st.rxnB) + '회';
+          document.getElementById('lrStatLim').textContent = r.aName;
+          document.getElementById('lrStatRem').textContent = r.bName + ' ' + fmtMol(st.postB) + ' mol';
+          document.getElementById('lrStatProd').textContent = r.cName + ' ' + fmtMol(st.prodC) + ' mol';
+        } else {
+          vTitle.textContent = '한계 반응물: ' + r.bName + ' (먼저 모두 소모)';
+          vSub.textContent = r.bName + ': ' + lrInitB + '÷' + r.bCoeff + '=' + fmtMol(st.rxnB) + '회  <  ' + r.aName + ': ' + lrInitA + '÷' + r.aCoeff + '=' + fmtMol(st.rxnA) + '회';
+          document.getElementById('lrStatLim').textContent = r.bName;
+          document.getElementById('lrStatRem').textContent = r.aName + ' ' + fmtMol(st.postA) + ' mol';
+          document.getElementById('lrStatProd').textContent = r.cName + ' ' + fmtMol(st.prodC) + ' mol';
+        }
+      }
+
+      document.querySelectorAll('#lrTabs .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lrKey = btn.dataset.lr;
+          const r = LR_RXNS[lrKey];
+          lrInitA = r.defA; lrInitB = r.defB;
+          lrSliderA.value = lrInitA;
+          lrSliderB.value = lrInitB;
+          document.querySelectorAll('#lrTabs .pill-btn').forEach(function (b) {
+            b.classList.toggle('on', b === btn);
+          });
+          rebuildLRScene();
+        });
+      });
+
+      lrSliderA.addEventListener('input', function () {
+        lrInitA = parseInt(lrSliderA.value, 10);
+        rebuildLRScene();
+      });
+      lrSliderB.addEventListener('input', function () {
+        lrInitB = parseInt(lrSliderB.value, 10);
+        rebuildLRScene();
+      });
+
+      document.getElementById('lrReactBtn').addEventListener('click', function () {
+        if (lrPhase === 'post') {
+          rebuildLRScene();
+        }
+        lrPhase = 'anim';
+        lrProg = 0;
+      });
+      document.getElementById('lrResetBtn').addEventListener('click', function () {
+        rebuildLRScene();
+      });
+
+      rebuildLRScene();
+
+      const lrCanvas = document.getElementById('lrCanvas');
+      if (lrCanvas) {
+        const lCtx = lrCanvas.getContext('2d');
+        window.ChemWidgets.createManagedLoop(
+          Array.from(document.querySelectorAll('.slide')).indexOf(lrCanvas.closest('.slide')),
+          function () {
+          const W = lrCanvas.width, H = lrCanvas.height;
+          const r = LR_RXNS[lrKey];
+
+          if (lrPhase === 'anim') {
+            lrProg += 0.014;
+            if (lrProg >= 1) {
+              lrProg = 1;
+              lrPhase = 'post';
+            }
+          }
+
+          lCtx.clearRect(0, 0, W, H);
+
+          // Chamber background status bar
+          const statusBg = lrPhase === 'post' ? '#D1FAE5' : (lrPhase === 'anim' ? '#FEF3C7' : '#E6ECFF');
+          lCtx.fillStyle = statusBg;
+          lCtx.strokeStyle = '#141414';
+          lCtx.lineWidth = 2.5;
+          drawRoundRect(lCtx, 18, 14, W - 36, 40, 12);
+          lCtx.fill(); lCtx.stroke();
+
+          lCtx.fillStyle = '#141414';
+          lCtx.font = '900 17px Pretendard, sans-serif';
+          lCtx.textAlign = 'left';
+          const phaseText = lrPhase === 'pre'
+            ? '반응 전 상태 · 모형 1개 = 1 mol (반응 진행 버튼으로 충돌·반응 관찰)'
+            : (lrPhase === 'anim'
+              ? '반응 진행 중 · 계수비(' + r.aCoeff + ' : ' + r.bCoeff + ' → ' + r.cCoeff + ')에 따라 분자 결합 재배열'
+              : '반응 후 완료 · 생성물 ' + r.cName + ' 형성 (점선 테두리 = 남는 반응물)');
+          lCtx.fillText(phaseText, 34, 40);
+
+          function moveParticle(p) {
+            p.x += p.vx; p.y += p.vy; p.rot += 0.015;
+            if (p.x < 46) { p.x = 46; p.vx *= -1; }
+            if (p.x > W - 46) { p.x = W - 46; p.vx *= -1; }
+            if (p.y < 82) { p.y = 82; p.vy *= -1; }
+            if (p.y > H - 38) { p.y = H - 38; p.vy *= -1; }
+          }
+
+          // Draw leftover excess molecules (always present; dashed ring after reaction)
+          lrLeftovers.forEach(function (m) {
+            moveParticle(m);
+            if (lrPhase === 'post' || (lrPhase === 'anim' && lrProg > 0.6)) {
+              lCtx.save();
+              lCtx.beginPath();
+              lCtx.setLineDash([5, 4]);
+              lCtx.arc(m.x, m.y, 26, 0, Math.PI * 2);
+              lCtx.strokeStyle = '#D97706';
+              lCtx.lineWidth = 2.5;
+              lCtx.stroke();
+              lCtx.restore();
+            }
+            drawMolecule(lCtx, m.type, m.x, m.y, 1.02, m.rot);
+          });
+
+          // Draw reacting groups
+          lrGroups.forEach(function (g) {
+            if (lrPhase === 'pre') {
+              g.rA.forEach(function (m) { moveParticle(m); drawMolecule(lCtx, m.type, m.x, m.y, 1.02, m.rot); });
+              g.rB.forEach(function (m) { moveParticle(m); drawMolecule(lCtx, m.type, m.x, m.y, 1.02, m.rot); });
+            } else if (lrPhase === 'anim') {
+              if (lrProg < 0.55) {
+                const t = lrProg / 0.55;
+                g.rA.forEach(function (m) {
+                  const dx = m.x + (g.cx - m.x) * t;
+                  const dy = m.y + (g.cy - m.y) * t;
+                  drawMolecule(lCtx, m.type, dx, dy, 1.02, m.rot);
+                });
+                g.rB.forEach(function (m) {
+                  const dx = m.x + (g.cx - m.x) * t;
+                  const dy = m.y + (g.cy - m.y) * t;
+                  drawMolecule(lCtx, m.type, dx, dy, 1.02, m.rot);
+                });
+              } else {
+                const t = (lrProg - 0.55) / 0.45;
+                // reaction flash ring
+                lCtx.save();
+                lCtx.beginPath();
+                lCtx.arc(g.cx, g.cy, 16 + t * 52, 0, Math.PI * 2);
+                lCtx.strokeStyle = 'rgba(29, 78, 216, ' + (1 - t) * 0.75 + ')';
+                lCtx.lineWidth = 4;
+                lCtx.stroke();
+                lCtx.restore();
+
+                g.pC.forEach(function (m, idx) {
+                  const tx = g.cx + (idx - (g.pC.length - 1) / 2) * 44 * t;
+                  const ty = g.cy + ((idx % 2 === 0 ? -1 : 1) * 16) * t;
+                  m.x = tx; m.y = ty;
+                  drawMolecule(lCtx, m.type, tx, ty, 0.8 + 0.28 * t, m.rot);
+                });
+              }
+            } else {
+              g.pC.forEach(function (m) {
+                moveParticle(m);
+                drawMolecule(lCtx, m.type, m.x, m.y, 1.08, m.rot);
+              });
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

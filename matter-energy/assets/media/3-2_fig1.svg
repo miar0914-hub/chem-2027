@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="헤스 법칙 엔탈피 경로 일치 도표">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">헤스 법칙: 반응 경로가 달라도 총 엔탈피 변화는 같다!</text>
+  <line x1="88" y1="428" x2="88" y2="82" stroke="#141414" stroke-width="3.5"/>
+  <polygon points="88,72 80,88 96,88" fill="#141414"/>
+  <text x="64" y="100" text-anchor="end" font-size="18" font-weight="900">H</text>
+
+  <!-- Top level: NaOH(s) + HCl(aq) -->
+  <line x1="126" y1="126" x2="736" y2="126" stroke="#141414" stroke-width="5"/>
+  <rect x="260" y="96" width="320" height="44" rx="12" fill="#FEF3C7" stroke="#141414" stroke-width="2.5"/>
+  <text x="420" y="124" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">NaOH(s) + HCl(aq) + 물</text>
+
+  <!-- Middle level: NaOH(aq) + HCl(aq) -->
+  <line x1="450" y1="252" x2="736" y2="252" stroke="#1D4ED8" stroke-width="4" stroke-dasharray="8 5"/>
+  <rect x="488" y="226" width="248" height="42" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+  <text x="612" y="253" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">NaOH(aq) + HCl(aq)</text>
+
+  <!-- Bottom level: NaCl(aq) + H2O(l) -->
+  <line x1="126" y1="398" x2="736" y2="398" stroke="#141414" stroke-width="5"/>
+  <rect x="266" y="372" width="308" height="44" rx="12" fill="#ECFDF5" stroke="#141414" stroke-width="2.5"/>
+  <text x="420" y="400" text-anchor="middle" font-size="19" font-weight="900" fill="#065F46">NaCl(aq) + H₂O(l)</text>
+
+  <!-- Left Path 2: Direct ΔH3 -->
+  <line x1="216" y1="132" x2="216" y2="380" stroke="#EA580C" stroke-width="7"/>
+  <polygon points="216,396 204,374 228,374" fill="#EA580C"/>
+  <rect x="116" y="220" width="186" height="82" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="3"/>
+  <text x="209" y="250" text-anchor="middle" font-size="17" font-weight="900" fill="#EA580C">경로 2 (직접 중화)</text>
+  <text x="209" y="282" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">ΔH₃</text>
+
+  <!-- Right Path 1: Step 1 (ΔH1) + Step 2 (ΔH2) -->
+  <line x1="466" y1="132" x2="466" y2="236" stroke="#1D4ED8" stroke-width="6"/>
+  <polygon points="466,250 456,232 476,232" fill="#1D4ED8"/>
+  <text x="454" y="196" text-anchor="end" font-size="18" font-weight="900" fill="#1D4ED8">용해 ΔH₁</text>
+
+  <line x1="466" y1="258" x2="466" y2="380" stroke="#0F766E" stroke-width="6"/>
+  <polygon points="466,396 456,376 476,376" fill="#0F766E"/>
+  <text x="454" y="330" text-anchor="end" font-size="18" font-weight="900" fill="#0F766E">중화 ΔH₂</text>
+
+  <rect x="120" y="454" width="600" height="46" rx="12" fill="#141414"/>
+  <text x="420" y="484" text-anchor="middle" font-size="21" font-weight="900" fill="#D9FF00">ΔH₃ (직접 경로)  =  ΔH₁ (용해) + ΔH₂ (중화)</text>
+
+</svg>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅱ-1-2 용액의 성질 · 2022 개정 물질과 에너지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="2-2">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅱ-1-2 용액의 성질">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅱ. 용액의 성질 · 미래엔 p.52~57</div>
+          <h1 class="cover-title">2-2 <span class="ac">용액의 성질</span></h1>
+          <p class="cover-desc">비휘발성·비전해질 용질이 녹았을 때 나타나는 증기 압력 내림, 끓는점 오름, 어는점 내림을 농도와 그래프로 해석합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>증기 압력 내림(라울 법칙), 몰랄 농도(m), 끓는점 오름과 어는점 내림의 관계를 설명하고 계산할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>자동차 부동액, 도로 제설제 등 일상생활 사례를 용액의 성질과 연결해 설명할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12물에02-02]</span>
+            <span class="cover-tag">학습지 II-1-2 연동</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>겨울철 <span class="ac">자동차 부동액</span>과 <span class="ac">제설제</span>의 공통 원리는?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="영하의 겨울철 자동차 냉각수가 얼지 않도록 넣는 부동액(에틸렌 글리콜)">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-2_motive.webp" alt="영하의 겨울철 자동차 냉각수가 얼지 않도록 넣는 부동액(에틸렌 글리콜)" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">영하의 겨울철 자동차 냉각수가 얼지 않도록 넣는 부동액(에틸렌 글리콜)</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>눈 쌓인 도로에 염화 칼슘을 뿌리고, 자동차 냉각수에 에틸렌 글리콜을 섞으면 영하에서도 얼지 않는 까닭은 무엇일까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 비휘발성 용질이 녹으면 용매의 <span class="blank-pill" data-blank>증기 압력이 낮아져</span> 끓는점은 올라가고 어는점은 내려간다.</p>
+              <p>• 변화량(ΔTb, ΔTf)은 용질의 종류가 아니라 용액의 <span class="blank-pill" data-blank>몰랄 농도(m)</span>에 비례한다!</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: 라울 법칙과 <strong>끓는점 오름(ΔTb = Kb·m) · 어는점 내림(ΔTf = Kf·m)</strong>을 정량 계산합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 증기 압력 내림과 라울 법칙 -->
+      <section class="slide" data-title="증기 압력 내림과 라울 법칙">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 증기 압력 내림</div>
+            <h2>설탕물은 왜 순수한 물보다 <span class="ac">증기압이 낮을까</span>?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>증기 압력 내림의 원인</small>
+            <h3>비휘발성 용질이 용액 <span class="blank-pill" data-blank>표면</span>을 차지</h3>
+            <p>표면에서 증발할 수 있는 용매 입자 수가 줄어들어 증발 속도가 감소하고, 동적 평형 증기압이 순수한 용매보다 <span class="blank-pill" data-blank>낮아진다</span>.</p>
+          </div>
+          <div class="info-stack">
+            <div class="formula-bar dark">
+              <span>ΔP = P<sub>용매</sub> - P<sub>용액</sub> = <span class="blank-pill" data-blank>P<sub>용매</sub> · X<sub>용질</sub></span></span>
+            </div>
+            <div class="ed-card info-card">
+              <small>라울 법칙 (비휘발성·비전해질 묽은 용액)</small>
+              <p>• P<sub>용액</sub> = P<sub>용매</sub> × X<sub>용매</sub></p>
+              <p>• 증기 압력 내림(ΔP)은 용질 종류와 무관하게 <span class="blank-pill" data-blank>용질의 몰분율</span>에 비례한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 몰랄 농도와 끓는점 오름·어는점 내림 -->
+      <section class="slide" data-title="몰랄 농도·끓는점 오름·어는점 내림">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 몰랄 농도(m)</div>
+            <h2>왜 끓는점·어는점 계산에 <span class="ac">몰랄 농도(m)</span>를 쓸까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="grid-3">
+          <div class="ed-card info-card sand">
+            <small>몰랄 농도 (m, mol/kg)</small>
+            <h3>용질(mol) / <span class="blank-pill" data-blank>용매(kg)</span></h3>
+            <p>부피가 아닌 질량 기준이므로 <span class="blank-pill" data-blank>온도</span>가 변해도 농도 값이 달라지지 않는다!</p>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>끓는점 오름 (ΔT<sub>b</sub>)</small>
+            <h3>ΔT<sub>b</sub> = <span class="blank-pill" data-blank>K<sub>b</sub> · m</span></h3>
+            <p>증기압이 낮아져 1 atm에 도달하려면 더 높은 온도가 필요하다. (물 K<sub>b</sub> = 0.51 ℃·kg/mol)</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>어는점 내림 (ΔT<sub>f</sub>)</small>
+            <h3>ΔT<sub>f</sub> = <span class="blank-pill" data-blank>K<sub>f</sub> · m</span></h3>
+            <p>용질 입자가 용매 결정 형성을 방해해 더 낮은 온도에서 언다. (물 K<sub>f</sub> = 1.86 ℃·kg/mol)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE LAB - COLLIGATIVE SHIFT SIMULATOR -->
+      <section class="slide" data-title="가상 실험실 · 용액 농도별 증기압·끓는점·어는점">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">INTERACTIVE LAB · 묽은 용액의 총괄성</div>
+            <h2>몰랄 농도(m)에 따른 <span class="ac">증기압 곡선 &amp; 액체 구간</span> 시뮬레이터</h2>
+          </div>
+          <span class="lab-pill" id="colPill">수용액 · m = 1.0 m</span>
+        </div>
+        <div class="lab-grid">
+          <div class="ed-card lab-canvas-card">
+            <div class="lab-hd">
+              <b>증기압 곡선 이동(ΔP, ΔT<sub>b</sub>) 및 액체 존재 온도 구간</b>
+              <span class="lab-pill" id="colRangeBadge">액체 구간: -1.86 ℃ ~ 100.51 ℃</span>
+            </div>
+            <canvas id="colCanvas" class="lab-canvas" width="900" height="500"></canvas>
+          </div>
+          <div class="ed-card lab-ctrl-card">
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>비전해질 몰랄 농도 (m)</span><span class="ctrl-val" id="colMVal">1.0 m</span></div>
+              <input id="colM" class="ctrl-range" type="range" min="0" max="4.0" step="0.2" value="1.0" />
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>끓는점 오름 ΔT<sub>b</sub></small><strong id="colDtb">+0.51 ℃</strong></div>
+              <div class="readout-box"><small>용액 끓는점 T<sub>b</sub>'</small><strong id="colTb">100.51 ℃</strong></div>
+              <div class="readout-box"><small>어는점 내림 ΔT<sub>f</sub></small><strong id="colDtf">-1.86 ℃</strong></div>
+              <div class="readout-box"><small>용액 어는점 T<sub>f</sub>'</small><strong id="colTf">-1.86 ℃</strong></div>
+            </div>
+            <div class="ed-card info-card soft" style="padding:16px 18px;box-shadow:none">
+              <small>관찰 결론</small>
+              <p style="font-size:18px">몰랄 농도(m)가 2배·3배가 될수록 ΔT<sub>b</sub>와 ΔT<sub>f</sub>도 정확히 비례하여 커지고, 액체로 존재하는 온도 범위가 양쪽으로 넓어집니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 일상생활 사례 -->
+      <section class="slide" data-title="끓는점 오름·어는점 내림의 일상 사례">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생활 속 화학 · 미래엔 p.57</div>
+            <h2>우리 주변의 <span class="ac">끓는점 오름 · 어는점 내림</span> 사례</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="grid-2x2">
+          <div class="ed-card info-card soft">
+            <small>사례 1 · 자동차 부동액</small>
+            <h3>냉각수에 에틸렌 글리콜 첨가</h3>
+            <p>끓는점은 <span class="blank-pill" data-blank>높여</span> 여름철 엔진 과열을 막고, 어는점은 <span class="blank-pill" data-blank>낮춰</span> 겨울철 동파를 방지한다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>사례 2 · 겨울철 도로 제설제</small>
+            <h3>염화 칼슘(CaCl<sub>2</sub>) 살포</h3>
+            <p>눈이 녹은 물에 녹아 <span class="blank-pill" data-blank>어는점 내림</span>을 일으켜 영하의 날씨에도 도로가 얼지 않게 한다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>사례 3 · 아이스크림 보관</small>
+            <h3>-18 ℃ 이하 냉동 보관</h3>
+            <p>설탕·유지 등이 녹아 어는점이 0 ℃보다 훨씬 낮기 때문에 일반 얼음보다 낮은 온도가 필요하다.</p>
+          </div>
+          <div class="ed-card info-card sand">
+            <small>사례 4 · 겨울잠 개구리</small>
+            <h3>체액 속 포도당 농도 증가</h3>
+            <p>체액의 <span class="blank-pill" data-blank>어는점</span>을 낮추어 혹한 속에서도 세포가 얼어 터지는 것을 막는다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 학습지 연동 정량 계산 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 그래프 &amp; 생활 사례</div>
+            <h2>몰랄 농도별 <span class="ac">끓는점·어는점</span> 그래프와 4대 생활 사례</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="비휘발성·비전해질 수용액의 몰랄 농도(1 m, 2 m)에 따른 끓는점 오름과 어는점 내림">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-2_fig1.svg" alt="비휘발성·비전해질 수용액의 몰랄 농도(1 m, 2 m)에 따른 끓는점 오름과 어는점 내림" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">비휘발성·비전해질 수용액의 몰랄 농도(1 m, 2 m)에 따른 끓는점 오름과 어는점 내림</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="자동차 부동액, 겨울잠 개구리 체액 포도당, 아이스크림 제조, 도로 제설제">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-2_fig2.svg" alt="자동차 부동액, 겨울잠 개구리 체액 포도당, 아이스크림 제조, 도로 제설제" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">자동차 부동액, 겨울잠 개구리 체액 포도당, 아이스크림 제조, 도로 제설제</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="학습지 연동 계산 연습 (Q2~Q3)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">문제 풀이 · 학습지 Q2~Q3</div>
+            <h2>몰랄 농도와 <span class="ac">끓는점 · 어는점</span> 계산하기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 공개 / 숨기기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card">
+            <small>연습 1 · 몰랄 농도 (미래엔 p.54)</small>
+            <h3>증류수 100 g에 설탕(몰질량 342 g/mol) 17.1 g을 녹인 설탕물의 몰랄 농도는?</h3>
+            <p>① 설탕의 양 = 17.1 / 342 = <span class="blank-pill" data-blank>0.05 mol</span></p>
+            <p>② 용매(물)의 질량 = 100 g = <span class="blank-pill" data-blank>0.1 kg</span></p>
+            <p>③ m = 0.05 / 0.1 = <span class="blank-pill" data-blank>0.5 m</span></p>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>연습 2 · 포도당 수용액 (K<sub>b</sub>=0.51, K<sub>f</sub>=1.86)</small>
+            <h3>물 100 g에 포도당(180 g/mol) w g을 녹였더니 끓는점이 101.02 ℃였다.</h3>
+            <p>① ΔT<sub>b</sub> = 1.02 = 0.51 × m  ⇒  m = <span class="blank-pill" data-blank>2 m</span></p>
+            <p>② 포도당 양 = 2 × 0.1 = 0.2 mol  ⇒  w = <span class="blank-pill" data-blank>36 g</span></p>
+            <p>③ 어는점 T<sub>f</sub>' = 0 - (1.86 × 2) = <span class="blank-pill" data-blank>-3.72 ℃</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: QUIZ -->
+      <section class="slide" data-title="대표 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 확인 퀴즈</div>
+            <h2>비휘발성·비전해질 용액의 <span class="ac">총괄성</span> 비교</h2>
+          </div>
+        </div>
+        <div class="ed-card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px" data-quiz>
+          <h3 style="font-size:28px;font-weight:900;line-height:1.45">
+            물 1 kg에 포도당(몰질량 180 g/mol) 180 g을 녹인 수용액 A와 요소(몰질량 60 g/mol) 60 g을 녹인 수용액 B를 비교한 설명으로 옳은 것은? (둘 다 비휘발성·비전해질)
+          </h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false" data-explain="A는 180/180 = 1 mol, B는 60/60 = 1 mol이므로 두 용액 모두 1 m로 몰랄 농도가 같습니다.">① 포도당의 질량이 더 크므로 A의 끓는점이 B보다 높다.</button>
+            <button class="quiz-opt" data-correct="true" data-explain="두 용액 모두 물 1 kg에 용질 1 mol이 녹은 1 m 수용액이므로, 용질의 종류와 무관하게 끓는점과 어는점이 서로 같습니다.">② 두 수용액은 몰랄 농도가 1 m로 같으므로 끓는점과 어는점이 모두 같다.</button>
+            <button class="quiz-opt" data-correct="false" data-explain="두 수용액 모두 순수한 물보다 증기압이 낮습니다.">③ A와 B의 증기압은 모두 순수한 물보다 높다.</button>
+            <button class="quiz-opt" data-correct="false" data-explain="질량이 아니라 용질 입자 수(몰랄 농도)가 같으므로 어는점도 같습니다.">④ 요소의 몰질량이 작으므로 B의 어는점이 더 높다.</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CLOSING + OX -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>어는점 내림으로 미지 비전해질의 몰질량 구하기</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">물 100 g에 비전해질 X 9.0 g을 녹인 수용액의 어는점이 −0.93 ℃였다. X의 몰질량은? (Kf = 1.86 ℃/m)</p>
+            <div class="step-box"><strong>STEP 1</strong> : ΔTf = Kf·m → 0.93 = 1.86 × m  ⇒  m = <span class="blank-pill" data-blank>0.5 m (mol/kg)</span></div>
+              <div class="step-box"><strong>STEP 2</strong> : 물 0.1 kg 속 X의 몰수 = 0.5 × 0.1 = <span class="blank-pill" data-blank>0.05 mol</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : 몰질량 M = 9.0 g / 0.05 mol = <span class="blank-pill" data-blank>180 g/mol (포도당)</span></div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">25 ℃에서 순수한 물의 증기압이 24 mmHg일 때, 물 9 mol에 요소(비휘발성·비전해질) 1 mol을 녹인 용액의 증기압은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 2.4 mmHg</button>
+              <button class="q-opt" data-opt="1">② 20.0 mmHg</button>
+              <button class="q-opt" data-opt="2">③ 21.6 mmHg</button>
+              <button class="q-opt" data-opt="3">④ 24.0 mmHg</button>
+            </div>
+            <div class="q-feedback">정답 ③! 라울 법칙에 따라 P용액 = P°용매 × X용매 = 24 × (9/10) = 21.6 mmHg 입니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">마무리 · 학습지 확인 문제</div>
+            <h2>Ⅱ-1-2 <span class="ac">용액의 성질</span> 핵심 정리</h2>
+          </div>
+        </div>
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <div class="summary-item"><small>핵심 1 · 증기 압력 내림</small>ΔP = P<sub>용매</sub> · X<sub>용질</sub> (농도↑ → 증기압↓)</div>
+            <div class="summary-item"><small>핵심 2 · 끓는점 오름 &amp; 어는점 내림</small>ΔT<sub>b</sub> = K<sub>b</sub>·m,  ΔT<sub>f</sub> = K<sub>f</sub>·m (K<sub>b</sub>, K<sub>f</sub>는 용매에 의존)</div>
+            <div class="summary-item"><small>핵심 3 · 몰랄 농도 장점</small>용매 질량(kg) 기준이므로 온도 변화에 무관!</div>
+            <div class="next-banner">다음 차시 → Ⅱ-1-3 삼투 현상</div>
+          </div>
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="O" data-ok="정답 · 비휘발성 용질 농도가 증가할수록 증기압은 낮아지고 끓는점은 높아집니다." data-no="오답 · 증기압이 낮아질수록 1 atm에 도달하는 온도가 높아져 끓는점이 오릅니다.">
+              <p>1. 설탕물의 농도가 증가할수록 증기압은 낮아지고, 끓는점은 높아진다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="X" data-ok="정답 · 몰랄 농도는 용매 질량(kg) 기준이므로 온도가 변해도 일정합니다. 온도에 변하는 것은 부피 기준인 몰농도(M)입니다." data-no="오답 · 질량은 온도에 변하지 않으므로 몰랄 농도는 온도에 무관합니다.">
+              <p>2. 몰랄 농도(m)는 온도가 변하면 용액의 부피가 변하므로 농도 값이 달라진다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 몰랄 오름 상수 Kb와 몰랄 내림 상수 Kf는 용질의 종류와 무관하게 용매의 종류에만 의존합니다." data-no="오답 · 물의 Kb는 포도당이든 설탕이든 항상 0.51 ℃·kg/mol입니다.">
+              <p>3. 몰랄 오름 상수(K<sub>b</sub>)와 몰랄 내림 상수(K<sub>f</sub>)는 용질의 종류와 관계없이 용매의 종류에 따라 결정된다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const cv = document.getElementById('colCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const mEl = document.getElementById('colM');
+      const mVal = document.getElementById('colMVal');
+      const pill = document.getElementById('colPill');
+      const rangeBadge = document.getElementById('colRangeBadge');
+      const dtbEl = document.getElementById('colDtb');
+      const tbEl = document.getElementById('colTb');
+      const dtfEl = document.getElementById('colDtf');
+      const tfEl = document.getElementById('colTf');
+
+      function draw() {
+        const m = parseFloat(mEl.value);
+        const dtb = 0.51 * m;
+        const dtf = 1.86 * m;
+        const tb = 100 + dtb;
+        const tf = 0 - dtf;
+        mVal.textContent = m.toFixed(1) + ' m';
+        pill.textContent = '수용액 · m = ' + m.toFixed(1) + ' m';
+        rangeBadge.textContent = '액체 구간: ' + tf.toFixed(2) + ' ℃ ~ ' + tb.toFixed(2) + ' ℃';
+        dtbEl.textContent = '+' + dtb.toFixed(2) + ' ℃';
+        tbEl.textContent = tb.toFixed(2) + ' ℃';
+        dtfEl.textContent = '-' + dtf.toFixed(2) + ' ℃';
+        tfEl.textContent = tf.toFixed(2) + ' ℃';
+
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        // Top chart: Vapor pressure curves
+        const x0 = 90, x1 = 840, y0 = 310, y1 = 42;
+        const tx = function (t) { return x0 + ((t - 40) / 80) * (x1 - x0); };
+        const py = function (p) { return y0 - (p / 1000) * (y0 - y1); };
+
+        // 760 mmHg line
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+        ctx.beginPath(); ctx.moveTo(x0, py(760)); ctx.lineTo(x1, py(760)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#475569'; ctx.font = '800 15px Pretendard, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('외부 압력 1 atm (760 mmHg)', x0 + 10, py(760) - 8);
+
+        // Pure water curve
+        ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        for (let t = 40; t <= 112; t += 1) {
+          const p = 760 * Math.exp(0.044 * (t - 100));
+          if (p <= 1020) {
+            if (t === 40) ctx.moveTo(tx(t), py(p));
+            else ctx.lineTo(tx(t), py(p));
+          }
+        }
+        ctx.stroke();
+
+        // Solution curve (visually scaled by m so student clearly sees downward shift)
+        const factor = Math.max(0.55, 1 - 0.085 * m);
+        ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 4.5; ctx.setLineDash([10, 6]);
+        ctx.beginPath();
+        for (let t = 40; t <= 118; t += 1) {
+          const p = factor * 760 * Math.exp(0.044 * (t - 100));
+          if (p <= 1020) {
+            if (t === 40) ctx.moveTo(tx(t), py(p));
+            else ctx.lineTo(tx(t), py(p));
+          }
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Highlight Tb and Tb' on 760 line
+        const tbVis = 100 - Math.log(factor) / 0.044;
+        ctx.fillStyle = '#1D4ED8';
+        ctx.beginPath(); ctx.arc(tx(100), py(760), 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0F766E';
+        ctx.beginPath(); ctx.arc(tx(tbVis), py(760), 8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 2; ctx.stroke();
+
+        // Axes
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+        ctx.fillStyle = '#1D4ED8'; ctx.font = '900 17px Pretendard, sans-serif';
+        ctx.fillText('순수한 물 (100℃)', tx(83), py(860));
+        ctx.fillStyle = '#0F766E';
+        ctx.fillText('용액 (' + tb.toFixed(2) + '℃)', tx(tbVis) + 12, py(740));
+
+        // Bottom liquid-range bar comparison
+        const bx0 = 160, bx1 = 760;
+        const bPos = function (t) { return bx0 + ((t + 10) / 120) * (bx1 - bx0); };
+        ctx.fillStyle = '#141414'; ctx.font = '900 17px Pretendard, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('순수한 물', 45, 390);
+        ctx.fillStyle = '#3B82F6';
+        ctx.fillRect(bPos(0), 368, bPos(100) - bPos(0), 32);
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 2.5;
+        ctx.strokeRect(bPos(0), 368, bPos(100) - bPos(0), 32);
+
+        ctx.fillStyle = '#141414';
+        ctx.fillText(m.toFixed(1) + ' m 용액', 45, 448);
+        const tfVis = 0 - m * 2.3;
+        const tbBarVis = 100 + m * 2.2;
+        ctx.fillStyle = '#0F766E';
+        ctx.fillRect(bPos(tfVis), 426, bPos(tbBarVis) - bPos(tfVis), 32);
+        ctx.strokeRect(bPos(tfVis), 426, bPos(tbBarVis) - bPos(tfVis), 32);
+
+        ctx.fillStyle = '#141414'; ctx.font = '900 15px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(tf.toFixed(2) + '℃', bPos(tfVis), 478);
+        ctx.fillText(tb.toFixed(2) + '℃', bPos(tbBarVis), 478);
+      }
+
+      mEl.addEventListener('input', draw);
+      draw();
+    });
+
+  </script>
+</body>
+</html>

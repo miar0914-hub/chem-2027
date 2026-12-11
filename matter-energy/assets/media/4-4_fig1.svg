@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="온도에 따른 볼츠만 분자 운동 에너지 분포 곡선">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">온도(T₁ &lt; T₂)에 따른 분자 운동 에너지 분포 (볼츠만 곡선)</text>
+  <line x1="90" y1="418" x2="775" y2="418" stroke="#141414" stroke-width="3.5"/>
+  <line x1="90" y1="418" x2="90" y2="76" stroke="#141414" stroke-width="3.5"/>
+  <text x="770" y="454" text-anchor="end" font-size="17" font-weight="900">분자의 운동 에너지</text>
+  <text x="46" y="245" text-anchor="middle" font-size="17" font-weight="900" transform="rotate(-90 46 245)">분자 수 비율</text>
+
+  <!-- Shaded area above Ea (x=510) for T2 (orange) & T1 (blue) -->
+  <path d="M 510 288 C 570 326, 645 384, 750 412 L 750 418 L 510 418 Z" fill="#FED7AA" opacity="0.88"/>
+  <path d="M 510 368 C 565 390, 630 408, 750 416 L 750 418 L 510 418 Z" fill="#93C5FD" opacity="0.9"/>
+
+  <!-- Curve T1 (cooler, tall narrow peak) -->
+  <path d="M 90 418 C 150 412, 200 112, 265 112 C 335 112, 410 328, 510 368 C 580 396, 650 412, 750 416" fill="none" stroke="#1D4ED8" stroke-width="5"/>
+  <text x="275" y="102" font-size="19" font-weight="900" fill="#1D4ED8">낮은 온도 T₁</text>
+
+  <!-- Curve T2 (hotter, lower wider peak shifted right) -->
+  <path d="M 90 418 C 180 415, 290 198, 385 198 C 460 198, 495 276, 510 288 C 575 330, 650 385, 750 412" fill="none" stroke="#EA580C" stroke-width="5"/>
+  <text x="385" y="182" text-anchor="middle" font-size="17" font-weight="900" fill="#EA580C">높은 온도 T₂ (T₂ &gt; T₁)</text>
+
+  <!-- Ea vertical line -->
+  <line x1="510" y1="90" x2="510" y2="418" stroke="#DC2626" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="466" y="76" width="88" height="34" rx="10" fill="#DC2626"/>
+  <text x="510" y="99" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">Ea</text>
+
+  <!-- Callout -->
+  <rect x="536" y="148" width="246" height="106" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="3"/>
+  <text x="659" y="180" text-anchor="middle" font-size="17" font-weight="900" fill="#EA580C">Ea 이상 에너지 분자 수</text>
+  <text x="659" y="210" text-anchor="middle" font-size="16" font-weight="800" fill="#141414">T₂ 면적 &gt;&gt; T₁ 면적</text>
+  <text x="659" y="236" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">→ 유효 충돌 급증, 속도 ↑</text>
+
+  <rect x="90" y="466" width="676" height="38" rx="10" fill="#141414"/>
+  <text x="428" y="491" text-anchor="middle" font-size="16.5" font-weight="900" fill="#D9FF00">온도 ↑ → Ea 자체는 불변, Ea 이상의 에너지를 가진 분자 비율이 폭발적으로 증가!</text>
+
+</svg>

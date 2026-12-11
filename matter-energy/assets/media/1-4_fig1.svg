@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="석영 결정성 고체와 유리 비결정성 고체 배열 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">같은 SiO₂ 성분, 다른 배열: 석영(결정성) vs 유리(비결정성)</text>
+  <!-- Left: Quartz regular hexagonal Si-O network -->
+  <rect x="28" y="64" width="376" height="428" rx="20" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="52" y="84" width="236" height="38" rx="10" fill="#1D4ED8"/>
+  <text x="170" y="109" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">석영 (결정성 고체)</text>
+  <g stroke="#141414" stroke-width="3">
+    <!-- Regular grid of hexagons -->
+    <polygon points="150,175 190,152 230,175 230,221 190,244 150,221" fill="none"/>
+    <polygon points="230,175 270,152 310,175 310,221 270,244 230,221" fill="none"/>
+    <polygon points="190,244 230,221 270,244 270,290 230,313 190,290" fill="none"/>
+    <polygon points="110,244 150,221 190,244 190,290 150,313 110,290" fill="none"/>
+    <polygon points="270,244 310,221 350,244 350,290 310,313 270,290" fill="none"/>
+  </g>
+  <!-- Si (blue) and O (red) atoms on vertices -->
+  <g stroke="#141414" stroke-width="2">
+    <circle cx="150" cy="175" r="9" fill="#2563EB"/><circle cx="190" cy="152" r="7" fill="#EF4444"/>
+    <circle cx="230" cy="175" r="9" fill="#2563EB"/><circle cx="270" cy="152" r="7" fill="#EF4444"/>
+    <circle cx="310" cy="175" r="9" fill="#2563EB"/><circle cx="150" cy="221" r="7" fill="#EF4444"/>
+    <circle cx="230" cy="221" r="7" fill="#EF4444"/><circle cx="310" cy="221" r="7" fill="#EF4444"/>
+    <circle cx="190" cy="244" r="9" fill="#2563EB"/><circle cx="270" cy="244" r="9" fill="#2563EB"/>
+    <circle cx="110" cy="244" r="9" fill="#2563EB"/><circle cx="350" cy="244" r="9" fill="#2563EB"/>
+    <circle cx="190" cy="290" r="7" fill="#EF4444"/><circle cx="270" cy="290" r="7" fill="#EF4444"/>
+    <circle cx="150" cy="313" r="9" fill="#2563EB"/><circle cx="230" cy="313" r="9" fill="#2563EB"/><circle cx="310" cy="313" r="9" fill="#2563EB"/>
+  </g>
+  <rect x="48" y="366" width="336" height="106" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="216" y="396" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">규칙적 장거리 배열</text>
+  <text x="216" y="426" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">• 녹는점이 일정하고 뚜렷함</text>
+  <text x="216" y="454" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">• 일정한 결정면 (쪼개짐)</text>
+
+  <!-- Right: Glass amorphous irregular network -->
+  <rect x="436" y="64" width="376" height="428" rx="20" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <rect x="460" y="84" width="248" height="38" rx="10" fill="#EA580C"/>
+  <text x="584" y="109" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">유리 (비결정성 고체)</text>
+  <g stroke="#141414" stroke-width="3" fill="none">
+    <polygon points="520,175 568,148 615,172 602,226 534,218"/>
+    <polygon points="615,172 668,158 725,188 696,242 640,248 602,226"/>
+    <polygon points="534,218 602,226 640,248 625,305 565,318 518,278"/>
+    <polygon points="640,248 696,242 746,276 716,322 625,305"/>
+  </g>
+  <g stroke="#141414" stroke-width="2">
+    <circle cx="520" cy="175" r="9" fill="#2563EB"/><circle cx="568" cy="148" r="7" fill="#EF4444"/>
+    <circle cx="615" cy="172" r="9" fill="#2563EB"/><circle cx="668" cy="158" r="7" fill="#EF4444"/>
+    <circle cx="725" cy="188" r="9" fill="#2563EB"/><circle cx="602" cy="226" r="7" fill="#EF4444"/>
+    <circle cx="534" cy="218" r="7" fill="#EF4444"/><circle cx="640" cy="248" r="9" fill="#2563EB"/>
+    <circle cx="696" cy="242" r="7" fill="#EF4444"/><circle cx="518" cy="278" r="9" fill="#2563EB"/>
+    <circle cx="565" cy="318" r="7" fill="#EF4444"/><circle cx="625" cy="305" r="9" fill="#2563EB"/>
+    <circle cx="746" cy="276" r="9" fill="#2563EB"/><circle cx="716" cy="322" r="7" fill="#EF4444"/>
+  </g>
+  <rect x="456" y="366" width="336" height="106" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="624" y="396" text-anchor="middle" font-size="18" font-weight="900" fill="#EA580C">불규칙한 고리 배열</text>
+  <text x="624" y="426" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">• 녹는점이 일정하지 않음 (서서히 물러짐)</text>
+  <text x="624" y="454" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">• 유리 공예 · 다양한 모양 가공 가능</text>
+
+</svg>

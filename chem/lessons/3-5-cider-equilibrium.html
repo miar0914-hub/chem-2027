@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅲ-2-2 화학 평형 이동 — 사이다 공정 설계 (MBL 탐구)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ==========================================================================
+       Ⅲ-2-2 화학 평형 이동 — 사이다 공정 MBL 탐구 전용 레이아웃
+       ========================================================================== */
+    .s1-grid { flex: 1; display: grid; grid-template-columns: 1.08fr 540px; gap: 64px; align-items: center; min-height: 0; }
+    .s1-chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .tag-heat { background: var(--u3-ac); color: #fff; padding: 4px 14px; border-radius: 10px; font-size: 0.78em; }
+    .tag-cool { background: var(--u1-ac); color: #fff; padding: 4px 14px; border-radius: 10px; font-size: 0.78em; }
+    .tag-ok   { background: var(--ok); color: #fff; padding: 4px 14px; border-radius: 10px; font-size: 0.78em; }
+    .ac { color: var(--unit-ac); }
+
+    .split-48-52 { flex: 1; display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 36px; min-height: 0; align-items: stretch; }
+    .split-54-46 { flex: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; min-height: 0; align-items: stretch; }
+
+    .visual-stage {
+      padding: 24px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: #FFFFFF;
+    }
+    .visual-stage.tinted { background: #F8FAFC; }
+    .visual-stage.warm-tint { background: #FFF7F2; }
+    .visual-stage.cool-tint { background: #EFF6FF; }
+
+    .info-stack { display: flex; flex-direction: column; gap: 18px; min-height: 0; justify-content: center; }
+    .info-card { padding: 22px 26px; display: flex; flex-direction: column; gap: 8px; }
+    .info-card small { font-size: 15px; font-weight: 900; color: var(--unit-ac); letter-spacing: 0.03em; }
+    .info-card h3 { font-size: 26px; font-weight: 900; line-height: 1.3; color: var(--ink); }
+    .info-card p { font-size: 21px; font-weight: 700; line-height: 1.54; color: var(--ink-2); }
+    .info-card.cool { background: #EFF6FF; }
+    .info-card.cool small { color: var(--u1-ac); }
+    .info-card.warm { background: #FFF5F0; }
+    .info-card.warm small { color: var(--u3-ac); }
+    .info-card.lime { background: var(--lime); }
+    .info-card.lime small { color: var(--ink); }
+
+    /* Prediction Quiz Slides (4 & 5) */
+    .pred-card { padding: 26px 28px; display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+    .pred-q { font-size: 24px; font-weight: 900; line-height: 1.44; color: var(--ink); }
+    .pred-summary {
+      padding: 16px 20px; border-radius: 14px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+      font-size: 21px; font-weight: 800; line-height: 1.55; text-align: center;
+    }
+    .sensor-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 20px; border-radius: 14px; background: var(--ink); color: var(--lime);
+      font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums;
+      box-shadow: 4px 4px 0 rgba(20, 20, 20, 0.25);
+    }
+
+    /* Hypothesis & Master Tables (Slides 6, 7, 8) */
+    .table-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; min-height: 0; }
+    .chem-table td.row-warm { background: #FFF5F0; color: #9A3412; }
+    .chem-table td.row-cool { background: #EFF6FF; color: #1E40AF; }
+    .chem-table tr.row-win td { background: #F7FEE7; }
+    .chem-table td { line-height: 1.45; }
+    .note-strip {
+      padding: 16px 26px; border-radius: 16px; border: 3px solid var(--ink);
+      background: #FFFDF5; box-shadow: 5px 5px 0 var(--ink);
+      font-size: 21px; font-weight: 800; line-height: 1.45; display: flex; align-items: center; gap: 14px;
+    }
+    .note-strip .ns-tag {
+      padding: 5px 13px; border-radius: 999px; background: var(--ink); color: var(--lime);
+      font-size: 15px; font-weight: 900; flex-shrink: 0;
+    }
+
+    /* Step Guide (Slide 11) & Checklist (Slide 10, 16) */
+    .step-stack { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+    .step-card {
+      padding: 20px 24px; display: flex; align-items: flex-start; gap: 18px;
+    }
+    .step-num {
+      width: 46px; height: 46px; border-radius: 13px; background: var(--ink); color: var(--lime);
+      font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: 2.5px solid var(--ink);
+    }
+    .step-body h3 { font-size: 24px; font-weight: 900; line-height: 1.28; margin-bottom: 6px; }
+    .step-body p { font-size: 19px; font-weight: 700; line-height: 1.48; color: var(--ink-2); }
+
+    .check-list { display: flex; flex-direction: column; gap: 14px; }
+    .check-row {
+      padding: 18px 22px; border-radius: 16px; border: 2.5px solid var(--ink); background: #FFFFFF;
+      box-shadow: 5px 5px 0 var(--ink); display: flex; align-items: flex-start; gap: 16px;
+      cursor: pointer; transition: transform 0.14s, background 0.18s;
+    }
+    .check-row:hover { transform: translateY(-2px); }
+    .check-row.checked { background: #ECFDF5; border-color: var(--ok); box-shadow: 5px 5px 0 var(--ok); }
+    .check-box {
+      width: 34px; height: 34px; border-radius: 10px; border: 2.5px solid var(--ink); background: #FAF8F2;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900;
+      color: transparent; flex-shrink: 0; margin-top: 2px; transition: all 0.16s;
+    }
+    .check-row.checked .check-box { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
+    .check-txt b { display: block; font-size: 21px; font-weight: 900; color: var(--ink); margin-bottom: 3px; }
+    .check-txt span { display: block; font-size: 18px; font-weight: 700; color: var(--ink-2); line-height: 1.45; }
+
+    /* Slide 12: Cider Mission Simulator (PRESERVED) */
+    .mission-badge {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 14px 24px; border-radius: 16px; background: #fff;
+      border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+      font-size: 20px; font-weight: 900; white-space: nowrap;
+    }
+    .mission-badge.clear { background: var(--lime); }
+
+    .s2-grid { flex: 1; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 42px; min-height: 0; }
+    .bottle-stage {
+      padding: 30px; display: grid; grid-template-columns: 1fr 250px; gap: 26px; align-items: center;
+    }
+    #bottleCanvas { width: 100%; height: 100%; border-radius: 18px; background: #F4F7FB; border: 2px solid #E5E7EB; display: block; }
+
+    .gauge-col { display: flex; flex-direction: column; height: 100%; justify-content: space-between; gap: 16px; }
+    .gauge-num small { display: block; font-size: 15px; font-weight: 800; color: var(--ink-muted); }
+    .gauge-num b { font-size: 70px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: var(--u1-ac); font-variant-numeric: tabular-nums; }
+    .gauge-bar-wrap { flex: 1; background: #F1F5F9; border: 2.5px solid var(--ink); border-radius: 16px; position: relative; overflow: hidden; min-height: 220px; }
+    .gauge-target { position: absolute; left: 0; right: 0; bottom: 80%; border-top: 3px dashed var(--u3-ac); z-index: 4; }
+    .gauge-target span { position: absolute; right: 8px; top: -26px; background: var(--u3-ac); color: #fff; font-size: 12.5px; font-weight: 900; padding: 2px 8px; border-radius: 6px; }
+    .gauge-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: linear-gradient(0deg, #1D4ED8, #38BDF8); transition: height 0.48s cubic-bezier(0.34, 1.3, 0.64, 1), background 0.35s; }
+    .gauge-fill.pass { background: linear-gradient(0deg, #059669, #34D399); }
+    .gauge-status { padding: 12px 14px; border-radius: 12px; background: var(--bg-subtle); font-size: 16px; font-weight: 800; text-align: center; }
+
+    .ctrl-col { display: flex; flex-direction: column; gap: 20px; }
+    .ctrl-card { padding: 22px 26px; }
+    .ctrl-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .ctrl-hd b { font-size: 22px; font-weight: 900; }
+    .ctrl-hd span { font-size: 15px; font-weight: 800; color: var(--ink-muted); }
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .seg-btn { padding: 16px 10px; border-radius: 14px; border: 2.5px solid #D4D4D8; background: #FAFAFA; text-align: center; transition: all 0.16s; }
+    .seg-btn b { display: block; font-size: 22px; font-weight: 900; color: var(--ink); }
+    .seg-btn small { display: block; font-size: 14px; font-weight: 700; color: var(--ink-muted); margin-top: 3px; }
+    .seg-btn:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .seg-btn.on { background: var(--ink); border-color: var(--ink); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16); }
+    .seg-btn.on b { color: var(--lime); }
+    .seg-btn.on small { color: #E2E8F0; }
+
+    .unlock-card {
+      flex: 1; border-radius: 22px; padding: 24px 26px; border: 3px dashed #A8A29E; background: #F5F2EA;
+      display: flex; flex-direction: column; justify-content: center; gap: 8px; transition: all 0.35s;
+    }
+    .unlock-card.unlocked { border-style: solid; border-color: var(--ink); background: var(--lime); box-shadow: var(--shadow-md); }
+    .unlock-card .u-tag { font-size: 14.5px; font-weight: 900; letter-spacing: 0.06em; color: #57534E; }
+    .unlock-card.unlocked .u-tag { color: var(--ink); }
+    .unlock-card h3 { font-size: 24px; font-weight: 900; line-height: 1.35; }
+    .unlock-card p { font-size: 18px; line-height: 1.55; font-weight: 600; color: #44403C; }
+    .unlock-card.unlocked p { color: var(--ink); }
+
+    /* Slide 15: Fraction styling for K expression */
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 6px; line-height: 1.15; }
+    .frac .num { padding: 0 8px 4px; border-bottom: 3px solid var(--ink); }
+    .frac .den { padding: 4px 8px 0; }
+
+    /* Slide 16: Padlet QR Card */
+    .qr-panel {
+      padding: 28px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; text-align: center; background: #FFFFFF;
+    }
+    .qr-frame {
+      width: 340px; height: 340px; padding: 14px; border-radius: 22px;
+      border: 4px solid var(--ink); background: #FFFFFF; box-shadow: 8px 8px 0 var(--ink);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .qr-meta b { display: block; font-size: 24px; font-weight: 900; color: var(--ink); }
+    .qr-meta span { display: block; font-size: 18px; font-weight: 700; color: var(--ink-muted); margin-top: 4px; }
+
+    /* Slide 18: 2x2 O/X Grid */
+    .ox-grid-2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-content: center; }
+
+    /* ==================== STUDENT STUDY MODE (MOBILE) OVERRIDES ==================== */
+    body.study-mode .s1-grid,
+    body.study-mode .s2-grid,
+    body.study-mode .split-48-52,
+    body.study-mode .split-54-46,
+    body.study-mode .ox-grid-2 { grid-template-columns: 1fr; gap: 20px; }
+    body.study-mode .bottle-stage { grid-template-columns: 1fr; padding: 18px; }
+    body.study-mode #bottleCanvas { height: 280px; }
+    body.study-mode .gauge-bar-wrap { min-height: 120px; }
+    body.study-mode .gauge-num b { font-size: 46px; }
+    body.study-mode .seg-btn b { font-size: 17px; }
+    body.study-mode .info-card h3 { font-size: 20px; }
+    body.study-mode .info-card p,
+    body.study-mode .pred-q,
+    body.study-mode .pred-summary,
+    body.study-mode .note-strip { font-size: 16px; }
+    body.study-mode .step-body h3 { font-size: 19px; }
+    body.study-mode .step-body p,
+    body.study-mode .check-txt span { font-size: 15px; }
+    body.study-mode .check-txt b { font-size: 17px; }
+    body.study-mode .qr-frame { width: 230px; height: 230px; }
+    body.study-mode .ox-item p { font-size: 17px; }
+    body.study-mode .ox-fb { font-size: 15px; }
+  </style>
+</head>
+<body data-lesson-id="3-5" data-unit="u3">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ==================== SLIDE 1: COVER · CIDER FACTORY MISSION ==================== -->
+      <section class="slide active" data-title="표지 · 사이다 품질 관리 프로젝트">
+        <div class="s1-grid">
+          <div>
+            <div class="kicker-pill unit">Ⅲ-2-2 (MBL 탐구) · 사이다 공정 설계</div>
+            <h1 class="h-title">
+              사이다의 <span class="warm">톡 쏘는 맛</span>,<br />
+              최적 공정을 설계하라
+            </h1>
+            <p class="h-sub" style="margin-top:18px;font-size:25px;font-weight:700;color:var(--ink-2);line-height:1.5">
+              사이다 공장 수석 연구원 미션: 온도·압력을 정밀 제어해<br />
+              수용액 속 탄산(H<sub>2</sub>CO<sub>3</sub>) 농도를 극대화하라.
+            </p>
+            <div class="chem-eq" style="margin-top:32px;font-size:30px">
+              <span>CO<sub>2</sub><span class="chem-state">(g)</span> + H<sub>2</sub>O<span class="chem-state">(l)</span></span>
+              <span style="color:var(--u3-ac)">⇌</span>
+              <span>H<sub>2</sub>CO<sub>3</sub><span class="chem-state">(aq)</span> +</span>
+              <span class="tag-heat">열 (발열)</span>
+            </div>
+            <div class="s1-chips">
+              <div class="ed-chip">[12화학03-04]</div>
+              <div class="ed-chip">MBL 무선 압력·온도 센서</div>
+              <div class="ed-chip">르샤틀리에 원리</div>
+            </div>
+          </div>
+
+          <div class="phone-chat" data-chat-stepper>
+            <div class="phone-hd">
+              <span>사이다 공정 품질관리팀</span>
+              <span style="font-size:14.5px;opacity:.6">오전 10:15</span>
+            </div>
+            <div class="chat-body">
+              <div class="crow peer show">
+                <div class="av">연구원A</div>
+                <div class="bub">팀장님, 어제 사이다 꺼내서 책상에 뒀더니 오늘 완전 맹물 됐어요.</div>
+                <span class="ctime">10:15</span>
+              </div>
+              <div class="crow peer">
+                <div class="av">연구원B</div>
+                <div class="bub">뚜껑 닫아놔도 냉장고 안 넣으면 탄산이 금방 빠지던데요?</div>
+                <span class="ctime">10:16</span>
+              </div>
+              <div class="crow mine">
+                <div class="av">수석</div>
+                <div class="bub"><b>압력</b>과 <b>온도</b> 두 변인이 탄산 화학 평형을 흔들었기 때문이야.</div>
+                <span class="ctime">10:16</span>
+              </div>
+              <div class="crow mine">
+                <div class="av">수석</div>
+                <div class="bub">오늘 MBL 압력·온도 센서로 가설을 검증해 최적 생산 공정을 확정하자.</div>
+                <span class="ctime">10:17</span>
+              </div>
+            </div>
+            <button type="button" class="chat-next-btn" data-chat-next data-done-label="청량감의 비밀 확인 →" data-next-slide="1"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: SECRET OF FIZZ · FORWARD VS REVERSE ==================== -->
+      <section class="slide" data-title="목표 · 청량감의 비밀: 정반응 vs 역반응">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">공정 핵심 목표</div>
+            <h2>청량감의 비밀 — <span class="ac">정반응 우세</span> vs 역반응 우세</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 전체 공개</button>
+        </div>
+
+        <div style="display:flex;justify-content:center;margin-bottom:22px">
+          <div class="eq-banner" style="font-size:30px;padding:14px 30px">
+            <span>CO<sub>2</sub>(g) + H<sub>2</sub>O(l)</span>
+            <span style="color:var(--u3-ac)">⇌</span>
+            <span>H<sub>2</sub>CO<sub>3</sub>(aq) +</span>
+            <span class="tag-heat">열 (발열, ΔH &lt; 0)</span>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:260px;background:#EFF6FF">
+              <span class="tri-origin">공정 목표 · 정반응 우세 (→)</span>
+              <svg viewBox="0 0 440 200" width="100%" height="190">
+                <rect x="44" y="24" width="210" height="156" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+                <rect x="47" y="92" width="204" height="85" rx="14" fill="rgba(29,78,216,0.18)"/>
+                <line x1="47" y1="92" x2="251" y2="92" stroke="#1D4ED8" stroke-width="3"/>
+                <!-- CO2 dissolving down -->
+                <circle cx="95" cy="54" r="10" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+                <circle cx="152" cy="54" r="10" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+                <circle cx="206" cy="54" r="10" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+                <path d="M95 68 V96 M88 89 l7 8 l7 -8" stroke="#1D4ED8" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M152 68 V96 M145 89 l7 8 l7 -8" stroke="#1D4ED8" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M206 68 V96 M199 89 l7 8 l7 -8" stroke="#1D4ED8" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Abundant H2CO3 in solution -->
+                <circle cx="84" cy="130" r="10" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+                <circle cx="122" cy="150" r="10" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+                <circle cx="154" cy="126" r="10" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+                <circle cx="186" cy="152" r="10" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+                <circle cx="220" cy="130" r="10" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+                <!-- Meter -->
+                <rect x="284" y="34" width="124" height="136" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="346" y="64" text-anchor="middle" font-size="16" font-weight="900" fill="#3F3F46">청량감 지수</text>
+                <rect x="304" y="78" width="84" height="44" rx="10" fill="#D1FAE5" stroke="#059669" stroke-width="2.5"/>
+                <text x="346" y="107" text-anchor="middle" font-size="22" font-weight="900" fill="#059669">MAX</text>
+                <text x="346" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#1D4ED8">[H₂CO₃] 대량 형성</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>탄산 대량 형성 · 청량감 극대화</h3>
+              <p>
+                CO<sub>2</sub>(g)가 물에 활발히 녹아 수용액 속
+                <span class="blank-pill" data-blank>H<sub>2</sub>CO<sub>3</sub>(aq)</span> 농도가 높아질수록
+                톡 쏘는 청량감이 강해진다.
+              </p>
+            </div>
+            <div class="tri-foot">정반응(→) 촉진 ⟹ 탄산 보존 (공정 목표)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:260px;background:#FFF5F0">
+              <span class="tri-origin">품질 저하 · 역반응 우세 (←)</span>
+              <svg viewBox="0 0 440 200" width="100%" height="190">
+                <rect x="44" y="24" width="210" height="156" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+                <rect x="47" y="92" width="204" height="85" rx="14" fill="rgba(255,90,31,0.12)"/>
+                <line x1="47" y1="92" x2="251" y2="92" stroke="#EA580C" stroke-width="3"/>
+                <!-- Escaping CO2 bubbles -->
+                <circle cx="84" cy="52" r="10" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+                <circle cx="122" cy="46" r="10" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+                <circle cx="164" cy="56" r="10" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+                <circle cx="206" cy="46" r="10" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+                <path d="M104 128 V76 M97 84 l7 -8 l7 8" stroke="#E11D48" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M154 128 V76 M147 84 l7 -8 l7 8" stroke="#E11D48" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M204 128 V76 M197 84 l7 -8 l7 8" stroke="#E11D48" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Few H2CO3 left -->
+                <circle cx="128" cy="152" r="9" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+                <circle cx="182" cy="152" r="9" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+                <!-- Warning meter -->
+                <rect x="284" y="34" width="124" height="136" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="346" y="64" text-anchor="middle" font-size="16" font-weight="900" fill="#3F3F46">품질 판정</text>
+                <rect x="304" y="78" width="84" height="44" rx="10" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.5"/>
+                <text x="346" y="107" text-anchor="middle" font-size="20" font-weight="900" fill="#E11D48">김빠짐</text>
+                <text x="346" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#C2410C">CO₂(g) 대량 탈출</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>탄산 분해 · 김빠짐 현상</h3>
+              <p>
+                탄산이 분해되어 <span class="blank-pill" data-blank>CO<sub>2</sub>(g)</span> 기체가
+                수용액 밖으로 빠져나가면 사이다가 밍밍해진다.
+              </p>
+            </div>
+            <div class="tri-foot soft">역반응(←) 진행 ⟹ 탄산 손실 (품질 저하)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: PRESSURE SENSOR PRINCIPLE ==================== -->
+      <section class="slide" data-title="원리 · 압력 센서와 용기 내부 CO₂(g) 기체량">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">MBL 측정 원리</div>
+            <h2>눈에 안 보이는 탄산 평형을 <span class="ac">기압(kPa·hPa)</span>으로 읽는다</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 전체 공개</button>
+        </div>
+
+        <div class="split-48-52">
+          <div class="ed-card visual-stage tinted">
+            <svg viewBox="0 0 540 430" width="100%" height="410">
+              <!-- Sealed Erlenmeyer Flask -->
+              <path d="M210 116 L210 176 L112 362 Q104 378 122 382 L318 382 Q336 378 328 362 L230 176 L230 116 Z"
+                    fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+              <!-- Sparkling water inside -->
+              <path d="M164 264 L116 358 Q110 374 126 378 L314 378 Q330 374 324 358 L276 264 Z"
+                    fill="rgba(56,189,248,0.24)" stroke="#1D4ED8" stroke-width="2.5"/>
+              <text x="220" y="336" text-anchor="middle" font-size="20" font-weight="900" fill="#1D4ED8">탄산수 H₂CO₃(aq)</text>
+              <!-- Rubber stopper -->
+              <path d="M198 92 L242 92 L236 126 L204 126 Z" fill="#3F3F46" stroke="#141414" stroke-width="3"/>
+              <!-- Tubing to Vernier Pressure Sensor -->
+              <path d="M220 92 V48 H372 V98" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Vernier Pressure Sensor Box -->
+              <rect x="320" y="98" width="194" height="126" rx="18" fill="#141414" stroke="#141414" stroke-width="3"/>
+              <text x="417" y="128" text-anchor="middle" font-size="15" font-weight="900" fill="#D9FF00">Vernier 무선 압력 센서</text>
+              <rect x="338" y="142" width="158" height="62" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+              <text x="417" y="172" text-anchor="middle" font-size="23" font-weight="900" fill="#FFFFFF">101.3 kPa</text>
+              <text x="417" y="194" text-anchor="middle" font-size="14" font-weight="800" fill="#94A3B8">(= 1013 hPa)</text>
+              <!-- Headspace CO2 gas molecules colliding with walls -->
+              <circle cx="195" cy="212" r="9" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="238" cy="198" r="9" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="250" cy="236" r="9" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="186" cy="242" r="9" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="220" cy="228" r="9" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <text x="98" y="198" text-anchor="middle" font-size="17" font-weight="900" fill="#C2410C">상부 기체 공간</text>
+              <text x="98" y="220" text-anchor="middle" font-size="16" font-weight="800" fill="#3F3F46">CO₂(g) 입자</text>
+              <path d="M150 206 L180 212" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <!-- Proportional formula box -->
+              <rect x="320" y="256" width="194" height="122" rx="16" fill="#D9FF00" stroke="#141414" stroke-width="3"/>
+              <text x="417" y="292" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">기체 분자 수 ↑</text>
+              <text x="417" y="322" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">⇅ 비례</text>
+              <text x="417" y="354" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">내부 기압(hPa) ↑</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>물리적 연결 고리</small>
+              <h3>기압은 용기 속 기체 분자 수의 지표</h3>
+              <p>
+                밀폐 플라스크 상부 공간에 <span class="blank-pill" data-blank>CO<sub>2</sub>(g)</span> 입자가 많아질수록
+                용기 벽면과 센서 막에 충돌하는 횟수가 늘어나 <span class="blank-pill" data-blank>내부 기압</span>이 높아진다.
+              </p>
+            </div>
+            <div class="ed-card info-card cool">
+              <small>단위 환산 참고</small>
+              <h3>101.3 kPa = 1013 hPa = 1 atm</h3>
+              <p>
+                Graphical Analysis 앱에서는 주로 <b>kPa</b>(또는 <b>hPa</b>) 단위로 실시간 기압 변화를 기록하며,
+                1 kPa = 10 hPa 관계가 성립한다.
+              </p>
+            </div>
+            <div class="reveal-box" data-flip-card style="padding:20px 26px">
+              <div class="rv-body" style="font-size:21px">
+                핵심 전략: <b>압력 센서 수치 변화</b> → 상부 <b>CO<sub>2</sub>(g) 기체량 변화</b> → <b>정반응/역반응 이동 방향</b> 역추적!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: PREDICTION QUIZ 1 · REVERSE REACTION ==================== -->
+      <section class="slide" data-title="예측 퀴즈 ① · 탄산 분해(역반응) 시 센서 수치">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">측정 원리 예측 ①</div>
+            <h2>탄산이 분해되어 기체가 발생할 때 <span class="ac">압력 센서</span>는?</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 확인</button>
+        </div>
+
+        <div class="split-48-52">
+          <div class="ed-card visual-stage warm-tint">
+            <div class="eq-banner" style="font-size:24px;padding:12px 22px;box-shadow:5px 5px 0 var(--ink)">
+              <span>H<sub>2</sub>CO<sub>3</sub>(aq)</span>
+              <span style="color:var(--u3-ac)">→</span>
+              <span>CO<sub>2</sub>(g) + H<sub>2</sub>O(l)</span>
+              <span class="tag-heat">역반응</span>
+            </div>
+            <svg viewBox="0 0 460 310" width="100%" height="285">
+              <!-- Flask -->
+              <path d="M170 50 V106 L94 268 Q88 282 104 286 H256 Q272 282 266 268 L190 106 V50 Z"
+                    fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+              <path d="M132 186 L98 264 Q93 278 108 282 H252 Q267 278 262 264 L228 186 Z"
+                    fill="rgba(255,90,31,0.16)" stroke="#EA580C" stroke-width="2.5"/>
+              <rect x="160" y="34" width="40" height="22" rx="4" fill="#3F3F46" stroke="#141414" stroke-width="2.5"/>
+              <!-- Rising bubbles -->
+              <path d="M148 228 V142 M141 150 l7 -9 l7 9" stroke="#E11D48" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M180 228 V130 M173 138 l7 -9 l7 9" stroke="#E11D48" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M212 228 V142 M205 150 l7 -9 l7 9" stroke="#E11D48" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="152" cy="118" r="8" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="180" cy="108" r="8" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="206" cy="122" r="8" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <circle cx="176" cy="156" r="8" fill="#FF5A1F" stroke="#141414" stroke-width="2"/>
+              <text x="180" y="262" text-anchor="middle" font-size="16" font-weight="900" fill="#9A3412">탄산 분해 (김빠짐)</text>
+              <!-- Sensor Readout -->
+              <path d="M180 34 V16 H364 V64" fill="none" stroke="#141414" stroke-width="4"/>
+              <rect x="292" y="64" width="146" height="122" rx="16" fill="#141414"/>
+              <text x="365" y="94" text-anchor="middle" font-size="14" font-weight="900" fill="#D9FF00">무선 압력 센서</text>
+              <rect x="306" y="108" width="118" height="58" rx="10" fill="#1E293B" stroke="#FF5A1F" stroke-width="2"/>
+              <text id="predSensor1" x="365" y="145" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">[ ? hPa ]</text>
+            </svg>
+            <div class="pred-summary" style="width:100%">
+              역반응 진행 → CO<sub>2</sub>(g) <span class="blank-pill" data-blank>발생 (증가)</span> → 센서 수치 <span class="blank-pill" data-blank>상승</span>
+            </div>
+          </div>
+
+          <div class="ed-card pred-card" data-quiz data-sensor-target="predSensor1" data-sensor-val="상승 ↑">
+            <div>
+              <div class="kicker-pill" style="font-size:14px;padding:6px 14px;margin-bottom:12px">예측 퀴즈 ①</div>
+              <h3 class="pred-q">수용액 속 탄산이 분해되어 CO<sub>2</sub>(g) 기체가 발생하면, 밀폐 용기 내부 기체량과 압력 센서 수치는 어떻게 변할까?</h3>
+            </div>
+            <div class="quiz-options" style="grid-template-columns:1fr">
+              <button type="button" class="quiz-opt" data-correct="true" data-explain="정확합니다! 탄산이 분해되어 CO₂(g) 기체가 발생(증가)하므로 상부 공간 충돌 횟수가 늘어 압력 센서 수치가 상승합니다.">
+                ① 기체 발생(증가) → 내부 기압 상승 (센서 수치 증가)
+              </button>
+              <button type="button" class="quiz-opt" data-correct="false" data-explain="기체가 발생해 상부 공간에 모이면 벽면 충돌이 늘어나 기압이 상승합니다.">
+                ② 기체 발생(증가) → 내부 기압 하락 (센서 수치 감소)
+              </button>
+              <button type="button" class="quiz-opt" data-correct="false" data-explain="역반응은 탄산이 분해되어 기체가 발생하는 과정이며, 기체량 증가로 기압이 오릅니다.">
+                ③ 기체 용해(감소) → 내부 기압 상승 (센서 수치 증가)
+              </button>
+              <button type="button" class="quiz-opt" data-correct="false" data-explain="기체 용해(감소)와 기압 하락은 정반응 진행 시 나타나는 변화입니다.">
+                ④ 기체 용해(감소) → 내부 기압 하락 (센서 수치 감소)
+              </button>
+            </div>
+            <div class="quiz-feedback">선지를 선택해 예측을 확인하세요.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: PREDICTION QUIZ 2 · FORWARD REACTION ==================== -->
+      <section class="slide" data-title="예측 퀴즈 ② · 기체 용해(정반응) 시 센서 수치">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">측정 원리 예측 ②</div>
+            <h2>기체가 물에 녹아들어갈 때 <span class="ac">압력 센서</span>는?</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 확인</button>
+        </div>
+
+        <div class="split-48-52">
+          <div class="ed-card visual-stage cool-tint">
+            <div class="eq-banner" style="font-size:24px;padding:12px 22px;box-shadow:5px 5px 0 var(--ink)">
+              <span>CO<sub>2</sub>(g) + H<sub>2</sub>O(l)</span>
+              <span style="color:var(--u1-ac)">→</span>
+              <span>H<sub>2</sub>CO<sub>3</sub>(aq)</span>
+              <span class="tag-cool">정반응</span>
+            </div>
+            <svg viewBox="0 0 460 310" width="100%" height="285">
+              <!-- Flask -->
+              <path d="M170 50 V106 L94 268 Q88 282 104 286 H256 Q272 282 266 268 L190 106 V50 Z"
+                    fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+              <path d="M132 186 L98 264 Q93 278 108 282 H252 Q267 278 262 264 L228 186 Z"
+                    fill="rgba(29,78,216,0.18)" stroke="#1D4ED8" stroke-width="2.5"/>
+              <rect x="160" y="34" width="40" height="22" rx="4" fill="#3F3F46" stroke="#141414" stroke-width="2.5"/>
+              <!-- Dissolving arrows down -->
+              <path d="M148 122 V208 M141 200 l7 9 l7 -9" stroke="#1D4ED8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M180 112 V208 M173 200 l7 9 l7 -9" stroke="#1D4ED8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M212 122 V208 M205 200 l7 9 l7 -9" stroke="#1D4ED8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="144" cy="236" r="8" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+              <circle cx="180" cy="242" r="8" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+              <circle cx="216" cy="236" r="8" fill="#1D4ED8" stroke="#141414" stroke-width="2"/>
+              <text x="180" y="272" text-anchor="middle" font-size="16" font-weight="900" fill="#1E40AF">탄산 형성 (청량감 보존)</text>
+              <!-- Sensor Readout -->
+              <path d="M180 34 V16 H364 V64" fill="none" stroke="#141414" stroke-width="4"/>
+              <rect x="292" y="64" width="146" height="122" rx="16" fill="#141414"/>
+              <text x="365" y="94" text-anchor="middle" font-size="14" font-weight="900" fill="#D9FF00">무선 압력 센서</text>
+              <rect x="306" y="108" width="118" height="58" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+              <text id="predSensor2" x="365" y="145" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">[ ? hPa ]</text>
+            </svg>
+            <div class="pred-summary" style="width:100%">
+              정반응 진행 → CO<sub>2</sub>(g) <span class="blank-pill" data-blank>용해 (감소)</span> → 센서 수치 <span class="blank-pill" data-blank>하락</span>
+            </div>
+          </div>
+
+          <div class="ed-card pred-card" data-quiz data-sensor-target="predSensor2" data-sensor-val="하락 ↓">
+            <div>
+              <div class="kicker-pill" style="font-size:14px;padding:6px 14px;margin-bottom:12px">예측 퀴즈 ②</div>
+              <h3 class="pred-q">상부 공간의 CO<sub>2</sub>(g) 기체가 물에 녹아 탄산(H<sub>2</sub>CO<sub>3</sub>)으로 변하면, 기체량과 압력 센서 수치는 어떻게 변할까?</h3>
+            </div>
+            <div class="quiz-options" style="grid-template-columns:1fr">
+              <button type="button" class="quiz-opt" data-correct="false" data-explain="정반응에서는 기체가 발생하지 않고 수용액 속으로 녹아들어 감소합니다.">
+                ① 기체 발생(증가) → 내부 기압 상승 (센서 수치 증가)
+              </button>
+              <button type="button" class="quiz-opt" data-correct="false" data-explain="기체가 물에 녹아들어가므로 기체량은 증가가 아니라 감소합니다.">
+                ② 기체 발생(증가) → 내부 기압 하락 (센서 수치 감소)
+              </button>
+              <button type="button" class="quiz-opt" data-correct="false" data-explain="상부 공간의 기체 분자 수가 줄어들면 충돌 횟수가 줄어 기압이 낮아집니다.">
+                ③ 기체 용해(감소) → 내부 기압 상승 (센서 수치 증가)
+              </button>
+              <button type="button" class="quiz-opt" data-correct="true" data-explain="정확합니다! CO₂(g)가 물에 용해되어 상부 기체 분자 수가 줄어들므로 내부 기압이 하락(센서 수치 감소)합니다.">
+                ④ 기체 용해(감소) → 내부 기압 하락 (센서 수치 감소)
+              </button>
+            </div>
+            <div class="quiz-feedback">선지를 선택해 예측을 확인하세요.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: HYPOTHESIS 1 · TEMPERATURE ==================== -->
+      <section class="slide" data-title="가설 ① · 온도 변화에 따른 평형 이동">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">가설 세우기 ① · 온도 변인</div>
+            <h2><span class="ac">따뜻한 물</span> vs 차가운 물 — 평형은 어디로 이동할까?</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 전체 공개</button>
+        </div>
+
+        <div class="table-stage">
+          <div style="display:flex;justify-content:center">
+            <div class="eq-banner" style="font-size:28px;padding:12px 28px">
+              <span>CO<sub>2</sub>(g) + H<sub>2</sub>O(l)</span>
+              <span style="color:var(--u3-ac)">⇌</span>
+              <span>H<sub>2</sub>CO<sub>3</sub>(aq) +</span>
+              <span class="tag-heat">열 (정반응: 발열 / 역반응: 흡열)</span>
+            </div>
+          </div>
+
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th style="width:22%">온도 조작 조건</th>
+                <th style="width:19%">열 출입 방향</th>
+                <th style="width:18%">우세한 반응</th>
+                <th style="width:21%">CO<sub>2</sub>(g) 기체량</th>
+                <th style="width:20%">압력 센서 예측</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-warm"><b>따뜻한 물 수조</b><br /><span style="font-size:17px">(40~50 °C · 온도 ↑)</span></td>
+                <td><span class="blank-pill" data-blank>흡열 방향</span></td>
+                <td><span class="blank-pill" data-blank>역반응</span></td>
+                <td><span class="blank-pill" data-blank>증가 (탈기)</span></td>
+                <td><span class="blank-pill" data-blank>기압 상승</span></td>
+              </tr>
+              <tr class="row-win">
+                <td class="row-cool"><b>차가운 물 수조</b><br /><span style="font-size:17px">(얼음물 · 온도 ↓)</span></td>
+                <td><span class="blank-pill" data-blank>발열 방향</span></td>
+                <td><span class="blank-pill" data-blank>정반응</span></td>
+                <td><span class="blank-pill" data-blank>감소 (용해)</span></td>
+                <td><span class="blank-pill" data-blank>기압 하락</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note-strip">
+            <span class="ns-tag">르샤틀리에 가설</span>
+            <span>온도를 높이면 열을 흡수하는 <b>흡열(역반응)</b>, 온도를 낮추면 열을 방출하는 <b>발열(정반응)</b> 쪽으로 평형이 이동한다.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: HYPOTHESIS 2 · PRESSURE ==================== -->
+      <section class="slide" data-title="가설 ② · 압력 변화(주사기 조작)에 따른 평형 이동">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">가설 세우기 ② · 압력 변인</div>
+            <h2>주사기 <span class="ac">밀기</span> vs 당기기 — 기체 몰수(1 → 0)의 방향은?</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 전체 공개</button>
+        </div>
+
+        <div class="table-stage">
+          <div style="display:flex;justify-content:center">
+            <div class="eq-banner" style="font-size:28px;padding:12px 28px">
+              <span>CO<sub>2</sub>(g)</span>
+              <span class="tag-heat">기체 1 mol</span>
+              <span>+ H<sub>2</sub>O(l)</span>
+              <span style="color:var(--u1-ac)">⇌</span>
+              <span>H<sub>2</sub>CO<sub>3</sub>(aq)</span>
+              <span class="tag-cool">기체 0 mol</span>
+            </div>
+          </div>
+
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th style="width:22%">주사기 조작</th>
+                <th style="width:20%">기체 몰수 방향</th>
+                <th style="width:16%">우세한 반응</th>
+                <th style="width:20%">조작 직후 기압</th>
+                <th style="width:22%">평형 이동 후 기압</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-win">
+                <td class="row-cool"><b>주사기 밀기</b><br /><span style="font-size:17px">(부피 ↓ · 압력 ↑)</span></td>
+                <td><span class="blank-pill" data-blank>감소 (1 → 0)</span></td>
+                <td><span class="blank-pill" data-blank>정반응</span></td>
+                <td>순간 급상승</td>
+                <td><span class="blank-pill" data-blank>서서히 하강 안정</span></td>
+              </tr>
+              <tr>
+                <td class="row-warm"><b>주사기 당기기</b><br /><span style="font-size:17px">(부피 ↑ · 압력 ↓)</span></td>
+                <td><span class="blank-pill" data-blank>증가 (0 → 1)</span></td>
+                <td><span class="blank-pill" data-blank>역반응</span></td>
+                <td>순간 급하강</td>
+                <td><span class="blank-pill" data-blank>서서히 상승 안정</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note-strip">
+            <span class="ns-tag">오개념 단속</span>
+            <span>피스톤을 움직인 <b>직후의 수직 변화</b>는 물리적 부피 변화(보일 법칙)이며, 그 뒤 <b>완만히 되돌아가 수평이 되는 구간</b>이 화학 평형 이동이다.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: MASTER HYPOTHESIS MATRIX ==================== -->
+      <section class="slide" data-title="가설 종합 · 조작 변인별 르샤틀리에 종합표">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">가설 최종 종합</div>
+            <h2>4가지 조작 변인별 <span class="ac">르샤틀리에 가설</span> 총정리</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 전체 공개</button>
+        </div>
+
+        <div class="table-stage">
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th style="width:24%">외부 자극 (조작)</th>
+                <th style="width:18%">평형 이동</th>
+                <th style="width:18%">[H<sub>2</sub>CO<sub>3</sub>] 농도</th>
+                <th style="width:20%">사이다 품질</th>
+                <th style="width:20%">공정 채택</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-warm"><b>① 따뜻한 물 (온도 ↑)</b></td>
+                <td><span class="blank-pill" data-blank>역반응</span></td>
+                <td>감소 ↓</td>
+                <td>김빠짐 (저하)</td>
+                <td>부적합</td>
+              </tr>
+              <tr class="row-win">
+                <td class="row-cool"><b>② 차가운 물 (온도 ↓)</b></td>
+                <td><span class="blank-pill" data-blank>정반응</span></td>
+                <td><span class="blank-pill" data-blank>증가 ↑</span></td>
+                <td>청량감 극대화</td>
+                <td><span class="tag-ok">채택 (저온)</span></td>
+              </tr>
+              <tr class="row-win">
+                <td class="row-cool"><b>③ 주사기 밀기 (압력 ↑)</b></td>
+                <td><span class="blank-pill" data-blank>정반응</span></td>
+                <td><span class="blank-pill" data-blank>증가 ↑</span></td>
+                <td>청량감 극대화</td>
+                <td><span class="tag-ok">채택 (고압)</span></td>
+              </tr>
+              <tr>
+                <td class="row-warm"><b>④ 주사기 당기기 (압력 ↓)</b></td>
+                <td><span class="blank-pill" data-blank>역반응</span></td>
+                <td>감소 ↓</td>
+                <td>김빠짐 (저하)</td>
+                <td>부적합</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="eq-banner lime" style="font-size:27px;padding:15px 34px;align-self:center">
+            <span>최적 공정 가설:</span>
+            <span class="blank-pill" data-blank>저온 (냉각)</span>
+            <span>+</span>
+            <span class="blank-pill" data-blank>고압 (압축)</span>
+            <span>⟹ 정반응 극대화</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: EXPERIMENTAL DESIGN & VARIABLES ==================== -->
+      <section class="slide" data-title="실험 설계 · 독립·종속·통제 변인">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">가설 검증 실험 설계</div>
+            <h2>과학적 검증을 위한 <span class="ac">3대 변인 통제</span></h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 전체 공개</button>
+        </div>
+
+        <div class="tri-grid" style="flex:1">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:210px;background:#FFF5F0">
+              <span class="tri-origin">독립 변인 · 의도적 조작</span>
+              <svg viewBox="0 0 320 140" width="100%" height="130">
+                <rect x="24" y="26" width="122" height="88" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="85" y="64" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">압력 조작</text>
+                <text x="85" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#3F3F46">주사기 밀기/당기기</text>
+                <rect x="174" y="26" width="122" height="88" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="235" y="64" text-anchor="middle" font-size="19" font-weight="900" fill="#FF5A1F">온도 조작</text>
+                <text x="235" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#3F3F46">40~50°C 온수·냉수</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>압력 · 온도 변인</h3>
+              <p>한 번에 <b>한 가지 변인</b>만 바꾼다. 온수는 화상·과압 방지를 위해 <span class="blank-pill" data-blank>40~50 °C</span>로 통제한다.</p>
+            </div>
+            <div class="tri-foot">조작 후 평형 도달까지 대기</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:210px;background:#EFF6FF">
+              <span class="tri-origin">종속 변인 · 실시간 측정</span>
+              <svg viewBox="0 0 320 140" width="100%" height="130">
+                <rect x="34" y="22" width="252" height="96" rx="14" fill="#141414" stroke="#141414" stroke-width="3"/>
+                <path d="M56 96 L104 96 L132 54 L182 76 L264 76" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+                <path d="M56 86 L154 86 L206 44 L264 44" fill="none" stroke="#FF5A1F" stroke-width="3.5" stroke-dasharray="6 4"/>
+                <text x="260" y="34" text-anchor="end" font-size="13" font-weight="900" fill="#D9FF00">듀얼 Y축 (kPa · °C)</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>압력 · 온도 센서값</h3>
+              <p>Graphical Analysis 실시간 <span class="blank-pill" data-blank>압력 (kPa)</span> 수치로 CO<sub>2</sub>(g) 기체량 변화를 정량 추적한다.</p>
+            </div>
+            <div class="tri-foot soft">X축 시간(s) · Y1 압력 · Y2 온도</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:210px;background:#F0FDF4">
+              <span class="tri-origin">통제 변인 · 일정 유지</span>
+              <svg viewBox="0 0 320 140" width="100%" height="130">
+                <rect x="34" y="26" width="252" height="88" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="160" y="60" text-anchor="middle" font-size="20" font-weight="900" fill="#059669">탄산수 50 mL 고정</text>
+                <text x="160" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#3F3F46">동일 플라스크 · 고무마개 밀폐</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>부피 · 밀폐 상태</h3>
+              <p>탄산수 부피 <span class="blank-pill" data-blank>50 mL</span>, 플라스크 규격, 고무마개 <span class="blank-pill" data-blank>완전 밀폐</span> 상태를 전 구간 동일하게 유지한다.</p>
+            </div>
+            <div class="tri-foot">기체 누출 차단 필수</div>
+          </div>
+        </div>
+
+        <div class="note-strip" style="margin-top:18px">
+          <span class="ns-tag">안전 수칙</span>
+          <span>60 °C 이상 뜨거운 물은 급격한 기압 상승으로 고무마개가 튈 수 있으므로 반드시 <b>40~50 °C 온수</b>를 사용한다.</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: APPARATUS SKETCH ==================== -->
+      <section class="slide" data-title="장치 스케치 · MBL 실험 장치 구성도">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">실험 장치 세팅</div>
+            <h2>MBL 사이다 평형 <span class="ac">실험 장치 구성 스케치</span></h2>
+          </div>
+        </div>
+
+        <div class="split-54-46">
+          <div class="ed-card visual-stage tinted" style="padding:18px 22px">
+            <svg viewBox="0 0 740 520" width="100%" height="500">
+              <!-- Water Bath Beaker -->
+              <path d="M126 300 V464 Q126 482 146 482 H434 Q454 482 454 464 V300"
+                    fill="rgba(255,90,31,0.10)" stroke="#141414" stroke-width="4"/>
+              <path d="M130 338 H450 V462 Q450 478 434 478 H146 Q130 478 130 462 Z"
+                    fill="rgba(56,189,248,0.18)"/>
+              <line x1="130" y1="338" x2="450" y2="338" stroke="#0284C7" stroke-width="3" stroke-dasharray="8 6"/>
+              <text x="148" y="458" font-size="18" font-weight="900" fill="#0369A1">항온 수조 (40~50 °C 온수 / 얼음물)</text>
+
+              <!-- Erlenmeyer Flask inside Bath -->
+              <path d="M262 186 V254 L182 420 Q176 436 194 440 H386 Q404 436 398 420 L318 254 V186 Z"
+                    fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+              <!-- Carbonated water 50 mL -->
+              <path d="M224 334 L186 416 Q181 430 198 434 H382 Q399 430 394 416 L356 334 Z"
+                    fill="rgba(29,78,216,0.22)" stroke="#1D4ED8" stroke-width="2.5"/>
+              <text x="290" y="394" text-anchor="middle" font-size="18" font-weight="900" fill="#1E3A8A">탄산수 50 mL</text>
+              <!-- Gas dots in headspace -->
+              <circle cx="268" cy="284" r="7" fill="#FF5A1F" stroke="#141414" stroke-width="1.8"/>
+              <circle cx="304" cy="274" r="7" fill="#FF5A1F" stroke="#141414" stroke-width="1.8"/>
+              <circle cx="322" cy="304" r="7" fill="#FF5A1F" stroke="#141414" stroke-width="1.8"/>
+              <circle cx="256" cy="312" r="7" fill="#FF5A1F" stroke="#141414" stroke-width="1.8"/>
+
+              <!-- 3-Hole Sealed Rubber Stopper -->
+              <path d="M250 156 H330 L322 194 H258 Z" fill="#3F3F46" stroke="#141414" stroke-width="3.5"/>
+
+              <!-- Syringe (Left Port) -->
+              <line x1="268" y1="156" x2="268" y2="122" stroke="#141414" stroke-width="4"/>
+              <rect x="242" y="54" width="52" height="68" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+              <rect x="246" y="78" width="44" height="10" fill="#141414"/>
+              <line x1="268" y1="24" x2="268" y2="78" stroke="#141414" stroke-width="5"/>
+              <line x1="246" y1="24" x2="290" y2="24" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+
+              <!-- Pressure Sensor Tube (Center Port -> Right Top) -->
+              <path d="M290 156 V96 H520" fill="none" stroke="#1D4ED8" stroke-width="4.5" stroke-linejoin="round"/>
+              <rect x="520" y="56" width="196" height="82" rx="16" fill="#141414" stroke="#141414" stroke-width="3"/>
+              <text x="618" y="88" text-anchor="middle" font-size="16" font-weight="900" fill="#D9FF00">Vernier 압력 센서</text>
+              <text x="618" y="116" text-anchor="middle" font-size="15" font-weight="800" fill="#E2E8F0">상부 기압 (kPa) 측정</text>
+
+              <!-- Temperature Sensor Probe (Right Port -> Into Liquid & Right Mid) -->
+              <path d="M312 156 V362" fill="none" stroke="#FF5A1F" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M312 156 V194 H520" fill="none" stroke="#FF5A1F" stroke-width="4.5" stroke-linejoin="round"/>
+              <rect x="520" y="156" width="196" height="82" rx="16" fill="#141414" stroke="#141414" stroke-width="3"/>
+              <text x="618" y="188" text-anchor="middle" font-size="16" font-weight="900" fill="#D9FF00">Vernier 온도 센서</text>
+              <text x="618" y="216" text-anchor="middle" font-size="15" font-weight="800" fill="#E2E8F0">용액 온도 (°C) 측정</text>
+
+              <!-- Graphical Analysis Tablet (Bottom Right) -->
+              <rect x="520" y="286" width="196" height="164" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+              <rect x="534" y="302" width="168" height="104" rx="10" fill="#0F172A"/>
+              <path d="M546 382 L582 382 L606 334 L640 356 L690 356" fill="none" stroke="#38BDF8" stroke-width="3.5"/>
+              <path d="M546 368 L612 368 L644 324 L690 324" fill="none" stroke="#FF5A1F" stroke-width="3" stroke-dasharray="5 3"/>
+              <text x="618" y="432" text-anchor="middle" font-size="15" font-weight="900" fill="#141414">Graphical Analysis</text>
+              <path d="M618 242 V280" stroke="#141414" stroke-width="3" stroke-dasharray="5 4"/>
+
+              <!-- Callout Labels -->
+              <rect x="18" y="42" width="186" height="58" rx="12" fill="#D9FF00" stroke="#141414" stroke-width="2.5"/>
+              <text x="111" y="68" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">압력 조작용 주사기</text>
+              <text x="111" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#3F3F46">밀기(고압) / 당기기(저압)</text>
+              <line x1="204" y1="70" x2="240" y2="70" stroke="#141414" stroke-width="2.5"/>
+
+              <rect x="18" y="148" width="186" height="52" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+              <text x="111" y="180" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">밀폐 고무마개</text>
+              <line x1="204" y1="174" x2="248" y2="174" stroke="#141414" stroke-width="2.5"/>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>구성 요소 ① · 반응 용기</small>
+              <h3>삼각플라스크 + 탄산수 50 mL</h3>
+              <p>상부 기체 공간의 기압을 측정하므로 고무마개·주사기·센서 결합 부위가 <b>완전 밀폐</b>되어야 한다.</p>
+            </div>
+            <div class="ed-card info-card cool">
+              <small>구성 요소 ② · 압력 &amp; 온도 센서</small>
+              <h3>Vernier 무선 듀얼 센서</h3>
+              <p>압력 센서는 <b>기체 공간</b>에 연결하고, 온도 센서 탐침은 <b>수용액 내부</b>에 잠기도록 배치한다.</p>
+            </div>
+            <div class="ed-card info-card warm">
+              <small>구성 요소 ③ · 사전 밀폐 점검</small>
+              <h3>주사기 반응 테스트</h3>
+              <p>실험 시작 전 주사기를 살짝 눌렀을 때 압력 수치가 즉각 오르지 않으면 고무마개 밀폐를 다시 점검한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: MBL 3-STEP GUIDE & DUAL GRAPH ==================== -->
+      <section class="slide" data-title="측정 가이드 · Graphical Analysis 3단계">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">MBL 실험 수행 가이드</div>
+            <h2>Graphical Analysis <span class="ac">실시간 듀얼 그래프</span> 3단계</h2>
+          </div>
+        </div>
+
+        <div class="split-48-52">
+          <div class="step-stack">
+            <div class="ed-card step-card">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h3>블루투스 동시 연결 &amp; 듀얼 축 설정</h3>
+                <p>무선 압력·온도 센서 2개를 동시 연결하고 <b>X축 시간(s)</b>, <b>Y1축 압력(kPa)</b>, <b>Y2축 온도(°C)</b>로 설정한다.</p>
+              </div>
+            </div>
+            <div class="ed-card step-card">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h3>변인 순차 조작 &amp; 수평 안정화 대기</h3>
+                <p>초기 평형(약 60초) 확인 후, 주사기 조작과 수조 투입(냉수·40~50 °C 온수)마다 <b>그래프가 수평이 될 때까지</b> 대기한다.</p>
+              </div>
+            </div>
+            <div class="ed-card step-card" style="background:var(--lime)">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h3>대표 구간 캡처 &amp; 축·단위 점검</h3>
+                <p>변인 조작 시점과 새 평형 도달 구간이 모두 보이도록 화면을 캡처하고, <b>축 라벨·단위</b>를 확인한다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card visual-stage tinted" style="padding:20px 24px">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+              <b style="font-size:20px">Graphical Analysis 실시간 듀얼 그래프 예시</b>
+              <div style="display:flex;gap:14px;font-size:15px;font-weight:900">
+                <span style="color:#1D4ED8">━ 압력 (kPa)</span>
+                <span style="color:#FF5A1F">┅ 온도 (°C)</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 600 410" width="100%" height="390">
+              <!-- Plot Background -->
+              <rect x="66" y="28" width="468" height="310" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+              <!-- Interval tint zones -->
+              <rect x="68" y="30" width="108" height="306" fill="rgba(148,163,184,0.08)"/>
+              <rect x="176" y="30" width="116" height="306" fill="rgba(29,78,216,0.07)"/>
+              <rect x="292" y="30" width="124" height="306" fill="rgba(255,90,31,0.08)"/>
+              <rect x="416" y="30" width="116" height="306" fill="rgba(14,165,233,0.09)"/>
+              <!-- Vertical dividers -->
+              <line x1="176" y1="30" x2="176" y2="338" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+              <line x1="292" y1="30" x2="292" y2="338" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+              <line x1="416" y1="30" x2="416" y2="338" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+
+              <!-- Zone headers -->
+              <text x="122" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="#475569">① 초기 평형</text>
+              <text x="234" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="#1D4ED8">② 주사기 당김</text>
+              <text x="354" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="#C2410C">③ 45°C 온수</text>
+              <text x="474" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="#0369A1">④ 10°C 냉수</text>
+
+              <!-- Pressure Curve (Y1, Blue) -->
+              <path d="M68 214 H176 L186 274 C210 256, 240 236, 292 232 C320 202, 344 108, 416 98 C446 146, 476 250, 532 258"
+                    fill="none" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Temperature Curve (Y2, Orange dashed) -->
+              <path d="M68 228 H292 C324 202, 352 126, 416 122 C446 176, 474 282, 532 292"
+                    fill="none" stroke="#FF5A1F" stroke-width="3.5" stroke-dasharray="8 5" stroke-linecap="round"/>
+
+              <!-- Key data dots -->
+              <circle cx="186" cy="274" r="5.5" fill="#E11D48"/>
+              <text x="194" y="294" font-size="13" font-weight="900" fill="#E11D48">85 kPa (물리 급감)</text>
+              <circle cx="272" cy="233" r="5.5" fill="#1D4ED8"/>
+              <text x="234" y="220" text-anchor="middle" font-size="13" font-weight="900" fill="#1D4ED8">95 kPa 안정</text>
+              <circle cx="404" cy="100" r="5.5" fill="#C2410C"/>
+              <text x="358" y="88" text-anchor="middle" font-size="13" font-weight="900" fill="#C2410C">기압 급상승</text>
+              <circle cx="516" cy="258" r="5.5" fill="#0369A1"/>
+              <text x="480" y="244" text-anchor="middle" font-size="13" font-weight="900" fill="#0369A1">기압 하락 안정</text>
+
+              <!-- Axes Labels -->
+              <text x="58" y="98" text-anchor="end" font-size="13" font-weight="800" fill="#1D4ED8">고압</text>
+              <text x="58" y="218" text-anchor="end" font-size="13" font-weight="800" fill="#1D4ED8">101</text>
+              <text x="58" y="302" text-anchor="end" font-size="13" font-weight="800" fill="#1D4ED8">저압</text>
+              <text x="24" y="184" text-anchor="middle" font-size="14" font-weight="900" fill="#1D4ED8" transform="rotate(-90 24 184)">압력 (kPa)</text>
+
+              <text x="542" y="126" font-size="13" font-weight="800" fill="#FF5A1F">45°C</text>
+              <text x="542" y="232" font-size="13" font-weight="800" fill="#FF5A1F">25°C</text>
+              <text x="542" y="296" font-size="13" font-weight="800" fill="#FF5A1F">10°C</text>
+              <text x="584" y="184" text-anchor="middle" font-size="14" font-weight="900" fill="#FF5A1F" transform="rotate(90 584 184)">온도 (°C)</text>
+
+              <!-- X ticks -->
+              <text x="68" y="362" text-anchor="middle" font-size="14" font-weight="800" fill="#3F3F46">0 s</text>
+              <text x="176" y="362" text-anchor="middle" font-size="14" font-weight="800" fill="#3F3F46">60 s</text>
+              <text x="292" y="362" text-anchor="middle" font-size="14" font-weight="800" fill="#3F3F46">120 s</text>
+              <text x="416" y="362" text-anchor="middle" font-size="14" font-weight="800" fill="#3F3F46">210 s</text>
+              <text x="532" y="362" text-anchor="middle" font-size="14" font-weight="800" fill="#3F3F46">300 s</text>
+              <text x="300" y="392" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">시간 (s)</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: INTERACTIVE CIDER SIMULATOR (PRESERVED) ==================== -->
+      <section class="slide" data-title="가상 공정 · 용존 탄산 80% 이상 만들기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">인터랙티브 가상 공정</div>
+            <h2>용존 탄산 <span class="blue">80% 이상</span> 만들기</h2>
+          </div>
+          <div class="mission-badge" id="mBadge">목표: 80% 이상</div>
+        </div>
+
+        <div class="s2-grid">
+          <div class="ed-card bottle-stage">
+            <canvas id="bottleCanvas" width="520" height="560"></canvas>
+            <div class="gauge-col">
+              <div class="gauge-num">
+                <small>현재 용존 탄산 [H₂CO₃]</small>
+                <b id="cPct">58%</b>
+              </div>
+              <div class="gauge-bar-wrap">
+                <div class="gauge-target"><span>목표 80%</span></div>
+                <div class="gauge-fill" id="cFill"></div>
+              </div>
+              <div class="gauge-status" id="cStat">압력 2.5 atm · 15°C</div>
+            </div>
+          </div>
+
+          <div class="ctrl-col">
+            <div class="ed-card ctrl-card">
+              <div class="ctrl-hd">
+                <b>① 압력 밸브 조작</b>
+                <span>기체 분자 수(1 mol → 0 mol)</span>
+              </div>
+              <div class="seg-3" id="pSeg">
+                <button type="button" class="seg-btn" data-p="1.0"><b>1.0 atm</b><small>뚜껑 열림</small></button>
+                <button type="button" class="seg-btn on" data-p="2.5"><b>2.5 atm</b><small>보통 압력</small></button>
+                <button type="button" class="seg-btn" data-p="4.5"><b>4.5 atm</b><small>고압 주입</small></button>
+              </div>
+            </div>
+
+            <div class="ed-card ctrl-card">
+              <div class="ctrl-hd">
+                <b>② 냉각기 온도 조작</b>
+                <span>정반응 = 발열 반응</span>
+              </div>
+              <div class="seg-3" id="tSeg">
+                <button type="button" class="seg-btn" data-t="30"><b>30 °C</b><small>여름 상온</small></button>
+                <button type="button" class="seg-btn on" data-t="15"><b>15 °C</b><small>서늘한 실온</small></button>
+                <button type="button" class="seg-btn" data-t="4"><b>4 °C</b><small>냉장 보관</small></button>
+              </div>
+            </div>
+
+            <div class="unlock-card" id="unlockCard">
+              <div class="u-tag">원리 확인</div>
+              <h3 id="uTitle">탄산 농도 80% 이상에서 원리가 열립니다.</h3>
+              <p id="uBody">압력과 온도 조건을 바꿔 보세요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: RESULT ANALYSIS 1 · 45°C HOT WATER ==================== -->
+      <section class="slide" data-title="결과 분석 ① · 45 °C 온수 투입 메커니즘">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">MBL 결과 분석 ① · 온도 상승</div>
+            <h2>45 °C 온수 수조 투입 시 <span class="ac">기압 급상승</span> 메커니즘</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 전체 공개</button>
+        </div>
+
+        <div class="split-48-52">
+          <div class="ed-card visual-stage warm-tint">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+              <b style="font-size:20px;color:#9A3412">온수 투입 구간 확대 (25 °C → 45 °C)</b>
+              <span class="tag-heat" style="font-size:15px">120 → 210 kPa</span>
+            </div>
+            <svg viewBox="0 0 520 350" width="100%" height="335">
+              <rect x="64" y="24" width="424" height="266" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+              <!-- Grid lines -->
+              <line x1="64" y1="88" x2="488" y2="88" stroke="#E2E8F0" stroke-width="1.5"/>
+              <line x1="64" y1="154" x2="488" y2="154" stroke="#E2E8F0" stroke-width="1.5"/>
+              <line x1="64" y1="220" x2="488" y2="220" stroke="#E2E8F0" stroke-width="1.5"/>
+              <!-- Injection line -->
+              <line x1="168" y1="24" x2="168" y2="290" stroke="#E11D48" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="168" y="314" text-anchor="middle" font-size="15" font-weight="900" fill="#E11D48">온수 투입 시점</text>
+
+              <!-- Pressure surge 120 -> 210 kPa -->
+              <path d="M68 220 H168 C216 200, 266 106, 360 88 H482" fill="none" stroke="#E11D48" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="168" cy="220" r="7" fill="#141414"/>
+              <circle cx="386" cy="88" r="7" fill="#E11D48"/>
+              <text x="116" y="206" text-anchor="middle" font-size="16" font-weight="900" fill="#3F3F46">120 kPa</text>
+              <rect x="336" y="42" width="136" height="34" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+              <text x="404" y="65" text-anchor="middle" font-size="17" font-weight="900" fill="#BE123C">210 kPa 도달</text>
+
+              <!-- Temperature rise curve -->
+              <path d="M68 258 H168 C218 242, 272 178, 364 166 H482" fill="none" stroke="#FF5A1F" stroke-width="3.5" stroke-dasharray="7 5"/>
+              <text x="436" y="190" text-anchor="middle" font-size="15" font-weight="900" fill="#EA580C">온도 45 °C</text>
+
+              <!-- Y axis ticks -->
+              <text x="56" y="94" text-anchor="end" font-size="14" font-weight="900" fill="#BE123C">210</text>
+              <text x="56" y="160" text-anchor="end" font-size="14" font-weight="800" fill="#64748B">165</text>
+              <text x="56" y="226" text-anchor="end" font-size="14" font-weight="900" fill="#141414">120</text>
+              <text x="20" y="160" text-anchor="middle" font-size="15" font-weight="900" fill="#141414" transform="rotate(-90 20 160)">기압 (kPa)</text>
+              <text x="478" y="314" text-anchor="end" font-size="15" font-weight="900" fill="#141414">시간 (s)</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card warm">
+              <small>단계 1 · 외부 자극</small>
+              <h3>45 °C 온수 수조 투입 → 열 유입</h3>
+              <p>정반응이 <b>발열 반응(ΔH &lt; 0)</b>인 사이다 평형계에 외부 열에너지가 급격히 공급된다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>단계 2 · 르샤틀리에 평형 이동</small>
+              <h3>열을 흡수하는 방향으로 이동</h3>
+              <p>높아진 온도를 낮추기 위해 <span class="blank-pill" data-blank>흡열 방향 (역반응)</span>이 우세하게 진행된다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>단계 3 · 기압 급상승 및 품질 판정</small>
+              <h3>CO<sub>2</sub>(g) 대량 방출 → 120 → 210 kPa</h3>
+              <p>수용액 속 탄산이 분해되어 상부 기체량이 폭증하므로 기압이 <span class="blank-pill" data-blank>급상승</span>하고, 사이다는 <span class="blank-pill" data-blank>김이 빠진다</span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 14: RESULT ANALYSIS 2 · COOLING & COMPRESSION ==================== -->
+      <section class="slide" data-title="결과 분석 ② · 얼음물 냉각 & 주사기 압축">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">MBL 결과 분석 ② · 최적 공정 검증</div>
+            <h2>얼음물 <span class="ac">냉각</span> &amp; 주사기 <span class="ac">압축</span> 시 평형 이동</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 전체 공개</button>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:230px;background:#EFF6FF">
+              <span class="tri-origin">조작 A · 얼음물 투입 (45 °C → 10 °C)</span>
+              <svg viewBox="0 0 420 175" width="100%" height="165">
+                <rect x="44" y="16" width="352" height="132" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                <line x1="138" y1="16" x2="138" y2="148" stroke="#0284C7" stroke-width="2" stroke-dasharray="5 4"/>
+                <path d="M50 48 H138 C186 64, 232 114, 304 122 H388" fill="none" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round"/>
+                <text x="94" y="40" text-anchor="middle" font-size="14" font-weight="900" fill="#475569">고압 상태</text>
+                <text x="336" y="110" text-anchor="middle" font-size="15" font-weight="900" fill="#1D4ED8">기압 하락 · 안정</text>
+                <text x="138" y="166" text-anchor="middle" font-size="13" font-weight="900" fill="#0284C7">얼음물 투입</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>냉각 → 발열 반응(정반응) 우세</h3>
+              <p>
+                온도가 낮아지면 열을 방출하는 <span class="blank-pill" data-blank>발열 방향 (정반응)</span>이 우세해져
+                CO<sub>2</sub>(g)가 물에 녹아들고 내부 기압이 <span class="blank-pill" data-blank>하락</span>한다.
+              </p>
+            </div>
+            <div class="tri-foot">저온 유지 → [H₂CO₃] 증가 (청량감 보존)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:230px;background:#F0FDF4">
+              <span class="tri-origin">조작 B · 주사기 압축 (부피 ↓ · 압력 ↑)</span>
+              <svg viewBox="0 0 420 175" width="100%" height="165">
+                <rect x="44" y="16" width="352" height="132" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                <line x1="138" y1="16" x2="138" y2="148" stroke="#059669" stroke-width="2" stroke-dasharray="5 4"/>
+                <!-- Sudden spike up then gradual drop to new plateau -->
+                <path d="M50 116 H138 L148 38 C178 62, 224 82, 296 86 H388" fill="none" stroke="#059669" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="148" cy="38" r="5.5" fill="#E11D48"/>
+                <text x="206" y="42" font-size="13.5" font-weight="900" fill="#E11D48">① 순간 급상승(보일)</text>
+                <text x="312" y="108" text-anchor="middle" font-size="14.5" font-weight="900" fill="#059669">② 완만 하강(정반응)</text>
+                <text x="138" y="166" text-anchor="middle" font-size="13" font-weight="900" fill="#059669">주사기 압축</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>압축 → 기체 몰수 감소(정반응)</h3>
+              <p>
+                압력 상승 직후 기체 몰수가 줄어드는(1 → 0) <span class="blank-pill" data-blank>정반응</span>이 진행되어
+                CO<sub>2</sub>(g)가 추가 용해되며 기압이 <span class="blank-pill" data-blank>서서히 하강</span> 후 안정된다.
+              </p>
+            </div>
+            <div class="tri-foot">고압 유지 → [H₂CO₃] 증가 (청량감 보존)</div>
+          </div>
+        </div>
+
+        <div class="eq-banner lime" style="margin-top:18px;font-size:25px;padding:13px 30px;align-self:center">
+          <span>최종 공정 매뉴얼: 사이다 탄산 보존 최적 조건 = <b>저온 (Low Temp) · 고압 (High Pressure)</b> 밀폐 관리</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: DEEPENING · PRESSURE EXCEPTION & K(T) ==================== -->
+      <section class="slide" data-title="심화 정리 · 압력 변화 예외 & 평형 상수 K 변화">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">수능·내신 심화 정리</div>
+            <h2>압력 변화의 <span class="ac">예외</span> &amp; 온도 변화와 <span class="ac">평형 상수 K</span></h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">빈칸 전체 공개</button>
+        </div>
+
+        <div class="two-grid">
+          <!-- Left: Pressure exception (H2 + I2 <-> 2HI) -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:225px;background:#F8FAFC">
+              <span class="tri-origin">심화 ① · 압력 변화 예외 (Δn<sub>g</sub> = 0)</span>
+              <svg viewBox="0 0 430 165" width="100%" height="155">
+                <rect x="26" y="18" width="378" height="54" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="215" y="53" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">H₂(g) + I₂(g)  ⇌  2HI(g)</text>
+                <!-- Balance comparison -->
+                <rect x="44" y="92" width="144" height="54" rx="12" fill="#E6ECFF" stroke="#141414" stroke-width="2.5"/>
+                <text x="116" y="126" text-anchor="middle" font-size="20" font-weight="900" fill="#1D4ED8">반응물 2 mol</text>
+                <text x="215" y="128" text-anchor="middle" font-size="28" font-weight="900" fill="#141414">=</text>
+                <rect x="242" y="92" width="144" height="54" rx="12" fill="#E6ECFF" stroke="#141414" stroke-width="2.5"/>
+                <text x="314" y="126" text-anchor="middle" font-size="20" font-weight="900" fill="#1D4ED8">생성물 2 mol</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>기체 몰수 합이 같을 때</h3>
+              <p>
+                반응 전후 기체 몰수 합이 같으면(2 mol = 2 mol) 압력을 높이거나 낮추어도 평형은
+                <span class="blank-pill" data-blank>이동하지 않는다</span>.
+              </p>
+              <p style="font-size:20px">
+                온도가 일정할 때 압력·농도 변화로 평형이 이동하더라도 평형 상수 <b>K는</b>
+                <span class="blank-pill" data-blank>불변</span>이다.
+              </p>
+            </div>
+            <div class="tri-foot soft">압력 변화 → 평형 이동 조건: Δn<sub>g</sub> ≠ 0 · K는 항상 불변</div>
+          </div>
+
+          <!-- Right: Temperature & K change -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:225px;background:#FFF5F0">
+              <span class="tri-origin">심화 ② · 오직 온도만이 K를 바꾼다</span>
+              <svg viewBox="0 0 430 165" width="100%" height="155">
+                <rect x="24" y="22" width="180" height="122" rx="14" fill="#FFE4E6" stroke="#141414" stroke-width="3"/>
+                <text x="114" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#BE123C">발열 반응 · 온도 ↑</text>
+                <text x="114" y="86" text-anchor="middle" font-size="17" font-weight="800" fill="#141414">역반응 우세</text>
+                <text x="114" y="122" text-anchor="middle" font-size="21" font-weight="900" fill="#E11D48">평형 상수 K ↓</text>
+
+                <rect x="226" y="22" width="180" height="122" rx="14" fill="#DBEAFE" stroke="#141414" stroke-width="3"/>
+                <text x="316" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">발열 반응 · 온도 ↓</text>
+                <text x="316" y="86" text-anchor="middle" font-size="17" font-weight="800" fill="#141414">정반응 우세</text>
+                <text x="316" y="122" text-anchor="middle" font-size="21" font-weight="900" fill="#1D4ED8">평형 상수 K ↑</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>발열 반응(사이다)에서 K의 변화</h3>
+              <div class="tri-eq" style="display:flex;align-items:center;justify-content:center;font-size:22px;background:#FFFFFF">
+                <span>K =</span>
+                <span class="frac"><span class="num">[H<sub>2</sub>CO<sub>3</sub>] ↓</span><span class="den">[CO<sub>2</sub>] ↑</span></span>
+                <span>(온도 ↑ 시) ⇒ K</span>
+                <span class="blank-pill" data-blank>감소</span>
+              </div>
+              <p style="font-size:20px">
+                온도를 낮추면 정반응이 우세해져 [H<sub>2</sub>CO<sub>3</sub>]가 증가하므로 <b>K는</b>
+                <span class="blank-pill" data-blank>증가</span>한다.
+              </p>
+            </div>
+            <div class="tri-foot">오직 온도 변화만이 평형 상수 K 값을 변화시킨다!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: PADLET SUBMISSION & GROUP SHARING ==================== -->
+      <section class="slide" data-title="공유 · 최종 결과물 패들렛 등록">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">탐구 공유 · 패들렛</div>
+            <h2>최종 결과물 <span class="ac">패들렛 등록</span> 및 모둠 공유</h2>
+          </div>
+          <div class="ed-chip">4개 필수 항목 확인</div>
+        </div>
+
+        <div class="split-54-46">
+          <div class="check-list" id="padletChecklist">
+            <div class="check-row" data-check-item>
+              <div class="check-box">✓</div>
+              <div class="check-txt">
+                <b>01. 게시물 제목 규격</b>
+                <span><b>[X조] 최종 공정 가동 결과 및 결론</b> 형식으로 작성</span>
+              </div>
+            </div>
+            <div class="check-row" data-check-item>
+              <div class="check-box">✓</div>
+              <div class="check-txt">
+                <b>02. 공정 데이터 인증샷 첨부</b>
+                <span>Graphical Analysis 듀얼 그래프 캡처 (시간·압력·온도 축 라벨 및 평형 안정 구간 포함)</span>
+              </div>
+            </div>
+            <div class="check-row" data-check-item>
+              <div class="check-box">✓</div>
+              <div class="check-txt">
+                <b>03. 르샤틀리에 원리 기반 분석글</b>
+                <span>대표 구간 1개를 골라 변인 조작 → 평형 이동 방향 → 압력 센서(CO<sub>2</sub> 기체량) 변화 원리 서술</span>
+              </div>
+            </div>
+            <div class="check-row" data-check-item>
+              <div class="check-box">✓</div>
+              <div class="check-txt">
+                <b>04. 최적 공정 조건 1줄 선언 &amp; 상호 검토</b>
+                <span>"사이다 탄산 보존 최적 공정: <b>저온 · 고압</b> 유지" 선언 후 타 모둠 그래프와 비교</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card qr-panel">
+            <div class="kicker-pill" style="font-size:15px;padding:6px 16px">모둠 결과물 업로드 QR</div>
+            <div class="qr-frame">
+              <img src="../assets/3-5/padlet_qr.png" alt="패들렛 화학 실험 공유 QR 코드" />
+            </div>
+            <div class="qr-meta">
+              <b>화학 실험 공유 패들렛</b>
+              <span>데이터로 증명하는 물질의 변화</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 18: CLOSING O/X CHECK ==================== -->
+      <section class="slide" data-title="마무리 · O/X 최종 점검">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill">마무리 형성 평가</div>
+            <h2>사이다 평형 탐구 <span class="ac">O/X 최종 점검</span></h2>
+          </div>
+          <div style="display:flex;gap:12px">
+            <a class="ed-btn ghost" href="../index.html" style="text-decoration:none">전체 목차</a>
+            <a class="ed-btn" href="4-1-molarity.html" style="text-decoration:none">다음 단원 Ⅳ-1 →</a>
+          </div>
+        </div>
+
+        <div class="ox-grid-2">
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X). 정반응은 CO₂(g) 기체가 물에 녹아 기체 분자 수가 줄어드는 과정이므로 압력 센서 수치가 하락합니다."
+               data-no="다시 확인해 보세요. 정반응(CO₂ 용해)은 상부 기체 입자 수를 감소시키므로 내부 기압이 내려갑니다.">
+            <p>(1) 밀폐 플라스크 속 사이다 평형에서 정반응이 우세하게 진행되면 압력 센서 수치가 상승한다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O). 주사기를 당긴 직후 급감은 보일 법칙에 의한 물리적 변화이며, 이후 압력이 서서히 올라 수평을 이루는 구간이 역반응 평형 이동입니다."
+               data-no="다시 확인해 보세요. 부피 증가 직후 급감 뒤에 CO₂(g)가 발생하며 기압이 일부 회복되는 구간이 평형 이동입니다.">
+            <p>(2) 주사기를 당겨 기압이 급감한 뒤 서서히 다시 상승하며 수평에 도달하는 구간이 화학 평형 이동 구간이다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O). 정반응이 발열이므로 온도를 높이면 흡열 방향인 역반응이 우세해져 용존 탄산 농도와 평형 상수 K가 모두 작아집니다."
+               data-no="다시 확인해 보세요. 발열 반응에서 온도가 오르면 역반응이 우세해지고 평형 상수 K도 감소합니다.">
+            <p>(3) 사이다를 45 °C 온수 수조에 넣으면 역반응이 우세해져 용존 탄산 농도와 평형 상수 K가 모두 감소한다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X). H₂(g) + I₂(g) ⇌ 2HI(g)는 반응 전후 기체 몰수 합이 2 mol로 같으므로 압력을 높여도 평형은 이동하지 않습니다."
+               data-no="다시 확인해 보세요. 반응물 기체(2 mol)와 생성물 기체(2 mol)의 몰수가 같으면 압력 변화로 평형이 이동하지 않습니다.">
+            <p>(4) H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g) 평형에서 온도를 유지하며 압력을 높이면 정반응으로 평형이 이동한다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 로드 (file:// 로컬 & HTTPS 온라인 100% 호환) -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- 이 차시 전용 인터랙션 & 사이다 가상 공정 시뮬레이터 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* Safe Canvas roundRect polyfill */
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, radii) {
+          var r = Array.isArray(radii) ? radii : [radii || 0, radii || 0, radii || 0, radii || 0];
+          var tl = r[0] || 0, tr = r[1] || 0, br = r[2] || 0, bl = r[3] || 0;
+          this.moveTo(x + tl, y);
+          this.lineTo(x + w - tr, y);
+          this.quadraticCurveTo(x + w, y, x + w, y + tr);
+          this.lineTo(x + w, y + h - br);
+          this.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+          this.lineTo(x + bl, y + h);
+          this.quadraticCurveTo(x, y + h, x, y + h - bl);
+          this.lineTo(x, y + tl);
+          this.quadraticCurveTo(x, y, x + tl, y);
+          this.closePath();
+          return this;
+        };
+      }
+
+      /* 1. Prediction Quiz SVG Sensor Live Readout Sync (Slides 4 & 5) */
+      document.querySelectorAll('[data-quiz][data-sensor-target]').forEach(function (quiz) {
+        var targetId = quiz.dataset.sensorTarget;
+        var solvedVal = quiz.dataset.sensorVal || '';
+        quiz.querySelectorAll('.quiz-opt').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            var readout = document.getElementById(targetId);
+            if (!readout) return;
+            if (opt.dataset.correct === 'true') {
+              readout.textContent = solvedVal;
+              readout.setAttribute('fill', '#D9FF00');
+            }
+          });
+        });
+      });
+
+      /* 2. Padlet Upload Interactive Checklist (Slide 16) */
+      document.querySelectorAll('[data-check-item]').forEach(function (row) {
+        row.addEventListener('click', function (e) {
+          e.stopPropagation();
+          row.classList.toggle('checked');
+        });
+      });
+
+      /* 3. Interactive Cider Factory Pressure & Temperature Simulator (Slide 12) */
+      var canvas = document.getElementById('bottleCanvas');
+      if (!canvas) return;
+
+      var P = 2.5;
+      var T = 15;
+      var N = 42;
+      var pts = Array.from({ length: N }, function (_, i) {
+        return {
+          x: 64 + Math.random() * 392,
+          y: 120 + Math.random() * 380,
+          vx: (Math.random() - 0.5) * 2.5,
+          vy: (Math.random() - 0.5) * 2.5,
+          liq: i < 24
+        };
+      });
+
+      function calcPct() {
+        var f = 0.16 + 0.45 * ((P - 1.0) / 4.0) + 0.30 * ((36 - T) / 32);
+        return Math.round(Math.max(15, Math.min(93, f * 100)));
+      }
+
+      function updateUI() {
+        var pct = calcPct();
+        var aq = Math.round(N * pct / 100);
+        pts.forEach(function (p, i) { p.liq = i < aq; });
+
+        document.getElementById('cPct').textContent = pct + '%';
+        var fill = document.getElementById('cFill');
+        fill.style.height = pct + '%';
+        document.getElementById('cStat').textContent = '압력 ' + P.toFixed(1) + ' atm · 온도 ' + T + '°C';
+
+        var pass = pct >= 80;
+        fill.classList.toggle('pass', pass);
+        var badge = document.getElementById('mBadge');
+        badge.classList.toggle('clear', pass);
+        badge.textContent = pass ? '목표 달성 (' + pct + '%)' : '목표: 80% 이상';
+
+        var card = document.getElementById('unlockCard');
+        card.classList.toggle('unlocked', pass);
+        if (pass) {
+          card.querySelector('.u-tag').textContent = '르샤틀리에 원리';
+          document.getElementById('uTitle').textContent = '고압(4.5 atm) + 저온(4°C) → 정반응 우세';
+          document.getElementById('uBody').textContent =
+            '기체 몰수가 감소하는 방향(고압)과 열을 방출하는 방향(저온)이 모두 정반응입니다.';
+        } else {
+          card.querySelector('.u-tag').textContent = '원리 확인';
+          document.getElementById('uTitle').textContent = '탄산 농도 80% 이상에서 원리가 열립니다.';
+          document.getElementById('uBody').textContent = pct <= 40
+            ? '역반응이 우세해 CO₂가 빠져나가고 있습니다.'
+            : '압력과 온도를 더 유리하게 맞춰 보세요.';
+        }
+      }
+
+      document.querySelectorAll('#pSeg .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          P = parseFloat(btn.dataset.p);
+          document.querySelectorAll('#pSeg .seg-btn').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          updateUI();
+        });
+      });
+
+      document.querySelectorAll('#tSeg .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          T = parseInt(btn.dataset.t, 10);
+          document.querySelectorAll('#tSeg .seg-btn').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          updateUI();
+        });
+      });
+
+      var ctx = canvas.getContext('2d');
+
+      function drawBottle(frame) {
+        var W = canvas.width;
+        var H = canvas.height;
+        var liqY = 258;
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(42, 30, W - 84, H - 62, 34);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(44, 32, W - 88, H - 66, 32);
+        ctx.clip();
+
+        var pDrop = ((P - 1.0) / 3.5) * 66;
+        if (pDrop > 2) {
+          ctx.fillStyle = '#E2E8F0';
+          ctx.fillRect(44, 32, W - 88, pDrop);
+          ctx.fillStyle = '#141414';
+          ctx.fillRect(44, 32 + pDrop - 8, W - 88, 8);
+        }
+
+        ctx.fillStyle = T <= 6
+          ? 'rgba(29, 78, 216, 0.16)'
+          : (T >= 26 ? 'rgba(255, 90, 31, 0.12)' : 'rgba(56, 189, 248, 0.16)');
+        ctx.fillRect(44, liqY, W - 88, H - liqY - 34);
+
+        ctx.strokeStyle = '#1D4ED8';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        for (var x = 44; x <= W - 44; x += 12) {
+          var y = liqY + Math.sin(x * 0.035 + frame * 0.08) * 4;
+          if (x === 44) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        var spd = 0.55 + (T / 36) * 1.8;
+        pts.forEach(function (p) {
+          var minY = p.liq ? liqY + 18 : 44 + pDrop + 14;
+          var maxY = p.liq ? H - 52 : liqY - 16;
+          if (p.y < minY) p.y += 5;
+          else if (p.y > maxY) p.y -= 5;
+          else { p.x += p.vx * spd; p.y += p.vy * spd; }
+
+          if (p.x < 66) { p.x = 66; p.vx *= -1; }
+          if (p.x > W - 66) { p.x = W - 66; p.vx *= -1; }
+          if (p.y < minY) { p.y = minY; p.vy = Math.abs(p.vy); }
+          if (p.y > maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.liq ? 9.5 : 8.5, 0, Math.PI * 2);
+          ctx.fillStyle = p.liq ? '#1D4ED8' : '#FF5A1F';
+          ctx.fill();
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        ctx.fillStyle = '#141414';
+        ctx.font = '900 16px Pretendard, sans-serif';
+        ctx.fillText('● 기체 CO₂(g)', 64, H - 46);
+        ctx.fillStyle = '#1D4ED8';
+        ctx.fillText('● 용존 H₂CO₃(aq)', 210, H - 46);
+      }
+
+      updateUI();
+      var simSlideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(canvas.closest('.slide'));
+      window.ChemWidgets.createManagedLoop(simSlideIdx, drawBottle);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="아스피린 합성과 살리실산 구조 개선 도식">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">최초의 합성 의약품 아스피린: 부작용을 개선한 분자 구조 설계</text>
+  <!-- Left: Salicylic Acid -->
+  <rect x="28" y="68" width="318" height="316" rx="18" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+  <text x="187" y="104" text-anchor="middle" font-size="19" font-weight="900" fill="#DC2626">버드나무 껍질 · 살리실산</text>
+  <g transform="translate(154, 232)">
+    <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#141414" stroke-width="2.5"/>
+    <line x1="0" y1="-46" x2="0" y2="-68" stroke="#141414" stroke-width="3"/>
+    <text x="0" y="-76" text-anchor="middle" font-size="17" font-weight="900">COOH</text>
+    <line x1="40" y1="-23" x2="62" y2="-36" stroke="#DC2626" stroke-width="4"/>
+    <rect x="58" y="-54" width="54" height="32" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+    <text x="85" y="-32" text-anchor="middle" font-size="18" font-weight="900" fill="#DC2626">OH</text>
+  </g>
+  <text x="187" y="324" text-anchor="middle" font-size="16" font-weight="900" fill="#991B1B">해열·진통 효과는 좋지만</text>
+  <text x="187" y="352" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">심한 위장 장애 · 쓴맛 부작용!</text>
+
+  <!-- Center Arrow: Esterification -->
+  <path d="M 358 224 L 468 224" stroke="#1D4ED8" stroke-width="6"/>
+  <polygon points="482,224 462,212 462,236" fill="#1D4ED8"/>
+  <rect x="358" y="148" width="124" height="60" rx="12" fill="#D9FF00" stroke="#141414" stroke-width="2.5"/>
+  <text x="420" y="174" text-anchor="middle" font-size="15.5" font-weight="900">에스터화 반응</text>
+  <text x="420" y="198" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">+ 아세트산 무수물</text>
+  <text x="420" y="256" text-anchor="middle" font-size="14" font-weight="900" fill="#1D4ED8">호프만 (1897)</text>
+
+  <!-- Right: Aspirin -->
+  <rect x="494" y="68" width="318" height="316" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <text x="653" y="104" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">아세틸살리실산 (아스피린)</text>
+  <g transform="translate(612, 232)">
+    <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#1D4ED8" stroke-width="2.5"/>
+    <line x1="0" y1="-46" x2="0" y2="-68" stroke="#141414" stroke-width="3"/>
+    <text x="0" y="-76" text-anchor="middle" font-size="17" font-weight="900">COOH</text>
+    <line x1="40" y1="-23" x2="62" y2="-36" stroke="#1D4ED8" stroke-width="4"/>
+    <rect x="56" y="-54" width="102" height="32" rx="9" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+    <text x="107" y="-32" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">OCOCH₃</text>
+  </g>
+  <text x="653" y="324" text-anchor="middle" font-size="16" font-weight="900" fill="#1E40AF">−OH기를 에스터기로 치환해</text>
+  <text x="653" y="352" text-anchor="middle" font-size="16" font-weight="900" fill="#059669">위장 자극 ↓ · 안전하게 대량 보급!</text>
+
+  <rect x="28" y="408" width="784" height="82" rx="16" fill="#141414"/>
+  <text x="420" y="442" text-anchor="middle" font-size="19" font-weight="900" fill="#D9FF00">교훈: 천연물의 작용기 하나만 화학적으로 개량해도 인류를 구하는 신약이 탄생한다!</text>
+  <text x="420" y="472" text-anchor="middle" font-size="15.5" font-weight="700" fill="#CBD5E1">살리실산(C₇H₆O₃) → 아세틸살리실산(C₉H₈O₄, 아스피린)</text>
+
+</svg>

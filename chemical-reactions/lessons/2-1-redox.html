@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅱ-1-1 산화와 환원 · 2022 개정 화학반응의 세계</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="2-1">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅱ-1-1 산화와 환원">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅱ. 산화·환원 반응 · 미래엔 p.38~45</div>
+          <h1 class="cover-title">2-1 <span class="ac">산화와 환원</span></h1>
+          <p class="cover-desc">전자의 이동과 산화수 규칙으로 산화·환원 반응을 정량적으로 판별하고, 반쪽 반응식을 이용해 복잡한 화학 반응식을 완성합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>산화수 결정 규칙을 적용하여 원자의 산화수를 구하고 산화제·환원제를 판별할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>잃은 전자 수와 얻은 전자 수가 같음을 이용해 산화·환원 반응식을 완성할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12화반02-01]</span>
+            <span class="cover-tag">학습지 II-1-1 연동</span>
+            <span class="cover-tag">산화수 · 전자 이동 판별기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>고려청자의 신비로운 <span class="ac">비취색</span> — 흙 속 철(Fe)에 무슨 일이?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="흙 속 철(Fe)의 산화·환원 상태가 만들어낸 고려청자의 신비로운 비취색">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-1_motive.webp" alt="흙 속 철(Fe)의 산화·환원 상태가 만들어낸 고려청자의 신비로운 비취색" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">흙 속 철(Fe)의 산화·환원 상태가 만들어낸 고려청자의 신비로운 비취색</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>똑같은 붉은 철 성분이 든 흙을 구웠는데, 가마 속 산소 공급을 줄이면 붉은빛 대신 영롱한 푸른 비취색 고려청자가 탄생하는 까닭은?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 가마 속 일산화 탄소(CO)가 붉은 산화 철(Fe³⁺)을 푸른빛의 철 이온(Fe²⁺)으로 <span class="blank-pill" data-blank>환원</span>시키기 때문이다!</p>
+              <p>• 전자의 이동과 가상의 전하인 <span class="blank-pill" data-blank>산화수 변화</span>로 모든 산화·환원 반응을 추적할 수 있다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: <strong>산화수 4대 규칙</strong>과 <strong>반쪽 반응식</strong>으로 어떤 산화·환원 반응도 완성합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 전자 이동과 산화수 -->
+      <section class="slide" data-title="전자 이동과 산화수의 정의">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 산화와 환원의 확장</div>
+            <h2>전자의 이동과 <span class="ac">산화수</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>전자 이동과 동시성</small>
+            <h3>산화 = 전자 잃음 · 환원 = 전자 얻음</h3>
+            <p>• 전자를 <span class="blank-pill" data-blank>잃는</span> 반응 → <strong>산화</strong> (산화수 <span class="blank-pill" data-blank>증가</span>)</p>
+            <p>• 전자를 <span class="blank-pill" data-blank>얻는</span> 반응 → <strong>환원</strong> (산화수 <span class="blank-pill" data-blank>감소</span>)</p>
+            <p>• 산화와 환원은 반드시 동시에 일어나며 잃은 전자 수 = 얻은 전자 수!</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>산화수의 의미</small>
+            <h3>공유 결합에서도 전자 이동을 추적하는 가상의 전하</h3>
+            <p>공유 결합 물질에서는 <strong>전기음성도가 큰 원자</strong>가 공유 전자쌍을 모두 차지한다고 가정해 각 원자에 부여한 전하 값이다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 산화수 규칙 -->
+      <section class="slide" data-title="산화수 결정 규칙">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 산화수 4대 규칙</div>
+            <h2>어떤 물질이든 바로 구하는 <span class="ac">산화수 규칙</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <table class="ed-table">
+          <thead>
+            <tr><th>규칙</th><th>핵심 내용</th><th>대표 예시 및 예외</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>① 홑원소 물질</strong></td><td>모든 원자의 산화수 = <span class="blank-pill" data-blank>0</span></td><td>H₂, O₂, Fe, Cu, Cl₂ → 0</td></tr>
+            <tr><td><strong>② 이온</strong></td><td>단원자 이온 = 이온 전하 / 다원자 이온 합 = 전하</td><td>Cu²⁺(+2), MnO₄⁻(Mn: <span class="blank-pill" data-blank>+7</span>)</td></tr>
+            <tr><td><strong>③ 화합물 합</strong></td><td>화합물 산화수 총합 = 0 (F = −1, 1족 = +1, 2족 = +2)</td><td>CaCO₃(C: +4), SO₂(S: +4)</td></tr>
+            <tr><td><strong>④ H와 O</strong></td><td>보통 H = +1, O = −2</td><td>예외: MgH₂(H: <span class="blank-pill" data-blank>−1</span>), H₂O₂(O: <span class="blank-pill" data-blank>−1</span>), OF₂(O: +2)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 4: 산화제와 환원제 -->
+      <section class="slide" data-title="산화제와 환원제">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 3 · 헷갈리지 않는 구분</div>
+            <h2><span class="ac">산화제</span>와 <span class="ac">환원제</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>산화제 (Oxidizing agent)</small>
+            <h3>남을 산화시키고, 자신은 <span class="blank-pill" data-blank>환원</span>되는 물질</h3>
+            <p>• 전자를 잘 받아들이며 자신의 산화수는 <strong>감소</strong>한다.</p>
+            <p>• 예: O₂, Cl₂, MnO₄⁻, Cr₂O₇²⁻, Ag⁺</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>환원제 (Reducing agent)</small>
+            <h3>남을 환원시키고, 자신은 <span class="blank-pill" data-blank>산화</span>되는 물질</h3>
+            <p>• 전자를 잘 내놓으며 자신의 산화수는 <strong>증가</strong>한다.</p>
+            <p>• 예: 금속(Na, Mg, Zn, Cu), H₂, CO, C</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: INTERACTIVE REDOX ANALYZER -->
+      <section class="slide" data-title="실습 · 산화수 변화 & 산화제·환원제 판별기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 탐구 · 산화수 추적기</div>
+            <h2>반응식 속 <span class="ac">산화수 변화와 전자 이동</span> 분석하기</h2>
+          </div>
+        </div>
+        <div class="sim-layout">
+          <div class="ed-card sim-controls">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>반응식 선택</span></div>
+              <div class="preset-row" id="redox21Btns">
+                <button class="ed-btn primary" data-r="0">① Cu + 2Ag⁺</button>
+                <button class="ed-btn ghost" data-r="1">② CH₄ + 2O₂</button>
+                <button class="ed-btn ghost" data-r="2">③ Fe₂O₃ + 3CO</button>
+                <button class="ed-btn ghost" data-r="3">④ 2H₂O₂ 분해</button>
+                <button class="ed-btn ghost" data-r="4">⑤ HCl + NaOH</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>산화(환원제)</small><strong id="ro21Ox">Cu (0 → +2)</strong></div>
+              <div class="readout-box"><small>환원(산화제)</small><strong id="ro21Red">Ag⁺ (+1 → 0)</strong></div>
+            </div>
+            <div class="ed-card" style="padding:14px;background:#F0FDFA;font-size:17px;line-height:1.55" id="ro21Note">
+              Cu 원자 1개가 전자 2개를 잃고 산화, Ag⁺ 2개가 전자 1개씩 총 2개를 얻어 환원됩니다.
+            </div>
+          </div>
+          <div class="ed-card sim-canvas-wrap">
+            <canvas id="cv21" width="760" height="430"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 반쪽 반응식 완성 -->
+      <section class="slide" data-title="반쪽 반응식으로 반응식 완성하기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 4 · 반응식 계수 맞추기</div>
+            <h2><span class="ac">반쪽 반응식</span> 4단계 완성법</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="summary-grid" style="grid-template-columns:repeat(2,1fr)">
+          <div class="ed-card summary-item"><div class="s-num">STEP 1</div><h3>산화·환원 반쪽 분리</h3><p>산화되는 반응과 환원되는 반응을 두 개의 반쪽 반응식으로 나눈다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">STEP 2</div><h3>원자 수 맞추기</h3><p>O는 <span class="blank-pill" data-blank>H₂O</span>로, H는 산성 조건에서 <span class="blank-pill" data-blank>H⁺</span>으로 개수를 맞춘다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">STEP 3</div><h3>전하량(e⁻) 맞추기</h3><p>양변의 총 전하량이 같아지도록 필요한 쪽에 전자(e⁻)를 더한다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">STEP 4</div><h3>전자 수 일치 후 합산</h3><p>잃은 전자 수 = <span class="blank-pill" data-blank>얻은 전자 수</span>가 되도록 최소공배수를 곱해 더한다.</p></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 퀴즈 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 현장 자료 &amp; 산화수 도식</div>
+            <h2>용광로 <span class="ac">철의 제련</span>과 메테인 연소의 산화수 변화</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="용광로에서 CO 환원제로 산화 철(Fe₂O₃)을 순수한 쇳물(Fe)로 제련하는 모습">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-1_fig1.webp" alt="용광로에서 CO 환원제로 산화 철(Fe₂O₃)을 순수한 쇳물(Fe)로 제련하는 모습" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">용광로에서 CO 환원제로 산화 철(Fe₂O₃)을 순수한 쇳물(Fe)로 제련하는 모습</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="CH₄ + 2O₂ → CO₂ + 2H₂O 반응에서 C(−4→+4 산화)와 O(0→−2 환원) 산화수 변화">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-1_fig2.svg" alt="CH₄ + 2O₂ → CO₂ + 2H₂O 반응에서 C(−4→+4 산화)와 O(0→−2 환원) 산화수 변화" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">CH₄ + 2O₂ → CO₂ + 2H₂O 반응에서 C(−4→+4 산화)와 O(0→−2 환원) 산화수 변화</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="개념 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">형성 평가</div>
+            <h2>Ⅱ-1-1 <span class="ac">개념 확인 퀴즈</span></h2>
+          </div>
+        </div>
+        <div class="split-50">
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">Q1</div>
+            <p class="q-stem">다음 질소 화합물 중 질소(N)의 산화수가 가장 큰 물질은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① NH₃</button>
+              <button class="q-opt" data-opt="1">② N₂</button>
+              <button class="q-opt" data-opt="2">③ NO₂</button>
+              <button class="q-opt" data-opt="3">④ N₂O</button>
+            </div>
+            <div class="q-feedback">정답 ③! 산화수는 NH₃(−3), N₂(0), N₂O(+1), NO₂(+4)이므로 NO₂가 가장 큽니다.</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="3">
+            <div class="q-badge">Q2</div>
+            <p class="q-stem">다음 화학 반응 중 산화·환원 반응이 아닌 것은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① CH₄ + 2O₂ → CO₂ + 2H₂O</button>
+              <button class="q-opt" data-opt="1">② Cu + 2Ag⁺ → Cu²⁺ + 2Ag</button>
+              <button class="q-opt" data-opt="2">③ Fe + Cl₂ → FeCl₂</button>
+              <button class="q-opt" data-opt="3">④ HCl + NaOH → NaCl + H₂O</button>
+            </div>
+            <div class="q-feedback">정답 ④! 중화 반응에서는 모든 원자의 산화수가 변하지 않으므로 산화·환원 반응이 아닙니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: 정리 -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>반쪽 반응식으로 구리-질산 반응식 계수 완성 (교과서 p.71 Q03)</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">a Cu + b H⁺ + c NO₃⁻ → d Cu²⁺ + e NO₂ + f H₂O 의 최소 정수 계수를 반쪽 반응식으로 완성하시오.</p>
+            <div class="step-box"><strong>산화 반쪽</strong> : Cu → Cu²⁺ + <span class="blank-pill" data-blank>2e⁻</span></div>
+              <div class="step-box"><strong>환원 반쪽</strong> : (NO₃⁻ + 2H⁺ + e⁻ → NO₂ + H₂O) × <span class="blank-pill" data-blank>2배</span></div>
+              <div class="step-box"><strong>완성식</strong> : Cu + <span class="blank-pill" data-blank>4H⁺ + 2NO₃⁻ → Cu²⁺ + 2NO₂ + 2H₂O</span> (계수 합 = 12)</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">(가) SO₂+Cl₂+2H₂O→H₂SO₄+2HCl, (나) SO₂+2H₂S→3S+2H₂O 에서 SO₂의 역할로 옳은 것은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① (가) 산화제 · (나) 산화제</button>
+              <button class="q-opt" data-opt="1">② (가) 환원제 · (나) 환원제</button>
+              <button class="q-opt" data-opt="2">③ (가) 환원제 · (나) 산화제</button>
+              <button class="q-opt" data-opt="3">④ (가) 산화제 · (나) 환원제</button>
+            </div>
+            <div class="q-feedback">정답 ③! (가)에서 S는 +4→+6(산화, 환원제), (나)에서 S는 +4→0(환원, 산화제)으로 양면성을 보입니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 다음 차시">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">차시 마무리</div>
+            <h2>오늘 배운 내용 <span class="ac">3줄 요약</span></h2>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="ed-card summary-item"><div class="s-num">01</div><h3>산화수 변화</h3><p>산화수 증가 = 산화(전자 잃음), 산화수 감소 = 환원(전자 얻음).</p></div>
+          <div class="ed-card summary-item"><div class="s-num">02</div><h3>산화제·환원제</h3><p>자신이 환원되면 산화제, 자신이 산화되면 환원제이다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">03</div><h3>전자 보존</h3><p>반쪽 반응식에서 잃은 총 전자 수와 얻은 총 전자 수는 반드시 같다.</p></div>
+        </div>
+        <div class="ed-card next-banner">
+          <span>다음 차시 예고</span>
+          <strong>Ⅱ-1-2 화학 전지의 발전 (볼타에서 리튬 이온·전고체 전지까지)</strong>
+          <a class="ed-btn primary" href="2-2-battery-evolution.html">다음 차시로 →</a>
+        </div>
+      </section>
+    
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    (function(){
+      const cv = document.getElementById('cv21');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const DATA = [
+        { eq:'Cu  +  2Ag⁺  →  Cu²⁺  +  2Ag', ox:'Cu (0 → +2)', red:'Ag⁺ (+1 → 0)', isRedox:true,
+          items:[['Cu','0','#DC2626'],['2Ag⁺','+1','#1D4ED8'],['Cu²⁺','+2','#DC2626'],['2Ag','0','#1D4ED8']],
+          arcTop:'산화: 전자 2e⁻ 잃음 (+2)', arcBot:'환원: 전자 1e⁻×2 얻음 (−2)',
+          note:'Cu는 전자를 잃고 산화(환원제), Ag⁺은 전자를 얻어 환원(산화제)됩니다.' },
+        { eq:'CH₄  +  2O₂  →  CO₂  +  2H₂O', ox:'C (−4 → +4)', red:'O (0 → −2)', isRedox:true,
+          items:[['CH₄','C: −4','#DC2626'],['2O₂','O: 0','#1D4ED8'],['CO₂','C: +4','#DC2626'],['2H₂O','O: −2','#1D4ED8']],
+          arcTop:'산화: C 산화수 +8 증가', arcBot:'환원: O(4개) 산화수 −2×4 감소',
+          note:'메테인의 연소는 공유 결합 물질 사이의 대표적인 산화·환원 반응입니다.' },
+        { eq:'Fe₂O₃  +  3CO  →  2Fe  +  3CO₂', ox:'C (+2 → +4)', red:'Fe (+3 → 0)', isRedox:true,
+          items:[['Fe₂O₃','Fe: +3','#1D4ED8'],['3CO','C: +2','#DC2626'],['2Fe','Fe: 0','#1D4ED8'],['3CO₂','C: +4','#DC2626']],
+          arcTop:'환원: Fe(2개) −3×2 = −6', arcBot:'산화: C(3개) +2×3 = +6',
+          note:'철의 제련: CO가 환원제로 작용해 Fe₂O₃를 순수한 철(Fe)로 환원합니다.' },
+        { eq:'2H₂O₂  →  2H₂O  +  O₂', ox:'O (−1 → 0)', red:'O (−1 → −2)', isRedox:true,
+          items:[['H₂O₂','O: −1','#DC2626'],['H₂O₂','O: −1','#1D4ED8'],['2H₂O','O: −2','#1D4ED8'],['O₂','O: 0','#DC2626']],
+          arcTop:'자기 산화·환원: O(−1) → O₂(0)', arcBot:'자기 산화·환원: O(−1) → H₂O(−2)',
+          note:'과산화 수소는 한 물질 속 산소(−1)가 동시에 산화(0)와 환원(−2)을 일으킵니다!' },
+        { eq:'HCl  +  NaOH  →  NaCl  +  H₂O', ox:'없음', red:'없음', isRedox:false,
+          items:[['HCl','H:+1 Cl:−1','#64748B'],['NaOH','Na:+1 O:−2','#64748B'],['NaCl','Na:+1 Cl:−1','#64748B'],['H₂O','H:+1 O:−2','#64748B']],
+          arcTop:'산화수 변화 없음!', arcBot:'산·염기 중화 반응 ≠ 산화·환원',
+          note:'모든 원자의 산화수가 반응 전후 동일하므로 산화·환원 반응이 아닙니다.' }
+      ];
+      let idx = 0;
+
+      function render() {
+        const d = DATA[idx];
+        document.getElementById('ro21Ox').textContent = d.ox;
+        document.getElementById('ro21Red').textContent = d.red;
+        document.getElementById('ro21Note').textContent = d.note;
+
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = '#FAF8F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 24px Pretendard'; ctx.textAlign = 'center';
+        ctx.fillText(d.eq, 380, 52);
+
+        const xs = [115, 280, 480, 645];
+        ctx.fillStyle = '#64748B'; ctx.font = '900 26px Pretendard';
+        ctx.fillText('+', 198, 224); ctx.fillText('→', 380, 224); ctx.fillText('+', 562, 224);
+
+        d.items.forEach((it, i) => {
+          const x = xs[i], y = 215;
+          ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = it[2]; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(x - 62, y - 42, 124, 84, 16); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0F172A'; ctx.font = '900 20px Pretendard'; ctx.fillText(it[0], x, y - 2);
+          ctx.fillStyle = it[2]; ctx.font = '800 15px Pretendard'; ctx.fillText(it[1], x, y + 26);
+        });
+
+        // Top & Bottom connection lines
+        ctx.strokeStyle = d.isRedox ? '#DC2626' : '#94A3B8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(xs[0], 170); ctx.lineTo(xs[0], 112); ctx.lineTo(xs[2], 112); ctx.lineTo(xs[2], 170); ctx.stroke();
+        ctx.fillStyle = d.isRedox ? '#DC2626' : '#64748B'; ctx.font = '800 15px Pretendard';
+        ctx.fillText(d.arcTop, (xs[0]+xs[2])/2, 100);
+
+        ctx.strokeStyle = d.isRedox ? '#1D4ED8' : '#94A3B8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(xs[1], 260); ctx.lineTo(xs[1], 335); ctx.lineTo(xs[3], 335); ctx.lineTo(xs[3], 260); ctx.stroke();
+        ctx.fillStyle = d.isRedox ? '#1D4ED8' : '#64748B'; ctx.font = '800 15px Pretendard';
+        ctx.fillText(d.arcBot, (xs[1]+xs[3])/2, 362);
+      }
+
+      document.querySelectorAll('#redox21Btns button').forEach(b => b.addEventListener('click', () => {
+        idx = Number(b.dataset.r);
+        document.querySelectorAll('#redox21Btns button').forEach(x => x.className = 'ed-btn ghost');
+        b.className = 'ed-btn primary'; render();
+      }));
+      render();
+    })();
+    
+  </script>
+</body>
+</html>

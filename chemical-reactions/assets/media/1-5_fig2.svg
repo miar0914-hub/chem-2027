@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="증류수 약산 염 완충 용액 pH 변화 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">4가지 수용액에 0.1 M HCl · NaOH 몇 방울 첨가 시 pH 변화 비교</text>
+  <!-- Bar chart of |ΔpH| for 4 solutions -->
+  <line x1="90" y1="386" x2="770" y2="386" stroke="#141414" stroke-width="3.5"/>
+  <line x1="90" y1="386" x2="90" y2="88" stroke="#141414" stroke-width="3.5"/>
+  <text x="46" y="240" text-anchor="middle" font-size="17" font-weight="900" transform="rotate(-90 46 240)">pH 변화 폭 (|ΔpH|)</text>
+
+  <!-- 1. Distilled Water (huge ΔpH ~ 4.5) -->
+  <rect x="136" y="114" width="110" height="272" rx="10" fill="#EF4444" stroke="#141414" stroke-width="3"/>
+  <text x="191" y="102" text-anchor="middle" font-size="19" font-weight="900" fill="#DC2626">ΔpH ≈ 4~5</text>
+  <text x="191" y="416" text-anchor="middle" font-size="17" font-weight="900">① 증류수</text>
+  <text x="191" y="440" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">급격한 변화</text>
+
+  <!-- 2. Acetic Acid alone (medium ΔpH ~ 1.8) -->
+  <rect x="298" y="256" width="110" height="130" rx="10" fill="#F59E0B" stroke="#141414" stroke-width="3"/>
+  <text x="353" y="244" text-anchor="middle" font-size="18" font-weight="900" fill="#B45309">ΔpH ≈ 1.8</text>
+  <text x="353" y="416" text-anchor="middle" font-size="17" font-weight="900">② 아세트산 단독</text>
+  <text x="353" y="440" text-anchor="middle" font-size="14" font-weight="800" fill="#64748B">짝염기 부족</text>
+
+  <!-- 3. Sodium Acetate alone (medium ΔpH ~ 2.4) -->
+  <rect x="460" y="218" width="110" height="168" rx="10" fill="#3B82F6" stroke="#141414" stroke-width="3"/>
+  <text x="515" y="206" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">ΔpH ≈ 2.4</text>
+  <text x="515" y="416" text-anchor="middle" font-size="17" font-weight="900">③ CH₃COONa 단독</text>
+  <text x="515" y="440" text-anchor="middle" font-size="14" font-weight="800" fill="#64748B">약산 부족</text>
+
+  <!-- 4. Buffer Solution (tiny ΔpH ~ 0.1!) -->
+  <rect x="622" y="366" width="110" height="20" rx="6" fill="#10B981" stroke="#141414" stroke-width="3"/>
+  <rect x="606" y="302" width="142" height="44" rx="10" fill="#D9FF00" stroke="#141414" stroke-width="2.5"/>
+  <text x="677" y="330" text-anchor="middle" font-size="18" font-weight="900" fill="#065F46">ΔpH ≈ 0.1!</text>
+  <text x="677" y="416" text-anchor="middle" font-size="17" font-weight="900" fill="#059669">④ 완충 용액</text>
+  <text x="677" y="440" text-anchor="middle" font-size="14" font-weight="900" fill="#059669">거의 변화 없음</text>
+
+  <rect x="86" y="464" width="684" height="40" rx="10" fill="#141414"/>
+  <text x="428" y="490" text-anchor="middle" font-size="16.5" font-weight="900" fill="#D9FF00">완충 작용의 조건: 약산과 그 짝염기가 모두 충분한 농도로 공존해야 함!</text>
+
+</svg>

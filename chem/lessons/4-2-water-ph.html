@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅳ-1-2 물의 자동 이온화와 pH · 2022 개정 화학</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ==================== LESSON 4-2 CUSTOM STYLES ==================== */
+    :root {
+      --acid: #EF4444;
+      --acid-soft: #FEE2E2;
+      --acid-deep: #B91C1C;
+      --base: #2563EB;
+      --base-soft: #DBEAFE;
+      --base-deep: #1D4ED8;
+      --neutral: #059669;
+      --neutral-soft: #D1FAE5;
+    }
+
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.72;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Standard Ion Color Tokens (H+/H3O+ = RED #EF4444, OH- = BLUE #2563EB) */
+    .c-acid { color: var(--acid); }
+    .c-base { color: var(--base); }
+    .c-neu { color: var(--neutral); }
+    .c-u4 { color: var(--unit-ac); }
+
+    .ion-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 4px 16px; border-radius: 12px; border: 2.5px solid var(--ink);
+      font-weight: 900; line-height: 1.2;
+    }
+    .ion-pill.acid { background: var(--acid-soft); color: var(--acid); }
+    .ion-pill.base { background: var(--base-soft); color: var(--base); }
+    .ion-pill.neu { background: var(--neutral-soft); color: var(--neutral); }
+    .ion-pill.water { background: #F8FAFC; color: var(--ink); }
+
+    .temp-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px; border-radius: 999px;
+      background: #FEF3C7; color: #92400E;
+      border: 2.5px solid var(--ink); font-size: 18px; font-weight: 900;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .temp-badge.hot { background: #FEE2E2; color: #991B1B; }
+
+    /* Shared Layout Splits */
+    .split-48-52 {
+      flex: 1; display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 36px; min-height: 0; align-items: stretch;
+    }
+    .split-52-48 {
+      flex: 1; display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 36px; min-height: 0; align-items: stretch;
+    }
+    .visual-stage {
+      padding: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background: #FFFFFF; position: relative;
+    }
+    .visual-stage.tinted { background: #F8FAFC; }
+
+    .info-stack { display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+    .info-card {
+      padding: 24px 28px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .info-card.highlight { background: var(--unit-soft); }
+    .info-card.acid-bg { background: var(--acid-soft); }
+    .info-card.base-bg { background: var(--base-soft); }
+    .info-card.warn { background: #FFF7ED; }
+    .info-card small {
+      font-size: 16px; font-weight: 900; color: var(--unit-ac); letter-spacing: 0.03em;
+    }
+    .info-card.acid-bg small { color: var(--acid-deep); }
+    .info-card.base-bg small { color: var(--base-deep); }
+    .info-card.warn small { color: #C2410C; }
+    .info-card h3 { font-size: 32px; font-weight: 900; line-height: 1.24; }
+    .info-card p { font-size: 24px; font-weight: 700; line-height: 1.56; color: var(--ink-2); }
+
+    /* Equation Step Flow */
+    .step-flow { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+    .step-row {
+      display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center;
+      padding: 20px 24px; border-radius: 18px; background: #FFFFFF;
+      border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+    }
+    .step-row.accent { background: var(--unit-soft); }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 14px; background: var(--ink); color: var(--lime);
+      font-size: 24px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    }
+    .step-content small { display: block; font-size: 16px; font-weight: 900; color: var(--ink-muted); margin-bottom: 4px; }
+    .step-content .eq-line { font-size: 30px; font-weight: 900; line-height: 1.4; color: var(--ink); }
+
+    /* Fraction Bar */
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+      margin: 0 8px; line-height: 1.15; font-size: 0.88em;
+    }
+    .frac .num { border-bottom: 3px solid var(--ink); padding: 0 10px 4px; }
+    .frac .den { padding: 4px 10px 0; }
+
+    /* Raw Decimal Strip (Slide 9) */
+    .dec-list { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+    .dec-row {
+      display: grid; grid-template-columns: 160px 1fr 120px; align-items: center; gap: 16px;
+      padding: 16px 22px; border-radius: 16px; background: #FFFFFF;
+      border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    }
+    .dec-name { font-size: 21px; font-weight: 900; }
+    .dec-val { font-family: var(--font-mono); font-size: 23px; font-weight: 800; color: var(--ink-2); letter-spacing: -0.02em; }
+    .dec-exp {
+      text-align: center; padding: 6px 12px; border-radius: 10px;
+      background: var(--unit-soft); border: 2px solid var(--ink);
+      font-size: 20px; font-weight: 900; color: var(--unit-ac);
+    }
+
+    /* Interactive pH Simulator (Slide 12) */
+    .sim-layout-ph {
+      flex: 1; display: grid; grid-template-columns: 1.16fr 0.84fr; gap: 28px; min-height: 0; align-items: stretch;
+    }
+    .ph-canvas-panel {
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    #phSimCanvas {
+      width: 100%; flex: 1; min-height: 460px; background: #F8FAFC;
+      border: 2.5px solid var(--ink); border-radius: 18px; display: block;
+    }
+    .ph-ctrl-panel {
+      padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between;
+    }
+    .slider-box {
+      padding: 14px 18px; border-radius: 16px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .slider-hd { display: flex; align-items: center; justify-content: space-between; font-size: 20px; font-weight: 900; }
+    .ph-range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 18px; border-radius: 999px;
+      border: 2.5px solid var(--ink); outline: none;
+      background: linear-gradient(90deg,
+        #DC2626 0%, #EF4444 14%, #F97316 28%, #EAB308 42%,
+        #22C55E 50%, #14B8A6 58%, #2563EB 72%, #4F46E5 86%, #7C3AED 100%);
+    }
+    .ph-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 32px; height: 32px; border-radius: 50%;
+      background: #FFFFFF; border: 4px solid var(--ink); box-shadow: 0 3px 8px rgba(0,0,0,0.28); cursor: pointer;
+    }
+    .ph-range::-moz-range-thumb {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #FFFFFF; border: 4px solid var(--ink); box-shadow: 0 3px 8px rgba(0,0,0,0.28); cursor: pointer;
+    }
+    .preset-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .preset-btn {
+      padding: 10px 8px; border-radius: 12px; border: 2.5px solid var(--ink);
+      background: #FFFFFF; color: var(--ink); text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+    }
+    .preset-btn b { font-size: 16px; font-weight: 900; line-height: 1.15; }
+    .preset-btn small { font-size: 13px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .preset-btn:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+    .preset-btn.on { background: var(--ink); color: var(--lime); box-shadow: 4px 4px 0 var(--unit-ac); }
+    .preset-btn.on small { color: #E2E8F0; }
+
+    .sim-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .sim-stat-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .readout-tile {
+      padding: 12px 14px; border-radius: 14px; border: 2.5px solid var(--ink); background: #FFFFFF; text-align: center;
+    }
+    .readout-tile small { display: block; font-size: 13px; font-weight: 900; color: var(--ink-muted); }
+    .readout-tile b { display: block; font-size: 23px; font-weight: 900; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .readout-tile.acid { background: var(--acid-soft); }
+    .readout-tile.acid b { color: var(--acid-deep); }
+    .readout-tile.base { background: var(--base-soft); }
+    .readout-tile.base b { color: var(--base-deep); }
+    .ratio-banner {
+      padding: 13px 16px; border-radius: 14px; border: 2.5px solid var(--ink);
+      background: var(--ink); color: var(--lime); text-align: center;
+      font-size: 18px; font-weight: 900; line-height: 1.35;
+    }
+
+    /* Calculation Worked Cards */
+    .calc-card {
+      padding: 28px 32px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .calc-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 14px; border-bottom: 3px solid var(--ink);
+    }
+    .calc-head h3 { font-size: 32px; font-weight: 900; }
+    .calc-step {
+      padding: 16px 20px; border-radius: 14px; background: var(--bg-subtle); border: 2px solid var(--border-soft);
+      font-size: 23px; font-weight: 800; line-height: 1.55;
+    }
+    .calc-step.final {
+      background: var(--unit-soft); border: 2.5px solid var(--ink);
+    }
+
+    /* Next Lesson Bar */
+    .next-teaser {
+      margin-top: 14px; padding: 16px 26px; border-radius: 16px;
+      background: var(--ink); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      font-size: 20px; font-weight: 800;
+    }
+    .next-teaser b { color: var(--lime); }
+
+    /* Restored Hook Slides (Clash + 4-Stage Twist) */
+    .clash-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr auto 1fr; gap: 26px; align-items: stretch; min-height: 0;
+    }
+    .clash-card { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .clash-photo {
+      height: 360px; background: #FFFFFF; border-bottom: 3px solid var(--ink);
+      position: relative; display: flex; align-items: center; justify-content: center; padding: 14px 18px;
+      overflow: hidden;
+    }
+    .clash-photo.photo-full { padding: 0; background: #141414; }
+    .clash-photo.photo-full img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .clash-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .clash-photo svg { width: 100%; height: 100%; display: block; }
+    .clash-body {
+      flex: 1; padding: 22px 28px; display: flex; flex-direction: column; gap: 10px; justify-content: center;
+    }
+    .clash-body h3 { font-size: 30px; font-weight: 900; line-height: 1.28; color: var(--ink); }
+    .clash-body p { font-size: 21px; font-weight: 700; line-height: 1.48; color: var(--ink-2); }
+    .vs-orb {
+      align-self: center; width: 78px; height: 78px; border-radius: 50%;
+      background: var(--lime); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; font-weight: 900; color: var(--ink); flex-shrink: 0;
+    }
+    .hook-prompt-bar {
+      margin-top: 20px; padding: 20px 30px; border-radius: 18px;
+      background: var(--ink); color: #FFFFFF; border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--unit-ac);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      font-size: 26px; font-weight: 900; line-height: 1.4;
+    }
+    .hook-prompt-bar b { color: var(--lime); }
+
+    /* 4-Stage Interactive Twist Cards */
+    .twist-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; min-height: 0; align-items: stretch;
+    }
+    .twist-card {
+      padding: 0; display: flex; flex-direction: column; overflow: hidden; cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .twist-card:hover { transform: translateY(-4px); box-shadow: 10px 10px 0 var(--ink); }
+    .twist-top {
+      padding: 20px 22px 18px; border-bottom: 3px solid var(--ink);
+      display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+      background: #F8FAFC;
+    }
+    .twist-card.stage-1 .twist-top { background: #FEF3C7; }
+    .twist-card.stage-2 .twist-top { background: #E0F2FE; }
+    .twist-card.stage-3 .twist-top { background: var(--unit-soft); }
+    .twist-card.stage-4 .twist-top { background: #141414; color: #FFFFFF; }
+    .twist-badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: var(--ink); color: var(--lime); font-size: 14px; font-weight: 900;
+    }
+    .twist-card.stage-3 .twist-badge { background: var(--unit-ac); color: #FFFFFF; }
+    .twist-card.stage-4 .twist-badge { background: var(--lime); color: var(--ink); }
+    .twist-grade { font-size: 26px; font-weight: 900; line-height: 1.25; }
+    .twist-icon { width: 88px; height: 88px; display: block; }
+    .twist-reveal {
+      flex: 1; padding: 24px 20px; position: relative; background: #FFFFFF;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px;
+      transition: background 0.25s ease;
+    }
+    .twist-reveal::after {
+      content: '?'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 62px; height: 62px; border-radius: 18px;
+      background: var(--ink); color: var(--lime);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: 900; box-shadow: 4px 4px 0 var(--unit-ac);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .twist-a {
+      filter: blur(11px); opacity: 0.14; transition: all 0.28s ease;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .twist-verdict { font-size: 25px; font-weight: 900; color: var(--ink); line-height: 1.3; }
+    .twist-detail { font-size: 19px; font-weight: 700; color: var(--ink-2); line-height: 1.48; }
+    .twist-card.open .twist-reveal { background: var(--lime); }
+    .twist-card.stage-3.open .twist-reveal { background: var(--unit-soft); }
+    .twist-card.stage-3.open .twist-verdict { color: var(--unit-ac); }
+    .twist-card.open .twist-reveal::after { opacity: 0; transform: translate(-50%, -50%) scale(0.7); pointer-events: none; }
+    .twist-card.open .twist-a { filter: none; opacity: 1; }
+
+    /* Study Mode Mobile Adaptation */
+    body.study-mode .split-48-52,
+    body.study-mode .split-52-48,
+    body.study-mode .sim-layout-ph,
+    body.study-mode .sim-stat-grid,
+    body.study-mode .sim-stat-2,
+    body.study-mode .clash-grid,
+    body.study-mode .twist-grid { grid-template-columns: 1fr; gap: 16px; }
+    body.study-mode .vs-orb { margin: 0 auto; width: 58px; height: 58px; font-size: 22px; }
+    body.study-mode .clash-photo { height: 240px; }
+    body.study-mode .clash-body h3 { font-size: 22px; }
+    body.study-mode .clash-body p { font-size: 17px; }
+    body.study-mode .hook-prompt-bar { font-size: 18px; padding: 16px 18px; }
+    body.study-mode .twist-reveal::after { display: none; }
+    body.study-mode .twist-a { filter: none; opacity: 1; }
+    body.study-mode .preset-grid { grid-template-columns: repeat(3, 1fr); }
+    body.study-mode .dec-row { grid-template-columns: 1fr; gap: 6px; }
+    body.study-mode .step-content .eq-line { font-size: 20px; }
+    body.study-mode .info-card h3 { font-size: 22px; }
+    body.study-mode .info-card p { font-size: 17px; }
+    body.study-mode .calc-step { font-size: 17px; }
+  </style>
+</head>
+<body data-lesson-id="4-2" data-unit="u4">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ==================== SLIDE 01: COVER ==================== -->
+      <section class="slide active" data-title="표지 · 물의 자동 이온화와 pH">
+        <canvas id="coverCanvas" width="1920" height="1080" aria-hidden="true"></canvas>
+        <div class="center-stage cover-front">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center">
+            <span class="kicker-pill unit">Ⅳ. 역동적인 화학 반응 · 1-2</span>
+            <span class="kicker-pill">[12화학04-01] · [12화학04-03]</span>
+          </div>
+          <h1 class="h-title" style="font-size:80px;margin-top:8px">
+            물의 <span class="ac">자동 이온화</span>와 <span class="c-acid">p</span><span class="c-base">H</span>
+          </h1>
+          <p class="h-sub" style="font-size:28px;font-weight:800;max-width:1180px">
+            2H<sub>2</sub>O(<span class="chem-state">l</span>) ⇄
+            <span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>(<span class="chem-state">aq</span>) +
+            <span class="c-base">OH<sup>−</sup></span>(<span class="chem-state">aq</span>)
+            &nbsp;·&nbsp; 물의 이온곱 상수(K<sub>w</sub>)와 상용로그로 읽는 수용액의 액성
+          </p>
+          <div class="cover-goals">
+            <div class="goal-pill">
+              <i>1</i>
+              <span>물의 자동 이온화 현상을 입자 모형으로 나타내고, 물의 이온곱 상수(<b>K<sub>w</sub></b>)의 의미를 설명할 수 있다.</span>
+            </div>
+            <div class="goal-pill">
+              <i>2</i>
+              <span>수용액의 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]와 [<span class="c-base">OH<sup>−</sup></span>]를 <b>pH</b>와 <b>pOH</b>로 변환하여 수용액의 액성을 판별할 수 있다.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 도입 1: 두 가지 상식의 정면 충돌 ==================== -->
+      <section class="slide" data-title="도입 1 · 두 가지 상식의 정면 충돌">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">도입 1 · 상식의 정면 충돌</span>
+            <h2>초등 안전 수칙 vs 중·고1 실험, <span class="ac">어느 쪽이 진짜일까?</span></h2>
+          </div>
+          <div class="ed-chip">우리가 배워 온 두 가지 기억</div>
+        </div>
+
+        <div class="clash-grid">
+          <div class="ed-card clash-card">
+            <div class="clash-photo photo-full">
+              <span class="tri-origin">초등 안전 상식</span>
+              <img src="../assets/4-2/ai_wet_hand_outlet.webp" alt="젖은 손으로 콘센트에 다가갈 때 감전 위험" />
+            </div>
+            <div class="clash-body">
+              <h3>"젖은 손으로 콘센트 만지면 감전!"</h3>
+              <p>어릴 때부터 귀에 못이 박히도록 배운 상식 — <b>물은 전기가 통한다!</b></p>
+            </div>
+            <div class="tri-foot" style="background:var(--acid);color:#FFFFFF">기억 ① · 물은 전기가 통한다!</div>
+          </div>
+
+          <div class="vs-orb" aria-hidden="true">VS</div>
+
+          <div class="ed-card clash-card">
+            <div class="clash-photo" style="background:#F8FAFC;padding:12px 16px">
+              <span class="tri-origin">중·고1 물의 전기분해</span>
+              <svg viewBox="0 0 640 340" role="img" aria-label="물의 전기분해 실험 장치 모식도 — 순수한 물에 수산화 나트륨 전해질 첨가">
+                <defs>
+                  <linearGradient id="elecWater" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E0F2FE" />
+                    <stop offset="100%" stop-color="#BAE6FD" />
+                  </linearGradient>
+                </defs>
+                <!-- DC Power Supply -->
+                <rect x="424" y="48" width="184" height="114" rx="16" fill="#1E293B" stroke="#141414" stroke-width="4" />
+                <rect x="442" y="66" width="148" height="44" rx="8" fill="#0F172A" stroke="#6D28D9" stroke-width="2.5" />
+                <text x="516" y="95" text-anchor="middle" font-size="22" font-weight="900" fill="#D9FF00">DC 9.0 V</text>
+                <circle cx="468" cy="136" r="13" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="468" y="142" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">+</text>
+                <circle cx="564" cy="136" r="13" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="564" y="142" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFFFF">−</text>
+
+                <!-- Wires -->
+                <path d="M468 149 L468 296 L152 296 L152 252" fill="none" stroke="#EF4444" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M564 149 L564 316 L284 316 L284 252" fill="none" stroke="#2563EB" stroke-width="4.5" stroke-linejoin="round" />
+
+                <!-- Water Trough / Beaker -->
+                <rect x="52" y="128" width="332" height="148" rx="14" fill="url(#elecWater)" stroke="#141414" stroke-width="4.5" />
+                <line x1="54" y1="146" x2="382" y2="146" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 6" />
+
+                <!-- Left Graduated Tube (+ pole, O2 = 1 vol) -->
+                <rect x="116" y="34" width="72" height="218" rx="34" fill="#FFFFFF" fill-opacity="0.72" stroke="#141414" stroke-width="4" />
+                <!-- Water level inside left tube (higher -> less gas O2) -->
+                <path d="M120 96 L184 96 L184 250 L120 250 Z" fill="#7DD3FC" fill-opacity="0.75" />
+                <!-- Gas region label O2 -->
+                <text x="152" y="64" text-anchor="middle" font-size="18" font-weight="900" fill="#DC2626">O₂</text>
+                <text x="152" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#991B1B">1 부피</text>
+                <!-- Bubbles (+) -->
+                <circle cx="144" cy="186" r="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" />
+                <circle cx="158" cy="154" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" />
+                <circle cx="148" cy="124" r="4.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" />
+                <!-- Platinum electrode (+) -->
+                <rect x="145" y="198" width="14" height="58" rx="4" fill="#475569" stroke="#141414" stroke-width="2.5" />
+                <text x="90" y="258" text-anchor="middle" font-size="17" font-weight="900" fill="#DC2626">(+)극</text>
+
+                <!-- Right Graduated Tube (- pole, H2 = 2 vol) -->
+                <rect x="248" y="34" width="72" height="218" rx="34" fill="#FFFFFF" fill-opacity="0.72" stroke="#141414" stroke-width="4" />
+                <!-- Water level inside right tube (lower -> 2x gas H2) -->
+                <path d="M252 146 L316 146 L316 250 L252 250 Z" fill="#7DD3FC" fill-opacity="0.75" />
+                <!-- Gas region label H2 -->
+                <text x="284" y="84" text-anchor="middle" font-size="20" font-weight="900" fill="#1D4ED8">H₂</text>
+                <text x="284" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#1E40AF">2 부피</text>
+                <!-- Bubbles (-) -->
+                <circle cx="274" cy="202" r="4.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" />
+                <circle cx="292" cy="186" r="5.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" />
+                <circle cx="280" cy="168" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" />
+                <circle cx="294" cy="158" r="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" />
+                <!-- Platinum electrode (-) -->
+                <rect x="277" y="198" width="14" height="58" rx="4" fill="#475569" stroke="#141414" stroke-width="2.5" />
+                <text x="348" y="258" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">(−)극</text>
+
+                <!-- NaOH Electrolyte Callout Pill -->
+                <rect x="410" y="192" width="212" height="76" rx="14" fill="#FEF3C7" stroke="#141414" stroke-width="3" />
+                <text x="516" y="220" text-anchor="middle" font-size="16" font-weight="900" fill="#92400E">+ NaOH (전해질) 소량 첨가</text>
+                <text x="516" y="246" text-anchor="middle" font-size="14.5" font-weight="800" fill="#141414">순수한 물만으론 기체 X!</text>
+              </svg>
+            </div>
+            <div class="clash-body">
+              <h3>"순수한 물은 전기가 안 통해!"</h3>
+              <p>그래서 물의 전기분해 실험 때 꼭 <b>수산화 나트륨(NaOH)</b>을 넣었다!</p>
+            </div>
+            <div class="tri-foot" style="background:var(--base);color:#FFFFFF">기억 ② · 순수한 물은 전기가 안 통한다!</div>
+          </div>
+        </div>
+
+        <div class="hook-prompt-bar">
+          <span>대체 어느 쪽이 진짜일까?</span>
+          <b>물은 전기가 통할까, 안 통할까?</b>
+        </div>
+      </section>
+
+      <!-- ==================== 도입 2: 학년별 진실의 반전 4단계 ==================== -->
+      <section class="slide" data-title="도입 2 · 학년별 진실의 반전 4단계">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">도입 2 · 학년별 진실의 반전</span>
+            <h2>"물은 전기가 통할까?" — <span class="ac">학년별 반전 4단계</span></h2>
+          </div>
+          <div class="ed-chip">단계별 진실 확인</div>
+        </div>
+
+        <div class="twist-grid">
+          <div class="ed-card twist-card stage-1" data-flip-card>
+            <div class="twist-top">
+              <span class="twist-badge">STAGE 1</span>
+              <div class="twist-grade">초등</div>
+              <svg class="twist-icon" viewBox="0 0 100 100" aria-hidden="true">
+                <rect x="16" y="18" width="68" height="64" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <circle cx="38" cy="50" r="7" fill="#141414"/>
+                <circle cx="62" cy="50" r="7" fill="#141414"/>
+                <path d="M54 12 L42 48 L56 48 L46 88 L72 44 L56 44 Z" fill="#F59E0B" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="twist-reveal">
+              <div class="twist-a">
+                <div class="twist-verdict">물 = 전기 통함</div>
+                <div class="twist-detail">젖은 손 콘센트 감전!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card twist-card stage-2" data-flip-card>
+            <div class="twist-top">
+              <span class="twist-badge">STAGE 2</span>
+              <div class="twist-grade">중등 · 고1</div>
+              <svg class="twist-icon" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M24 32 L30 82 C31 86 34 88 38 88 L62 88 C66 88 69 86 70 82 L76 32 Z" fill="#BAE6FD" stroke="#141414" stroke-width="4"/>
+                <line x1="40" y1="18" x2="40" y2="70" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="60" y1="18" x2="60" y2="70" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="50" cy="20" r="10" fill="#E2E8F0" stroke="#141414" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="twist-reveal">
+              <div class="twist-a">
+                <div class="twist-verdict">증류수 = 부도체</div>
+                <div class="twist-detail">전해질이 필요해!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card twist-card stage-3" data-flip-card>
+            <div class="twist-top">
+              <span class="twist-badge">STAGE 3 · TODAY</span>
+              <div class="twist-grade">고2 화학 (오늘의 반전!)</div>
+              <svg class="twist-icon" viewBox="0 0 100 100" aria-hidden="true">
+                <rect x="12" y="18" width="76" height="64" rx="12" fill="#141414" stroke="#141414" stroke-width="3.5"/>
+                <rect x="20" y="26" width="60" height="32" rx="6" fill="#0F172A" stroke="#6D28D9" stroke-width="2.5"/>
+                <text x="50" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">≠ 0</text>
+                <circle cx="34" cy="70" r="6" fill="#EF4444"/>
+                <circle cx="50" cy="70" r="6" fill="#2563EB"/>
+                <rect x="62" y="65" width="16" height="10" rx="4" fill="#D9FF00"/>
+              </svg>
+            </div>
+            <div class="twist-reveal">
+              <div class="twist-a">
+                <div class="twist-verdict">아주 미세하게 전류가 통함!</div>
+                <div class="twist-detail">초순수 정밀 측정 → 전기 전도도 ≠ 0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card twist-card stage-4" data-flip-card>
+            <div class="twist-top">
+              <span class="twist-badge">STAGE 4 · 예고편</span>
+              <div class="twist-grade">대학 화학 (예고편)</div>
+              <svg class="twist-icon" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="10" fill="#D9FF00"/>
+                <ellipse cx="50" cy="50" rx="38" ry="15" fill="none" stroke="#EDE9FE" stroke-width="3" transform="rotate(30 50 50)"/>
+                <ellipse cx="50" cy="50" rx="38" ry="15" fill="none" stroke="#38BDF8" stroke-width="3" transform="rotate(-30 50 50)"/>
+                <ellipse cx="50" cy="50" rx="38" ry="15" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="5 4" transform="rotate(90 50 50)"/>
+              </svg>
+            </div>
+            <div class="twist-reveal">
+              <div class="twist-a">
+                <div class="twist-verdict">끝없는 반전…</div>
+                <div class="twist-detail">대학 가면 ‘전자 위치도 확률이다’라며 또 뒤통수 맞을 예정!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hook-prompt-bar">
+          <span>탐구 질문</span>
+          <b>전해질이 전혀 없는 순수한 물 속에 과연 어떤 이온이 숨어 있는 것일까?</b>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 02: HOOK (3-STAGE TWIST) ==================== -->
+      <section class="slide" data-title="도입 · 순수한 물은 전류가 흐를까?">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill">도입 질문</span>
+            <h2>순수한 물은 정말 전류가 전혀 흐르지 않을까?</h2>
+          </div>
+          <div class="ed-chip">학년이 올라갈수록 바뀌는 물의 전기 전도성</div>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FEF3C7">
+              <span class="tri-origin">초등 과학</span>
+              <svg viewBox="0 0 220 170" width="210" height="160" aria-label="젖은 손과 콘센트 주의">
+                <rect x="44" y="28" width="132" height="114" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="4" />
+                <circle cx="88" cy="85" r="14" fill="#141414" />
+                <circle cx="132" cy="85" r="14" fill="#141414" />
+                <path d="M112 20 L92 78 L114 78 L100 148 L142 74 L118 74 Z" fill="#F59E0B" stroke="#141414" stroke-width="3.5" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>젖은 손은 위험해!</h3>
+              <p>수돗물·땀에 젖은 손으로 콘센트를 만지면 감전된다. 일상에서 물은 전기가 잘 통한다.</p>
+            </div>
+            <div class="tri-foot soft">수돗물 속 미네랄(전해질) 때문</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#E0F2FE">
+              <span class="tri-origin">중등 · 통합과학</span>
+              <svg viewBox="0 0 220 170" width="210" height="160" aria-label="증류수 비커와 꺼진 전구">
+                <path d="M56 54 L66 144 C67 150 72 154 78 154 L142 154 C148 154 153 150 154 144 L164 54 Z" fill="#BAE6FD" stroke="#141414" stroke-width="4" />
+                <line x1="88" y1="24" x2="88" y2="122" stroke="#141414" stroke-width="6" stroke-linecap="round" />
+                <line x1="132" y1="24" x2="132" y2="122" stroke="#141414" stroke-width="6" stroke-linecap="round" />
+                <circle cx="110" cy="30" r="16" fill="#E2E8F0" stroke="#141414" stroke-width="3.5" />
+                <line x1="99" y1="19" x2="121" y2="41" stroke="#64748B" stroke-width="3.5" />
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>증류수는 부전도체</h3>
+              <p>불순물을 모두 거른 순수한 증류수는 전구가 켜지지 않는다. 전해질을 녹여야 전류가 흐른다.</p>
+            </div>
+            <div class="tri-foot soft">일반 전구로는 전류가 관찰되지 않음</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:var(--unit-soft)">
+              <span class="tri-origin">오늘 · 고등학교 화학</span>
+              <svg viewBox="0 0 220 170" width="210" height="160" aria-label="정밀 전도도 측정기">
+                <rect x="28" y="24" width="164" height="122" rx="18" fill="#141414" stroke="#141414" stroke-width="4" />
+                <rect x="44" y="40" width="132" height="58" rx="10" fill="#1E293B" stroke="#6D28D9" stroke-width="2.5" />
+                <text x="110" y="77" text-anchor="middle" font-size="24" font-weight="900" fill="#D9FF00">0.055 μS/cm</text>
+                <circle cx="72" cy="122" r="10" fill="#EF4444" />
+                <circle cx="110" cy="122" r="10" fill="#2563EB" />
+                <rect x="134" y="114" width="40" height="16" rx="6" fill="#D9FF00" />
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>정밀 측정의 반전</h3>
+              <p>불순물을 완벽히 제거한 초순수를 정밀 기기로 측정하면 전기 전도도가 0이 아니다.</p>
+              <div class="reveal-box" data-flip-card style="padding:16px 18px;margin-top:4px">
+                <div class="rv-body" style="font-size:21px;text-align:center">아주 미세하지만 전류가 흐른다!</div>
+              </div>
+            </div>
+            <div class="tri-foot">왜 초순수에 전류가 흐를까?</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 03: MICRO-CURRENT REASONING ==================== -->
+      <section class="slide" data-title="탐구 · 미세 전류의 원인 추론">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">탐구 추론</span>
+            <h2>전해질이 없는데 왜 미세한 전류가 흐를까?</h2>
+          </div>
+          <span class="temp-badge">25 °C 초순수 기준</span>
+        </div>
+        <div class="split-48-52">
+          <div class="ed-card visual-stage tinted">
+            <svg viewBox="0 0 540 500" width="100%" height="100%" style="max-height:540px" aria-label="초순수 정밀 전기 전도도 측정 모식도">
+              <!-- Meter Box -->
+              <rect x="120" y="24" width="300" height="118" rx="22" fill="#141414" />
+              <rect x="142" y="42" width="256" height="62" rx="12" fill="#0F172A" stroke="#6D28D9" stroke-width="3" />
+              <text x="270" y="82" text-anchor="middle" font-size="30" font-weight="900" fill="#D9FF00">전도도 ≠ 0</text>
+              <text x="270" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#CBD5E1">정밀 전기 전도도 측정 장치</text>
+              <!-- Wires -->
+              <path d="M195 142 L195 210" stroke="#141414" stroke-width="5" />
+              <path d="M345 142 L345 210" stroke="#141414" stroke-width="5" />
+              <!-- Beaker -->
+              <path d="M96 206 L114 440 C116 456 128 466 144 466 L396 466 C412 466 424 456 426 440 L444 206" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round" />
+              <path d="M104 260 L118 438 C120 450 130 458 144 458 L396 458 C410 458 420 450 422 438 L436 260 Z" fill="#E0F2FE" />
+              <line x1="104" y1="260" x2="436" y2="260" stroke="#38BDF8" stroke-width="4" />
+              <!-- Electrodes -->
+              <rect x="181" y="206" width="28" height="194" rx="8" fill="#475569" stroke="#141414" stroke-width="3.5" />
+              <rect x="331" y="206" width="28" height="194" rx="8" fill="#475569" stroke="#141414" stroke-width="3.5" />
+              <text x="195" y="196" text-anchor="middle" font-size="22" font-weight="900" fill="#EF4444">(−)극</text>
+              <text x="345" y="196" text-anchor="middle" font-size="22" font-weight="900" fill="#2563EB">(+)극</text>
+              <!-- Floating tiny ions moving -->
+              <circle cx="246" cy="330" r="24" fill="#FEE2E2" stroke="#EF4444" stroke-width="3.5" />
+              <text x="246" y="338" text-anchor="middle" font-size="20" font-weight="900" fill="#EF4444">?</text>
+              <path d="M220 330 L212 330" stroke="#EF4444" stroke-width="4" stroke-linecap="round" />
+              <circle cx="294" cy="382" r="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="3.5" />
+              <text x="294" y="390" text-anchor="middle" font-size="20" font-weight="900" fill="#2563EB">?</text>
+              <path d="M320 382 L328 382" stroke="#2563EB" stroke-width="4" stroke-linecap="round" />
+              <text x="270" y="438" text-anchor="middle" font-size="20" font-weight="900" fill="#0369A1">순수한 물 (H₂O)</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>관찰 사실</small>
+              <h3>전류가 흐르기 위한 필수 조건</h3>
+              <p>액체나 수용액에 전류가 흐르려면 자유롭게 이동할 수 있는 <span class="blank-pill" data-blank>이온(Ion)</span>이 반드시 존재해야 한다.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>논리적 추론</small>
+              <h3>순수한 물 속 이온의 출처는?</h3>
+              <p>아무런 전해질도 녹이지 않았으므로, 그 이온은 오직 <span class="blank-pill" data-blank>물 분자 스스로</span> 만들어 낸 것이다.</p>
+            </div>
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                <b>물의 자동 이온화</b> : 순수한 물 분자 중 매우 적은 양이 스스로 이온화하여
+                <span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>과 <span class="c-base">OH<sup>−</sup></span>을 생성한다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 04: AUTOIONIZATION MECHANISM & PARTICLE MODEL ==================== -->
+      <section class="slide" data-title="핵심 1 · 물의 자동 이온화와 입자 모형">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 1</span>
+            <h2>물의 자동 이온화와 미시적 입자 모형</h2>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:20px;min-height:0">
+          <div style="display:flex;justify-content:center">
+            <div class="eq-banner unit">
+              <span>2H<sub>2</sub>O(<span class="chem-state">l</span>)</span>
+              <span style="color:var(--unit-ac);font-size:44px">⇄</span>
+              <span class="blank-pill" data-blank style="min-width:168px"><span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>(aq)</span>
+              <span>+</span>
+              <span class="blank-pill" data-blank style="min-width:154px"><span class="c-base">OH<sup>−</sup></span>(aq)</span>
+            </div>
+          </div>
+
+          <div class="ed-card visual-stage" style="flex:1;padding:18px 28px">
+            <svg viewBox="0 0 1320 340" width="100%" height="100%" style="max-height:330px" aria-label="물 분자 2개가 수소 이온을 주고받아 하이드로늄 이온과 수산화 이온이 되는 모형">
+              <!-- Left Water 1 (donor) -->
+              <g transform="translate(170, 175)">
+                <circle cx="0" cy="0" r="44" fill="#EF4444" stroke="#141414" stroke-width="4" />
+                <text x="0" y="10" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                <circle cx="-46" cy="40" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="4" />
+                <text x="-46" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">H</text>
+                <!-- Donor H+ highlighted -->
+                <circle cx="46" cy="40" r="24" fill="#FEE2E2" stroke="#EF4444" stroke-width="4" />
+                <text x="46" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#EF4444">H</text>
+                <text x="0" y="108" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">H₂O</text>
+              </g>
+
+              <text x="295" y="185" text-anchor="middle" font-size="40" font-weight="900" fill="#64748B">+</text>
+
+              <!-- Left Water 2 (acceptor) -->
+              <g transform="translate(425, 175)">
+                <circle cx="0" cy="0" r="44" fill="#EF4444" stroke="#141414" stroke-width="4" />
+                <text x="0" y="10" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                <!-- Lone pair dots on left-top of O -->
+                <circle cx="-44" cy="-24" r="6" fill="#6D28D9" />
+                <circle cx="-30" cy="-38" r="6" fill="#6D28D9" />
+                <circle cx="46" cy="40" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="4" />
+                <text x="46" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">H</text>
+                <circle cx="46" cy="-40" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="4" />
+                <text x="46" y="-32" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">H</text>
+                <text x="0" y="108" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">H₂O</text>
+              </g>
+
+              <!-- Curved H+ transfer arrow -->
+              <path d="M225 186 C260 66, 338 66, 376 130" fill="none" stroke="#EF4444" stroke-width="5.5" stroke-dasharray="10 7" stroke-linecap="round" />
+              <polygon points="384,142 365,131 381,120" fill="#EF4444" />
+              <rect x="234" y="42" width="142" height="38" rx="12" fill="#FEE2E2" stroke="#EF4444" stroke-width="3" />
+              <text x="305" y="68" text-anchor="middle" font-size="20" font-weight="900" fill="#B91C1C">H⁺ 이동</text>
+
+              <!-- Reversible equilibrium arrows (reverse arrow longer!) -->
+              <g transform="translate(625, 165)">
+                <line x1="-58" y1="-16" x2="48" y2="-16" stroke="#141414" stroke-width="5" stroke-linecap="round" />
+                <polyline points="32,-28 50,-16 32,-4" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="-68" y1="16" x2="66" y2="16" stroke="#6D28D9" stroke-width="6.5" stroke-linecap="round" />
+                <polyline points="-48,2 -70,16 -48,30" fill="none" stroke="#6D28D9" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="0" y="64" text-anchor="middle" font-size="18" font-weight="900" fill="#6D28D9">역반응이 훨씬 우세</text>
+              </g>
+
+              <!-- Product 1: H3O+ (RED theme) -->
+              <g transform="translate(875, 168)">
+                <rect x="-112" y="-114" width="224" height="238" rx="24" fill="#FEE2E2" stroke="#EF4444" stroke-width="4" />
+                <text x="86" y="-82" text-anchor="middle" font-size="34" font-weight="900" fill="#EF4444">+</text>
+                <circle cx="0" cy="-6" r="44" fill="#EF4444" stroke="#141414" stroke-width="4" />
+                <text x="0" y="4" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                <circle cx="-48" cy="-42" r="23" fill="#FFFFFF" stroke="#EF4444" stroke-width="4" />
+                <text x="-48" y="-35" text-anchor="middle" font-size="19" font-weight="900" fill="#B91C1C">H</text>
+                <circle cx="48" cy="-42" r="23" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="48" y="-35" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">H</text>
+                <circle cx="0" cy="48" r="23" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="0" y="55" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">H</text>
+                <text x="0" y="106" text-anchor="middle" font-size="25" font-weight="900" fill="#B91C1C">H₃O⁺ (하이드로늄 이온)</text>
+              </g>
+
+              <text x="1032" y="182" text-anchor="middle" font-size="40" font-weight="900" fill="#64748B">+</text>
+
+              <!-- Product 2: OH- (BLUE theme) -->
+              <g transform="translate(1176, 168)">
+                <rect x="-108" y="-114" width="216" height="238" rx="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="4" />
+                <text x="82" y="-82" text-anchor="middle" font-size="38" font-weight="900" fill="#2563EB">−</text>
+                <circle cx="-18" cy="-4" r="44" fill="#EF4444" stroke="#141414" stroke-width="4" />
+                <text x="-18" y="6" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                <circle cx="38" cy="-4" r="23" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="38" y="3" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">H</text>
+                <text x="0" y="106" text-anchor="middle" font-size="25" font-weight="900" fill="#1D4ED8">OH⁻ (수산화 이온)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="two-grid" style="flex:none">
+            <div class="ed-card info-card" style="padding:18px 24px">
+              <p>생성 개수비: 물 분자끼리 H<sup>+</sup>를 주고받으므로 <span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>와 <span class="c-base">OH<sup>−</sup></span>의 생성비는 항상 <span class="blank-pill" data-blank>1 : 1</span></p>
+            </div>
+            <div class="ed-card info-card highlight" style="padding:18px 24px">
+              <p>가역 반응: 정반응과 역반응 속도가 같아지면 매우 적은 양의 이온이 일정하게 유지되는 <span class="blank-pill" data-blank>동적 평형</span> 도달</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 05: H+ vs H3O+ ==================== -->
+      <section class="slide" data-title="핵심 2 · 왜 H⁺는 물속에서 H₃O⁺로 존재할까?">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 2</span>
+            <h2>왜 <span class="c-acid">H<sup>+</sup></span>는 물속에서 <span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>로 존재할까?</h2>
+          </div>
+          <div class="ed-chip">실제 존재 형태 vs 표기의 약속</div>
+        </div>
+        <div class="split-48-52">
+          <div class="ed-card visual-stage">
+            <svg viewBox="0 0 560 460" width="100%" height="100%" style="max-height:480px" aria-label="양성자 H+가 물 분자 산소의 비공유 전자쌍과 결합하여 하이드로늄 이온을 형성하는 과정">
+              <!-- Bare H+ -->
+              <rect x="24" y="34" width="166" height="176" rx="22" fill="#FEE2E2" stroke="#EF4444" stroke-width="3.5" />
+              <circle cx="107" cy="108" r="22" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+              <text x="107" y="116" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFFFF">H⁺</text>
+              <text x="107" y="160" text-anchor="middle" font-size="18" font-weight="900" fill="#B91C1C">전자를 잃은</text>
+              <text x="107" y="186" text-anchor="middle" font-size="18" font-weight="900" fill="#B91C1C">알몸의 양성자</text>
+
+              <!-- Plus sign -->
+              <text x="220" y="132" text-anchor="middle" font-size="38" font-weight="900" fill="#141414">+</text>
+
+              <!-- H2O with lone pairs -->
+              <rect x="252" y="34" width="284" height="176" rx="22" fill="#F8FAFC" stroke="#141414" stroke-width="3.5" />
+              <circle cx="386" cy="118" r="38" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+              <text x="386" y="128" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">O</text>
+              <circle cx="432" cy="154" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="432" y="161" text-anchor="middle" font-size="17" font-weight="900">H</text>
+              <circle cx="432" cy="82" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="432" y="89" text-anchor="middle" font-size="17" font-weight="900">H</text>
+              <!-- Lone pair highlight box -->
+              <ellipse cx="334" cy="118" rx="16" ry="26" fill="#EDE9FE" stroke="#6D28D9" stroke-width="3" />
+              <circle cx="334" cy="109" r="5.5" fill="#6D28D9" />
+              <circle cx="334" cy="127" r="5.5" fill="#6D28D9" />
+              <text x="334" y="192" text-anchor="middle" font-size="18" font-weight="900" fill="#6D28D9">산소의 비공유 전자쌍</text>
+
+              <!-- Down arrow -->
+              <line x1="280" y1="224" x2="280" y2="274" stroke="#141414" stroke-width="6" stroke-linecap="round" />
+              <polyline points="264,260 280,278 296,260" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Result H3O+ -->
+              <rect x="64" y="290" width="432" height="148" rx="24" fill="#FEE2E2" stroke="#EF4444" stroke-width="4" />
+              <g transform="translate(185, 364)">
+                <circle cx="0" cy="0" r="36" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                <text x="0" y="9" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">O</text>
+                <circle cx="-46" cy="0" r="19" fill="#FEF08A" stroke="#EF4444" stroke-width="3.5" />
+                <text x="-46" y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#B91C1C">H</text>
+                <circle cx="38" cy="-32" r="19" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="38" y="-26" text-anchor="middle" font-size="16" font-weight="900">H</text>
+                <circle cx="38" cy="32" r="19" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="38" y="38" text-anchor="middle" font-size="16" font-weight="900">H</text>
+              </g>
+              <text x="366" y="352" text-anchor="middle" font-size="30" font-weight="900" fill="#B91C1C">H₃O⁺</text>
+              <text x="366" y="386" text-anchor="middle" font-size="20" font-weight="800" fill="#141414">물 분자에 업혀 존재</text>
+              <text x="366" y="414" text-anchor="middle" font-size="18" font-weight="800" fill="#6D28D9">H⁺ + H₂O → H₃O⁺</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card acid-bg">
+              <small>미시적 실제 모습</small>
+              <h3>혼자 떠돌 수 없는 <span class="c-acid">H<sup>+</sup></span></h3>
+              <p>전자를 잃은 H<sup>+</sup>는 크기가 극도로 작은 양성자이므로 매우 불안정하다. 수용액에 들어가면 즉시 물 분자 산소의 <span class="blank-pill" data-blank>비공유 전자쌍</span>과 결합해 <span class="blank-pill" data-blank>하이드로늄 이온(H₃O⁺)</span>으로 존재한다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>화학자들의 표기 약속</small>
+              <h3>간략 표기: [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] = [<span class="c-acid">H<sup>+</sup></span>]</h3>
+              <p>실제 모습은 H<sub>3</sub>O<sup>+</sup>이지만, 표기의 편의를 위해 간단히 <span class="blank-pill" data-blank>H⁺</span>로 줄여 쓰기도 한다. 수용액에서 두 농도는 완전히 같다.</p>
+              <div class="tri-eq" style="margin-top:6px;text-align:center">
+                간략 반응식 : H<sub>2</sub>O(<span class="chem-state">l</span>) ⇄ <span class="c-acid">H<sup>+</sup></span>(<span class="chem-state">aq</span>) + <span class="c-base">OH<sup>−</sup></span>(<span class="chem-state">aq</span>)
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 06: Kw DERIVATION (STEPS 1-2) ==================== -->
+      <section class="slide" data-title="핵심 3 · 물의 이온곱 상수(Kw) 정의">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 3 · 식 유도 1~2단계</span>
+            <h2>물의 이온곱 상수(K<sub>w</sub>) 정의와 25 °C 기준값</h2>
+          </div>
+          <span class="temp-badge">25 °C 조건 필수</span>
+        </div>
+        <div class="split-52-48">
+          <div class="step-flow">
+            <div class="step-row">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <small>물의 자동 이온화 평형 상수식</small>
+                <div class="eq-line">
+                  K =
+                  <span class="frac">
+                    <span class="num">[<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>][<span class="c-base">OH<sup>−</sup></span>]</span>
+                    <span class="den">[H<sub>2</sub>O]<sup>2</sup></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <small>액체 물의 농도 [H₂O]는 이온화 양이 극히 적어 거의 일정</small>
+                <div class="eq-line">
+                  K · [H<sub>2</sub>O]<sup>2</sup> = <span class="c-u4">K<sub>w</sub></span> (상수에 포함)
+                </div>
+              </div>
+            </div>
+            <div class="step-row accent">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <small>물의 이온곱 상수(Kw) 정의식</small>
+                <div class="eq-line">
+                  K<sub>w</sub> = <span class="blank-pill" data-blank style="min-width:240px">[<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>][<span class="c-base">OH<sup>−</sup></span>]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card highlight" style="padding:32px">
+              <small>25 °C 실험 측정값</small>
+              <h3 style="font-size:36px">25 °C에서 K<sub>w</sub>의 크기</h3>
+              <div class="eq-banner lime" style="width:100%;margin-top:8px;font-size:34px">
+                K<sub>w</sub> = [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>][<span class="c-base">OH<sup>−</sup></span>] = <span class="blank-pill" data-blank style="min-width:190px">1.0 × 10⁻¹⁴</span>
+              </div>
+              <p style="margin-top:10px">25 °C에서는 순수한 물이든 산성·염기성 수용액이든 <b>두 이온 농도의 곱이 항상 1.0 × 10<sup>−14</sup></b>으로 일정하다.</p>
+            </div>
+            <div class="ed-card info-card warn">
+              <small>평형 상수의 본질</small>
+              <h3>K<sub>w</sub>도 온도에만 의존하는 평형 상수!</h3>
+              <p>온도가 일정하면 농도가 달라져도 K<sub>w</sub>는 일정하지만, <b>온도가 높아지면 K<sub>w</sub> 값은 커진다</b>(흡열 반응).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 07: PURE WATER CONCENTRATION (STEPS 3-4) ==================== -->
+      <section class="slide" data-title="핵심 4 · 25 °C 순수한 물의 이온 농도">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 4 · 식 유도 3~4단계</span>
+            <h2>25 °C 순수한 물 속 이온 농도는 얼마일까?</h2>
+          </div>
+          <span class="temp-badge">25 °C · K<sub>w</sub> = 1.0 × 10<sup>−14</sup></span>
+        </div>
+        <div class="split-52-48">
+          <div class="step-flow">
+            <div class="step-row">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <small>순수한 물의 조건 (생성 계수비 1 : 1)</small>
+                <div class="eq-line">[<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] = [<span class="c-base">OH<sup>−</sup></span>]</div>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <small>25 °C 이온곱 상수식에 대입</small>
+                <div class="eq-line">
+                  K<sub>w</sub> = [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]<sup>2</sup> = <span class="blank-pill" data-blank style="min-width:180px">1.0 × 10⁻¹⁴</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-row accent">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <small>양변 제곱근 계산 (최종 결과)</small>
+                <div class="eq-line">
+                  [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] = [<span class="c-base">OH<sup>−</sup></span>] = <span class="blank-pill" data-blank style="min-width:210px">1.0 × 10⁻⁷ M</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card visual-stage" style="padding:28px 30px;gap:22px">
+            <span class="kicker-pill">얼마나 적은 양일까?</span>
+            <svg viewBox="0 0 480 230" width="100%" height="220" aria-label="물 분자 5억 5천만 개 중 1쌍만 이온화되는 비율">
+              <rect x="18" y="20" width="444" height="190" rx="22" fill="#F8FAFC" stroke="#141414" stroke-width="3.5" />
+              <!-- Grid of neutral water dots -->
+              <g fill="#94A3B8" opacity="0.55">
+                <circle cx="58" cy="60" r="8" /><circle cx="94" cy="60" r="8" /><circle cx="130" cy="60" r="8" /><circle cx="166" cy="60" r="8" /><circle cx="202" cy="60" r="8" /><circle cx="238" cy="60" r="8" /><circle cx="274" cy="60" r="8" /><circle cx="310" cy="60" r="8" /><circle cx="346" cy="60" r="8" /><circle cx="382" cy="60" r="8" /><circle cx="418" cy="60" r="8" />
+                <circle cx="58" cy="96" r="8" /><circle cx="94" cy="96" r="8" /><circle cx="130" cy="96" r="8" /><circle cx="166" cy="96" r="8" /><circle cx="202" cy="96" r="8" /><circle cx="238" cy="96" r="8" /><circle cx="274" cy="96" r="8" /><circle cx="310" cy="96" r="8" /><circle cx="346" cy="96" r="8" /><circle cx="382" cy="96" r="8" /><circle cx="418" cy="96" r="8" />
+                <circle cx="58" cy="132" r="8" /><circle cx="94" cy="132" r="8" /><circle cx="130" cy="132" r="8" /><circle cx="166" cy="132" r="8" /><circle cx="310" cy="132" r="8" /><circle cx="346" cy="132" r="8" /><circle cx="382" cy="132" r="8" /><circle cx="418" cy="132" r="8" />
+                <circle cx="58" cy="168" r="8" /><circle cx="94" cy="168" r="8" /><circle cx="130" cy="168" r="8" /><circle cx="166" cy="168" r="8" /><circle cx="202" cy="168" r="8" /><circle cx="238" cy="168" r="8" /><circle cx="274" cy="168" r="8" /><circle cx="310" cy="168" r="8" /><circle cx="346" cy="168" r="8" /><circle cx="382" cy="168" r="8" /><circle cx="418" cy="168" r="8" />
+              </g>
+              <!-- Highlighted single ionized pair -->
+              <circle cx="216" cy="132" r="18" fill="#EF4444" stroke="#141414" stroke-width="3" />
+              <text x="216" y="138" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">H₃O⁺</text>
+              <circle cx="264" cy="132" r="18" fill="#2563EB" stroke="#141414" stroke-width="3" />
+              <text x="264" y="138" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">OH⁻</text>
+            </svg>
+            <div style="text-align:center;font-size:24px;font-weight:800;line-height:1.55;color:var(--ink-2)">
+              순수한 물 1 L(약 55.5 mol) 중 이온화된 양은 <b>1.0 × 10<sup>−7</sup> mol</b>!<br />
+              물 분자 약 <b>5억 5천만 개당 겨우 <span class="blank-pill" data-blank>1쌍</span></b>만 이온화된다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 08: Q3 ACID/BASE ADDITION & LE CHATELIER SEESAW ==================== -->
+      <section class="slide" data-title="적용 · 산·염기 첨가와 시소 원리">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill">개념 적용 Q3</span>
+            <h2>순수한 물에 산이나 염기를 넣으면 어떻게 변할까?</h2>
+          </div>
+          <span class="temp-badge">25 °C · K<sub>w</sub> = 일정</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:24px;min-height:0">
+          <div style="display:flex;justify-content:center">
+            <div class="eq-banner">
+              2H<sub>2</sub>O(<span class="chem-state">l</span>)
+              <span style="color:var(--unit-ac)">⇄</span>
+              <span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>(<span class="chem-state">aq</span>) +
+              <span class="c-base">OH<sup>−</sup></span>(<span class="chem-state">aq</span>)
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              <span style="font-size:28px;color:var(--unit-ac)">K<sub>w</sub> = [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>][<span class="c-base">OH<sup>−</sup></span>] = 1.0 × 10<sup>−14</sup> (25 °C)</span>
+            </div>
+          </div>
+
+          <div class="two-grid">
+            <div class="ed-card info-card acid-bg" style="padding:30px 32px;justify-content:space-between">
+              <div>
+                <small>CASE 1 · 순수한 물에 산(예: HCl)을 가할 때</small>
+                <h3 style="margin-top:6px;color:var(--acid-deep)">[<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]가 커지면 [<span class="c-base">OH<sup>−</sup></span>]는?</h3>
+              </div>
+              <div class="tri-eq" style="background:#FFFFFF">
+                1) 산이 H<sup>+</sup> 공급 → [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] <span class="blank-pill" data-blank>증가 (↑)</span><br />
+                2) 르샤틀리에 원리 → <span class="blank-pill" data-blank>역반응</span> 우세 진행<br />
+                3) 곱(K<sub>w</sub>)이 일정하므로 → [<span class="c-base">OH<sup>−</sup></span>] <span class="blank-pill" data-blank>감소 (↓)</span>
+              </div>
+              <p style="font-size:22px;color:var(--acid-deep)"><b>결과 (25 °C)</b> : [H<sub>3</sub>O<sup>+</sup>] &gt; 1.0 × 10<sup>−7</sup> M &gt; [OH<sup>−</sup>]</p>
+            </div>
+
+            <div class="ed-card info-card base-bg" style="padding:30px 32px;justify-content:space-between">
+              <div>
+                <small>CASE 2 · 순수한 물에 염기(예: NaOH)를 가할 때</small>
+                <h3 style="margin-top:6px;color:var(--base-deep)">[<span class="c-base">OH<sup>−</sup></span>]가 커지면 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]는?</h3>
+              </div>
+              <div class="tri-eq" style="background:#FFFFFF">
+                1) 염기가 OH<sup>−</sup> 공급 → [<span class="c-base">OH<sup>−</sup></span>] <span class="blank-pill" data-blank>증가 (↑)</span><br />
+                2) 르샤틀리에 원리 → <span class="blank-pill" data-blank>역반응</span> 우세 진행<br />
+                3) 곱(K<sub>w</sub>)이 일정하므로 → [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] <span class="blank-pill" data-blank>감소 (↓)</span>
+              </div>
+              <p style="font-size:22px;color:var(--base-deep)"><b>결과 (25 °C)</b> : [H<sub>3</sub>O<sup>+</sup>] &lt; 1.0 × 10<sup>−7</sup> M &lt; [OH<sup>−</sup>]</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 09: SEESAW MODEL SUMMARY (ACID / NEUTRAL / BASE) ==================== -->
+      <section class="slide" data-title="핵심 5 · 용액의 액성과 시소 모형">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 5</span>
+            <h2>시소 모형으로 비교하는 수용액의 액성 (25 °C)</h2>
+          </div>
+          <span class="temp-badge">곱 [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ 불변</span>
+        </div>
+        <div class="tri-grid">
+          <!-- ACIDIC -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:var(--acid-soft)">
+              <span class="tri-origin" style="background:var(--acid);color:#FFFFFF">① 산성</span>
+              <svg viewBox="0 0 360 210" width="100%" height="200" aria-label="산성 시소 모형: 왼쪽 하이드로늄 이온 쪽으로 기울어짐">
+                <polygon points="180,126 154,186 206,186" fill="#141414" />
+                <g transform="translate(180,126) rotate(-14)">
+                  <rect x="-134" y="-8" width="268" height="16" rx="8" fill="#141414" />
+                  <rect x="-126" y="-66" width="84" height="58" rx="14" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                  <text x="-84" y="-30" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">H₃O⁺</text>
+                  <rect x="64" y="-36" width="58" height="28" rx="9" fill="#2563EB" stroke="#141414" stroke-width="3" />
+                  <text x="93" y="-17" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">OH⁻</text>
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 class="c-acid">산성 수용액</h3>
+              <p>상대적으로 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]가 [<span class="c-base">OH<sup>−</sup></span>]보다 큰 용액</p>
+              <div class="tri-eq" style="text-align:center">
+                [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] <span class="blank-pill" data-blank style="min-width:54px">&gt;</span> 10<sup>−7</sup> M <span class="blank-pill" data-blank style="min-width:54px">&gt;</span> [<span class="c-base">OH<sup>−</sup></span>]
+              </div>
+            </div>
+            <div class="tri-foot">산성 용액에도 OH⁻는 소량 존재한다</div>
+          </div>
+
+          <!-- NEUTRAL -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:var(--neutral-soft)">
+              <span class="tri-origin" style="background:var(--neutral);color:#FFFFFF">② 중성</span>
+              <svg viewBox="0 0 360 210" width="100%" height="200" aria-label="중성 시소 모형: 완벽한 수평">
+                <polygon points="180,126 154,186 206,186" fill="#141414" />
+                <g transform="translate(180,126)">
+                  <rect x="-134" y="-8" width="268" height="16" rx="8" fill="#141414" />
+                  <rect x="-120" y="-54" width="74" height="46" rx="12" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                  <text x="-83" y="-24" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFFFF">H₃O⁺</text>
+                  <rect x="46" y="-54" width="74" height="46" rx="12" fill="#2563EB" stroke="#141414" stroke-width="3.5" />
+                  <text x="83" y="-24" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFFFF">OH⁻</text>
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 class="c-neu">중성 수용액</h3>
+              <p>순수한 물처럼 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]와 [<span class="c-base">OH<sup>−</sup></span>]가 같은 용액</p>
+              <div class="tri-eq" style="text-align:center">
+                [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] = [<span class="c-base">OH<sup>−</sup></span>] = <span class="blank-pill" data-blank style="min-width:110px">10⁻⁷ M</span>
+              </div>
+            </div>
+            <div class="tri-foot">액성 판별의 본질: [H₃O⁺]와 [OH⁻] 비교</div>
+          </div>
+
+          <!-- BASIC -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:var(--base-soft)">
+              <span class="tri-origin" style="background:var(--base);color:#FFFFFF">③ 염기성</span>
+              <svg viewBox="0 0 360 210" width="100%" height="200" aria-label="염기성 시소 모형: 오른쪽 수산화 이온 쪽으로 기울어짐">
+                <polygon points="180,126 154,186 206,186" fill="#141414" />
+                <g transform="translate(180,126) rotate(14)">
+                  <rect x="-134" y="-8" width="268" height="16" rx="8" fill="#141414" />
+                  <rect x="-122" y="-36" width="58" height="28" rx="9" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                  <text x="-93" y="-17" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">H₃O⁺</text>
+                  <rect x="42" y="-66" width="84" height="58" rx="14" fill="#2563EB" stroke="#141414" stroke-width="3.5" />
+                  <text x="84" y="-30" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">OH⁻</text>
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 class="c-base">염기성 수용액</h3>
+              <p>상대적으로 [<span class="c-base">OH<sup>−</sup></span>]가 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]보다 큰 용액</p>
+              <div class="tri-eq" style="text-align:center">
+                [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] <span class="blank-pill" data-blank style="min-width:54px">&lt;</span> 10<sup>−7</sup> M <span class="blank-pill" data-blank style="min-width:54px">&lt;</span> [<span class="c-base">OH<sup>−</sup></span>]
+              </div>
+            </div>
+            <div class="tri-foot">염기성 용액에도 H₃O⁺는 소량 존재한다</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: WHY pH? (LOGARITHMIC MOTIVATION) ==================== -->
+      <section class="slide" data-title="핵심 6 · 수소 이온 지수(pH)의 도입 배경">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 6</span>
+            <h2>0.0000001 M을 매번 쓰기 너무 불편하지 않을까?</h2>
+          </div>
+          <div class="ed-chip">1909년 쇠렌센(S. P. L. Sørensen)의 아이디어</div>
+        </div>
+        <div class="split-52-48">
+          <div class="dec-list">
+            <div class="dec-row">
+              <span class="dec-name c-acid">위액</span>
+              <span class="dec-val">0.1 M</span>
+              <span class="dec-exp">10<sup>−1</sup> M</span>
+            </div>
+            <div class="dec-row">
+              <span class="dec-name c-acid">식초</span>
+              <span class="dec-val">0.001 M</span>
+              <span class="dec-exp">10<sup>−3</sup> M</span>
+            </div>
+            <div class="dec-row" style="background:var(--neutral-soft)">
+              <span class="dec-name c-neu">순수한 물</span>
+              <span class="dec-val">0.0000001 M</span>
+              <span class="dec-exp">10<sup>−7</sup> M</span>
+            </div>
+            <div class="dec-row">
+              <span class="dec-name c-base">비눗물</span>
+              <span class="dec-val">0.0000000001 M</span>
+              <span class="dec-exp">10<sup>−10</sup> M</span>
+            </div>
+            <div class="dec-row">
+              <span class="dec-name c-base">락스</span>
+              <span class="dec-val">0.000000000001 M</span>
+              <span class="dec-exp">10<sup>−12</sup> M</span>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>문제 인식</small>
+              <h3>10<sup>−1</sup>부터 10<sup>−14</sup>까지 너무 넓은 범위</h3>
+              <p>수용액의 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]는 매우 작은 소수여서 0의 개수를 세기 어렵고, 두 용액의 산성도를 한눈에 비교하기 불편하다.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>해결 전략</small>
+              <h3>10의 지수만 깔끔한 양수로 꺼내자!</h3>
+              <p>10<sup>−n</sup> M에서 지수 부분만 떼어 내기 위해 <span class="blank-pill" data-blank>상용로그(log₁₀)</span>를 취하고, 음수를 양수로 바꾸기 위해 앞에 <b>마이너스(−)</b>를 붙인다.</p>
+            </div>
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                10<sup>−7</sup> M → <b>pH = 7</b> &nbsp;|&nbsp; 10<sup>−12</sup> M → <b>pH = 12</b><br />
+                극소 숫자를 <b>0 ~ 14</b>의 직관적인 눈금으로 압축!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: pH, pOH DEFINITION & pH + pOH = 14 ==================== -->
+      <section class="slide" data-title="핵심 7 · pH, pOH 정의와 pH + pOH = 14">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 7</span>
+            <h2>수소 이온 지수(pH)와 수산화 이온 지수(pOH)</h2>
+          </div>
+          <span class="temp-badge">25 °C · pH + pOH = 14</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:22px;min-height:0">
+          <div class="two-grid" style="flex:none">
+            <div class="ed-card info-card acid-bg" style="align-items:center;text-align:center;gap:14px">
+              <small>수소 이온 지수 (pH)</small>
+              <div style="font-size:38px;font-weight:900">
+                pH = <span class="blank-pill" data-blank style="min-width:220px">−log₁₀[<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]</span>
+              </div>
+              <p style="font-size:22px">역변환 : [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] = <b>10<sup>−pH</sup> M</b></p>
+            </div>
+            <div class="ed-card info-card base-bg" style="align-items:center;text-align:center;gap:14px">
+              <small>수산화 이온 지수 (pOH)</small>
+              <div style="font-size:38px;font-weight:900">
+                pOH = <span class="blank-pill" data-blank style="min-width:220px">−log₁₀[<span class="c-base">OH<sup>−</sup></span>]</span>
+              </div>
+              <p style="font-size:22px">역변환 : [<span class="c-base">OH<sup>−</sup></span>] = <b>10<sup>−pOH</sup> M</b></p>
+            </div>
+          </div>
+
+          <div class="ed-card info-card highlight" style="flex:1;justify-content:center;gap:16px;padding:26px 34px">
+            <small>25 °C에서 pH와 pOH의 합 유도</small>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:28px;font-weight:900">
+              <span>[<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>][<span class="c-base">OH<sup>−</sup></span>] = 1.0 × 10<sup>−14</sup></span>
+              <span style="color:var(--unit-ac)">→ 양변에 −log₁₀ →</span>
+              <span class="eq-banner lime" style="padding:14px 26px;font-size:34px">
+                pH + pOH = <span class="blank-pill" data-blank style="min-width:84px">14</span> <span style="font-size:22px;color:var(--ink-2)">(25 °C)</span>
+              </span>
+            </div>
+            <div class="tri-grid" style="flex:none;margin-top:6px;gap:18px">
+              <div style="padding:16px 20px;border-radius:14px;background:var(--acid-soft);border:2.5px solid var(--ink);text-align:center;font-size:23px;font-weight:900">
+                <span class="c-acid">산성</span> : pH <span class="blank-pill" data-blank style="min-width:74px">&lt; 7</span> <span style="font-size:18px;color:var(--ink-2)">(pOH &gt; 7)</span>
+              </div>
+              <div style="padding:16px 20px;border-radius:14px;background:var(--neutral-soft);border:2.5px solid var(--ink);text-align:center;font-size:23px;font-weight:900">
+                <span class="c-neu">중성</span> : pH <span class="blank-pill" data-blank style="min-width:74px">= 7</span> <span style="font-size:18px;color:var(--ink-2)">(pOH = 7)</span>
+              </div>
+              <div style="padding:16px 20px;border-radius:14px;background:var(--base-soft);border:2.5px solid var(--ink);text-align:center;font-size:23px;font-weight:900">
+                <span class="c-base">염기성</span> : pH <span class="blank-pill" data-blank style="min-width:74px">&gt; 7</span> <span style="font-size:18px;color:var(--ink-2)">(pOH &lt; 7)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: LOG SCALE SENSIBILITY (10x PER 1 pH) ==================== -->
+      <section class="slide" data-title="핵심 8 · pH 1 차이는 10배 차이!">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 8 · 로그 스케일 감각</span>
+            <h2>pH가 1 작아질수록 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]는 몇 배 커질까?</h2>
+          </div>
+          <div class="ed-chip">−log₁₀이므로 pH가 작을수록 강한 산성</div>
+        </div>
+        <div class="split-52-48">
+          <div class="ed-card visual-stage" style="padding:22px 24px">
+            <svg viewBox="0 0 640 460" width="100%" height="100%" style="max-height:480px" aria-label="pH가 1씩 작아질수록 수소 이온 농도가 10배씩 커지는 로그 계단">
+              <!-- Axes -->
+              <line x1="66" y1="404" x2="600" y2="404" stroke="#141414" stroke-width="4" />
+              <line x1="66" y1="36" x2="66" y2="404" stroke="#141414" stroke-width="4" />
+              <text x="330" y="446" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">pH가 1씩 작아질수록 (산성 강해짐) →</text>
+              <text x="26" y="220" text-anchor="middle" font-size="18" font-weight="900" fill="#EF4444" transform="rotate(-90 26 220)">[H₃O⁺] 상대적 크기 (로그 배율)</text>
+
+              <!-- Bars for pH 5, 4, 3, 2 -->
+              <!-- pH 5 -->
+              <rect x="108" y="346" width="90" height="58" rx="10" fill="#FDE047" stroke="#141414" stroke-width="3" />
+              <text x="153" y="382" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">1배</text>
+              <text x="153" y="426" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">pH 5</text>
+              <text x="153" y="334" text-anchor="middle" font-size="16" font-weight="800" fill="#64748B">10⁻⁵ M</text>
+
+              <!-- pH 4 -->
+              <rect x="232" y="274" width="90" height="130" rx="10" fill="#FDBA74" stroke="#141414" stroke-width="3" />
+              <text x="277" y="344" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">10배</text>
+              <text x="277" y="426" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">pH 4</text>
+              <text x="277" y="262" text-anchor="middle" font-size="16" font-weight="800" fill="#64748B">10⁻⁴ M</text>
+
+              <!-- pH 3 -->
+              <rect x="356" y="182" width="90" height="222" rx="10" fill="#FB923C" stroke="#141414" stroke-width="3" />
+              <text x="401" y="298" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">100배</text>
+              <text x="401" y="426" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">pH 3</text>
+              <text x="401" y="170" text-anchor="middle" font-size="16" font-weight="800" fill="#64748B">10⁻³ M</text>
+
+              <!-- pH 2 -->
+              <rect x="480" y="72" width="90" height="332" rx="10" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+              <text x="525" y="242" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">1,000배</text>
+              <text x="525" y="426" text-anchor="middle" font-size="19" font-weight="900" fill="#EF4444">pH 2</text>
+              <text x="525" y="60" text-anchor="middle" font-size="17" font-weight="900" fill="#B91C1C">10⁻² M</text>
+
+              <!-- x10 jump arcs -->
+              <path d="M180 318 Q215 266 250 250" fill="none" stroke="#6D28D9" stroke-width="3.5" stroke-dasharray="6 4" />
+              <text x="206" y="274" text-anchor="middle" font-size="17" font-weight="900" fill="#6D28D9">×10</text>
+              <path d="M304 246 Q339 186 374 158" fill="none" stroke="#6D28D9" stroke-width="3.5" stroke-dasharray="6 4" />
+              <text x="330" y="192" text-anchor="middle" font-size="17" font-weight="900" fill="#6D28D9">×10</text>
+              <path d="M428 152 Q463 86 498 56" fill="none" stroke="#6D28D9" stroke-width="3.5" stroke-dasharray="6 4" />
+              <text x="452" y="92" text-anchor="middle" font-size="17" font-weight="900" fill="#6D28D9">×10</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card acid-bg">
+              <small>핵심 규칙</small>
+              <h3>pH 1 감소 = [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] <span class="blank-pill" data-blank>10배</span> 증가</h3>
+              <p>pH는 덧셈이 아니라 <b>거듭제곱(10<sup>n</sup>)</b>을 압축한 눈금이다. pH가 1만 달라져도 실제 이온 농도는 10배 차이가 난다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>예시 비교 · 레몬즙(pH 2) vs 커피(pH 5)</small>
+              <h3>pH 차이가 3이면 몇 배?</h3>
+              <p>pH 2는 pH 5보다 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]가 10<sup>3</sup> = <span class="blank-pill" data-blank>1,000배</span> 크다! (3배가 아님에 주의)</p>
+            </div>
+            <div class="ed-card info-card base-bg">
+              <small>반대 방향 · pH가 2 증가하면?</small>
+              <h3>[<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]는 감소, [<span class="c-base">OH<sup>−</sup></span>]는 증가</h3>
+              <p>25 °C에서 pH가 2 커지면 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]는 <span class="blank-pill" data-blank>1/100배</span>로 줄고, [<span class="c-base">OH<sup>−</sup></span>]는 <span class="blank-pill" data-blank>100배</span> 커진다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: INTERACTIVE pH & SEESAW SIMULATOR ==================== -->
+      <section class="slide" data-title="시뮬레이션 · pH 스펙트럼 & 이온 시소">
+        <div class="slide-head" style="margin-bottom:16px">
+          <div>
+            <span class="kicker-pill">인터랙티브 실험실</span>
+            <h2>pH 스펙트럼 &amp; [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]·[<span class="c-base">OH<sup>−</sup></span>] 시소 시뮬레이터</h2>
+          </div>
+          <span class="temp-badge">25 °C · K<sub>w</sub> = 1.0 × 10<sup>−14</sup> 고정</span>
+        </div>
+
+        <div class="sim-layout-ph">
+          <div class="ed-card ph-canvas-panel">
+            <canvas id="phSimCanvas" width="960" height="680"></canvas>
+          </div>
+
+          <div class="ed-card ph-ctrl-panel">
+            <div class="slider-box">
+              <div class="slider-hd">
+                <span>pH 조절 슬라이더</span>
+                <span id="simSubstanceTag" style="color:var(--unit-ac)">순수한 물 (중성)</span>
+              </div>
+              <input id="phSlider" class="ph-range" type="range" min="0" max="14" step="0.1" value="7.0" aria-label="pH 값 조절" />
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900;color:var(--ink-muted)">
+                <span>pH 0 (강산)</span>
+                <span>pH 7 (중성)</span>
+                <span>pH 14 (강염기)</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink-muted);margin-bottom:8px">일상 속 수용액 프리셋 (25 °C)</div>
+              <div class="preset-grid" id="presetGrid">
+                <button type="button" class="preset-btn" data-ph="1.0" data-name="위액"><b>위액</b><small>pH 1</small></button>
+                <button type="button" class="preset-btn" data-ph="2.0" data-name="레몬즙"><b>레몬즙</b><small>pH 2</small></button>
+                <button type="button" class="preset-btn" data-ph="3.0" data-name="식초"><b>식초</b><small>pH 3</small></button>
+                <button type="button" class="preset-btn" data-ph="5.0" data-name="커피"><b>커피</b><small>pH 5</small></button>
+                <button type="button" class="preset-btn on" data-ph="7.0" data-name="순수한 물"><b>순수한 물</b><small>pH 7</small></button>
+                <button type="button" class="preset-btn" data-ph="7.4" data-name="혈액"><b>혈액</b><small>pH 7.4</small></button>
+                <button type="button" class="preset-btn" data-ph="10.0" data-name="비눗물"><b>비눗물</b><small>pH 10</small></button>
+                <button type="button" class="preset-btn" data-ph="12.0" data-name="락스"><b>락스</b><small>pH 12</small></button>
+                <button type="button" class="preset-btn" data-ph="13.0" data-name="0.1 M NaOH"><b>0.1 M NaOH</b><small>pH 13</small></button>
+              </div>
+            </div>
+
+            <div class="sim-stat-grid">
+              <div class="readout-tile">
+                <small>pH</small>
+                <b id="outPh">7.0</b>
+              </div>
+              <div class="readout-tile">
+                <small>pOH (14 − pH)</small>
+                <b id="outPoh">7.0</b>
+              </div>
+              <div class="readout-tile" id="outNatureBox">
+                <small>액성 (25 °C)</small>
+                <b id="outNature">중성</b>
+              </div>
+            </div>
+
+            <div class="sim-stat-2">
+              <div class="readout-tile acid">
+                <small>[H₃O⁺] 농도</small>
+                <b id="outH3o">1.0 × 10⁻⁷ M</b>
+              </div>
+              <div class="readout-tile base">
+                <small>[OH⁻] 농도</small>
+                <b id="outOh">1.0 × 10⁻⁷ M</b>
+              </div>
+            </div>
+
+            <div class="ratio-banner" id="outRatio">중성 물(pH 7)과 [H₃O⁺] 같음 (1배)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 14: STRONG ACID & BASE pH CALCULATION ==================== -->
+      <!-- ==================== PhET 가상 실험 ①: pH 척도 ==================== -->
+      <section class="slide" data-title="PhET 가상 실험 ① · pH 척도와 H₃O⁺ / OH⁻">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">PhET 한국어 시뮬레이션</div>
+            <h2>일상 용액 희석과 <span class="ac">H<sub>3</sub>O<sup>+</sup> · OH<sup>−</sup> 로그 스케일 탐구</span></h2>
+          </div>
+          <div class="phet-bar">
+            <button type="button" class="phet-btn dark" data-phet-fs>전체화면</button>
+            <button type="button" class="phet-btn" data-phet-reset>초기화</button>
+            <a class="phet-btn" href="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_ko.html" target="_blank" rel="noopener">새 탭 ↗</a>
+          </div>
+        </div>
+        <div class="phet-shell">
+          <iframe data-phet-src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_ko.html" title="PhET pH 척도" allowfullscreen></iframe>
+        </div>
+        <div class="phet-tip">
+          <span>수업 활용: <b>미시적</b> 탭에서 커피·레몬즙·물·비눗물을 고르고 물을 10배 희석할 때 pH가 정확히 1씩 변하는 모습을 확인해 보세요.</span>
+          <span style="font-size:15px;color:var(--ink-2)">PhET Interactive Simulations · CC-BY 4.0</span>
+        </div>
+      </section>
+
+      <section class="slide" data-title="계산 1 · 강산·강염기 수용액의 pH">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">정량 계산 1</span>
+            <h2>강산·강염기 수용액의 pH 구하기 (25 °C)</h2>
+          </div>
+          <span class="temp-badge">강산·강염기 = 물에서 거의 100% 이온화</span>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card calc-card">
+            <div class="calc-head">
+              <h3 class="c-acid">예제 1 · 0.01 M HCl(aq)</h3>
+              <span class="ion-pill acid">강산</span>
+            </div>
+            <div class="calc-step">
+              <b>1단계 · 이온화</b><br />
+              HCl(aq) + H<sub>2</sub>O(l) → <span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>(aq) + Cl<sup>−</sup>(aq)
+            </div>
+            <div class="calc-step">
+              <b>2단계 · [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] 결정</b><br />
+              [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] = 0.01 M = <b>1.0 × 10<sup>−2</sup> M</b>
+            </div>
+            <div class="calc-step final">
+              <b>3단계 · pH 및 pOH 계산 (25 °C)</b><br />
+              pH = −log<sub>10</sub>(10<sup>−2</sup>) = <span class="blank-pill" data-blank style="min-width:76px">2</span><br />
+              pOH = 14 − 2 = <span class="blank-pill" data-blank style="min-width:76px">12</span> &nbsp;→&nbsp; [<span class="c-base">OH<sup>−</sup></span>] = <span class="blank-pill" data-blank style="min-width:130px">1.0 × 10⁻¹² M</span>
+            </div>
+          </div>
+
+          <div class="ed-card calc-card">
+            <div class="calc-head">
+              <h3 class="c-base">예제 2 · 0.001 M NaOH(aq)</h3>
+              <span class="ion-pill base">강염기</span>
+            </div>
+            <div class="calc-step">
+              <b>1단계 · 이온화</b><br />
+              NaOH(aq) → Na<sup>+</sup>(aq) + <span class="c-base">OH<sup>−</sup></span>(aq)
+            </div>
+            <div class="calc-step">
+              <b>2단계 · [<span class="c-base">OH<sup>−</sup></span>]부터 먼저 결정!</b><br />
+              [<span class="c-base">OH<sup>−</sup></span>] = 0.001 M = <b>1.0 × 10<sup>−3</sup> M</b>
+            </div>
+            <div class="calc-step final">
+              <b>3단계 · pOH → pH 변환 (25 °C)</b><br />
+              pOH = −log<sub>10</sub>(10<sup>−3</sup>) = <span class="blank-pill" data-blank style="min-width:76px">3</span><br />
+              pH = 14 − 3 = <span class="blank-pill" data-blank style="min-width:76px">11</span> &nbsp;→&nbsp; [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] = <span class="blank-pill" data-blank style="min-width:130px">1.0 × 10⁻¹¹ M</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: DILUTION & pH CHANGE ==================== -->
+      <section class="slide" data-title="계산 2 · 수용액 희석 시 pH 변화">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill unit">정량 계산 2</span>
+            <h2>강산·강염기를 10배, 100배 묽히면 pH는? (25 °C)</h2>
+          </div>
+          <div class="ed-chip">용질 몰수 n = MV 일정</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:20px;min-height:0">
+          <div class="two-grid" style="flex:1">
+            <div class="ed-card info-card acid-bg" style="justify-content:space-between;padding:24px 28px">
+              <div>
+                <small>강산 희석 · 0.01 M HCl(pH = 2)</small>
+                <h3 style="margin-top:4px;color:var(--acid-deep)">10배 묽힐 때마다 pH가 1씩 증가</h3>
+              </div>
+              <svg viewBox="0 0 540 165" width="100%" height="156" aria-label="산성 수용액 10배 및 100배 희석 모식도">
+                <!-- Beaker 1 -->
+                <rect x="24" y="34" width="122" height="106" rx="14" fill="#FCA5A5" stroke="#141414" stroke-width="3.5" />
+                <text x="85" y="78" text-anchor="middle" font-size="20" font-weight="900" fill="#7F1D1D">0.01 M</text>
+                <text x="85" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">pH = 2</text>
+                <text x="176" y="76" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">×10 희석</text>
+                <line x1="154" y1="90" x2="198" y2="90" stroke="#141414" stroke-width="4" />
+                <polyline points="188,82 200,90 188,98" fill="none" stroke="#141414" stroke-width="4" />
+                <!-- Beaker 2 -->
+                <rect x="208" y="34" width="122" height="106" rx="14" fill="#FECACA" stroke="#141414" stroke-width="3.5" />
+                <text x="269" y="78" text-anchor="middle" font-size="20" font-weight="900" fill="#991B1B">0.001 M</text>
+                <text x="269" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">pH = 3</text>
+                <text x="360" y="76" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">×10 희석</text>
+                <line x1="338" y1="90" x2="382" y2="90" stroke="#141414" stroke-width="4" />
+                <polyline points="372,82 384,90 372,98" fill="none" stroke="#141414" stroke-width="4" />
+                <!-- Beaker 3 -->
+                <rect x="392" y="34" width="122" height="106" rx="14" fill="#FEE2E2" stroke="#141414" stroke-width="3.5" />
+                <text x="453" y="78" text-anchor="middle" font-size="20" font-weight="900" fill="#B91C1C">0.0001 M</text>
+                <text x="453" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">pH = 4</text>
+              </svg>
+              <div class="tri-eq" style="background:#FFFFFF">
+                10배 희석 → pH = <span class="blank-pill" data-blank style="min-width:68px">3</span> &nbsp;|&nbsp; 100배 희석 → pH = <span class="blank-pill" data-blank style="min-width:68px">4</span>
+              </div>
+            </div>
+
+            <div class="ed-card info-card base-bg" style="justify-content:space-between;padding:24px 28px">
+              <div>
+                <small>강염기 희석 · 0.001 M NaOH(pH = 11)</small>
+                <h3 style="margin-top:4px;color:var(--base-deep)">10배 묽힐 때마다 pH가 1씩 감소</h3>
+              </div>
+              <svg viewBox="0 0 540 165" width="100%" height="156" aria-label="염기성 수용액 10배 및 100배 희석 모식도">
+                <!-- Beaker 1 -->
+                <rect x="24" y="34" width="122" height="106" rx="14" fill="#93C5FD" stroke="#141414" stroke-width="3.5" />
+                <text x="85" y="76" text-anchor="middle" font-size="19" font-weight="900" fill="#1E3A8A">pOH = 3</text>
+                <text x="85" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">pH = 11</text>
+                <text x="176" y="76" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">×10 희석</text>
+                <line x1="154" y1="90" x2="198" y2="90" stroke="#141414" stroke-width="4" />
+                <polyline points="188,82 200,90 188,98" fill="none" stroke="#141414" stroke-width="4" />
+                <!-- Beaker 2 -->
+                <rect x="208" y="34" width="122" height="106" rx="14" fill="#BFDBFE" stroke="#141414" stroke-width="3.5" />
+                <text x="269" y="76" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">pOH = 4</text>
+                <text x="269" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">pH = 10</text>
+                <text x="360" y="76" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">×10 희석</text>
+                <line x1="338" y1="90" x2="382" y2="90" stroke="#141414" stroke-width="4" />
+                <polyline points="372,82 384,90 372,98" fill="none" stroke="#141414" stroke-width="4" />
+                <!-- Beaker 3 -->
+                <rect x="392" y="34" width="122" height="106" rx="14" fill="#DBEAFE" stroke="#141414" stroke-width="3.5" />
+                <text x="453" y="76" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">pOH = 5</text>
+                <text x="453" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">pH = 9</text>
+              </svg>
+              <div class="tri-eq" style="background:#FFFFFF">
+                10배 희석 → pH = <span class="blank-pill" data-blank style="min-width:68px">10</span> &nbsp;|&nbsp; 100배 희석 → pH = <span class="blank-pill" data-blank style="min-width:68px">9</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal-box" data-flip-card style="padding:20px 30px">
+            <div class="rv-body" style="font-size:23px;text-align:center">
+              <b>주의!</b> 25 °C에서 산성 용액을 무한히 묽혀도 염기성이 될 수 있을까?
+              &nbsp;→&nbsp; <b>불가능!</b> 물 자체의 자동 이온화 때문에 pH는 <b>7에 한없이 가까워질 뿐 7을 넘지 못한다.</b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: TEMPERATURE & Kw DEEP CHECK ==================== -->
+      <section class="slide" data-title="심화 · 온도에 따른 Kw와 중성 물의 pH">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">심화 체크 · 자주 틀리는 함정</span>
+            <h2>온도가 높아지면 순수한 물의 pH는 7보다 작아진다?</h2>
+          </div>
+          <span class="temp-badge hot">물의 자동 이온화 = 흡열 반응</span>
+        </div>
+        <div class="split-48-52">
+          <div style="display:flex;flex-direction:column;gap:20px;justify-content:center">
+            <table class="chem-table">
+              <thead>
+                <tr>
+                  <th>온도 (°C)</th>
+                  <th>K<sub>w</sub></th>
+                  <th>순수한 물의 pH</th>
+                  <th>액성</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>0 °C</td>
+                  <td>0.11 × 10<sup>−14</sup></td>
+                  <td>7.47</td>
+                  <td class="c-neu">중성</td>
+                </tr>
+                <tr style="background:var(--unit-soft)">
+                  <td><b>25 °C (기준)</b></td>
+                  <td><b>1.0 × 10<sup>−14</sup></b></td>
+                  <td><b>7.00</b></td>
+                  <td class="c-neu"><b>중성</b></td>
+                </tr>
+                <tr>
+                  <td>50 °C</td>
+                  <td>5.5 × 10<sup>−14</sup></td>
+                  <td>6.63</td>
+                  <td><span class="blank-pill" data-blank style="min-width:86px">중성</span></td>
+                </tr>
+                <tr>
+                  <td>100 °C</td>
+                  <td>5.1 × 10<sup>−13</sup></td>
+                  <td>6.14</td>
+                  <td><span class="blank-pill" data-blank style="min-width:86px">중성</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="ed-card info-card warn" style="padding:18px 24px">
+              <p style="font-size:21px"><b>열화학 반응식</b> : 2H<sub>2</sub>O(l) + <b>열</b> ⇄ <span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>(aq) + <span class="c-base">OH<sup>−</sup></span>(aq)</p>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>평형 상수 Kw의 온도 의존성</small>
+              <h3>온도가 올라가면 K<sub>w</sub>가 커지는 이유</h3>
+              <p>물의 자동 이온화는 <span class="blank-pill" data-blank>흡열 반응</span>이므로, 온도가 높아지면 르샤틀리에 원리에 의해 <span class="blank-pill" data-blank>정반응</span>이 우세해져 K<sub>w</sub> &gt; 1.0 × 10<sup>−14</sup>이 된다.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>함정 탈출</small>
+              <h3>50 °C 순수한 물(pH = 6.63)은 산성일까?</h3>
+              <p>pH는 7보다 작아지지만, 물 분자에서 생성된 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]와 [<span class="c-base">OH<sup>−</sup></span>]는 여전히 서로 <b>같다</b>.</p>
+            </div>
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                pH &lt; 7이지만 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>] = [<span class="c-base">OH<sup>−</sup></span>]이므로 <b>여전히 중성!</b><br />
+                ※ pH = 7이 중성인 조건은 반드시 <b>25 °C</b>일 때만 성립한다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: WORKED CALCULATION DRILL 1 (TABLE) ==================== -->
+      <!-- ==================== PhET 가상 실험 ②: 산-염기 용액 ==================== -->
+      <section class="slide" data-title="PhET 가상 실험 ② · 산-염기 이온화와 전기 전도도">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">PhET 한국어 시뮬레이션</div>
+            <h2>강산·약산·강염기·약염기 — <span class="ac">이온화 정도와 전구 밝기 비교</span></h2>
+          </div>
+          <div class="phet-bar">
+            <button type="button" class="phet-btn dark" data-phet-fs>전체화면</button>
+            <button type="button" class="phet-btn" data-phet-reset>초기화</button>
+            <a class="phet-btn" href="https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_ko.html" target="_blank" rel="noopener">새 탭 ↗</a>
+          </div>
+        </div>
+        <div class="phet-shell">
+          <iframe data-phet-src="https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_ko.html" title="PhET 산-염기 용액" allowfullscreen></iframe>
+        </div>
+        <div class="phet-tip">
+          <span>수업 활용: <b>도구</b>에서 pH 미터·pH 시험지·전구(전기 전도도)를 바꾸어 물·강산·약산·강염기·약염기를 비교해 보세요.</span>
+          <span style="font-size:15px;color:var(--ink-2)">PhET Interactive Simulations · CC-BY 4.0</span>
+        </div>
+      </section>
+
+      <section class="slide" data-title="연습 1 · 25 °C 이온 농도와 pH 표 완성">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill">실전 드릴 ①</span>
+            <h2>25 °C 수용액의 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>], [<span class="c-base">OH<sup>−</sup></span>], pH, pOH 완성</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">전체 정답 보기 / 숨기기</button>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th>수용액 (25 °C)</th>
+                <th>[H<sub>3</sub>O<sup>+</sup>] (M)</th>
+                <th>[OH<sup>−</sup>] (M)</th>
+                <th>pH</th>
+                <th>pOH</th>
+                <th>액성</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>(가)</b> 0.0001 M HCl</td>
+                <td class="c-acid">10<sup>−4</sup></td>
+                <td><span class="blank-pill" data-blank style="min-width:96px">10⁻¹⁰</span></td>
+                <td><span class="blank-pill" data-blank style="min-width:74px">4</span></td>
+                <td><span class="blank-pill" data-blank style="min-width:74px">10</span></td>
+                <td><span class="blank-pill" data-blank style="min-width:94px">산성</span></td>
+              </tr>
+              <tr>
+                <td><b>(나)</b> pH = 9 수용액</td>
+                <td><span class="blank-pill" data-blank style="min-width:96px">10⁻⁹</span></td>
+                <td><span class="blank-pill" data-blank style="min-width:96px">10⁻⁵</span></td>
+                <td class="c-base">9</td>
+                <td><span class="blank-pill" data-blank style="min-width:74px">5</span></td>
+                <td><span class="blank-pill" data-blank style="min-width:94px">염기성</span></td>
+              </tr>
+              <tr>
+                <td><b>(다)</b> pOH = 2 수용액</td>
+                <td><span class="blank-pill" data-blank style="min-width:96px">10⁻¹²</span></td>
+                <td class="c-base">10<sup>−2</sup></td>
+                <td><span class="blank-pill" data-blank style="min-width:74px">12</span></td>
+                <td class="c-base">2</td>
+                <td><span class="blank-pill" data-blank style="min-width:94px">염기성</span></td>
+              </tr>
+              <tr>
+                <td><b>(라)</b> [OH<sup>−</sup>]/[H<sub>3</sub>O<sup>+</sup>] = 10<sup>4</sup></td>
+                <td><span class="blank-pill" data-blank style="min-width:96px">10⁻⁹</span></td>
+                <td><span class="blank-pill" data-blank style="min-width:96px">10⁻⁵</span></td>
+                <td><span class="blank-pill" data-blank style="min-width:74px">9</span></td>
+                <td><span class="blank-pill" data-blank style="min-width:74px">5</span></td>
+                <td><span class="blank-pill" data-blank style="min-width:94px">염기성</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ed-card info-card highlight" style="padding:18px 26px">
+            <p style="font-size:21px"><b>풀이 팁 (라)</b> : [OH<sup>−</sup>]/[H<sub>3</sub>O<sup>+</sup>] = 10<sup>pH − pOH</sup> = 10<sup>4</sup> → <b>pH − pOH = 4</b>와 <b>pH + pOH = 14</b> (25 °C)를 연립하면 즉시 해결된다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 18: WORKED CALCULATION DRILL 2 (EXAM PROBLEMS) ==================== -->
+      <section class="slide" data-title="연습 2 · 농도 비와 희석 실전 문제">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill">실전 드릴 ②</span>
+            <h2>농도 비율 비교와 희석 계산 (25 °C)</h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">전체 정답 보기 / 숨기기</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card calc-card">
+            <div class="calc-head">
+              <h3>문제 1 · 이온 농도 비 비교</h3>
+              <span class="temp-badge" style="box-shadow:none;padding:6px 14px;font-size:15px">25 °C</span>
+            </div>
+            <p style="font-size:22px;font-weight:800;line-height:1.5;color:var(--ink-2)">
+              25 °C에서 수용액 <b>(가)</b>의 pH = 3, 수용액 <b>(나)</b>의 pOH = 4이다.
+            </p>
+            <div class="calc-step">
+              ① 수용액 (나)의 pH는? &nbsp;→&nbsp; 14 − 4 = <span class="blank-pill" data-blank style="min-width:76px">10</span>
+            </div>
+            <div class="calc-step">
+              ② (가)의 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]는 (나)의 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]의 몇 배인가?<br />
+              10<sup>−3</sup> / 10<sup>−10</sup> = <span class="blank-pill" data-blank style="min-width:120px">10⁷배</span>
+            </div>
+            <div class="calc-step final">
+              ③ (가)의 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]는 (나)의 [<span class="c-base">OH<sup>−</sup></span>]의 몇 배인가?<br />
+              10<sup>−3</sup> / 10<sup>−4</sup> = <span class="blank-pill" data-blank style="min-width:100px">10배</span>
+            </div>
+          </div>
+
+          <div class="ed-card calc-card">
+            <div class="calc-head">
+              <h3>문제 2 · 강산 희석과 [OH<sup>−</sup>] 변화</h3>
+              <span class="temp-badge" style="box-shadow:none;padding:6px 14px;font-size:15px">25 °C</span>
+            </div>
+            <p style="font-size:22px;font-weight:800;line-height:1.5;color:var(--ink-2)">
+              25 °C에서 pH = 2인 HCl(aq) 10 mL에 증류수를 가해 전체 부피를 1,000 mL로 만들었다.
+            </p>
+            <div class="calc-step">
+              ① 수용액의 희석 배수는? &nbsp;→&nbsp; 1,000 / 10 = <span class="blank-pill" data-blank style="min-width:100px">100배</span>
+            </div>
+            <div class="calc-step">
+              ② 희석 후 용액의 pH는? &nbsp;→&nbsp; 2 + 2 = <span class="blank-pill" data-blank style="min-width:76px">4</span>
+            </div>
+            <div class="calc-step final">
+              ③ 희석 후 [<span class="c-base">OH<sup>−</sup></span>]는 희석 전의 몇 배인가?<br />
+              10<sup>−12</sup> M → 10<sup>−10</sup> M 이므로 <span class="blank-pill" data-blank style="min-width:110px">100배</span> 증가!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 19: CLOSING O/X CHECK ==================== -->
+      <section class="slide" data-title="정리 · 핵심 개념 O/X 확인">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill unit">마무리 점검</span>
+            <h2>물의 자동 이온화와 pH · O/X 확인</h2>
+          </div>
+          <div class="ed-chip">오개념 최종 점검</div>
+        </div>
+
+        <div class="ox-list">
+          <div class="ox-item" data-ox="X"
+               data-ok="정답 · 산성 수용액에서도 물의 자동 이온화가 일어나므로 [OH⁻] &lt; 1.0 × 10⁻⁷ M의 소량이 항상 존재합니다."
+               data-no="다시 확인 · 25 °C 모든 수용액에서 [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴이 성립하므로 OH⁻는 0이 될 수 없습니다.">
+            <p>1. 25 °C에서 산성 수용액에는 <span class="c-base">OH<sup>−</sup></span>가 전혀 존재하지 않는다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <div class="ox-fb"></div>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답 · pH가 1 작아질수록 [H₃O⁺]는 10배 커지므로, pH 2와 pH 4의 차이는 10² = 100배입니다."
+               data-no="다시 확인 · pH = −log₁₀[H₃O⁺]이므로 pH 2는 10⁻² M, pH 4는 10⁻⁴ M으로 100배 차이입니다.">
+            <p>2. 25 °C에서 pH = 2인 수용액의 [<span class="c-acid">H<sub>3</sub>O<sup>+</sup></span>]는 pH = 4인 수용액의 100배이다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <div class="ox-fb"></div>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답 · NaOH는 강염기이므로 [OH⁻] = 10⁻³ M → pOH = 3이며, 25 °C에서 pH = 14 − 3 = 11입니다."
+               data-no="다시 확인 · NaOH에서 바로 얻어지는 값은 [OH⁻]이므로 pOH = 3을 먼저 구한 뒤 14에서 빼야 합니다.">
+            <p>3. 25 °C에서 0.001 M NaOH 수용액의 pH는 3이다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <div class="ox-fb"></div>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답 · 물의 자동 이온화는 흡열 반응이므로 온도가 높아지면 Kw가 커져 순수한 물의 pH는 7보다 작아지지만, [H₃O⁺] = [OH⁻]이므로 여전히 중성입니다."
+               data-no="다시 확인 · 액성의 절대 기준은 pH 7이 아니라 [H₃O⁺]와 [OH⁻]의 상대적 크기입니다.">
+            <p>4. 온도가 높아져 K<sub>w</sub> &gt; 1.0 × 10<sup>−14</sup>이 되면 순수한 물의 pH는 7보다 작아지지만, 액성은 여전히 중성이다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <div class="ox-fb"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-teaser">
+          <span>다음 차시 예고 · <b>Ⅳ-2-1 중화 반응의 양적 관계와 중화 적정</b></span>
+          <span style="display:flex;align-items:center;gap:10px">
+            <span class="ion-pill acid" style="font-size:15px;padding:3px 12px">H<sub>3</sub>O<sup>+</sup></span>
+            <span>+</span>
+            <span class="ion-pill base" style="font-size:15px;padding:3px 12px">OH<sup>−</sup></span>
+            <span>→ 2H<sub>2</sub>O</span>
+          </span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="../data/curriculum.js" defer></script>
+  <script src="../shared/widgets.js" defer></script>
+  <script src="../shared/deck-engine.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* ======================================================================
+         1. SLIDE 0 AMBIENT WATER AUTOIONIZATION CANVAS (H2O + H2O <-> H3O+ + OH-)
+         ====================================================================== */
+      var coverCanvas = document.getElementById('coverCanvas');
+      if (coverCanvas && window.ChemWidgets) {
+        var cCtx = coverCanvas.getContext('2d');
+        var CW = coverCanvas.width;
+        var CH = coverCanvas.height;
+
+        var molecules = [];
+        var i;
+        for (i = 0; i < 16; i++) {
+          var sideX = (i % 2 === 0) ? (80 + Math.random() * 440) : (CW - 520 + Math.random() * 440);
+          var sideY = 90 + Math.random() * (CH - 220);
+          molecules.push({
+            x: sideX,
+            y: sideY,
+            vx: (Math.random() - 0.5) * 0.75,
+            vy: (Math.random() - 0.5) * 0.65,
+            ang: Math.random() * Math.PI * 2,
+            vang: (Math.random() - 0.5) * 0.012,
+            kind: i === 0 ? 'h3o' : (i === 1 ? 'oh' : 'h2o'),
+            timer: i < 2 ? 260 : 0
+          });
+        }
+
+        var pulses = [];
+
+        function drawCoverMolecule(ctx, m) {
+          ctx.save();
+          ctx.translate(m.x, m.y);
+          ctx.rotate(m.ang);
+
+          if (m.kind === 'h3o') {
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+            ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 2.5; ctx.stroke();
+
+            ctx.fillStyle = '#EF4444'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            var a3 = [-0.5, 1.6, 3.7];
+            for (var k = 0; k < 3; k++) {
+              var hx = Math.cos(a3[k]) * 24;
+              var hy = Math.sin(a3[k]) * 24;
+              ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 2.2;
+              ctx.beginPath(); ctx.arc(hx, hy, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            }
+            ctx.rotate(-m.ang);
+            ctx.fillStyle = '#B91C1C';
+            ctx.font = '900 16px Pretendard, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('H₃O⁺', 0, -34);
+          } else if (m.kind === 'oh') {
+            ctx.fillStyle = 'rgba(37, 99, 235, 0.16)';
+            ctx.beginPath(); ctx.arc(0, 0, 40, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#2563EB'; ctx.lineWidth = 2.5; ctx.stroke();
+
+            ctx.fillStyle = '#2563EB'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.arc(-6, 0, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#2563EB'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.arc(17, 0, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            ctx.rotate(-m.ang);
+            ctx.fillStyle = '#1D4ED8';
+            ctx.font = '900 16px Pretendard, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('OH⁻', 0, -32);
+          } else {
+            ctx.globalAlpha = 0.5;
+            ctx.fillStyle = '#94A3B8'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            var a2 = [0.65, 2.49];
+            for (var j = 0; j < 2; j++) {
+              var wx = Math.cos(a2[j]) * 21;
+              var wy = Math.sin(a2[j]) * 21;
+              ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.arc(wx, wy, 8.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        window.ChemWidgets.createManagedLoop(Array.from(document.querySelectorAll('.slide')).indexOf(coverCanvas.closest('.slide')), function (frame) {
+          cCtx.clearRect(0, 0, CW, CH);
+
+          // Periodically swap autoionization pair
+          if (frame % 240 === 0) {
+            var oldH3o = null;
+            var oldOh = null;
+            for (var idx = 0; idx < molecules.length; idx++) {
+              if (molecules[idx].kind === 'h3o') oldH3o = molecules[idx];
+              if (molecules[idx].kind === 'oh') oldOh = molecules[idx];
+            }
+            if (oldH3o) oldH3o.kind = 'h2o';
+            if (oldOh) oldOh.kind = 'h2o';
+
+            var p1 = Math.floor(Math.random() * molecules.length);
+            var p2 = (p1 + 1 + Math.floor(Math.random() * (molecules.length - 1))) % molecules.length;
+            molecules[p1].kind = 'h3o';
+            molecules[p2].kind = 'oh';
+            pulses.push({ x: molecules[p1].x, y: molecules[p1].y, r: 16, alpha: 0.75, color: '#EF4444' });
+            pulses.push({ x: molecules[p2].x, y: molecules[p2].y, r: 16, alpha: 0.75, color: '#2563EB' });
+          }
+
+          // Update & draw reaction pulses
+          for (var p = pulses.length - 1; p >= 0; p--) {
+            var pu = pulses[p];
+            pu.r += 1.4;
+            pu.alpha -= 0.016;
+            if (pu.alpha <= 0) {
+              pulses.splice(p, 1);
+            } else {
+              cCtx.save();
+              cCtx.strokeStyle = pu.color;
+              cCtx.globalAlpha = pu.alpha;
+              cCtx.lineWidth = 3;
+              cCtx.beginPath();
+              cCtx.arc(pu.x, pu.y, pu.r, 0, Math.PI * 2);
+              cCtx.stroke();
+              cCtx.restore();
+            }
+          }
+
+          for (var mIdx = 0; mIdx < molecules.length; mIdx++) {
+            var m = molecules[mIdx];
+            m.x += m.vx;
+            m.y += m.vy;
+            m.ang += m.vang;
+            if (m.x < 54 || m.x > CW - 54) m.vx *= -1;
+            if (m.y < 60 || m.y > CH - 120) m.vy *= -1;
+            drawCoverMolecule(cCtx, m);
+          }
+        });
+      }
+
+      /* ======================================================================
+         2. SLIDE 12 (INDEX 12) INTERACTIVE pH SPECTRUM & SEESAW SIMULATOR
+         ====================================================================== */
+      var phCanvas = document.getElementById('phSimCanvas');
+      var phSlider = document.getElementById('phSlider');
+      var presetBtns = document.querySelectorAll('#presetGrid .preset-btn');
+      var simSubstanceTag = document.getElementById('simSubstanceTag');
+      var outPh = document.getElementById('outPh');
+      var outPoh = document.getElementById('outPoh');
+      var outNature = document.getElementById('outNature');
+      var outNatureBox = document.getElementById('outNatureBox');
+      var outH3o = document.getElementById('outH3o');
+      var outOh = document.getElementById('outOh');
+      var outRatio = document.getElementById('outRatio');
+
+      if (phCanvas && phSlider && window.ChemWidgets) {
+        var sCtx = phCanvas.getContext('2d');
+        var SW = phCanvas.width;
+        var SH = phCanvas.height;
+
+        var currentPh = 7.0;
+        var currentLabel = '순수한 물';
+        var curAngle = 0;
+        var curMarkerX = 0.5;
+
+        var SUP_MAP = {
+          '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+          '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+          '-': '⁻', '.': '·'
+        };
+
+        function toSup(str) {
+          return String(str).replace(/[0-9\-\.]/g, function (ch) {
+            return SUP_MAP[ch] || ch;
+          });
+        }
+
+        function formatConc(expNeg) {
+          // expNeg is positive pH or pOH, returns string for 10^(-expNeg) M
+          var roundedInt = Math.round(expNeg);
+          if (Math.abs(expNeg - roundedInt) < 0.001) {
+            if (roundedInt === 0) return '1.0 M';
+            return '1.0 × 10' + toSup('-' + roundedInt) + ' M';
+          }
+          var val = Math.pow(10, -expNeg);
+          var exp = Math.floor(-expNeg);
+          var mant = val / Math.pow(10, exp);
+          return mant.toFixed(1) + ' × 10' + toSup(String(exp)) + ' M';
+        }
+
+        var COLOR_STOPS = [
+          { p: 0,  r: 220, g: 38,  b: 38  },
+          { p: 2,  r: 239, g: 68,  b: 68  },
+          { p: 4,  r: 249, g: 115, b: 22  },
+          { p: 6,  r: 234, g: 179, b: 8   },
+          { p: 7,  r: 34,  g: 197, b: 94  },
+          { p: 8,  r: 20,  g: 184, b: 166 },
+          { p: 10, r: 37,  g: 99,  b: 235 },
+          { p: 12, r: 79,  g: 70,  b: 229 },
+          { p: 14, r: 124, g: 58,  b: 237 }
+        ];
+
+        function indicatorRgb(ph) {
+          var clamped = Math.max(0, Math.min(14, ph));
+          for (var i = 0; i < COLOR_STOPS.length - 1; i++) {
+            var a = COLOR_STOPS[i];
+            var b = COLOR_STOPS[i + 1];
+            if (clamped >= a.p && clamped <= b.p) {
+              var t = (clamped - a.p) / (b.p - a.p);
+              var r = Math.round(a.r + (b.r - a.r) * t);
+              var g = Math.round(a.g + (b.g - a.g) * t);
+              var bl = Math.round(a.b + (b.b - a.b) * t);
+              return 'rgb(' + r + ',' + g + ',' + bl + ')';
+            }
+          }
+          return 'rgb(34,197,94)';
+        }
+
+        function matchPresetLabel(phVal) {
+          var matched = '';
+          presetBtns.forEach(function (btn) {
+            var bp = parseFloat(btn.dataset.ph);
+            var isSame = Math.abs(bp - phVal) < 0.04;
+            btn.classList.toggle('on', isSame);
+            if (isSame) matched = btn.dataset.name;
+          });
+          return matched;
+        }
+
+        function updateReadouts() {
+          var ph = Math.round(currentPh * 10) / 10;
+          var poh = Math.round((14 - ph) * 10) / 10;
+
+          outPh.textContent = ph.toFixed(1);
+          outPoh.textContent = poh.toFixed(1);
+          outH3o.textContent = formatConc(ph);
+          outOh.textContent = formatConc(poh);
+
+          var natureText = '중성';
+          var natureColor = '#059669';
+          var natureBg = '#D1FAE5';
+          if (ph < 6.95) {
+            natureText = '산성';
+            natureColor = '#B91C1C';
+            natureBg = '#FEE2E2';
+          } else if (ph > 7.05) {
+            natureText = '염기성';
+            natureColor = '#1D4ED8';
+            natureBg = '#DBEAFE';
+          }
+          outNature.textContent = natureText;
+          outNature.style.color = natureColor;
+          outNatureBox.style.background = natureBg;
+
+          var presetName = matchPresetLabel(ph);
+          currentLabel = presetName || ('사용자 설정 (' + natureText + ')');
+          simSubstanceTag.textContent = presetName ? (presetName + ' (' + natureText + ')') : currentLabel;
+
+          var diff = Math.round((7 - ph) * 10) / 10;
+          if (Math.abs(diff) < 0.05) {
+            outRatio.textContent = '중성 물(pH 7)과 [H₃O⁺] 같음 (1배)';
+          } else if (diff > 0) {
+            var dStr = Number.isInteger(diff) ? String(diff) : diff.toFixed(1);
+            outRatio.textContent = '중성 물 대비 [H₃O⁺] = 10' + toSup(dStr) + '배  (산성 우세)';
+          } else {
+            var bAbs = Math.abs(diff);
+            var bStr = Number.isInteger(bAbs) ? String(bAbs) : bAbs.toFixed(1);
+            outRatio.textContent = '중성 물 대비 [H₃O⁺] = 10' + toSup('-' + bStr) + '배  ([OH⁻]는 10' + toSup(bStr) + '배)';
+          }
+        }
+
+        phSlider.addEventListener('input', function () {
+          currentPh = parseFloat(phSlider.value);
+          updateReadouts();
+        });
+
+        presetBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentPh = parseFloat(btn.dataset.ph);
+            phSlider.value = currentPh.toFixed(1);
+            updateReadouts();
+          });
+        });
+
+        updateReadouts();
+
+        function drawRoundRect(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        window.ChemWidgets.createManagedLoop(Array.from(document.querySelectorAll('.slide')).indexOf(phCanvas.closest('.slide')), function (frame) {
+          var targetAngle = ((currentPh - 7) / 7) * 0.25;
+          curAngle += (targetAngle - curAngle) * 0.14;
+          curMarkerX += (currentPh / 14 - curMarkerX) * 0.18;
+
+          sCtx.clearRect(0, 0, SW, SH);
+
+          // Subtle laboratory dot grid
+          sCtx.fillStyle = 'rgba(20, 20, 20, 0.08)';
+          for (var gx = 28; gx < SW; gx += 32) {
+            for (var gy = 28; gy < SH; gy += 32) {
+              sCtx.fillRect(gx, gy, 2, 2);
+            }
+          }
+
+          /* ---------- TOP SECTION: ANIMATED SEESAW ---------- */
+          sCtx.fillStyle = '#141414';
+          sCtx.font = '900 20px Pretendard, sans-serif';
+          sCtx.textAlign = 'left';
+          sCtx.fillText('① [H₃O⁺] · [OH⁻] 반비례 시소 모형', 30, 42);
+
+          sCtx.textAlign = 'right';
+          sCtx.fillStyle = '#6D28D9';
+          sCtx.font = '900 18px Pretendard, sans-serif';
+          sCtx.fillText('Kw = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ (25 °C)', SW - 30, 42);
+
+          var pivotX = SW * 0.5;
+          var pivotY = 308;
+
+          // Fulcrum triangle
+          sCtx.fillStyle = '#141414';
+          sCtx.beginPath();
+          sCtx.moveTo(pivotX, pivotY);
+          sCtx.lineTo(pivotX - 42, pivotY + 84);
+          sCtx.lineTo(pivotX + 42, pivotY + 84);
+          sCtx.closePath();
+          sCtx.fill();
+
+          // Fulcrum label badge
+          sCtx.fillStyle = '#D9FF00';
+          sCtx.font = '900 17px Pretendard, sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.fillText('Kw 일정', pivotX, pivotY + 66);
+
+          // Tilted seesaw beam & pans
+          sCtx.save();
+          sCtx.translate(pivotX, pivotY);
+          sCtx.rotate(curAngle);
+
+          // Beam
+          drawRoundRect(sCtx, -320, -11, 640, 22, 11);
+          sCtx.fillStyle = '#141414';
+          sCtx.fill();
+
+          // Center pin
+          sCtx.fillStyle = '#D9FF00';
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 3;
+          sCtx.beginPath(); sCtx.arc(0, 0, 10, 0, Math.PI * 2); sCtx.fill(); sCtx.stroke();
+
+          // Left block: H3O+ (RED #EF4444)
+          var acidScale = Math.max(0.28, (14 - currentPh) / 14);
+          var acidH = 54 + acidScale * 116;
+          var acidW = 148;
+          drawRoundRect(sCtx, -296, -11 - acidH, acidW, acidH, 18);
+          sCtx.fillStyle = '#EF4444';
+          sCtx.fill();
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 4;
+          sCtx.stroke();
+
+          // Ion particles inside left weight (minimum 1 so students see it never hits 0)
+          var acidCount = Math.max(1, Math.round((14 - currentPh) * 0.85));
+          for (var aIdx = 0; aIdx < acidCount; aIdx++) {
+            var acol = aIdx % 4;
+            var arow = Math.floor(aIdx / 4);
+            var ax = -270 + acol * 32 + Math.sin(frame * 0.06 + aIdx) * 2.5;
+            var ay = -28 - arow * 30 + Math.cos(frame * 0.05 + aIdx) * 2.2;
+            if (ay > -11 - acidH + 16) {
+              sCtx.fillStyle = 'rgba(255,255,255,0.28)';
+              sCtx.beginPath(); sCtx.arc(ax, ay, 10, 0, Math.PI * 2); sCtx.fill();
+            }
+          }
+
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.font = '900 26px Pretendard, sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.fillText('H₃O⁺', -222, -11 - acidH / 2 + 8);
+
+          // Left floating concentration label above box
+          sCtx.fillStyle = '#B91C1C';
+          sCtx.font = '900 18px Pretendard, sans-serif';
+          sCtx.fillText(formatConc(currentPh), -222, -26 - acidH);
+
+          // Right block: OH- (BLUE #2563EB)
+          var baseScale = Math.max(0.28, currentPh / 14);
+          var baseH = 54 + baseScale * 116;
+          var baseW = 148;
+          drawRoundRect(sCtx, 148, -11 - baseH, baseW, baseH, 18);
+          sCtx.fillStyle = '#2563EB';
+          sCtx.fill();
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 4;
+          sCtx.stroke();
+
+          var baseCount = Math.max(1, Math.round(currentPh * 0.85));
+          for (var bIdx = 0; bIdx < baseCount; bIdx++) {
+            var bcol = bIdx % 4;
+            var brow = Math.floor(bIdx / 4);
+            var bx = 174 + bcol * 32 + Math.sin(frame * 0.06 + bIdx + 2) * 2.5;
+            var by = -28 - brow * 30 + Math.cos(frame * 0.05 + bIdx + 1) * 2.2;
+            if (by > -11 - baseH + 16) {
+              sCtx.fillStyle = 'rgba(255,255,255,0.28)';
+              sCtx.beginPath(); sCtx.arc(bx, by, 10, 0, Math.PI * 2); sCtx.fill();
+            }
+          }
+
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.font = '900 26px Pretendard, sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.fillText('OH⁻', 222, -11 - baseH / 2 + 8);
+
+          sCtx.fillStyle = '#1D4ED8';
+          sCtx.font = '900 18px Pretendard, sans-serif';
+          sCtx.fillText(formatConc(14 - currentPh), 222, -26 - baseH);
+
+          sCtx.restore();
+
+          // Divider line between top & bottom
+          sCtx.strokeStyle = '#CBD5E1';
+          sCtx.lineWidth = 2;
+          sCtx.setLineDash([8, 6]);
+          sCtx.beginPath(); sCtx.moveTo(28, 424); sCtx.lineTo(SW - 28, 424); sCtx.stroke();
+          sCtx.setLineDash([]);
+
+          /* ---------- BOTTOM SECTION: UNIVERSAL INDICATOR STRIP & BEAKER ---------- */
+          sCtx.fillStyle = '#141414';
+          sCtx.font = '900 20px Pretendard, sans-serif';
+          sCtx.textAlign = 'left';
+          sCtx.fillText('② 만능 지시약 색 변화 & pH 스펙트럼 (0 ~ 14)', 30, 462);
+
+          // Live tinted beaker on left
+          var indCol = indicatorRgb(currentPh);
+          var bkX = 48;
+          var bkY = 486;
+          drawRoundRect(sCtx, bkX + 8, bkY + 46, 128, 108, 14);
+          sCtx.fillStyle = indCol;
+          sCtx.fill();
+          // Animated shimmer waves inside beaker
+          sCtx.strokeStyle = 'rgba(255,255,255,0.45)';
+          sCtx.lineWidth = 3;
+          sCtx.beginPath();
+          for (var wx = bkX + 16; wx <= bkX + 128; wx += 8) {
+            var wy = bkY + 56 + Math.sin(frame * 0.08 + wx * 0.07) * 3;
+            if (wx === bkX + 16) sCtx.moveTo(wx, wy);
+            else sCtx.lineTo(wx, wy);
+          }
+          sCtx.stroke();
+
+          // Beaker outline
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 4;
+          sCtx.beginPath();
+          sCtx.moveTo(bkX, bkY + 12);
+          sCtx.lineTo(bkX + 8, bkY + 144);
+          sCtx.quadraticCurveTo(bkX + 8, bkY + 156, bkX + 20, bkY + 156);
+          sCtx.lineTo(bkX + 124, bkY + 156);
+          sCtx.quadraticCurveTo(bkX + 136, bkY + 156, bkX + 136, bkY + 144);
+          sCtx.lineTo(bkX + 144, bkY + 12);
+          sCtx.stroke();
+
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.font = '900 22px Pretendard, sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.fillText('pH ' + currentPh.toFixed(1), bkX + 72, bkY + 112);
+
+          // Universal indicator spectrum bar on right
+          var barX = 230;
+          var barY = 532;
+          var barW = SW - barX - 38;
+          var barH = 54;
+
+          var grad = sCtx.createLinearGradient(barX, 0, barX + barW, 0);
+          grad.addColorStop(0.00, '#DC2626');
+          grad.addColorStop(0.14, '#EF4444');
+          grad.addColorStop(0.28, '#F97316');
+          grad.addColorStop(0.42, '#EAB308');
+          grad.addColorStop(0.50, '#22C55E');
+          grad.addColorStop(0.58, '#14B8A6');
+          grad.addColorStop(0.72, '#2563EB');
+          grad.addColorStop(0.86, '#4F46E5');
+          grad.addColorStop(1.00, '#7C3AED');
+
+          drawRoundRect(sCtx, barX, barY, barW, barH, 16);
+          sCtx.fillStyle = grad;
+          sCtx.fill();
+          sCtx.strokeStyle = '#141414';
+          sCtx.lineWidth = 3.5;
+          sCtx.stroke();
+
+          // Ticks 0..14
+          sCtx.font = '900 15px Pretendard, sans-serif';
+          sCtx.textAlign = 'center';
+          for (var t = 0; t <= 14; t++) {
+            var tx = barX + (t / 14) * barW;
+            sCtx.strokeStyle = 'rgba(20, 20, 20, 0.35)';
+            sCtx.lineWidth = (t === 7) ? 3 : 1.5;
+            sCtx.beginPath(); sCtx.moveTo(tx, barY); sCtx.lineTo(tx, barY + barH); sCtx.stroke();
+            sCtx.fillStyle = (t === 7) ? '#059669' : '#3F3F46';
+            sCtx.fillText(String(t), tx, barY + barH + 24);
+          }
+
+          // Region captions under bar
+          sCtx.font = '900 16px Pretendard, sans-serif';
+          sCtx.fillStyle = '#EF4444';
+          sCtx.textAlign = 'left';
+          sCtx.fillText('← 산성 ([H₃O⁺] > [OH⁻])', barX, barY + barH + 54);
+          sCtx.fillStyle = '#059669';
+          sCtx.textAlign = 'center';
+          sCtx.fillText('중성 (pH 7)', barX + barW * 0.5, barY + barH + 54);
+          sCtx.fillStyle = '#2563EB';
+          sCtx.textAlign = 'right';
+          sCtx.fillText('염기성 ([H₃O⁺] < [OH⁻]) →', barX + barW, barY + barH + 54);
+
+          // Live glowing pointer on strip
+          var mx = barX + curMarkerX * barW;
+          sCtx.fillStyle = '#141414';
+          sCtx.beginPath();
+          sCtx.moveTo(mx, barY - 4);
+          sCtx.lineTo(mx - 12, barY - 22);
+          sCtx.lineTo(mx + 12, barY - 22);
+          sCtx.closePath();
+          sCtx.fill();
+
+          drawRoundRect(sCtx, mx - 48, barY - 56, 96, 32, 10);
+          sCtx.fillStyle = '#141414';
+          sCtx.fill();
+          sCtx.fillStyle = '#D9FF00';
+          sCtx.font = '900 17px Pretendard, sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.fillText('pH ' + currentPh.toFixed(1), mx, barY - 34);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

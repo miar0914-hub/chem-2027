@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅰ-1-2 혼합 기체의 부분 압력과 몰분율 · 2022 개정 물질과 에너지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="1-2">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅰ-1-2 혼합 기체의 부분 압력과 몰분율">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅰ. 물질의 세 가지 상태 · 미래엔 p.18~21</div>
+          <h1 class="cover-title">1-2 <span class="ac">혼합 기체의 부분 압력과 몰분율</span></h1>
+          <p class="cover-desc">서로 반응하지 않는 혼합 기체에서 각 성분 기체가 나타내는 부분 압력과 몰분율의 관계를 정량적으로 계산합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>돌턴의 부분 압력 법칙과 몰분율(X)의 관계를 식으로 설명하고 계산할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>콕(밸브)으로 연결된 두 기체를 혼합했을 때 각 기체의 부분 압력과 전체 압력을 구할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12물에01-02]</span>
+            <span class="cover-tag">학습지 I-1-2 연동</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>잠수부는 왜 <span class="ac">순수한 산소</span> 대신 혼합 기체를 마실까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="심해 잠수부가 메고 있는 고압 혼합 기체(산소+헬륨) 통">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-2_motive.webp" alt="심해 잠수부가 메고 있는 고압 혼합 기체(산소+헬륨) 통" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">심해 잠수부가 메고 있는 고압 혼합 기체(산소+헬륨) 통</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>깊은 바다에서 잠수부가 고압의 일반 공기나 순수 산소를 그대로 마시면 질소 마취나 산소 중독 위험이 생긴다. 그 까닭은?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 기체가 섞여 있어도 각 성분 기체는 자기만의 압력인 <span class="blank-pill" data-blank>부분 압력</span>을 독립적으로 나타낸다.</p>
+              <p>• 수심이 깊어 전체 압력이 커지면 각 기체의 부분 압력도 함께 커지므로 <span class="blank-pill" data-blank>몰분율(X)</span> 조절이 필수다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: 돌턴의 <strong>부분 압력 법칙(P_A = X_A · P_전체)</strong>으로 혼합 기체를 정량 해석합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 돌턴의 부분 압력 법칙 -->
+      <section class="slide" data-title="돌턴의 부분 압력 법칙">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 부분 압력 법칙</div>
+            <h2>서로 반응하지 않는 기체를 섞으면 <span class="ac">전체 압력</span>은?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="info-stack">
+            <div class="ed-card info-card soft">
+              <small>부분 압력 (분압)</small>
+              <h3>각 성분 기체가 단독으로 차지할 때의 압력</h3>
+              <p>혼합 기체에서 각 성분 기체는 다른 기체의 존재와 무관하게 독립적으로 용기 벽면에 충돌한다.</p>
+            </div>
+            <div class="formula-bar">
+              <span>P<sub>전체</sub> = <span class="blank-pill" data-blank>P<sub>A</sub> + P<sub>B</sub> + …</span></span>
+            </div>
+            <div class="ed-card info-card">
+              <small>학습지 Q1</small>
+              <p>같은 부피·온도에서 O<sub>2</sub>(2 atm)와 N<sub>2</sub>(3 atm)을 한 용기에 모으면 전체 압력은 <span class="blank-pill" data-blank>5 atm</span>이다.</p>
+            </div>
+          </div>
+          <div class="ed-card visual-stage">
+            <svg viewBox="0 0 540 340" aria-label="부분 압력 법칙 모형">
+              <rect x="20" y="70" width="130" height="170" rx="14" fill="#FEE2E2" stroke="#141414" stroke-width="3"/>
+              <text x="85" y="54" text-anchor="middle" font-size="18" font-weight="900">O₂ (2 atm)</text>
+              <circle cx="60" cy="125" r="11" fill="#DC2626"/><circle cx="110" cy="185" r="11" fill="#DC2626"/>
+              <text x="175" y="162" text-anchor="middle" font-size="34" font-weight="900">+</text>
+              <rect x="200" y="70" width="130" height="170" rx="14" fill="#DBEAFE" stroke="#141414" stroke-width="3"/>
+              <text x="265" y="54" text-anchor="middle" font-size="18" font-weight="900">N₂ (3 atm)</text>
+              <circle cx="240" cy="115" r="11" fill="#1D4ED8"/><circle cx="290" cy="160" r="11" fill="#1D4ED8"/><circle cx="255" cy="205" r="11" fill="#1D4ED8"/>
+              <text x="355" y="162" text-anchor="middle" font-size="34" font-weight="900">=</text>
+              <rect x="380" y="70" width="140" height="170" rx="14" fill="#F5F3FF" stroke="#141414" stroke-width="3"/>
+              <text x="450" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">혼합 (5 atm)</text>
+              <circle cx="415" cy="112" r="11" fill="#DC2626"/><circle cx="478" cy="198" r="11" fill="#DC2626"/>
+              <circle cx="468" cy="118" r="11" fill="#1D4ED8"/><circle cx="422" cy="168" r="11" fill="#1D4ED8"/><circle cx="450" cy="212" r="11" fill="#1D4ED8"/>
+              <text x="270" y="290" text-anchor="middle" font-size="18" font-weight="900" fill="#334155">전체 압력은 각 성분 기체 부분 압력의 합!</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 몰분율과 부분 압력 -->
+      <section class="slide" data-title="몰분율과 부분 압력의 관계">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 몰분율(X)</div>
+            <h2>각 기체의 <span class="ac">몰분율(X)</span>로 부분 압력 나타내기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card">
+            <small>이상 기체 방정식 적용 (같은 V, T)</small>
+            <ul>
+              <li>P<sub>A</sub> = n<sub>A</sub>(RT/V), &nbsp; P<sub>B</sub> = n<sub>B</sub>(RT/V)</li>
+              <li>P<sub>전체</sub> = (n<sub>A</sub> + n<sub>B</sub>)(RT/V) = n<sub>전체</sub>(RT/V)</li>
+              <li>두 식의 비 : P<sub>A</sub> / P<sub>전체</sub> = <span class="blank-pill" data-blank>n<sub>A</sub> / (n<sub>A</sub> + n<sub>B</sub>)</span> = X<sub>A</sub></li>
+            </ul>
+          </div>
+          <div class="info-stack">
+            <div class="formula-bar dark">
+              <span>P<sub>A</sub> = P<sub>전체</sub> × <span class="blank-pill" data-blank>X<sub>A</sub></span></span>
+            </div>
+            <div class="ed-card info-card soft">
+              <small>몰분율(X)의 성질</small>
+              <p>• 단위 없음 · 항상 0 &lt; X &lt; 1</p>
+              <p>• 모든 성분 몰분율의 합: X<sub>A</sub> + X<sub>B</sub> + … = <span class="blank-pill" data-blank>1</span></p>
+              <p>• 같은 V, T에서 <strong>부분 압력 비 = 몰수 비 = 몰분율 비</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE LAB - TWO BULB VALVE MIXER -->
+      <section class="slide" data-title="가상 실험실 · 두 용기 콕(밸브) 열기 시뮬레이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">INTERACTIVE LAB · 보일 + 돌턴 법칙</div>
+            <h2>두 용기 <span class="ac">콕(밸브) 열기</span> 혼합 기체 실험실</h2>
+          </div>
+          <button class="ed-btn" id="valveToggleBtn">콕 열기 (기체 혼합)</button>
+        </div>
+        <div class="lab-grid">
+          <div class="ed-card lab-canvas-card">
+            <div class="lab-hd">
+              <b>A(주황) · B(파랑) 두 기체의 혼합 과정 (온도 T 일정)</b>
+              <span class="lab-pill" id="valveStatePill">콕 닫힘 (분리 상태)</span>
+            </div>
+            <canvas id="valveCanvas" class="lab-canvas" width="900" height="500"></canvas>
+          </div>
+          <div class="ed-card lab-ctrl-card">
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>기체 A 초기 압력 P<sub>A</sub></span><span class="ctrl-val" id="vPaVal">3.0 atm</span></div>
+              <input id="vPa" class="ctrl-range" type="range" min="1" max="6" step="0.5" value="3.0" />
+              <div class="ctrl-row"><span>용기 A 부피 V<sub>A</sub></span><span class="ctrl-val" id="vVaVal">2.0 L</span></div>
+              <input id="vVa" class="ctrl-range" type="range" min="1" max="5" step="1" value="2" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>기체 B 초기 압력 P<sub>B</sub></span><span class="ctrl-val" id="vPbVal">1.5 atm</span></div>
+              <input id="vPb" class="ctrl-range" type="range" min="1" max="6" step="0.5" value="1.5" />
+              <div class="ctrl-row"><span>용기 B 부피 V<sub>B</sub></span><span class="ctrl-val" id="vVbVal">4.0 L</span></div>
+              <input id="vVb" class="ctrl-range" type="range" min="1" max="5" step="1" value="4" />
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>혼합 후 P<sub>A</sub>' / P<sub>B</sub>'</small><strong id="vOutParts">1.00 / 1.00 atm</strong></div>
+              <div class="readout-box"><small>전체 압력 P<sub>전체</sub></small><strong id="vOutTotal">2.00 atm</strong></div>
+              <div class="readout-box"><small>몰분율 X<sub>A</sub></small><strong id="vOutXa">0.50</strong></div>
+              <div class="readout-box"><small>몰분율 X<sub>B</sub></small><strong id="vOutXb">0.50</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 콕 열기 계산 공식 정리 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 자료 · 혼합 기체의 이용</div>
+            <h2>공기의 조성(몰분율)과 <span class="ac">일상 속 혼합 기체</span></h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="공기를 구성하는 기체(N₂ 78%, O₂ 21%, Ar 등)의 부피비(=몰분율)와 활용">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-2_fig1.svg" alt="공기를 구성하는 기체(N₂ 78%, O₂ 21%, Ar 등)의 부피비(=몰분율)와 활용" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">공기를 구성하는 기체(N₂ 78%, O₂ 21%, Ar 등)의 부피비(=몰분율)와 활용</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="신선 육류 가스 치환 포장(O₂+CO₂)과 의료용 마취 가스(N₂O+O₂)">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-2_fig2.webp" alt="신선 육류 가스 치환 포장(O₂+CO₂)과 의료용 마취 가스(N₂O+O₂)" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">신선 육류 가스 치환 포장(O₂+CO₂)과 의료용 마취 가스(N₂O+O₂)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="콕 열기 혼합 기체 정량 풀이">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 풀이 · 학습지 Q3~Q4</div>
+            <h2>콕을 열었을 때 <span class="ac">부분 압력</span> 구하는 3단계</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 공개 / 숨기기</button>
+        </div>
+        <div class="grid-3">
+          <div class="ed-card info-card">
+            <small>STEP 1 · 전체 부피 확인</small>
+            <h3>V<sub>전체</sub> = V<sub>A</sub> + V<sub>B</sub></h3>
+            <p>예) 용기 A(2 L, 3 atm)와 B(4 L, 1.5 atm)의 콕을 열면 전체 부피는 <span class="blank-pill" data-blank>6 L</span>가 된다.</p>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>STEP 2 · 각 기체에 보일 법칙</small>
+            <h3>P<sub>A</sub>' = P<sub>A</sub>V<sub>A</sub> / V<sub>전체</sub></h3>
+            <p>• P<sub>A</sub>' = (3×2)/6 = <span class="blank-pill" data-blank>1.0 atm</span><br/>• P<sub>B</sub>' = (1.5×4)/6 = <span class="blank-pill" data-blank>1.0 atm</span></p>
+          </div>
+          <div class="ed-card info-card sand">
+            <small>STEP 3 · 전체 압력과 몰분율</small>
+            <h3>P<sub>전체</sub> = P<sub>A</sub>' + P<sub>B</sub>'</h3>
+            <p>• P<sub>전체</sub> = <span class="blank-pill" data-blank>2.0 atm</span><br/>• X<sub>A</sub> = 1.0 / 2.0 = <span class="blank-pill" data-blank>0.5</span>, X<sub>B</sub> = 0.5</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 수상 치환과 공기의 조성 -->
+      <section class="slide" data-title="공기 조성과 혼합 기체 활용">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생활 속 화학 · 미래엔 p.20~21</div>
+            <h2>일상과 산업에서 활용하는 <span class="ac">혼합 기체</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="grid-2x2">
+          <div class="ed-card info-card soft">
+            <small>대기 (공기) 조성</small>
+            <h3>N<sub>2</sub> 78% · O<sub>2</sub> 21% · Ar 0.9%</h3>
+            <p>1 atm 공기의 산소 부분 압력은 약 <span class="blank-pill" data-blank>0.21 atm</span>이다. (부피비 = 몰비 = 분압비)</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>육류 MAP 포장</small>
+            <h3>산소(O<sub>2</sub>) + 이산화 탄소(CO<sub>2</sub>)</h3>
+            <p>산소는 고기의 붉은색을 유지하고, 이산화 탄소는 <span class="blank-pill" data-blank>미생물 번식</span>을 억제한다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>의료용 마취 가스</small>
+            <h3>일산화 이질소(N<sub>2</sub>O) + 산소(O<sub>2</sub>)</h3>
+            <p>산소 부족을 막기 위해 일정 비율의 산소와 혼합해 안전한 부분 압력을 유지한다.</p>
+          </div>
+          <div class="ed-card info-card sand">
+            <small>심해 잠수용 혼합 기체</small>
+            <h3>헬륨(He) + 산소(O<sub>2</sub>)</h3>
+            <p>수심이 깊어 압력이 높아질 때 질소 마취를 예방하기 위해 질소 대신 헬륨을 혼합한다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: QUIZ -->
+      <section class="slide" data-title="대표 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 확인 퀴즈</div>
+            <h2>혼합 기체의 <span class="ac">몰분율과 부분 압력</span> 계산</h2>
+          </div>
+        </div>
+        <div class="ed-card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px" data-quiz>
+          <h3 style="font-size:28px;font-weight:900;line-height:1.45">
+            일정한 온도에서 2 L 용기에 He 기체 1 mol, Ne 기체 3 mol이 혼합되어 있으며 전체 압력이 8 atm이다. He의 몰분율(X<sub>He</sub>)과 Ne의 부분 압력(P<sub>Ne</sub>)은?
+          </h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false" data-explain="전체 몰수는 1+3=4 mol이므로 X_He = 1/4 = 0.25입니다.">① X<sub>He</sub> = 0.20, &nbsp; P<sub>Ne</sub> = 6.4 atm</button>
+            <button class="quiz-opt" data-correct="true" data-explain="X_He = 1/(1+3) = 0.25이고, X_Ne = 0.75이므로 P_Ne = 8 × 0.75 = 6.0 atm입니다.">② X<sub>He</sub> = 0.25, &nbsp; P<sub>Ne</sub> = 6.0 atm</button>
+            <button class="quiz-opt" data-correct="false" data-explain="P_Ne = 8 × (3/4) = 6.0 atm이며, 2.0 atm은 He의 부분 압력입니다.">③ X<sub>He</sub> = 0.25, &nbsp; P<sub>Ne</sub> = 2.0 atm</button>
+            <button class="quiz-opt" data-correct="false" data-explain="He는 전체 4 mol 중 1 mol이므로 0.25입니다.">④ X<sub>He</sub> = 0.75, &nbsp; P<sub>Ne</sub> = 6.0 atm</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CLOSING + OX -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>콕 열기 혼합 기체의 부분 압력과 몰분율 계산</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">일정 온도에서 2 L 용기에 N₂ 3 atm, 4 L 용기에 O₂ 1.5 atm이 들어 있다. 콕을 열어 혼합할 때 전체 압력과 X(N₂)는?</p>
+            <div class="step-box"><strong>STEP 1</strong> : 전체 부피 V전체 = 2 + 4 = <span class="blank-pill" data-blank>6 L</span></div>
+              <div class="step-box"><strong>STEP 2</strong> : P(N₂) = (3×2)/6 = <span class="blank-pill" data-blank>1.0 atm</span>,  P(O₂) = (1.5×4)/6 = <span class="blank-pill" data-blank>1.0 atm</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : P전체 = 1.0 + 1.0 = <span class="blank-pill" data-blank>2.0 atm</span>,  X(N₂) = 1.0/2.0 = <span class="blank-pill" data-blank>0.5</span></div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">일정 부피 용기에 He 0.2 mol, Ne 0.3 mol이 혼합되어 전체 압력이 2.5 atm일 때 Ne의 부분 압력은? (단, 온도는 일정)</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 0.5 atm</button>
+              <button class="q-opt" data-opt="1">② 1.0 atm</button>
+              <button class="q-opt" data-opt="2">③ 1.5 atm</button>
+              <button class="q-opt" data-opt="3">④ 2.0 atm</button>
+            </div>
+            <div class="q-feedback">정답 ③! Ne의 몰분율 X(Ne) = 0.3/(0.2+0.3) = 0.6 이므로 P(Ne) = 2.5 × 0.6 = 1.5 atm 입니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">마무리 · 학습지 확인 문제</div>
+            <h2>Ⅰ-1-2 <span class="ac">부분 압력과 몰분율</span> 핵심 정리</h2>
+          </div>
+        </div>
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <div class="summary-item"><small>핵심 1 · 돌턴의 부분 압력 법칙</small>P<sub>전체</sub> = P<sub>A</sub> + P<sub>B</sub> + … (반응하지 않는 혼합 기체)</div>
+            <div class="summary-item"><small>핵심 2 · 몰분율과 분압</small>P<sub>A</sub> = P<sub>전체</sub> × X<sub>A</sub>,  ∑X<sub>i</sub> = 1</div>
+            <div class="summary-item"><small>핵심 3 · 콕 열기 계산</small>각 기체의 n ∝ PV 값은 혼합 전후 보존된다!</div>
+            <div class="next-banner">다음 차시 → Ⅰ-1-3 액체의 분자 간 상호작용</div>
+          </div>
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="X" data-ok="정답 · 부분 압력은 질량비가 아니라 몰수비(몰분율)에 비례합니다." data-no="오답 · 같은 질량이라도 몰질량이 다르면 몰수가 다르므로 부분 압력도 다릅니다.">
+              <p>1. 같은 온도와 부피의 용기에 산소(O<sub>2</sub>)와 수소(H<sub>2</sub>)를 같은 질량씩 넣으면 두 기체의 부분 압력은 같다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 콕을 열어 부피가 커져도 온도 일정·반응 없음이면 각 기체의 P×V 곱은 일정합니다." data-no="오답 · 각 성분 기체는 독립적으로 보일 법칙(P₁V₁ = P₂V₂)을 따릅니다.">
+              <p>2. 온도가 일정할 때 콕으로 연결된 두 용기의 콕을 열면 각 기체는 보일 법칙에 따라 전체 부피로 퍼진다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 몰분율은 같은 단위의 몰수 비이므로 단위가 없고 총합은 항상 1입니다." data-no="오답 · X_A + X_B = (n_A + n_B)/(n_A + n_B) = 1입니다.">
+              <p>3. 혼합 기체를 구성하는 모든 성분 기체의 몰분율의 합은 항상 1이다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const cv = document.getElementById('valveCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const els = {
+        pa: document.getElementById('vPa'), va: document.getElementById('vVa'),
+        pb: document.getElementById('vPb'), vb: document.getElementById('vVb'),
+        paV: document.getElementById('vPaVal'), vaV: document.getElementById('vVaVal'),
+        pbV: document.getElementById('vPbVal'), vbV: document.getElementById('vVbVal'),
+        parts: document.getElementById('vOutParts'), total: document.getElementById('vOutTotal'),
+        xa: document.getElementById('vOutXa'), xb: document.getElementById('vOutXb'),
+        btn: document.getElementById('valveToggleBtn'), pill: document.getElementById('valveStatePill')
+      };
+
+      let opened = false;
+      let pts = [];
+
+      function rebuildParticles() {
+        const pa = parseFloat(els.pa.value), va = parseFloat(els.va.value);
+        const pb = parseFloat(els.pb.value), vb = parseFloat(els.vb.value);
+        const nA = Math.max(6, Math.min(36, Math.round(pa * va * 2.5)));
+        const nB = Math.max(6, Math.min(36, Math.round(pb * vb * 2.5)));
+        pts = [];
+        for (let i = 0; i < nA; i++) {
+          pts.push({ t: 'A', x: 90 + Math.random() * 270, y: 120 + Math.random() * 260, vx: (Math.random() - 0.5) * 4.2, vy: (Math.random() - 0.5) * 4.2 });
+        }
+        for (let i = 0; i < nB; i++) {
+          pts.push({ t: 'B', x: 540 + Math.random() * 270, y: 120 + Math.random() * 260, vx: (Math.random() - 0.5) * 4.2, vy: (Math.random() - 0.5) * 4.2 });
+        }
+      }
+
+      function syncCalc() {
+        const pa = parseFloat(els.pa.value), va = parseFloat(els.va.value);
+        const pb = parseFloat(els.pb.value), vb = parseFloat(els.vb.value);
+        els.paV.textContent = pa.toFixed(1) + ' atm';
+        els.vaV.textContent = va.toFixed(1) + ' L';
+        els.pbV.textContent = pb.toFixed(1) + ' atm';
+        els.vbV.textContent = vb.toFixed(1) + ' L';
+        const vTot = va + vb;
+        const pa2 = (pa * va) / vTot;
+        const pb2 = (pb * vb) / vTot;
+        const pt = pa2 + pb2;
+        if (opened) {
+          els.parts.textContent = pa2.toFixed(2) + ' / ' + pb2.toFixed(2) + ' atm';
+          els.total.textContent = pt.toFixed(2) + ' atm';
+          els.xa.textContent = (pa2 / pt).toFixed(2);
+          els.xb.textContent = (pb2 / pt).toFixed(2);
+        } else {
+          els.parts.textContent = '콕을 여세요';
+          els.total.textContent = '분리 상태';
+          els.xa.textContent = '—';
+          els.xb.textContent = '—';
+        }
+      }
+
+      [els.pa, els.va, els.pb, els.vb].forEach(function (e) {
+        e.addEventListener('input', function () {
+          opened = false;
+          els.btn.textContent = '콕 열기 (기체 혼합)';
+          els.pill.textContent = '콕 닫힘 (분리 상태)';
+          rebuildParticles();
+          syncCalc();
+        });
+      });
+
+      els.btn.addEventListener('click', function () {
+        opened = !opened;
+        if (!opened) rebuildParticles();
+        els.btn.textContent = opened ? '초기화 (콕 닫기)' : '콕 열기 (기체 혼합)';
+        els.pill.textContent = opened ? '콕 열림 · 확산 혼합 중!' : '콕 닫힘 (분리 상태)';
+        syncCalc();
+      });
+
+      rebuildParticles();
+      syncCalc();
+
+      const slideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(cv.closest('.slide'));
+      window.ChemWidgets.createManagedLoop(slideIdx, function () {
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        // Boxes
+        const lBox = { x: 60, y: 90, w: 320, h: 320 };
+        const rBox = { x: 520, y: 90, w: 320, h: 320 };
+        const pipe = { x: 380, y: 215, w: 140, h: 70 };
+
+        ctx.fillStyle = opened ? '#F8FAFC' : '#FFF7ED';
+        ctx.fillRect(lBox.x, lBox.y, lBox.w, lBox.h);
+        ctx.fillStyle = opened ? '#F8FAFC' : '#EFF6FF';
+        ctx.fillRect(rBox.x, rBox.y, rBox.w, rBox.h);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(pipe.x, pipe.y, pipe.w, pipe.h);
+
+        // Move particles
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const nx = p.x + p.vx, ny = p.y + p.vy;
+          const inPipeY = (p.y > pipe.y + 10 && p.y < pipe.y + pipe.h - 10);
+          if (!opened) {
+            const box = p.t === 'A' ? lBox : rBox;
+            p.x = nx; p.y = ny;
+            if (p.x < box.x + 12) { p.x = box.x + 12; p.vx = Math.abs(p.vx); }
+            if (p.x > box.x + box.w - 12) { p.x = box.x + box.w - 12; p.vx = -Math.abs(p.vx); }
+            if (p.y < box.y + 12) { p.y = box.y + 12; p.vy = Math.abs(p.vy); }
+            if (p.y > box.y + box.h - 12) { p.y = box.y + box.h - 12; p.vy = -Math.abs(p.vy); }
+          } else {
+            // Allow crossing through pipe
+            let minX = lBox.x + 12, maxX = rBox.x + rBox.w - 12;
+            let minY = lBox.y + 12, maxY = lBox.y + lBox.h - 12;
+            if (p.x >= lBox.x + lBox.w - 12 && p.x <= rBox.x + 12) {
+              minY = pipe.y + 10; maxY = pipe.y + pipe.h - 10;
+            }
+            if (nx > lBox.x + lBox.w - 12 && nx < rBox.x + 12 && !inPipeY) {
+              p.vx = -p.vx;
+            } else {
+              p.x = nx;
+            }
+            p.y = ny;
+            if (p.x < minX) { p.x = minX; p.vx = Math.abs(p.vx); }
+            if (p.x > maxX) { p.x = maxX; p.vx = -Math.abs(p.vx); }
+            if (p.y < minY) { p.y = minY; p.vy = Math.abs(p.vy); }
+            if (p.y > maxY) { p.y = maxY; p.vy = -Math.abs(p.vy); }
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+          ctx.fillStyle = p.t === 'A' ? '#FF5A1F' : '#1D4ED8';
+          ctx.fill();
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Borders
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(lBox.x, lBox.y, lBox.w, lBox.h);
+        ctx.strokeRect(rBox.x, rBox.y, rBox.w, rBox.h);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(pipe.x - 3, pipe.y + 2, pipe.w + 6, pipe.h - 4);
+        ctx.beginPath();
+        ctx.moveTo(pipe.x, pipe.y); ctx.lineTo(pipe.x + pipe.w, pipe.y);
+        ctx.moveTo(pipe.x, pipe.y + pipe.h); ctx.lineTo(pipe.x + pipe.w, pipe.y + pipe.h);
+        ctx.stroke();
+
+        // Valve
+        ctx.fillStyle = opened ? '#059669' : '#DC2626';
+        ctx.fillRect(435, opened ? 175 : 210, 30, opened ? 35 : 80);
+        ctx.strokeRect(435, opened ? 175 : 210, 30, opened ? 35 : 80);
+
+        ctx.fillStyle = '#141414';
+        ctx.font = '900 22px Pretendard, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('용기 A (' + els.va.value + ' L)', lBox.x + lBox.w / 2, 66);
+        ctx.fillText('용기 B (' + els.vb.value + ' L)', rBox.x + rBox.w / 2, 66);
+        ctx.fillText(opened ? '콕 열림' : '콕 닫힘', 450, 324);
+      });
+    });
+
+  </script>
+</body>
+</html>

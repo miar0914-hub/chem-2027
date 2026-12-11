@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="고체 액체 기체 상태 변화와 엔트로피 증가">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">상태 변화에 따른 입자 배열과 엔트로피 증가 (S고체 &lt; S액체 &lt;&lt; S기체)</text>
+  <!-- Solid box -->
+  <rect x="34" y="84" width="222" height="296" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <text x="145" y="122" text-anchor="middle" font-size="21" font-weight="900" fill="#1D4ED8">고체 (Solid)</text>
+  <g fill="#2563EB" stroke="#141414" stroke-width="2.5">
+    <circle cx="95" cy="180" r="14"/><circle cx="145" cy="180" r="14"/><circle cx="195" cy="180" r="14"/>
+    <circle cx="95" cy="230" r="14"/><circle cx="145" cy="230" r="14"/><circle cx="195" cy="230" r="14"/>
+    <circle cx="95" cy="280" r="14"/><circle cx="145" cy="280" r="14"/><circle cx="195" cy="280" r="14"/>
+  </g>
+  <text x="145" y="346" text-anchor="middle" font-size="16" font-weight="900" fill="#1E40AF">규칙적 배열 · 제자리 진동</text>
+
+  <!-- Arrow 1 -->
+  <path d="M 266 232 L 302 232" stroke="#141414" stroke-width="5"/><polygon points="310,232 296,223 296,241" fill="#141414"/>
+
+  <!-- Liquid box -->
+  <rect x="312" y="84" width="222" height="296" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <text x="423" y="122" text-anchor="middle" font-size="21" font-weight="900" fill="#0F766E">액체 (Liquid)</text>
+  <g fill="#0D9488" stroke="#141414" stroke-width="2.5">
+    <circle cx="364" cy="216" r="14"/><circle cx="408" cy="204" r="14"/><circle cx="456" cy="218" r="14"/>
+    <circle cx="384" cy="252" r="14"/><circle cx="436" cy="256" r="14"/><circle cx="484" cy="248" r="14"/>
+    <circle cx="358" cy="290" r="14"/><circle cx="412" cy="296" r="14"/><circle cx="468" cy="292" r="14"/>
+  </g>
+  <text x="423" y="346" text-anchor="middle" font-size="16" font-weight="900" fill="#065F46">자유로운 이동 · 유동성</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 544 232 L 580 232" stroke="#141414" stroke-width="5"/><polygon points="588,232 574,223 574,241" fill="#141414"/>
+
+  <!-- Gas box -->
+  <rect x="590" y="84" width="222" height="296" rx="18" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <text x="701" y="122" text-anchor="middle" font-size="21" font-weight="900" fill="#EA580C">기체 (Gas)</text>
+  <g fill="#F97316" stroke="#141414" stroke-width="2.5">
+    <circle cx="640" cy="166" r="14"/><circle cx="754" cy="158" r="14"/>
+    <circle cx="696" cy="214" r="14"/><circle cx="634" cy="264" r="14"/>
+    <circle cx="762" cy="276" r="14"/><circle cx="702" cy="300" r="14"/>
+  </g>
+  <g stroke="#DC2626" stroke-width="2.5">
+    <line x1="654" y1="162" x2="674" y2="152"/><line x1="740" y1="164" x2="722" y2="178"/>
+    <line x1="696" y1="228" x2="710" y2="246"/><line x1="750" y1="270" x2="732" y2="256"/>
+  </g>
+  <text x="701" y="346" text-anchor="middle" font-size="16" font-weight="900" fill="#9A3412">완전 무질서 · 고속 확산</text>
+
+  <!-- Bottom Gradient Bar -->
+  <rect x="34" y="408" width="778" height="80" rx="16" fill="#141414"/>
+  <text x="420" y="442" text-anchor="middle" font-size="20" font-weight="900" fill="#D9FF00">융해 · 기화 · 승화(드라이아이스) ───▶ 엔트로피 크게 증가 (ΔS &gt; 0)</text>
+  <text x="420" y="472" text-anchor="middle" font-size="15.5" font-weight="700" fill="#CBD5E1">입자가 움직일 수 있는 공간과 배치 경우의 수가 폭발적으로 늘어남</text>
+
+</svg>

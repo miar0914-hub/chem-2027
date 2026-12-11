@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프로젝트 · 전공 연계 화학 메커니즘 심층 분석 &amp; 정량적 모델링 · 2022 개정 화학</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ==================== LESSON P-1 CUSTOM STYLES ==================== */
+    body[data-unit="up"] {
+      --unit-ac: #141414;
+      --unit-soft: #EEF4C3;
+    }
+
+    /* Slide 1: Dark / Lime Editorial Cover */
+    .slide.dark-cover {
+      background-color: #0D1117;
+      background-image:
+        radial-gradient(rgba(217, 255, 0, 0.14) 1.2px, transparent 1.2px),
+        linear-gradient(135deg, rgba(217, 255, 0, 0.05) 0%, rgba(13, 17, 23, 0) 55%);
+      background-size: 30px 30px, 100% 100%;
+      color: #F8FAFC;
+    }
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+    .cover-front { position: relative; z-index: 1; }
+    .dark-cover .kicker-pill {
+      background: var(--lime); color: var(--ink);
+      box-shadow: 4px 4px 0 rgba(217, 255, 0, 0.25);
+    }
+    .dark-cover .h-title {
+      color: #FFFFFF; font-size: 74px; margin-top: 10px; line-height: 1.14;
+    }
+    .dark-cover .h-title .lime-hl { color: var(--lime); }
+    .dark-cover .h-sub { color: #CBD5E1; font-size: 27px; font-weight: 700; margin-top: 4px; }
+    .cover-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      width: 100%; max-width: 1380px; margin-top: 8px;
+    }
+    .metric-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2.5px solid rgba(217, 255, 0, 0.45);
+      border-radius: 20px; padding: 20px 26px; text-align: left;
+      backdrop-filter: blur(4px);
+    }
+    .metric-card small {
+      display: block; font-size: 16px; font-weight: 800; color: #94A3B8; letter-spacing: 0.03em;
+    }
+    .metric-card b {
+      display: block; font-size: 32px; font-weight: 900; color: var(--lime); margin-top: 6px;
+    }
+    .metric-card span {
+      display: block; font-size: 17px; font-weight: 700; color: #E2E8F0; margin-top: 4px;
+    }
+    .dark-cover .goal-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 2.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 6px 6px 0 rgba(217, 255, 0, 0.25);
+      color: #F8FAFC;
+    }
+    .dark-cover .goal-pill i { background: var(--lime); color: var(--ink); }
+    .dark-cover .goal-pill span { color: #F1F5F9; font-size: 21px; }
+
+    /* Shared Layout Helpers */
+    .roadmap-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; min-height: 0;
+    }
+    .road-card {
+      padding: 26px 24px; display: flex; flex-direction: column; gap: 14px; position: relative;
+    }
+    .road-step {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; border-radius: 15px;
+      background: var(--ink); color: var(--lime);
+      font-size: 24px; font-weight: 900;
+    }
+    .road-card h3 { font-size: 30px; font-weight: 900; line-height: 1.24; letter-spacing: -0.025em; }
+    .road-card p { font-size: 20px; font-weight: 700; line-height: 1.52; color: var(--ink-2); }
+    .road-deliverable {
+      margin-top: auto; padding: 14px 16px; border-radius: 14px;
+      background: var(--bg-subtle); border: 2px solid var(--ink);
+      font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.4;
+    }
+    .road-deliverable small {
+      display: block; font-size: 13px; font-weight: 900; color: var(--ink-muted); margin-bottom: 3px;
+    }
+    .summary-strip {
+      margin-top: 20px; padding: 20px 28px; border-radius: 18px;
+      background: var(--ink); color: #FFFFFF; border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 rgba(20, 20, 20, 0.22);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .summary-strip b { color: var(--lime); font-size: 22px; font-weight: 900; }
+    .summary-strip span { font-size: 20px; font-weight: 800; color: #E5E7EB; }
+
+    /* Slide 3: 4-Unit Curriculum Concept Map */
+    .unit-map-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; min-height: 0;
+    }
+    .unit-col {
+      padding: 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .unit-col-hd {
+      padding: 18px 22px; border-bottom: 3px solid var(--ink);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .unit-col-hd small { font-size: 15px; font-weight: 900; letter-spacing: 0.04em; opacity: 0.9; }
+    .unit-col-hd h3 { font-size: 28px; font-weight: 900; line-height: 1.18; }
+    .unit-col-body {
+      flex: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .std-tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .std-tag {
+      padding: 4px 10px; border-radius: 8px; border: 2px solid var(--ink);
+      background: #FFFFFF; font-size: 14px; font-weight: 900; color: var(--ink);
+    }
+    .unit-list {
+      list-style: none; display: flex; flex-direction: column; gap: 9px;
+      font-size: 19px; font-weight: 800; line-height: 1.45; color: var(--ink-2);
+    }
+    .unit-list li { padding-left: 16px; position: relative; }
+    .unit-list li::before {
+      content: ''; position: absolute; left: 0; top: 10px;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ink);
+    }
+    .unit-formula {
+      margin-top: auto; padding: 12px 14px; border-radius: 12px;
+      background: var(--bg-subtle); border: 2px solid var(--ink);
+      font-size: 18px; font-weight: 900; color: var(--ink); text-align: center;
+    }
+    .scope-warn {
+      margin-top: 18px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px;
+    }
+    .scope-box {
+      padding: 16px 22px; border-radius: 16px; border: 3px solid var(--ink);
+      display: flex; align-items: center; gap: 16px;
+      font-size: 19px; font-weight: 800; line-height: 1.45;
+    }
+    .scope-box.ok { background: var(--ok-soft); }
+    .scope-box.no { background: var(--err-soft); }
+    .scope-badge {
+      padding: 6px 14px; border-radius: 10px; font-size: 16px; font-weight: 900;
+      white-space: nowrap; flex-shrink: 0; border: 2px solid var(--ink);
+    }
+    .scope-box.ok .scope-badge { background: var(--ok); color: #FFFFFF; }
+    .scope-box.no .scope-badge { background: var(--err); color: #FFFFFF; }
+
+    /* Slide 4: Major Topic Explorer */
+    .major-tabs {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px;
+    }
+    .major-tab {
+      height: 54px; padding: 0 24px; border-radius: 15px; border: 3px solid var(--ink);
+      background: #FFFFFF; color: var(--ink); font-size: 20px; font-weight: 900;
+      box-shadow: 4px 4px 0 var(--ink); transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s;
+    }
+    .major-tab:hover { transform: translate(-1px, -2px); box-shadow: 5px 6px 0 var(--ink); }
+    .major-tab.on {
+      background: var(--ink); color: var(--lime);
+      box-shadow: 5px 5px 0 rgba(20, 20, 20, 0.35);
+    }
+    .major-cards {
+      flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; min-height: 0;
+    }
+    .topic-card {
+      padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .topic-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .topic-unit-pill {
+      padding: 5px 13px; border-radius: 999px; font-size: 15px; font-weight: 900;
+      border: 2px solid var(--ink); color: #FFFFFF;
+    }
+    .topic-std { font-size: 15px; font-weight: 900; color: var(--ink-muted); }
+    .topic-card h3 { font-size: 28px; font-weight: 900; line-height: 1.28; letter-spacing: -0.025em; }
+    .topic-card p { font-size: 20px; font-weight: 700; line-height: 1.52; color: var(--ink-2); }
+    .topic-model {
+      margin-top: auto; padding: 16px 18px; border-radius: 14px;
+      background: var(--bg-subtle); border: 2.5px solid var(--ink);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .topic-model small { font-size: 14px; font-weight: 900; color: var(--ink-muted); }
+    .topic-model b { font-size: 20px; font-weight: 900; color: var(--ink); line-height: 1.4; }
+    .topic-foot-bar {
+      padding: 12px 16px; border-radius: 12px; background: var(--lime);
+      border: 2px solid var(--ink); font-size: 17px; font-weight: 900; color: var(--ink);
+    }
+
+    /* Slide 5: Good vs Weak Topic Comparison */
+    .cmp-rows {
+      flex: 1; display: flex; flex-direction: column; gap: 18px; justify-content: center;
+    }
+    .cmp-row {
+      display: grid; grid-template-columns: 0.96fr 68px 1.14fr; align-items: stretch; gap: 14px;
+    }
+    .weak-card {
+      padding: 20px 24px; border-radius: 20px; background: #FFF1F2;
+      border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+      display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    }
+    .weak-card small { font-size: 15px; font-weight: 900; color: var(--err); }
+    .weak-card b { font-size: 24px; font-weight: 900; color: var(--ink); line-height: 1.32; }
+    .weak-card span { font-size: 18px; font-weight: 700; color: #881337; }
+    .cmp-arrow {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; font-weight: 900; color: var(--ink);
+    }
+    .good-reveal {
+      min-height: 148px; padding: 20px 26px; text-align: left; justify-content: flex-start;
+    }
+    .good-reveal .rv-body {
+      width: 100%; font-size: 20px; font-weight: 800; line-height: 1.48;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .good-reveal .rv-body small { font-size: 15px; font-weight: 900; color: #065F46; }
+    .good-reveal .rv-body b { font-size: 23px; font-weight: 900; color: var(--ink); }
+    .good-reveal .rv-body em {
+      font-style: normal; display: inline-block; width: fit-content;
+      padding: 3px 10px; border-radius: 8px; background: #FFFFFF; border: 2px solid var(--ink);
+      font-size: 17px; font-weight: 900; color: var(--ink); margin-top: 2px;
+    }
+
+    /* Slide 6 & 7: Worked Quantitative Examples */
+    .example-layout {
+      flex: 1; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 30px; min-height: 0; align-items: stretch;
+    }
+    .work-panel {
+      padding: 24px 28px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .eq-box {
+      padding: 16px 24px; border-radius: 16px; background: #FFFFFF;
+      border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+      font-size: 27px; font-weight: 900; text-align: center; color: var(--ink);
+      line-height: 1.35;
+    }
+    .eq-box.dark { background: var(--ink); color: var(--lime); }
+    .state-svg-wrap {
+      flex: 1; min-height: 220px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #F8FAFC; padding: 14px; display: flex; align-items: center; justify-content: center;
+    }
+    .step-stack { display: flex; flex-direction: column; gap: 15px; flex: 1; justify-content: center; }
+    .step-card {
+      padding: 20px 24px; border-radius: 18px; background: #FFFFFF;
+      border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .step-card.tint { background: var(--bg-subtle); }
+    .step-card.lime-soft { background: #F5FDE0; }
+    .step-card small { font-size: 15px; font-weight: 900; color: var(--ink-muted); letter-spacing: 0.03em; }
+    .step-card h3 { font-size: 26px; font-weight: 900; line-height: 1.3; }
+    .step-card p { font-size: 20px; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
+    .calc-mono {
+      font-family: var(--font-mono); font-size: 21px; font-weight: 800;
+      padding: 12px 16px; border-radius: 12px; background: #FFFFFF;
+      border: 2px solid var(--ink); color: var(--ink); line-height: 1.5;
+    }
+    .cancel-u {
+      text-decoration: line-through; text-decoration-thickness: 2.5px;
+      text-decoration-color: var(--err); color: var(--ink-muted);
+    }
+
+    /* Slide 8: Rubric Table */
+    .rubric-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      border: 3px solid var(--ink); border-radius: 18px; overflow: hidden;
+      background: #FFFFFF; box-shadow: 7px 7px 0 var(--ink);
+    }
+    .rubric-table th, .rubric-table td {
+      padding: 15px 18px; font-size: 19px; font-weight: 700; line-height: 1.44;
+      border-bottom: 2px solid var(--border-soft); border-right: 2px solid var(--border-soft);
+      text-align: left; vertical-align: middle;
+    }
+    .rubric-table th {
+      background: var(--ink); color: var(--lime); font-size: 20px; font-weight: 900;
+      text-align: center; border-bottom: 3px solid var(--ink);
+    }
+    .rubric-table td.crit-col {
+      background: var(--bg-subtle); font-weight: 900; color: var(--ink); width: 19%;
+    }
+    .rubric-table td.crit-col small {
+      display: block; margin-top: 4px; font-size: 16px; color: var(--u1-ac); font-weight: 900;
+    }
+    .rubric-table tr:last-child td { border-bottom: 0; }
+    .rubric-table th:last-child, .rubric-table td:last-child { border-right: 0; }
+    .lvl-pt {
+      display: inline-block; padding: 2px 9px; border-radius: 7px;
+      background: var(--ink); color: var(--lime); font-size: 15px; font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .lvl-pt.mid { background: #E2E8F0; color: var(--ink); }
+    .lvl-pt.low { background: var(--err-soft); color: #9F1239; }
+
+    /* Slide 9: Interactive Rubric Score Calculator */
+    .calc-layout {
+      flex: 1; display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 28px; min-height: 0; align-items: stretch;
+    }
+    .check-list { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+    .check-row {
+      padding: 18px 22px; border-radius: 18px; background: #FFFFFF;
+      border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px;
+    }
+    .check-info small { font-size: 14px; font-weight: 900; color: var(--ink-muted); }
+    .check-info b { display: block; font-size: 23px; font-weight: 900; color: var(--ink); margin-top: 2px; }
+    .check-info p { font-size: 17px; font-weight: 700; color: var(--ink-2); margin-top: 4px; line-height: 1.4; }
+    .lvl-group { display: flex; gap: 8px; }
+    .lvl-btn {
+      width: 78px; height: 58px; border-radius: 13px; border: 2.5px solid var(--ink);
+      background: #FFFFFF; color: var(--ink); font-size: 17px; font-weight: 900;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      transition: transform 0.12s, background 0.14s;
+    }
+    .lvl-btn small { font-size: 13px; font-weight: 800; opacity: 0.78; }
+    .lvl-btn:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+    .lvl-btn.on-high { background: var(--ink); color: var(--lime); box-shadow: 4px 4px 0 var(--ok); }
+    .lvl-btn.on-mid { background: #FEF3C7; color: #92400E; box-shadow: 4px 4px 0 var(--ink); }
+    .lvl-btn.on-low { background: var(--err); color: #FFFFFF; box-shadow: 4px 4px 0 var(--ink); }
+
+    .score-panel {
+      padding: 26px 26px; display: flex; flex-direction: column; gap: 16px;
+      background: var(--ink); color: #FFFFFF;
+    }
+    .score-dial {
+      padding: 20px; border-radius: 18px; background: rgba(255, 255, 255, 0.07);
+      border: 2.5px solid rgba(217, 255, 0, 0.5); text-align: center;
+    }
+    .score-dial small { font-size: 16px; font-weight: 800; color: #CBD5E1; }
+    .score-big {
+      font-size: 72px; font-weight: 900; color: var(--lime); line-height: 1.05;
+      font-variant-numeric: tabular-nums; margin: 6px 0;
+    }
+    .score-sub-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+    .score-pill {
+      padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.12);
+      font-size: 16px; font-weight: 800; color: #F8FAFC;
+    }
+    .score-bar-track {
+      height: 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.15);
+      overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .score-bar-fill {
+      height: 100%; background: var(--lime); transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fb-box {
+      flex: 1; padding: 18px 20px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.16);
+      display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+    }
+    .fb-box h4 { font-size: 18px; font-weight: 900; color: var(--lime); }
+    .fb-list {
+      list-style: none; display: flex; flex-direction: column; gap: 9px;
+      font-size: 17px; font-weight: 700; line-height: 1.48; color: #E2E8F0;
+    }
+    .fb-list li {
+      padding: 9px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--lime);
+    }
+    .fb-list li.warn-li { border-left-color: #FB7185; }
+
+    /* Slide 10: Proposal Blueprint */
+    .plan-grid {
+      flex: 1; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 28px; min-height: 0; align-items: stretch;
+    }
+    .sheet-card {
+      padding: 24px 28px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .sheet-item {
+      display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center;
+      padding: 14px 18px; border-radius: 15px; background: var(--bg-subtle);
+      border: 2.5px solid var(--ink);
+    }
+    .sheet-num {
+      width: 48px; height: 48px; border-radius: 12px; background: var(--ink); color: var(--lime);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900;
+    }
+    .sheet-item b { display: block; font-size: 22px; font-weight: 900; color: var(--ink); }
+    .sheet-item span { display: block; font-size: 18px; font-weight: 700; color: var(--ink-2); margin-top: 2px; }
+
+    /* Slide 12: AI Ethics */
+    .ethics-grid {
+      flex: 1; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 28px; min-height: 0; align-items: stretch;
+    }
+    .policy-col { display: flex; flex-direction: column; gap: 18px; }
+    .policy-card {
+      flex: 1; padding: 24px 26px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .policy-card.ok-bg { background: #ECFDF5; }
+    .policy-card.no-bg { background: #FFF1F2; }
+    .policy-card h3 { font-size: 28px; font-weight: 900; }
+    .policy-card ul {
+      list-style: none; display: flex; flex-direction: column; gap: 10px;
+      font-size: 20px; font-weight: 800; line-height: 1.48; color: var(--ink-2);
+    }
+    .policy-card ul li { padding-left: 20px; position: relative; }
+    .policy-card.ok-bg ul li::before {
+      content: 'O'; position: absolute; left: 0; font-weight: 900; color: var(--ok);
+    }
+    .policy-card.no-bg ul li::before {
+      content: 'X'; position: absolute; left: 0; font-weight: 900; color: var(--err);
+    }
+    .verify-stack { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+    .verify-card {
+      padding: 18px 22px; min-height: 112px; justify-content: flex-start; text-align: left;
+    }
+    .verify-card .rv-body {
+      width: 100%; font-size: 19px; font-weight: 800; line-height: 1.46;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .verify-card .rv-body b { font-size: 22px; color: var(--ink); }
+
+    /* Slide 13: O/X 2-Col */
+    .ox-grid-2 {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-content: center;
+    }
+
+    /* Study Mode Responsive Overrides */
+    body.study-mode .cover-metrics,
+    body.study-mode .roadmap-grid,
+    body.study-mode .unit-map-grid,
+    body.study-mode .scope-warn,
+    body.study-mode .major-cards,
+    body.study-mode .example-layout,
+    body.study-mode .calc-layout,
+    body.study-mode .plan-grid,
+    body.study-mode .ethics-grid,
+    body.study-mode .ox-grid-2 { grid-template-columns: 1fr; gap: 16px; }
+    body.study-mode .cmp-row { grid-template-columns: 1fr; gap: 8px; }
+    body.study-mode .cmp-arrow { transform: rotate(90deg); height: 34px; font-size: 28px; }
+    body.study-mode .check-row { grid-template-columns: 1fr; gap: 12px; }
+    body.study-mode .dark-cover .h-title { font-size: 34px; }
+    body.study-mode .rubric-table th,
+    body.study-mode .rubric-table td { font-size: 14px; padding: 10px 8px; }
+    body.study-mode .reveal-box .rv-body { filter: none; opacity: 1; }
+    body.study-mode .reveal-box::after { display: none; }
+  </style>
+</head>
+<body data-lesson-id="p-1" data-unit="up">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ==================== SLIDE 1: DARK / LIME EDITORIAL COVER ==================== -->
+      <section class="slide dark-cover active" data-title="표지 · 수행평가 프로젝트 가이드">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front" style="gap:24px">
+          <span class="kicker-pill">2022 개정 화학 · 프로젝트형 수행평가 공식 가이드</span>
+          <h1 class="h-title">전공 연계 <span class="lime-hl">화학 메커니즘</span> 심층 분석<br />&amp; <span class="lime-hl">정량적 모델링</span></h1>
+          <p class="h-sub">희망 진로 속 핵심 현상을 2022 개정 일반선택 화학의 반응식·구조·수식으로 증명하는 탐구 프로젝트</p>
+
+          <div class="cover-metrics">
+            <div class="metric-card">
+              <small>성적 반영 비율</small>
+              <b>50% (100점)</b>
+              <span>기본점수 40점 · 과정 평가 포함</span>
+            </div>
+            <div class="metric-card">
+              <small>적용 교육과정</small>
+              <b>2022 개정 화학</b>
+              <span>Ⅰ~Ⅳ단원 핵심 성취기준 기반</span>
+            </div>
+            <div class="metric-card">
+              <small>핵심 산출물</small>
+              <b>기획안 · 보고서</b>
+              <span>화학 메커니즘 + 수치 계산 검증</span>
+            </div>
+          </div>
+
+          <div class="cover-goals" style="max-width:1380px;margin-top:4px">
+            <div class="goal-pill">
+              <i>1</i>
+              <span>전공 관련 화학 현상을 2022 개정 화학의 반응식·분자 구조·평형 원리로 정확히 해석한다.</span>
+            </div>
+            <div class="goal-pill">
+              <i>2</i>
+              <span>몰·몰 농도·평형 상수·pH·중화 반응 수식으로 변화를 정량 계산하고 단위와 출처를 검증한다.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: PURPOSE & 4-STEP ROADMAP ==================== -->
+      <section class="slide" data-title="수행평가 취지 · 4단계 로드맵">
+        <div class="slide-head" style="margin-bottom:22px">
+          <div>
+            <span class="kicker-pill">평가 취지 &amp; 로드맵</span>
+            <h2>단순 조사를 넘어, 화학 원리와 수치로 증명하기</h2>
+          </div>
+          <div class="ed-chip">프로젝트형 · 4단계 과정 중심 평가</div>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="ed-card road-card">
+            <div class="road-step">01</div>
+            <h3>진로·현상 탐색</h3>
+            <p>희망 전공이나 관심 사회 문제에서 화학적 변화가 핵심인 구체적 현상 1가지를 선정한다.</p>
+            <div class="road-deliverable">
+              <small>산출물</small>
+              진로 자료 수집 분석 활동지
+            </div>
+          </div>
+
+          <div class="ed-card road-card">
+            <div class="road-step">02</div>
+            <h3>화학 메커니즘 분석</h3>
+            <p>2022 개정 화학의 Ⅰ~Ⅳ단원 성취기준과 연결해 화학 반응식(상태 표시) 또는 VSEPR·쌍극자 모형을 도식화한다.</p>
+            <div class="road-deliverable">
+              <small>산출물</small>
+              반응식·분자 구조 메커니즘 도해
+            </div>
+          </div>
+
+          <div class="ed-card road-card">
+            <div class="road-step">03</div>
+            <h3>정량적 모델링</h3>
+            <p>실제 문헌·교과서 수치를 대입해 몰수, 몰 농도, 평형 상수(K/Q), pH, 중화량을 직접 계산·시뮬레이션한다.</p>
+            <div class="road-deliverable">
+              <small>산출물</small>
+              정량 계산식 · 단위 약분 · 그래프
+            </div>
+          </div>
+
+          <div class="ed-card road-card" style="background:#F5FDE0">
+            <div class="road-step">04</div>
+            <h3>보고서 · 발표</h3>
+            <p>계산 결과가 전공 분야 문제 해결에 갖는 의미를 논리적으로 서술하고, 자가 점검 후 최종 발표한다.</p>
+            <div class="road-deliverable" style="background:#FFFFFF">
+              <small>산출물</small>
+              최종 보고서 · 발표 자료 · 자가 점검표
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-strip">
+          <b>핵심 평가 관점</b>
+          <span>① 2022 개정 화학 개념 정확성 (30%) · ② 정량적 계산 및 단위 검증 (30%) · ③ 탐구 논리 및 진로 확장 (20%) · ④ 시각화·발표 전달력 (20%)</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: 2022 CURRICULUM CONCEPT MAP ==================== -->
+      <section class="slide" data-title="2022 개정 화학 연계 핵심 개념 지도">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill">2022 개정 성취기준 지도</span>
+            <h2>프로젝트에 활용 가능한 4개 단원 핵심 모델</h2>
+          </div>
+          <div class="ed-chip">일반선택 『화학』 Ⅰ~Ⅳ단원 기준</div>
+        </div>
+
+        <div class="unit-map-grid">
+          <!-- Unit 1 -->
+          <div class="ed-card unit-col">
+            <div class="unit-col-hd" style="background:var(--u1-soft);color:var(--u1-ac)">
+              <small>UNIT Ⅰ · 화학의 언어</small>
+              <h3>몰과 양적 관계</h3>
+            </div>
+            <div class="unit-col-body">
+              <div class="std-tag-row">
+                <span class="std-tag">[12화학01-02]</span>
+                <span class="std-tag">[12화학01-03]</span>
+              </div>
+              <ul class="unit-list">
+                <li>원자량·분자량·화학식량과 몰질량(g/mol)</li>
+                <li>입자 수 ↔ 질량 ↔ 기체 부피 환산</li>
+                <li>계수비 = 몰수비 = 기체 부피비</li>
+                <li>한계 반응물 판별 및 생성물 질량 예측</li>
+              </ul>
+              <div class="unit-formula">n = m / M · 계수비 = Δn비</div>
+            </div>
+          </div>
+
+          <!-- Unit 2 -->
+          <div class="ed-card unit-col">
+            <div class="unit-col-hd" style="background:var(--u2-soft);color:var(--u2-ac)">
+              <small>UNIT Ⅱ · 물질의 구조와 성질</small>
+              <h3>분자 구조와 극성</h3>
+            </div>
+            <div class="unit-col-body">
+              <div class="std-tag-row">
+                <span class="std-tag">[12화학02-02]</span>
+                <span class="std-tag">[12화학02-03]</span>
+                <span class="std-tag">[12화학02-04]</span>
+              </div>
+              <ul class="unit-list">
+                <li>전기음성도 차이(ΔEN)와 부분 전하(δ⁺, δ⁻)</li>
+                <li>결합 쌍극자 모멘트(+───&gt;) 작도</li>
+                <li>루이스 전자점식 &amp; VSEPR 입체 구조</li>
+                <li>분자 대칭성(Σμ)과 용해도·끓는점 비교</li>
+              </ul>
+              <div class="unit-formula">ΔEN · δ⁺ +───&gt; δ⁻ · VSEPR · Σμ</div>
+            </div>
+          </div>
+
+          <!-- Unit 3 -->
+          <div class="ed-card unit-col">
+            <div class="unit-col-hd" style="background:var(--u3-soft);color:var(--u3-ac)">
+              <small>UNIT Ⅲ · 화학 평형</small>
+              <h3>평형 상수와 이동</h3>
+            </div>
+            <div class="unit-col-body">
+              <div class="std-tag-row">
+                <span class="std-tag">[12화학03-02]</span>
+                <span class="std-tag">[12화학03-03]</span>
+                <span class="std-tag">[12화학03-04]</span>
+              </div>
+              <ul class="unit-list">
+                <li>가역 반응(⇄)과 동적 평형 해석</li>
+                <li>농도 자료 기반 평형 상수(K) 계산</li>
+                <li>반응 지수(Q)와 K 비교로 진행 방향 예측</li>
+                <li>농도·압력·온도 변화와 르샤틀리에 원리</li>
+              </ul>
+              <div class="unit-formula">K = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ · Q vs K</div>
+            </div>
+          </div>
+
+          <!-- Unit 4 -->
+          <div class="ed-card unit-col">
+            <div class="unit-col-hd" style="background:var(--u4-soft);color:var(--u4-ac)">
+              <small>UNIT Ⅳ · 역동적인 화학 반응</small>
+              <h3>몰 농도 · pH · 중화</h3>
+            </div>
+            <div class="unit-col-body">
+              <div class="std-tag-row">
+                <span class="std-tag">[12화학04-02]</span>
+                <span class="std-tag">[12화학04-03]</span>
+                <span class="std-tag">[12화학04-04~05]</span>
+              </div>
+              <ul class="unit-list">
+                <li>몰 농도(M) 계산 및 표준 용액 제조</li>
+                <li>물의 자동 이온화(Kw)와 수소 이온 지수(pH)</li>
+                <li>중화 반응 알짜 이온식과 혼합 이온 수 추적</li>
+                <li>지시약 선택 및 중화 적정 정량 분석</li>
+              </ul>
+              <div class="unit-formula">M = n/V · pH = −log[H₃O⁺] · nMV = n'M'V'</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-warn">
+          <div class="scope-box ok">
+            <span class="scope-badge">범위 내 (인정)</span>
+            <span>위 4개 단원 성취기준 중 <b>1개 이상을 핵심 원리</b>로 삼고, 2개 단원 이상을 융합하면 정량 모델의 깊이가 높아진다.</span>
+          </div>
+          <div class="scope-box no">
+            <span class="scope-badge">범위 외 주의</span>
+            <span>이전 교육과정이나 타 선택과목(『물질과 에너지』·『화학 반응의 세계』)으로 이동한 소재(전지 전위·반응열 ΔH·오비탈 양자수 등)는 단독 평가 핵심으로 인정하지 않는다.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: INTERACTIVE MAJOR TOPIC EXPLORER ==================== -->
+      <section class="slide" data-title="진로별 탐구 주제 추천 탐색기">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill">인터랙티브 주제 탐색기</span>
+            <h2>희망 전공별 2022 개정 화학 탐구 주제 모델</h2>
+          </div>
+          <div class="ed-chip" id="majorCountChip">의약·생명 · 추천 모델 3종</div>
+        </div>
+
+        <div class="major-tabs" id="majorTabs" role="tablist" aria-label="전공 분야 선택">
+          <button class="major-tab on" data-major="med" type="button">의약·생명</button>
+          <button class="major-tab" data-major="chem" type="button">화공·신소재·배터리</button>
+          <button class="major-tab" data-major="env" type="button">환경·에너지</button>
+          <button class="major-tab" data-major="life" type="button">식품·화장품·생활과학</button>
+          <button class="major-tab" data-major="eng" type="button">기계·건축·데이터</button>
+        </div>
+
+        <div class="major-cards" id="majorCards"></div>
+      </section>
+
+      <!-- ==================== SLIDE 5: GOOD VS WEAK TOPIC COMPARISON ==================== -->
+      <section class="slide" data-title="좋은 주제 vs 아쉬운 주제 비교">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill">주제 설계 진단</span>
+            <h2>단순 조사형 주제를 정량 탐구로 업그레이드하면?</h2>
+          </div>
+          <div class="ed-chip">선발문 · 먼저 개선 방향을 생각한 뒤 확인</div>
+        </div>
+
+        <div class="cmp-rows">
+          <!-- Pair 1 -->
+          <div class="cmp-row">
+            <div class="weak-card">
+              <small>아쉬운 주제 1 · 단순 백과사전 조사형</small>
+              <b>"혈액의 pH가 중요한 이유와 산증·알칼리증 조사"</b>
+              <span>원인: 화학 반응식과 수치 모델 없이 의학 용어만 나열해 화학 교과 연계가 약함.</span>
+            </div>
+            <div class="cmp-arrow">→</div>
+            <div class="reveal-box good-reveal" data-flip-card>
+              <div class="rv-body">
+                <small>좋은 주제 · 평형 이동 + pH 정량 모델</small>
+                <b>"과호흡 시 혈액 탄산 평형 이동(Q vs K)과 [H₃O⁺]·pH 변화 정량 분석"</b>
+                <em>CO₂ + H₂O ⇄ H₂CO₃ ⇄ H⁺ + HCO₃⁻ · pH = −log[H₃O⁺]</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pair 2 -->
+          <div class="cmp-row">
+            <div class="weak-card">
+              <small>아쉬운 주제 2 · 범위 이탈 / 추상적 서술</small>
+              <b>"차세대 리튬 이온 배터리의 장점과 미래 전망"</b>
+              <span>원인: 산업 뉴스 요약에 그치며 2022 일반선택 화학 핵심 수식이 전혀 등장하지 않음.</span>
+            </div>
+            <div class="cmp-arrow">→</div>
+            <div class="reveal-box good-reveal" data-flip-card>
+              <div class="rv-body">
+                <small>좋은 주제 · 분자 극성 + 몰 농도 설계</small>
+                <b>"전해질 용매(EC·DMC)의 VSEPR·쌍극자 모멘트(Σμ) 비교와 1.0 M 전해액 제조 계산"</b>
+                <em>ΔEN · δ⁺ +───&gt; δ⁻ · M = n / V (LiPF₆ 질량·부피 산출)</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pair 3 -->
+          <div class="cmp-row">
+            <div class="weak-card">
+              <small>아쉬운 주제 3 · 계산 없는 현상 소개</small>
+              <b>"탄소 중립을 위한 이산화 탄소 포집(CCUS) 기술 소개"</b>
+              <span>원인: 기술 개념도만 복사·붙여넣기하고 포집량과 흡수제 투입량을 계산하지 않음.</span>
+            </div>
+            <div class="cmp-arrow">→</div>
+            <div class="reveal-box good-reveal" data-flip-card>
+              <div class="rv-body">
+                <small>좋은 주제 · 양적 관계 + 중화 흡수 설계</small>
+                <b>"CO₂ 440 g 포집에 필요한 CaO 질량과 2.0 M NaOH 수용액 부피 비교 모델링"</b>
+                <em>n = m / M · 계수비(1:2 vs 1:1) · V = n / M</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: WORKED EXAMPLE A (MEDICAL / BLOOD BUFFER) ==================== -->
+      <section class="slide" data-title="정량 모델링 예시 A · 혈액 탄산 평형">
+        <div class="slide-head" style="margin-bottom:16px">
+          <div>
+            <span class="kicker-pill" style="background:var(--u3-ac);color:#FFFFFF">정량 모델링 예시 A · 의약·생명</span>
+            <h2>혈액 탄산 완충 평형의 이동과 pH 7.4 계산</h2>
+          </div>
+          <div class="ed-chip">[12화학03-03] · [12화학03-04] · [12화학04-03]</div>
+        </div>
+
+        <div class="example-layout">
+          <!-- Left: Interactive Equilibrium & pH Simulator -->
+          <div class="ed-card work-panel">
+            <div class="eq-box dark">
+              CO<sub>2</sub>(g) + H<sub>2</sub>O(l) ⇄ H<sub>2</sub>CO<sub>3</sub>(aq) ⇄ H<sup>+</sup>(aq) + HCO<sub>3</sub><sup>−</sup>(aq)
+            </div>
+
+            <div class="ctrl-row" id="bloodBtns">
+              <button class="pill-btn on" data-state="normal" type="button">정상 호흡 (기준)</button>
+              <button class="pill-btn" data-state="hyper" type="button">과호흡 (CO₂ 배출 ↑)</button>
+              <button class="pill-btn" data-state="hypo" type="button">호흡 저하 (CO₂ 축적 ↑)</button>
+            </div>
+
+            <div class="state-svg-wrap" id="bloodDiagram">
+              <!-- Populated cleanly via JS -->
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-box">
+                <small>반응 지수 비교</small>
+                <b id="bloodQK" style="color:var(--u3-ac)">Q = K</b>
+              </div>
+              <div class="stat-box">
+                <small>혈액 [H₃O⁺]</small>
+                <b id="bloodH" style="color:var(--u4-ac)">4.0 × 10⁻⁸ M</b>
+              </div>
+              <div class="stat-box">
+                <small>혈액 pH</small>
+                <b id="bloodPH" style="color:var(--ok)">7.40</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Step-by-step Modeling Sheet -->
+          <div class="step-stack">
+            <div class="step-card">
+              <small>STEP 1 · 기준 상태 pH와 [H₃O⁺] 정량 환산</small>
+              <h3>정상 동맥혈 pH = 7.40 일 때 [H₃O⁺]는?</h3>
+              <div class="calc-mono">
+                pH = −log[H₃O⁺] = 7.40<br />
+                [H₃O⁺] = 10<sup>−7.40</sup> = 10<sup>0.60</sup> × 10<sup>−8</sup> ≈ <span class="blank-pill" data-blank style="min-width:168px">4.0 × 10⁻⁸ M</span>
+              </div>
+            </div>
+
+            <div class="step-card tint">
+              <small>STEP 2 · 과호흡 시 Q vs K 판단 및 평형 이동</small>
+              <h3>폐로 CO<sub>2</sub>가 과다 배출되면 평형은 어느 쪽으로?</h3>
+              <p>총괄 식에서 반응물 [CO<sub>2</sub>]가 감소하면 분모가 작아져 <b>Q &gt; K</b>가 된다. 따라서 평형은 <span class="blank-pill" data-blank>역반응(왼쪽)</span> 쪽으로 이동해 [H<sup>+</sup>]가 감소하고 pH가 상승한다.</p>
+            </div>
+
+            <div class="step-card lime-soft">
+              <small>STEP 3 · 의약·생명 전공 연계 해석</small>
+              <h3>불안 발작·과호흡 응급 처치의 화학적 근거</h3>
+              <p>혈액 pH가 7.45를 초과하는 호흡성 알칼리증을 완화하려면 호흡 속도를 낮춰 체내 <span class="blank-pill" data-blank>[CO₂] 회복</span>을 유도해 정반응 쪽으로 [H<sup>+</sup>]를 되돌린다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: WORKED EXAMPLE B (ENV / CO2 CAPTURE) ==================== -->
+      <section class="slide" data-title="정량 모델링 예시 B · 대기 CO₂ 포집">
+        <div class="slide-head" style="margin-bottom:16px">
+          <div>
+            <span class="kicker-pill" style="background:var(--u1-ac);color:#FFFFFF">정량 모델링 예시 B · 환경·화공</span>
+            <h2>대기 중 CO<sub>2</sub> 포집(NaOH·CaO) 양적 관계 &amp; 몰 농도 설계</h2>
+          </div>
+          <div class="ed-chip">[12화학01-02~03] · [12화학04-02, 04]</div>
+        </div>
+
+        <div class="example-layout">
+          <!-- Left: Interactive CO2 Capture Calculator -->
+          <div class="ed-card work-panel">
+            <div class="eq-box" style="font-size:23px">
+              ① 습식 흡수: CO<sub>2</sub>(g) + 2NaOH(aq) → Na<sub>2</sub>CO<sub>3</sub>(aq) + H<sub>2</sub>O(l)<br />
+              ② 건식 탄산화: CaO(s) + CO<sub>2</sub>(g) → CaCO<sub>3</sub>(s)
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:17px;font-weight:900;color:var(--ink-muted)">포집 목표 CO<sub>2</sub> 질량 (M = 44 g/mol)</div>
+              <div class="ctrl-row" id="co2MassBtns">
+                <button class="pill-btn" data-mass="44" type="button">44 g (1 mol)</button>
+                <button class="pill-btn" data-mass="220" type="button">220 g (5 mol)</button>
+                <button class="pill-btn on" data-mass="440" type="button">440 g (10 mol)</button>
+                <button class="pill-btn" data-mass="880" type="button">880 g (20 mol)</button>
+              </div>
+              <div style="font-size:17px;font-weight:900;color:var(--ink-muted);margin-top:4px">NaOH 흡수액 몰 농도 (M = n / V)</div>
+              <div class="ctrl-row" id="naohConcBtns">
+                <button class="pill-btn" data-conc="1.0" type="button">1.0 M</button>
+                <button class="pill-btn on" data-conc="2.0" type="button">2.0 M</button>
+                <button class="pill-btn" data-conc="4.0" type="button">4.0 M</button>
+              </div>
+            </div>
+
+            <div class="stat-row" style="margin-top:auto">
+              <div class="stat-box">
+                <small>포집 CO₂ 몰수</small>
+                <b id="capMol" style="color:var(--u1-ac)">10.0 mol</b>
+              </div>
+              <div class="stat-box">
+                <small>필요 NaOH 용액 부피</small>
+                <b id="capVol" style="color:var(--u4-ac)">10.0 L</b>
+              </div>
+              <div class="stat-box">
+                <small>필요 CaO 질량</small>
+                <b id="capCao" style="color:var(--u2-ac)">560 g</b>
+              </div>
+            </div>
+
+            <div style="padding:14px 18px;border-radius:14px;background:var(--bg-subtle);border:2px solid var(--ink);font-size:18px;font-weight:800;color:var(--ink)" id="capSummary">
+              생성물 비교: 습식 Na₂CO₃ 1,060 g 생성 vs 건식 CaCO₃ 1,000 g 생성
+            </div>
+          </div>
+
+          <!-- Right: Dimensional Analysis & Comparison -->
+          <div class="step-stack">
+            <div class="step-card">
+              <small>STEP 1 · 포집 목표 CO<sub>2</sub> 440 g의 몰수 환산 (단위 약분)</small>
+              <div class="calc-mono">
+                n(CO₂) = 440 <span class="cancel-u">g</span> ÷ (44 <span class="cancel-u">g</span> / mol) = <span class="blank-pill" data-blank style="min-width:110px">10 mol</span>
+              </div>
+              <p>원자량 C = 12, O = 16 이므로 CO<sub>2</sub>의 몰질량은 44 g/mol 이다.</p>
+            </div>
+
+            <div class="step-card tint">
+              <small>STEP 2 · 계수비(1 : 2)와 2.0 M NaOH 용액 부피 계산</small>
+              <div class="calc-mono">
+                n(NaOH) = 2 × 10 mol = 20 mol<br />
+                V = 20 <span class="cancel-u">mol</span> ÷ (2.0 <span class="cancel-u">mol</span> / L) = <span class="blank-pill" data-blank style="min-width:100px">10 L</span>
+              </div>
+              <p>몰 농도를 4.0 M으로 높이면 필요 용액 부피는 절반(5.0 L)으로 줄어 설비 크기를 축소할 수 있다.</p>
+            </div>
+
+            <div class="step-card lime-soft">
+              <small>STEP 3 · 건식 CaO(몰질량 56 g/mol)와 공정 효율 비교</small>
+              <p>CaO는 CO<sub>2</sub>와 1 : 1로 반응하므로 10 mol 포집에 <span class="blank-pill" data-blank style="min-width:100px">560 g</span>이 필요하며, <b>흡수제 질량·부피·재생 비용</b>을 표로 비교해 전공 결론을 도출한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: 2022 RUBRIC TABLE ==================== -->
+      <section class="slide" data-title="채점 기준표 · 2022 개정 루브릭">
+        <div class="slide-head" style="margin-bottom:16px">
+          <div>
+            <span class="kicker-pill">2022 개정 화학 공식 루브릭</span>
+            <h2>4개 평가 영역 채점 기준표 (100점 만점 · 반영 50%)</h2>
+          </div>
+          <div class="ed-chip">기본점수 40점 · 과정 평가 통합</div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+          <table class="rubric-table">
+            <thead>
+              <tr>
+                <th style="width:19%">채점 영역 (배점)</th>
+                <th style="width:27%">상 (우수)</th>
+                <th style="width:27%">중 (보통)</th>
+                <th style="width:27%">하 (미흡)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="crit-col">
+                  ① 과학적 정확성 및<br />단원 연계성
+                  <small>30점</small>
+                </td>
+                <td>
+                  <span class="lvl-pt">30점</span><br />
+                  2022 화학의 Ⅰ~Ⅳ단원 핵심 개념(몰·양적 관계, VSEPR·극성, K/Q·평형 이동, M·pH·중화)을 오류 없이 적용하고 화학식·상태(s, l, g, aq)를 정확히 표기함.
+                </td>
+                <td>
+                  <span class="lvl-pt mid">22점</span><br />
+                  단원 핵심 개념을 연계했으나 화학 기호·상태 표시 누락 또는 개념 해석에 사소한 오류 1~2개가 있음.
+                </td>
+                <td>
+                  <span class="lvl-pt low">12점</span><br />
+                  화학적 타당성이 부족하거나 2022 일반선택 화학 범위와 무관한 단순 사실 나열에 그침.
+                </td>
+              </tr>
+              <tr>
+                <td class="crit-col">
+                  ② 정량적 모델링 및<br />단위·식 검증
+                  <small>30점</small>
+                </td>
+                <td>
+                  <span class="lvl-pt">30점</span><br />
+                  n=m/M, M=n/V, K/Q, pH, nMV=n'M'V' 등 수식으로 변화를 정확히 계산하고 단위 약분·유효숫자·수치 출처를 검증함.
+                </td>
+                <td>
+                  <span class="lvl-pt mid">22점</span><br />
+                  정량 수식 선정은 적절하나 단위 환산(mL→L 등) 누락이나 단순 산술 오류가 일부 존재함.
+                </td>
+                <td>
+                  <span class="lvl-pt low">12점</span><br />
+                  정량적 계산 과정이 없거나 수식 적용이 전반적으로 틀려 모델링이 성립하지 않음.
+                </td>
+              </tr>
+              <tr>
+                <td class="crit-col">
+                  ③ 탐구 논리성 및<br />진로 확장성
+                  <small>20점</small>
+                </td>
+                <td>
+                  <span class="lvl-pt">20점</span><br />
+                  문제 제기 → 화학 원리 → 정량 결과 → 희망 전공 활용 가치가 긴밀히 연결되며 수업 중 기획안·활동지를 충실히 수행함.
+                </td>
+                <td>
+                  <span class="lvl-pt mid">15점</span><br />
+                  진로와 주제는 관련 있으나 정량 결과를 전공 가치로 연결하는 논리나 과정 활동지가 다소 평이함.
+                </td>
+                <td>
+                  <span class="lvl-pt low">8점</span><br />
+                  진로 연계 서술이 형식적이거나 수업 중 기획안·활동지 작성 항목이 다수 누락됨.
+                </td>
+              </tr>
+              <tr>
+                <td class="crit-col">
+                  ④ 시각화 및<br />발표 전달력
+                  <small>20점</small>
+                </td>
+                <td>
+                  <span class="lvl-pt">20점</span><br />
+                  반응 모형, 쌍극자 화살표(+───&gt;), 평형 그래프·계산 표를 직접 도식화하고 핵심을 명료하게 발표함.
+                </td>
+                <td>
+                  <span class="lvl-pt mid">15점</span><br />
+                  시각 자료를 포함했으나 도표 가독성이 떨어지거나 발표 시 수식·원리 설명이 다소 불명확함.
+                </td>
+                <td>
+                  <span class="lvl-pt low">8점</span><br />
+                  텍스트 위주로 구성되어 시각화 자료가 미흡하고 핵심 내용을 효과적으로 전달하지 못함.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: INTERACTIVE SELF-CHECK & SCORE CALCULATOR ==================== -->
+      <section class="slide" data-title="자가 점검 체크리스트 · 예상 점수 계산기">
+        <div class="slide-head" style="margin-bottom:16px">
+          <div>
+            <span class="kicker-pill">제출 전 자가 진단</span>
+            <h2>자가 점검 체크리스트 &amp; 예상 점수 계산기</h2>
+          </div>
+          <button class="ed-btn ghost" id="resetRubricBtn" type="button" style="height:44px;font-size:16px">전체 초기화 (상 기준)</button>
+        </div>
+
+        <div class="calc-layout">
+          <div class="check-list" id="rubricChecklist">
+            <!-- Criterion 1 -->
+            <div class="check-row" data-crit="c1">
+              <div class="check-info">
+                <small>영역 1 · 배점 30점</small>
+                <b>① 과학적 정확성 및 2022 단원 연계성</b>
+                <p>화학 반응식 계수·상태 표시(s, l, g, aq)와 Ⅰ~Ⅳ단원 성취기준을 오류 없이 적용했는가?</p>
+              </div>
+              <div class="lvl-group">
+                <button class="lvl-btn on-high" data-lvl="high" data-pt="30" type="button">상<small>30점</small></button>
+                <button class="lvl-btn" data-lvl="mid" data-pt="22" type="button">중<small>22점</small></button>
+                <button class="lvl-btn" data-lvl="low" data-pt="12" type="button">하<small>12점</small></button>
+              </div>
+            </div>
+
+            <!-- Criterion 2 -->
+            <div class="check-row" data-crit="c2">
+              <div class="check-info">
+                <small>영역 2 · 배점 30점</small>
+                <b>② 정량적 모델링 및 단위·식 검증</b>
+                <p>몰·몰 농도·K/Q·pH·중화 수식에 실제 수치를 대입하고 단위 약분과 검산을 마쳤는가?</p>
+              </div>
+              <div class="lvl-group">
+                <button class="lvl-btn on-high" data-lvl="high" data-pt="30" type="button">상<small>30점</small></button>
+                <button class="lvl-btn" data-lvl="mid" data-pt="22" type="button">중<small>22점</small></button>
+                <button class="lvl-btn" data-lvl="low" data-pt="12" type="button">하<small>12점</small></button>
+              </div>
+            </div>
+
+            <!-- Criterion 3 -->
+            <div class="check-row" data-crit="c3">
+              <div class="check-info">
+                <small>영역 3 · 배점 20점</small>
+                <b>③ 탐구 논리성 및 진로 확장성</b>
+                <p>정량 계산 결과를 희망 전공의 문제 해결 가치로 연결하고 수업 중 기획안을 성실히 작성했는가?</p>
+              </div>
+              <div class="lvl-group">
+                <button class="lvl-btn" data-lvl="high" data-pt="20" type="button">상<small>20점</small></button>
+                <button class="lvl-btn on-mid" data-lvl="mid" data-pt="15" type="button">중<small>15점</small></button>
+                <button class="lvl-btn" data-lvl="low" data-pt="8" type="button">하<small>8점</small></button>
+              </div>
+            </div>
+
+            <!-- Criterion 4 -->
+            <div class="check-row" data-crit="c4">
+              <div class="check-info">
+                <small>영역 4 · 배점 20점</small>
+                <b>④ 시각화 및 발표 전달력</b>
+                <p>분자 구조(+───&gt;), 평형 이동 도식, 계산 표·그래프를 직접 제작해 한눈에 이해되도록 구성했는가?</p>
+              </div>
+              <div class="lvl-group">
+                <button class="lvl-btn on-high" data-lvl="high" data-pt="20" type="button">상<small>20점</small></button>
+                <button class="lvl-btn" data-lvl="mid" data-pt="15" type="button">중<small>15점</small></button>
+                <button class="lvl-btn" data-lvl="low" data-pt="8" type="button">하<small>8점</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card score-panel">
+            <div class="score-dial">
+              <small>현재 자가 점검 예상 총점</small>
+              <div class="score-big" id="rubricTotal">95<span style="font-size:28px;color:#94A3B8"> / 100</span></div>
+              <div class="score-sub-row">
+                <span class="score-pill" id="rubricWeighted">학기말 반영 47.5 / 50.0점</span>
+                <span class="score-pill" id="rubricTier" style="background:var(--lime);color:var(--ink)">최우수 도달 직전</span>
+              </div>
+            </div>
+
+            <div class="score-bar-track">
+              <div class="score-bar-fill" id="rubricBar" style="width:95%"></div>
+            </div>
+
+            <div class="fb-box">
+              <h4>맞춤형 보완 피드백</h4>
+              <ul class="fb-list" id="rubricFeedback"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: PROPOSAL TEMPLATE ==================== -->
+      <section class="slide" data-title="탐구 기획안 작성 템플릿">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill">수업 중 과정 활동지</span>
+            <h2>1페이지 탐구 기획안 작성 템플릿</h2>
+          </div>
+          <div class="ed-chip">본격 보고서 작성 전 교사 피드백 필수</div>
+        </div>
+
+        <div class="plan-grid">
+          <div class="ed-card sheet-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <span style="font-size:22px;font-weight:900">필수 기재 5대 항목</span>
+              <span style="font-size:16px;font-weight:800;color:var(--ink-muted)">기획안 스케치 단계</span>
+            </div>
+
+            <div class="sheet-item">
+              <div class="sheet-num">1</div>
+              <div>
+                <b>탐구 주제명 &amp; 희망 전공</b>
+                <span>핵심 물질명과 탐구 변인이 드러나도록 구체적으로 작성 (예: 혈액 탄산 평형과 과호흡 pH 변화)</span>
+              </div>
+            </div>
+
+            <div class="sheet-item">
+              <div class="sheet-num">2</div>
+              <div>
+                <b>연계 2022 개정 화학 단원 &amp; 성취기준</b>
+                <span>Ⅰ~Ⅳ단원 중 핵심 성취기준 코드 1~2개 명시 (예: [12화학03-04], [12화학04-03])</span>
+              </div>
+            </div>
+
+            <div class="sheet-item">
+              <div class="sheet-num">3</div>
+              <div>
+                <b>핵심 화학 반응식 · 분자 구조 모형</b>
+                <span>계수 균형, 상태 표시(s, l, g, aq), 가역 화살표(⇄) 또는 쌍극자 화살표(+───&gt;) 초안 스케치</span>
+              </div>
+            </div>
+
+            <div class="sheet-item">
+              <div class="sheet-num">4</div>
+              <div>
+                <b>정량적 모델링 설계 (입력 → 수식 → 출력)</b>
+                <span>사용할 공식(n=m/M, M=n/V, K/Q, pH, nMV=n'M'V')과 구할 목표 물리량·단위 명시</span>
+              </div>
+            </div>
+
+            <div class="sheet-item">
+              <div class="sheet-num">5</div>
+              <div>
+                <b>참고 자료 출처 및 수치 검증 계획</b>
+                <span>교과서, 학술 논문, 공공 데이터(기상청·환경부·식약처·PubChem 등)의 1차 출처 기록</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-stack">
+            <div class="step-card" style="background:var(--ink);color:#FFFFFF">
+              <small style="color:var(--lime)">제출 전 30초 감점 예방 체크</small>
+              <h3 style="color:#FFFFFF">가장 흔한 3가지 감점 실수</h3>
+              <p style="color:#CBD5E1">기획안 피드백 단계에서 아래 3가지만 먼저 잡아도 과학적 정확성 점수가 크게 올라간다.</p>
+            </div>
+
+            <div class="step-card">
+              <small>감점 빈도 1위</small>
+              <h3>반응식의 <span class="blank-pill" data-blank>상태 표시(s, l, g, aq)</span> 누락</h3>
+              <p>특히 평형 상수 K 식에서 고체(s)·순수한 액체(l)를 제외하려면 상태 표기가 필수적이다.</p>
+            </div>
+
+            <div class="step-card tint">
+              <small>감점 빈도 2위</small>
+              <h3>몰 농도 계산 시 <span class="blank-pill" data-blank>mL → L 단위 환산</span> 누락</h3>
+              <p>250 mL는 반드시 0.250 L로 바꿔 M = n / V 에 대입해야 1,000배 오차를 막을 수 있다.</p>
+            </div>
+
+            <div class="step-card lime-soft">
+              <small>감점 빈도 3위</small>
+              <h3>쌍극자 화살표 <span class="blank-pill" data-blank>δ⁺ +───&gt; δ⁻</span> 방향 반전</h3>
+              <p>꼬리(+)가 전기음성도가 작은 원자(δ⁺), 화살촉(&gt;)이 큰 원자(δ⁻)를 향하는지 재확인한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: VISUALIZATION & NOTATION STANDARDS ==================== -->
+      <section class="slide" data-title="시각화 · 보고서 표기 핵심 원칙">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill">완성도 업그레이드</span>
+            <h2>보고서·발표 자료의 화학 표기 및 시각화 원칙</h2>
+          </div>
+        </div>
+
+        <div class="tri-grid">
+          <!-- Card 1: Arrows & Chemical Notation -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFFFFF">
+              <span class="tri-origin">표기 표준 01</span>
+              <svg viewBox="0 0 420 200" width="380" height="180" aria-label="화학 화살표 표기 표준">
+                <rect x="18" y="24" width="384" height="44" rx="12" fill="#F6F2E8" stroke="#141414" stroke-width="2.5" />
+                <text x="210" y="53" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">가역 반응: A(g) ⇄ B(g)</text>
+                <rect x="18" y="84" width="384" height="44" rx="12" fill="#E6ECFF" stroke="#141414" stroke-width="2.5" />
+                <text x="210" y="113" text-anchor="middle" font-size="22" font-weight="900" fill="#1D4ED8">비가역 · 완결: H⁺(aq) + OH⁻(aq) → H₂O(l)</text>
+                <g transform="translate(0, 146)">
+                  <text x="68" y="28" text-anchor="middle" font-size="24" font-weight="900" fill="#E11D48">H (δ⁺)</text>
+                  <text x="352" y="28" text-anchor="middle" font-size="24" font-weight="900" fill="#2563EB">O (δ⁻)</text>
+                  <g stroke="#6D28D9" stroke-width="5.5" stroke-linecap="round" fill="none">
+                    <line x1="122" y1="20" x2="296" y2="20" />
+                    <line x1="138" y1="8" x2="138" y2="32" />
+                    <polyline points="278,10 298,20 278,30" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>화살표와 상태 기호</h3>
+              <p>평형 반응은 반드시 가역 화살표(⇄)를 쓰고, 결합 극성은 꼬리(+)와 화살촉(&gt;)이 분명한 쌍극자 화살표로 표기한다.</p>
+            </div>
+            <div class="tri-foot">화학식 뒤 (s), (l), (g), (aq) 상태 표시 필수</div>
+          </div>
+
+          <!-- Card 2: Units & Significant Figures -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#F8FAFC">
+              <span class="tri-origin">검증 표준 02</span>
+              <svg viewBox="0 0 420 200" width="380" height="180" aria-label="단위 약분 검증 도식">
+                <rect x="18" y="26" width="384" height="148" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                <text x="210" y="64" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">M = (20 g ÷ 40 g/mol) ÷ 0.50 L</text>
+                <line x1="92" y1="58" x2="112" y2="58" stroke="#E11D48" stroke-width="3" />
+                <line x1="176" y1="58" x2="194" y2="58" stroke="#E11D48" stroke-width="3" />
+                <text x="210" y="106" text-anchor="middle" font-size="23" font-weight="900" fill="#059669">= 0.50 mol ÷ 0.50 L = 1.0 M</text>
+                <rect x="44" y="126" width="332" height="32" rx="9" fill="#D9FF00" stroke="#141414" stroke-width="2" />
+                <text x="210" y="148" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">25 ℃, 1 atm 조건 · 유효숫자 2자리 통일</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>단위 약분과 조건 명기</h3>
+              <p>계산 중간 단계마다 g, mol, L, M 단위를 함께 적어 차원이 맞는지 확인하고 온도·압력 조건을 병기한다.</p>
+            </div>
+            <div class="tri-foot">결과 숫자만 적지 말고 풀이 과정 2~3줄 제시</div>
+          </div>
+
+          <!-- Card 3: Tables & Graphs -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFFDF7">
+              <span class="tri-origin">도식 표준 03</span>
+              <svg viewBox="0 0 420 200" width="380" height="180" aria-label="ICE 표와 적정 곡선 시각화">
+                <!-- Left mini graph -->
+                <rect x="16" y="24" width="184" height="152" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                <line x1="42" y1="150" x2="182" y2="150" stroke="#141414" stroke-width="2.5" />
+                <line x1="42" y1="150" x2="42" y2="44" stroke="#141414" stroke-width="2.5" />
+                <path d="M 46 138 C 84 136, 102 132, 110 96 C 118 60, 136 54, 178 52" fill="none" stroke="#6D28D9" stroke-width="4" />
+                <circle cx="110" cy="96" r="6" fill="#D9FF00" stroke="#141414" stroke-width="2.5" />
+                <text x="112" y="168" text-anchor="middle" font-size="14" font-weight="900" fill="#3F3F46">pH 적정 곡선</text>
+                <!-- Right mini ICE table -->
+                <rect x="214" y="24" width="190" height="152" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                <rect x="214" y="24" width="190" height="36" rx="12" fill="#141414" />
+                <text x="309" y="48" text-anchor="middle" font-size="16" font-weight="900" fill="#D9FF00">ICE 평형 농도표</text>
+                <text x="234" y="88" font-size="16" font-weight="900" fill="#141414">초기(I)   1.0     0</text>
+                <text x="234" y="118" font-size="16" font-weight="900" fill="#FF5A1F">변화(C)  −x    +2x</text>
+                <text x="234" y="148" font-size="16" font-weight="900" fill="#0F766E">평형(E) 1−x    2x</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>표·그래프·모형 중심</h3>
+              <p>긴 줄글 대신 ICE 표, 적정 곡선, VSEPR 입체 구조 도해로 반응 전후 변화를 한눈에 비교할 수 있게 설계한다.</p>
+            </div>
+            <div class="tri-foot">직접 그린 도표·계산 그래프에 출처 표기</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: AI ETHICS & SELF-VERIFICATION ==================== -->
+      <section class="slide" data-title="AI 활용 윤리 수칙 · 자가 검증">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill">학술 윤리 &amp; 검증 프로토콜</span>
+            <h2>AI 활용 허용 범위와 4단계 자가 검증 수칙</h2>
+          </div>
+          <div class="ed-chip">학교 수행평가 유의사항 제5호 준수</div>
+        </div>
+
+        <div class="ethics-grid">
+          <div class="policy-col">
+            <div class="ed-card policy-card ok-bg">
+              <h3 style="color:var(--ok)">허용되는 AI 활용 범위</h3>
+              <ul>
+                <li>탐구 초기 단계의 진로별 아이디어 브레인스토밍</li>
+                <li>관련 학술 키워드, 공공 데이터베이스 탐색 경로 확인</li>
+                <li>교과 개념의 배경지식 보조 이해 및 계산 검산 참고</li>
+              </ul>
+            </div>
+
+            <div class="ed-card policy-card no-bg">
+              <h3 style="color:var(--err)">절대 금지 행위</h3>
+              <ul>
+                <li>최종 보고서 문장과 논리 전개를 AI가 대필한 대로 복사·제출</li>
+                <li>AI가 생성한 수식·수치·참고문헌을 검증 없이 그대로 인용</li>
+                <li><b>AI 입력창에 본인이나 타인의 학번, 이름, 학교명 등 개인정보 입력</b></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="verify-stack">
+            <div style="font-size:22px;font-weight:900;color:var(--ink);margin-bottom:2px">
+              AI 참고 자료 자가 검증 4단계 (제출 전 필수 확인)
+            </div>
+
+            <div class="reveal-box verify-card" data-flip-card>
+              <div class="rv-body">
+                <b>1. 교육과정 범위 검증</b>
+                <span>AI는 이전 교육과정 개념을 자주 섞어 답한다. 반드시 2022 개정 일반선택 『화학』의 Ⅰ~Ⅳ단원 성취기준에 맞는지 걸러낸다.</span>
+              </div>
+            </div>
+
+            <div class="reveal-box verify-card" data-flip-card>
+              <div class="rv-body">
+                <b>2. 단위 약분 및 직접 검산</b>
+                <span>몰질량, 몰 농도(mL → L), 로그 pH 값은 AI가 산술 오류를 내기 쉬우므로 계산기로 직접 재검산한다.</span>
+              </div>
+            </div>
+
+            <div class="reveal-box verify-card" data-flip-card>
+              <div class="rv-body">
+                <b>3. 화살표 · 계수 · 기호 검증</b>
+                <span>원자 수 보존(계수 균형), 가역 화살표(⇄), 쌍극자 방향(δ⁺ +───&gt; δ⁻)이 교과서 표준과 일치하는지 점검한다.</span>
+              </div>
+            </div>
+
+            <div class="reveal-box verify-card" data-flip-card>
+              <div class="rv-body">
+                <b>4. 1차 출처 확인 및 내 언어로 서술</b>
+                <span>평형 상수 K, 용해도, 기준 농도 등 모든 수치는 교과서·공공기관·논문 원문으로 확인하고 최종 문장은 본인 언어로 작성한다.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: CLOSING O/X FINAL CHECK ==================== -->
+      <section class="slide" data-title="마무리 · 제출 규정 & 2022 범위 O/X 점검">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill">최종 점검 O / X</span>
+            <h2>수행평가 규정과 2022 개정 범위 바로 알기</h2>
+          </div>
+          <div class="ed-chip">시작 전 4문항 완주</div>
+        </div>
+
+        <div class="ox-grid-2">
+          <div class="ox-item" data-ox="O"
+            data-ok="정답(O) · 어떤 전공이든 2022 개정 일반선택 『화학』의 Ⅰ~Ⅳ단원(몰·분자 구조·평형·몰 농도·pH·중화)을 핵심 모델로 설계해야 한다."
+            data-no="다시 확인 · 정답은 O이다. 전공 소재를 다루더라도 반드시 2022 개정 일반선택 화학 성취기준을 중심으로 모델링해야 한다.">
+            <p>1. 희망 진로가 배터리·에너지 분야라도, 본 수행평가에서는 전해질 분자 극성(+───&gt;), 몰 농도(M = n/V), 양적 관계 등 2022 개정 『화학』의 Ⅰ~Ⅳ단원 개념을 중심으로 설계해야 한다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O" type="button">O</button>
+              <button class="ox-btn" data-pick="X" type="button">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+            data-ok="정답(X) · 몰 농도(M = n/V)의 부피 단위는 L이므로 250 mL는 반드시 0.250 L로 환산해 대입해야 한다."
+            data-no="다시 확인 · 정답은 X이다. mL를 L로 환산하지 않으면 몰 농도 값이 1,000배 틀어져 정량 모델링 감점 요인이 된다.">
+            <p>2. 몰 농도(M) 계산에서 용액의 부피가 250 mL일 때, 단위 환산 없이 n / 250 으로 그대로 계산해도 단위만 적으면 감점이 없다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O" type="button">O</button>
+              <button class="ox-btn" data-pick="X" type="button">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+            data-ok="정답(X) · AI 입력창에 학번·이름·학교명 등 개인정보 입력은 절대 금지이며, 최종 문장과 논리는 반드시 본인이 직접 작성해야 한다."
+            data-no="다시 확인 · 정답은 X이다. AI는 자료 탐색과 브레인스토밍 범위에서만 보조로 활용하며 개인정보 입력과 대필 제출은 금지된다.">
+            <p>3. AI 도구에 자신의 학번과 이름을 입력해 맞춤형 보고서 초안을 통째로 작성하게 한 뒤, 그대로 제출해도 수행평가 규정에 어긋나지 않는다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O" type="button">O</button>
+              <button class="ox-btn" data-pick="X" type="button">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+            data-ok="정답(O) · 전공 현상을 화학 반응식(상태 표시)과 정량 수식(K/Q, pH, n=m/M, M=n/V)으로 연결해 검증하면 높은 평가를 받는다."
+            data-no="다시 확인 · 정답은 O이다. 단순 현상 소개가 아니라 화학 메커니즘과 수치 계산·단위 검증이 결합될 때 최우수 수준에 도달한다.">
+            <p>4. 혈액 탄산 완충 평형이나 대기 중 CO<sub>2</sub> 포집처럼 전공 현상을 화학 반응식과 정량 계산(K/Q, pH, 몰질량·몰 농도)으로 연결하면 높은 평가를 받을 수 있다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O" type="button">O</button>
+              <button class="ox-btn" data-pick="X" type="button">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-strip" style="margin-top:18px">
+          <b>다음 차시 준비 과제</b>
+          <span>희망 진로 1가지 · 연계할 2022 개정 화학 성취기준 1~2개 · 탐구할 화학 반응식(또는 분자 구조) 후보를 정해 기획안 활동지를 준비한다.</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- P-1 인터랙션 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* ===== SLIDE 1 (index 0): DARK / LIME EDITORIAL MOLECULAR CANVAS ===== */
+      var coverCanvas = document.getElementById('coverCanvas');
+      if (coverCanvas && window.ChemWidgets && typeof window.ChemWidgets.createManagedLoop === 'function') {
+        var cCtx = coverCanvas.getContext('2d');
+        var nodes = [
+          { x: 210, y: 210, vx: 0.34, vy: 0.16, r: 34, label: 'M=n/V' },
+          { x: 1690, y: 230, vx: -0.28, vy: 0.22, r: 38, label: 'Q vs K' },
+          { x: 250, y: 840, vx: 0.24, vy: -0.20, r: 36, label: 'pH' },
+          { x: 1650, y: 830, vx: -0.30, vy: -0.18, r: 40, label: 'VSEPR' },
+          { x: 520, y: 150, vx: 0.18, vy: 0.14, r: 24, label: 'n=m/M' },
+          { x: 1410, y: 140, vx: -0.22, vy: 0.16, r: 26, label: 'Σμ' },
+          { x: 460, y: 920, vx: 0.20, vy: -0.14, r: 28, label: '⇄' },
+          { x: 1440, y: 920, vx: -0.18, vy: -0.16, r: 30, label: 'nMV' }
+        ];
+
+        window.ChemWidgets.createManagedLoop(0, function (frame) {
+          cCtx.clearRect(0, 0, 1920, 1080);
+
+          // Subtle coordinate sine wave along bottom
+          cCtx.save();
+          cCtx.strokeStyle = 'rgba(217, 255, 0, 0.16)';
+          cCtx.lineWidth = 2;
+          cCtx.beginPath();
+          for (var wx = 0; wx <= 1920; wx += 24) {
+            var wy = 540 + Math.sin(wx * 0.0045 + frame * 0.015) * 190 * Math.cos(wx * 0.0018);
+            if (wx === 0) cCtx.moveTo(wx, wy);
+            else cCtx.lineTo(wx, wy);
+          }
+          cCtx.stroke();
+          cCtx.restore();
+
+          // Update & connect nearby nodes
+          for (var i = 0; i < nodes.length; i++) {
+            var a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 70 || a.x > 1850) a.vx *= -1;
+            if (a.y < 70 || a.y > 1010) a.vy *= -1;
+          }
+
+          cCtx.strokeStyle = 'rgba(217, 255, 0, 0.13)';
+          cCtx.lineWidth = 1.6;
+          for (var i2 = 0; i2 < nodes.length; i2++) {
+            for (var j2 = i2 + 1; j2 < nodes.length; j2++) {
+              var dx = nodes[i2].x - nodes[j2].x;
+              var dy = nodes[i2].y - nodes[j2].y;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 460) {
+                cCtx.beginPath();
+                cCtx.moveTo(nodes[i2].x, nodes[i2].y);
+                cCtx.lineTo(nodes[j2].x, nodes[j2].y);
+                cCtx.stroke();
+              }
+            }
+          }
+
+          // Draw editorial nodes
+          nodes.forEach(function (n, idx) {
+            var pulse = 1 + Math.sin(frame * 0.03 + idx) * 0.06;
+            cCtx.save();
+            cCtx.translate(n.x, n.y);
+            cCtx.scale(pulse, pulse);
+
+            cCtx.fillStyle = 'rgba(217, 255, 0, 0.08)';
+            cCtx.strokeStyle = 'rgba(217, 255, 0, 0.42)';
+            cCtx.lineWidth = 2;
+            cCtx.beginPath();
+            cCtx.arc(0, 0, n.r, 0, Math.PI * 2);
+            cCtx.fill();
+            cCtx.stroke();
+
+            cCtx.fillStyle = 'rgba(217, 255, 0, 0.72)';
+            cCtx.font = '800 15px Pretendard, sans-serif';
+            cCtx.textAlign = 'center';
+            cCtx.textBaseline = 'middle';
+            cCtx.fillText(n.label, 0, 1);
+            cCtx.restore();
+          });
+        });
+      }
+
+      /* ===== SLIDE 4: INTERACTIVE MAJOR TOPIC EXPLORER ===== */
+      var majorData = {
+        med: {
+          label: '의약·생명',
+          topics: [
+            {
+              unit: 'Ⅲ·Ⅳ단원 융합',
+              color: '#FF5A1F',
+              std: '[12화학03-04] · [12화학04-03]',
+              title: '혈액 탄산 완충 평형과 호흡 변화에 따른 pH 조절',
+              desc: '과호흡·격렬한 운동 시 CO₂ 농도 변화가 CO₂ + H₂O ⇄ H₂CO₃ ⇄ H⁺ + HCO₃⁻ 평형을 어떻게 이동시키는지 분석한다.',
+              formula: 'Q vs K 비교 · pH = −log[H₃O⁺] · [H₃O⁺] = 10⁻⁷.⁴',
+              tip: '정상 pH 7.40 vs 산증·알칼리증 [H₃O⁺] 배수 비교'
+            },
+            {
+              unit: 'Ⅰ·Ⅳ단원 융합',
+              color: '#6D28D9',
+              std: '[12화학01-03] · [12화학04-04~05]',
+              title: '제산제(Mg(OH)₂·NaHCO₃)의 위산 중화 용량 정량 비교',
+              desc: '시판 제산제 1정 속 유효 성분 질량을 몰수로 환산해 0.10 M HCl(위산 모델) 몇 mL를 중화할 수 있는지 적정 모델로 비교한다.',
+              formula: 'n = m / M · nMV = n\'M\'V\' (1가 vs 2가 염기)',
+              tip: '질량 1 g당 중화 가능한 위산 몰수 효율 표 제작'
+            },
+            {
+              unit: 'Ⅱ단원 심화',
+              color: '#0F766E',
+              std: '[12화학02-02~04]',
+              title: '지용성·수용성 약물의 분자 극성과 생체막 투과도',
+              desc: '비타민 C(수용성)와 베타카로틴·비타민 A(지용성)의 전기음성도 차이, 극성 작용기 비율, 쌍극자 모멘트 합(Σμ)을 비교한다.',
+              formula: 'ΔEN(O-H 1.4 vs C-H 0.4) · δ⁺ +───> δ⁻ · VSEPR',
+              tip: '극성 결합 수 / 전체 탄소 수 비율 정량 지표화'
+            }
+          ]
+        },
+        chem: {
+          label: '화공·신소재·배터리',
+          topics: [
+            {
+              unit: 'Ⅱ·Ⅳ단원 융합',
+              color: '#0F766E',
+              std: '[12화학02-03~04] · [12화학04-02]',
+              title: '배터리 전해질 용매(EC·DMC) 극성과 1.0 M 전해액 설계',
+              desc: '리튬 염(LiPF₆)을 녹이는 고리형·선형 카보네이트 용매의 분자 대칭성·쌍극자 모멘트를 비교하고 1.0 M 전해액 제조 질량을 산출한다.',
+              formula: 'VSEPR · Σμ 비교 · M = n / V (LiPF₆ 몰질량 152 g/mol)',
+              tip: '목표 부피(100 mL·1.0 L)별 용질 질량 및 농도 오차 분석'
+            },
+            {
+              unit: 'Ⅰ·Ⅲ단원 융합',
+              color: '#FF5A1F',
+              std: '[12화학01-03] · [12화학03-02, 04]',
+              title: '하버-보슈 암모니아 합성 공정의 평형 수율 최적화',
+              desc: 'N₂(g) + 3H₂(g) ⇄ 2NH₃(g) 반응에서 압력·온도 변화에 따른 평형 이동과 ICE 표 기반 평형 상수 K·전환율을 정량 계산한다.',
+              formula: 'K = [NH₃]² / ([N₂][H₂]³) · 한계 반응물 · 수득률(%)',
+              tip: '고압·중온(약 450 ℃) 타협 조건의 화공학적 의미 해석'
+            },
+            {
+              unit: 'Ⅳ단원 심화',
+              color: '#6D28D9',
+              std: '[12화학04-02~05]',
+              title: '반도체 식각 폐산의 pH 계산 및 중화 처리 공정 설계',
+              desc: '세정·식각 공정에서 배출되는 산성 폐수의 몰 농도와 pH를 계산하고, 방류 기준(pH 7) 도달을 위한 NaOH·Ca(OH)₂ 투입량을 모델링한다.',
+              formula: 'pH = −log[H₃O⁺] · nMV = n\'M\'V\' · 희석 M₁V₁ = M₂V₂',
+              tip: 'NaOH vs Ca(OH)₂ 처리 비용 및 소요 부피 비교'
+            }
+          ]
+        },
+        env: {
+          label: '환경·에너지',
+          topics: [
+            {
+              unit: 'Ⅰ·Ⅳ단원 융합',
+              color: '#1D4ED8',
+              std: '[12화학01-02~03] · [12화학04-02]',
+              title: '대기 CO₂ 포집(NaOH·CaO) 양적 관계와 소요 부피 계산',
+              desc: '목표 CO₂ 포집량(kg)을 몰수로 환산해 습식 NaOH 수용액 부피와 건식 CaO 고체 질량을 비교하는 탄소 포집 공정 모델을 구축한다.',
+              formula: 'n = m / M · 계수비(1:2 vs 1:1) · V = n / M',
+              tip: '흡수액 농도(1 M·2 M·4 M)별 장치 부피 절감 효과 도표화'
+            },
+            {
+              unit: 'Ⅲ·Ⅳ단원 융합',
+              color: '#FF5A1F',
+              std: '[12화학03-02~04] · [12화학04-03]',
+              title: '해양 산성화가 산호초(CaCO₃) 용해 평형에 미치는 영향',
+              desc: '대기 CO₂ 농도 증가에 따른 해수 pH 저하(8.2 → 8.1)의 [H₃O⁺] 증가율(%)을 계산하고 탄산 칼슘 평형 이동을 예측한다.',
+              formula: 'ΔpH = 0.1 → [H₃O⁺] 약 26% 증가 · Q vs K 평형 이동',
+              tip: '로그 스케일 pH 0.1 감소가 실제 수소 이온 농도에 미치는 충격 정량화'
+            },
+            {
+              unit: 'Ⅰ·Ⅳ단원 융합',
+              color: '#6D28D9',
+              std: '[12화학01-03] · [12화학04-03~04]',
+              title: '산성비(pH 4.5) 피해 호수의 석회석(CaCO₃) 중화 복원',
+              desc: '호수 부피와 pH 자료로부터 과잉 H⁺ 총 몰수를 계산하고, 중성 복원에 필요한 석회석 투입 질량을 양적 관계로 산출한다.',
+              formula: '[H₃O⁺] = 10⁻ᵖᴴ · n(H⁺) = M·V · CaCO₃ + 2H⁺ → Ca²⁺ + H₂O + CO₂',
+              tip: 'pH 4.5 호수 10⁶ L 복원 시 소요 CaCO₃ 톤(t) 단위 계산'
+            }
+          ]
+        },
+        life: {
+          label: '식품·화장품·생활과학',
+          topics: [
+            {
+              unit: 'Ⅲ단원 심화',
+              color: '#FF5A1F',
+              std: '[12화학03-03~04]',
+              title: '탄산음료 보관 온도·압력 조건에 따른 탄산 평형 이동',
+              desc: 'CO₂(g) + H₂O(l) ⇄ H₂CO₃(aq) 가역 반응에서 뚜껑 개봉(압력 감소)과 상온 보관(온도 상승) 시 기포 발생을 르샤틀리에 원리로 모델링한다.',
+              formula: 'Q vs K · 압력·온도 변화 방향 · 용존 CO₂ 농도 변화',
+              tip: '냉장(4 ℃) vs 상온(25 ℃) 보관 전략을 화학 평형 그래프로 설명'
+            },
+            {
+              unit: 'Ⅳ단원 심화',
+              color: '#6D28D9',
+              std: '[12화학04-02, 05]',
+              title: '시판 식초 속 아세트산(CH₃COOH) 함량 중화 적정 설계',
+              desc: '식초 라벨의 총산도(%)를 몰 농도로 환산하고, 0.10 M NaOH 표준 용액 적정 시 예상 중화점 부피와 지시약(페놀프탈레인)을 설계한다.',
+              formula: 'M = (10 · d · %) / M_w · nMV = n\'M\'V\'',
+              tip: '5배·10배 희석 배율별 적정 뷰렛 소비 부피 시뮬레이션'
+            },
+            {
+              unit: 'Ⅱ단원 심화',
+              color: '#0F766E',
+              std: '[12화학02-02~04]',
+              title: '화장품 보습제·세정제의 분자 극성 구조와 용해도 원리',
+              desc: '물(굽은형·극성), 에탄올(양친매성), 오일 성분(무극성 탄화수소)의 결합 극성과 대칭성(Σμ)을 비교해 유화·세정 원리를 분석한다.',
+              formula: 'ΔEN · VSEPR 굽은형(104.5°) vs 사면체 · Σμ ≠ 0 vs Σμ = 0',
+              tip: '유사 용해 원리(극성↔극성, 무극성↔무극성) 분자 모형 비교'
+            }
+          ]
+        },
+        eng: {
+          label: '기계·건축·데이터',
+          topics: [
+            {
+              unit: 'Ⅰ·Ⅳ단원 융합',
+              color: '#1D4ED8',
+              std: '[12화학01-03] · [12화학04-03]',
+              title: '콘크리트 탄산화에 따른 pH 저하와 건축 내구성 분석',
+              desc: '시멘트 속 Ca(OH)₂(강염기, pH 12.5)가 대기 CO₂와 반응해 CaCO₃로 바뀌며 pH가 낮아지는 과정을 양적 관계와 pH로 모델링한다.',
+              formula: 'Ca(OH)₂(s) + CO₂(g) → CaCO₃(s) + H₂O(l) · pOH = 14 − pH',
+              tip: '탄산화 깊이에 따른 OH⁻ 소모 몰수와 철근 부식 임계 pH 연결'
+            },
+            {
+              unit: 'Ⅱ단원 심화',
+              color: '#0F766E',
+              std: '[12화학02-02~04]',
+              title: '친환경 냉매·작동 유체 분자의 VSEPR 구조와 끓는점 분석',
+              desc: '열기관·냉동기 작동 유체 후보 분자(NH₃, CO₂, CH₄, HFC 계열)의 입체 구조, 결합각, 분자 쌍극자 모멘트(Σμ)와 끓는점 상관성을 분석한다.',
+              formula: 'VSEPR(선형·삼각뿔·정사면체) · Σμ 크기 vs 끓는점(K)',
+              tip: '분자량 유사 물질 간 극성 유무에 따른 끓는점 차이 비교 그래프'
+            },
+            {
+              unit: 'Ⅲ·Ⅳ단원 융합',
+              color: '#6D28D9',
+              std: '[12화학03-02~03] · [12화학04-04]',
+              title: '스프레드시트·파이썬 기반 ICE 평형 농도 및 적정 곡선 모델링',
+              desc: '초기 농도와 평형 상수 K를 입력하면 Q vs K 판정과 평형 도달 농도를 자동 계산하거나, 중화 적정 pH 곡선을 수치로 시각화한다.',
+              formula: 'K = x² / (C − x) 근사·이차방정식 · pH = −log([H⁺]잔여)',
+              tip: '수식 알고리즘과 수기 검산 결과의 오차율(%) 검증'
+            }
+          ]
+        }
+      };
+
+      var majorTabs = document.getElementById('majorTabs');
+      var majorCards = document.getElementById('majorCards');
+      var majorCountChip = document.getElementById('majorCountChip');
+
+      function renderMajor(key) {
+        var entry = majorData[key];
+        if (!entry || !majorCards) return;
+        if (majorCountChip) {
+          majorCountChip.textContent = entry.label + ' · 추천 모델 ' + entry.topics.length + '종';
+        }
+        majorCards.innerHTML = entry.topics.map(function (t) {
+          return (
+            '<div class="ed-card topic-card">' +
+              '<div class="topic-top">' +
+                '<span class="topic-unit-pill" style="background:' + t.color + '">' + t.unit + '</span>' +
+                '<span class="topic-std">' + t.std + '</span>' +
+              '</div>' +
+              '<h3>' + t.title + '</h3>' +
+              '<p>' + t.desc + '</p>' +
+              '<div class="topic-model">' +
+                '<small>정량적 모델링 핵심 수식</small>' +
+                '<b>' + t.formula + '</b>' +
+              '</div>' +
+              '<div class="topic-foot-bar">심화 포인트: ' + t.tip + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      if (majorTabs) {
+        majorTabs.querySelectorAll('.major-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            majorTabs.querySelectorAll('.major-tab').forEach(function (b) { b.classList.remove('on'); });
+            btn.classList.add('on');
+            renderMajor(btn.dataset.major);
+          });
+        });
+        renderMajor('med');
+      }
+
+      /* ===== SLIDE 6: BLOOD CARBONIC BUFFER SIMULATOR ===== */
+      var bloodStates = {
+        normal: {
+          qk: 'Q = K',
+          hConc: '4.0 × 10⁻⁸ M',
+          ph: '7.40',
+          phColor: '#059669',
+          shiftLabel: '동적 평형 유지 (정반응 속도 = 역반응 속도)',
+          arrowDir: 'both',
+          co2Bar: 52,
+          hBar: 50,
+          hco3Bar: 62,
+          note: '정상 동맥혈 범위(pH 7.35 ~ 7.45)에서 안정적으로 유지됨'
+        },
+        hyper: {
+          qk: 'Q > K',
+          hConc: '2.8 × 10⁻⁸ M',
+          ph: '7.55',
+          phColor: '#2563EB',
+          shiftLabel: '역반응(←) 쪽으로 평형 이동 · [H⁺] 감소',
+          arrowDir: 'left',
+          co2Bar: 26,
+          hBar: 32,
+          hco3Bar: 46,
+          note: 'CO₂ 과다 배출 → 분모 [CO₂] 감소 → Q > K → 왼쪽 이동 → pH 상승'
+        },
+        hypo: {
+          qk: 'Q < K',
+          hConc: '5.6 × 10⁻⁸ M',
+          ph: '7.25',
+          phColor: '#E11D48',
+          shiftLabel: '정반응(→) 쪽으로 평형 이동 · [H⁺] 증가',
+          arrowDir: 'right',
+          co2Bar: 84,
+          hBar: 74,
+          hco3Bar: 76,
+          note: 'CO₂ 체내 축적 → 분모 [CO₂] 증가 → Q < K → 오른쪽 이동 → pH 하강'
+        }
+      };
+
+      var bloodBtns = document.getElementById('bloodBtns');
+      var bloodDiagram = document.getElementById('bloodDiagram');
+      var bloodQK = document.getElementById('bloodQK');
+      var bloodH = document.getElementById('bloodH');
+      var bloodPH = document.getElementById('bloodPH');
+
+      function renderBlood(key) {
+        var st = bloodStates[key];
+        if (!st || !bloodDiagram) return;
+        if (bloodQK) bloodQK.textContent = st.qk;
+        if (bloodH) bloodH.textContent = st.hConc;
+        if (bloodPH) {
+          bloodPH.textContent = st.ph;
+          bloodPH.style.color = st.phColor;
+        }
+
+        var arrowColorL = st.arrowDir === 'left' ? '#2563EB' : '#94A3B8';
+        var arrowColorR = st.arrowDir === 'right' ? '#E11D48' : '#94A3B8';
+        if (st.arrowDir === 'both') {
+          arrowColorL = '#059669';
+          arrowColorR = '#059669';
+        }
+
+        bloodDiagram.innerHTML =
+          '<svg viewBox="0 0 720 230" width="100%" height="100%" aria-label="혈액 탄산 평형 이동 시각화">' +
+            '<rect x="16" y="12" width="688" height="40" rx="11" fill="#141414" />' +
+            '<text x="360" y="38" text-anchor="middle" font-size="19" font-weight="900" fill="#D9FF00">' + st.shiftLabel + '</text>' +
+
+            // Left bar: CO2
+            '<text x="118" y="80" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">반응물 [CO₂]</text>' +
+            '<rect x="48" y="92" width="140" height="24" rx="8" fill="#E2E8F0" stroke="#141414" stroke-width="2" />' +
+            '<rect x="48" y="92" width="' + Math.round(1.4 * st.co2Bar) + '" height="24" rx="8" fill="#FF5A1F" stroke="#141414" stroke-width="2" />' +
+
+            // Center double arrow
+            '<g stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+              '<line x1="258" y1="96" x2="462" y2="96" stroke="' + arrowColorR + '" stroke-width="' + (st.arrowDir === 'right' ? '7' : '4') + '" />' +
+              '<polyline points="444,85 464,96 444,107" stroke="' + arrowColorR + '" stroke-width="' + (st.arrowDir === 'right' ? '7' : '4') + '" />' +
+              '<line x1="462" y1="126" x2="258" y2="126" stroke="' + arrowColorL + '" stroke-width="' + (st.arrowDir === 'left' ? '7' : '4') + '" />' +
+              '<polyline points="276,115 256,126 276,137" stroke="' + arrowColorL + '" stroke-width="' + (st.arrowDir === 'left' ? '7' : '4') + '" />' +
+            '</g>' +
+
+            // Right bars: H+ & HCO3-
+            '<text x="602" y="80" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">생성물 [H⁺] · [HCO₃⁻]</text>' +
+            '<rect x="532" y="92" width="140" height="24" rx="8" fill="#E2E8F0" stroke="#141414" stroke-width="2" />' +
+            '<rect x="532" y="92" width="' + Math.round(1.4 * st.hBar) + '" height="24" rx="8" fill="' + st.phColor + '" stroke="#141414" stroke-width="2" />' +
+
+            '<rect x="28" y="166" width="664" height="44" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="2.2" />' +
+            '<text x="360" y="194" text-anchor="middle" font-size="18" font-weight="800" fill="#141414">' + st.note + '</text>' +
+          '</svg>';
+      }
+
+      if (bloodBtns) {
+        bloodBtns.querySelectorAll('.pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            bloodBtns.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('on'); });
+            btn.classList.add('on');
+            renderBlood(btn.dataset.state);
+          });
+        });
+        renderBlood('normal');
+      }
+
+      /* ===== SLIDE 7: CO2 CAPTURE STOICHIOMETRY & MOLARITY CALCULATOR ===== */
+      var curMass = 440;
+      var curConc = 2.0;
+      var co2MassBtns = document.getElementById('co2MassBtns');
+      var naohConcBtns = document.getElementById('naohConcBtns');
+      var capMol = document.getElementById('capMol');
+      var capVol = document.getElementById('capVol');
+      var capCao = document.getElementById('capCao');
+      var capSummary = document.getElementById('capSummary');
+
+      function updateCapture() {
+        var molCO2 = curMass / 44;
+        var molNaOH = molCO2 * 2;
+        var volL = molNaOH / curConc;
+        var massCaO = molCO2 * 56;
+        var massNa2CO3 = molCO2 * 106;
+        var massCaCO3 = molCO2 * 100;
+
+        if (capMol) capMol.textContent = molCO2.toFixed(1) + ' mol';
+        if (capVol) capVol.textContent = volL.toFixed(1) + ' L';
+        if (capCao) capCao.textContent = Math.round(massCaO).toLocaleString('ko-KR') + ' g';
+        if (capSummary) {
+          capSummary.textContent =
+            '필요 NaOH ' + molNaOH.toFixed(0) + ' mol · 습식 Na₂CO₃ ' +
+            Math.round(massNa2CO3).toLocaleString('ko-KR') + ' g 생성 vs 건식 CaCO₃ ' +
+            Math.round(massCaCO3).toLocaleString('ko-KR') + ' g 생성';
+        }
+      }
+
+      if (co2MassBtns) {
+        co2MassBtns.querySelectorAll('.pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            co2MassBtns.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('on'); });
+            btn.classList.add('on');
+            curMass = parseFloat(btn.dataset.mass);
+            updateCapture();
+          });
+        });
+      }
+      if (naohConcBtns) {
+        naohConcBtns.querySelectorAll('.pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            naohConcBtns.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('on'); });
+            btn.classList.add('on');
+            curConc = parseFloat(btn.dataset.conc);
+            updateCapture();
+          });
+        });
+      }
+      updateCapture();
+
+      /* ===== SLIDE 9: INTERACTIVE RUBRIC SCORE CALCULATOR ===== */
+      var rubricState = {
+        c1: { lvl: 'high', pt: 30 },
+        c2: { lvl: 'high', pt: 30 },
+        c3: { lvl: 'mid', pt: 15 },
+        c4: { lvl: 'high', pt: 20 }
+      };
+
+      var adviceMap = {
+        c1: {
+          mid: '[과학적 정확성] 화학 반응식의 계수 균형과 상태 표시(s, l, g, aq) 누락 여부를 전면 점검하세요.',
+          low: '[과학적 정확성] 2022 개정 『화학』의 Ⅰ~Ⅳ단원 성취기준을 핵심 원리로 재설정하고 정확한 반응식·구조식을 추가하세요.'
+        },
+        c2: {
+          mid: '[정량적 모델링] 부피 단위(mL → L)와 몰질량(g/mol) 약분 과정을 풀이 옆에 명시하고 산술 검산을 완료하세요.',
+          low: '[정량적 모델링] n=m/M, M=n/V, K/Q, pH, nMV=n\'M\'V\' 중 1개 이상에 실제 수치를 대입한 정량 계산을 반드시 추가하세요.'
+        },
+        c3: {
+          mid: '[탐구 논리·진로] 계산으로 얻은 숫자가 희망 전공의 어떤 문제 해결로 이어지는지 결론 문단을 보강하세요.',
+          low: '[탐구 논리·진로] 수업 중 기획안·활동지 빈 항목을 채우고 진로와 화학 원리의 인과 연결을 구체화하세요.'
+        },
+        c4: {
+          mid: '[시각화·발표] 쌍극자 화살표(+───>) 방향, 축 단위, 계산 표의 제목을 정리해 한눈에 보이게 다듬으세요.',
+          low: '[시각화·발표] 긴 문장을 줄이고 ICE 표, 적정 곡선, VSEPR 모형 등 핵심 도식을 1개 이상 직접 추가하세요.'
+        }
+      };
+
+      var checklistEl = document.getElementById('rubricChecklist');
+      var rubricTotal = document.getElementById('rubricTotal');
+      var rubricWeighted = document.getElementById('rubricWeighted');
+      var rubricTier = document.getElementById('rubricTier');
+      var rubricBar = document.getElementById('rubricBar');
+      var rubricFeedback = document.getElementById('rubricFeedback');
+      var resetRubricBtn = document.getElementById('resetRubricBtn');
+
+      function updateRubricUI() {
+        var keys = ['c1', 'c2', 'c3', 'c4'];
+        var total = 0;
+        var advices = [];
+
+        keys.forEach(function (k) {
+          var item = rubricState[k];
+          total += item.pt;
+          if (item.lvl !== 'high') {
+            advices.push({ text: adviceMap[k][item.lvl], warn: item.lvl === 'low' });
+          }
+        });
+
+        var weighted = (total * 0.5).toFixed(1);
+        if (rubricTotal) {
+          rubricTotal.innerHTML = total + '<span style="font-size:28px;color:#94A3B8"> / 100</span>';
+        }
+        if (rubricWeighted) {
+          rubricWeighted.textContent = '학기말 반영 ' + weighted + ' / 50.0점';
+        }
+        if (rubricBar) {
+          rubricBar.style.width = total + '%';
+        }
+        if (rubricTier) {
+          if (total === 100) {
+            rubricTier.textContent = '만점 완성 단계';
+            rubricTier.style.background = '#D9FF00';
+            rubricTier.style.color = '#141414';
+          } else if (total >= 85) {
+            rubricTier.textContent = '최우수 도달 직전';
+            rubricTier.style.background = '#D9FF00';
+            rubricTier.style.color = '#141414';
+          } else if (total >= 65) {
+            rubricTier.textContent = '핵심 보완 필요';
+            rubricTier.style.background = '#FDE68A';
+            rubricTier.style.color = '#78350F';
+          } else {
+            rubricTier.textContent = '설계 재점검 권장';
+            rubricTier.style.background = '#FDA4AF';
+            rubricTier.style.color = '#881337';
+          }
+        }
+        if (rubricFeedback) {
+          if (!advices.length) {
+            rubricFeedback.innerHTML =
+              '<li>4개 평가 영역 모두 최우수 기준을 충족했습니다. 제출 전 최종 오탈자와 참고 문헌 1차 출처만 확인하면 완성입니다.</li>';
+          } else {
+            rubricFeedback.innerHTML = advices.map(function (a) {
+              return '<li class="' + (a.warn ? 'warn-li' : '') + '">' + a.text + '</li>';
+            }).join('');
+          }
+        }
+      }
+
+      if (checklistEl) {
+        checklistEl.querySelectorAll('.check-row').forEach(function (row) {
+          var crit = row.dataset.crit;
+          var btns = row.querySelectorAll('.lvl-btn');
+          btns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              btns.forEach(function (b) { b.classList.remove('on-high', 'on-mid', 'on-low'); });
+              var lvl = btn.dataset.lvl;
+              btn.classList.add('on-' + lvl);
+              rubricState[crit] = { lvl: lvl, pt: parseInt(btn.dataset.pt, 10) };
+              updateRubricUI();
+            });
+          });
+        });
+      }
+
+      if (resetRubricBtn && checklistEl) {
+        resetRubricBtn.addEventListener('click', function () {
+          checklistEl.querySelectorAll('.check-row').forEach(function (row) {
+            var crit = row.dataset.crit;
+            var btns = row.querySelectorAll('.lvl-btn');
+            btns.forEach(function (b) { b.classList.remove('on-high', 'on-mid', 'on-low'); });
+            var hi = row.querySelector('.lvl-btn[data-lvl="high"]');
+            if (hi) {
+              hi.classList.add('on-high');
+              rubricState[crit] = { lvl: 'high', pt: parseInt(hi.dataset.pt, 10) };
+            }
+          });
+          updateRubricUI();
+        });
+      }
+
+      updateRubricUI();
+    });
+  </script>
+</body>
+</html>

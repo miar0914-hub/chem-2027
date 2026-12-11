@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅱ-1-3 화학 전지의 원리 · 2022 개정 화학반응의 세계</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="2-3">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅱ-1-3 화학 전지의 원리">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅱ. 산화·환원 반응 · 미래엔 p.50~57</div>
+          <h1 class="cover-title">2-3 <span class="ac">화학 전지의 원리</span></h1>
+          <p class="cover-desc">금속의 이온화 경향과 다니엘 전지의 염다리 원리를 이해하고, 표준 환원 전위(E°)를 이용해 화학 전지의 기전력(E°전지)을 계산합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>다니엘 전지에서 전자 이동, 전극 질량 변화, 염다리 이온 이동을 설명할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>표준 환원 전위(E°)를 비교해 (-)극과 (+)극을 정하고 E°전지를 계산할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12화반02-03]</span>
+            <span class="cover-tag">학습지 II-1-3 연동</span>
+            <span class="cover-tag">다니엘 전지 &amp; E°전지 시뮬레이터</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>천 년 된 <span class="ac">금관</span>은 반짝이는데 왜 <span class="ac">은·철 유물</span>은 녹슬었을까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="천 년이 지나도 빛나는 신라 금관과 까맣게 녹슨 은 목걸이(경주 천마총)">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-3_motive.webp" alt="천 년이 지나도 빛나는 신라 금관과 까맣게 녹슨 은 목걸이(경주 천마총)" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">천 년이 지나도 빛나는 신라 금관과 까맣게 녹슨 은 목걸이(경주 천마총)</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>똑같이 천 년 동안 땅속에 묻혀 있었는데 금관은 원래 빛을 그대로 간직하고, 철과 은 유물은 부식된 까닭은 무엇일까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 금속마다 전자를 잃고 양이온으로 산화되려는 성질인 <span class="blank-pill" data-blank>이온화 경향</span>이 다르기 때문이다!</p>
+              <p>• 이온화 경향이 다른 두 금속을 연결하면 전자가 이동하며 전류가 흐르는 <span class="blank-pill" data-blank>화학 전지</span>가 된다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: <strong>다니엘 전지와 염다리</strong>, 그리고 <strong>표준 환원 전위(E°)</strong>로 전지 전압을 계산합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 금속의 이온화 경향 -->
+      <section class="slide" data-title="금속의 이온화 경향">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 산화되려는 성질</div>
+            <h2>금속의 <span class="ac">이온화 경향</span> 순서</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="info-stack">
+          <div class="ed-card info-card soft">
+            <small>이온화 경향 (왼쪽일수록 전자를 잃고 산화되기 쉬움)</small>
+            <div class="formula-box">K &gt; Ca &gt; Na &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Ni &gt; Sn &gt; Pb &gt; (H) &gt; Cu &gt; Hg &gt; Ag &gt; Pt &gt; Au</div>
+          </div>
+          <div class="split-50">
+            <div class="ed-card info-card">
+              <small>규칙 ① · 전극 결정 &amp; 묽은 산 반응</small>
+              <p>• 반응성이 <strong>큰 금속</strong> → <span class="blank-pill" data-blank>(-)극 (산화 전극)</span>, 작은 금속 → <span class="blank-pill" data-blank>(+)극 (환원 전극)</span></p>
+              <p>• (H) 왼쪽 금속(Zn, Fe 등)만 묽은 산과 반응해 <span class="blank-pill" data-blank>수소(H₂)</span> 기체 발생!</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>규칙 ② · 금속-이온 치환(석출) 반응</small>
+              <p>• 반응성 큰 금속판(Zn)을 작은 금속 이온(Cu²⁺) 용액에 넣으면 자발적 반응!</p>
+              <p>• Zn + Cu²⁺ → Zn²⁺ + Cu↓ (푸른색 옅어지고 붉은 구리 석출, 역반응은 불가)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 다니엘 전지와 염다리 -->
+      <section class="slide" data-title="다니엘 전지와 염다리의 역할">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 다니엘 전지</div>
+            <h2><span class="ac">다니엘 전지</span>의 전극 반응과 염다리</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>전극 반응과 질량 변화</small>
+            <p>• <strong>(-)극 (아연판, 산화)</strong> : Zn → Zn²⁺ + 2e⁻ (질량 <span class="blank-pill" data-blank>감소</span>)</p>
+            <p>• <strong>(+)극 (구리판, 환원)</strong> : Cu²⁺ + 2e⁻ → Cu (질량 <span class="blank-pill" data-blank>증가</span>)</p>
+            <p>• <strong>전자 이동</strong> : 도선을 따라 아연판(-) → 구리판(+)</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>염다리 (KCl / KNO₃ 수용액)의 핵심 역할</small>
+            <h3>두 반쪽 전지의 <span class="blank-pill" data-blank>전하 균형</span> 유지!</h3>
+            <p>• 음이온(Cl⁻) → Zn²⁺이 늘어나는 <strong>(-)극 쪽</strong>으로 이동</p>
+            <p>• 양이온(K⁺) → Cu²⁺이 줄어드는 <strong>(+)극 쪽</strong>으로 이동</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 표준 환원 전위와 전지 전위 -->
+      <section class="slide" data-title="표준 환원 전위(E°)와 표준 전지 전위">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 3 · 정량 기전력 계산</div>
+            <h2><span class="ac">표준 환원 전위(E°)</span>로 전지 전압 계산하기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="info-stack">
+          <div class="ed-card info-card soft">
+            <small>표준 수소 전극(SHE = 0.00 V) 기준 · 25 ℃, 1 M, 1 atm</small>
+            <div class="formula-box">E°전지  =  E°(환원 전극, +극)  −  E°(산화 전극, −극)</div>
+            <p>• E°가 <strong>클수록</strong> 환원되기 쉬움(+)극 · E°가 <strong>작을수록</strong> 산화되기 쉬움(-)극</p>
+            <p>• <strong>주의!</strong> 반쪽 반응식 계수를 2배 해도 <span class="blank-pill" data-blank>E° 값은 절대 2배 하지 않는다</span> (세기 성질)!</p>
+          </div>
+          <table class="ed-table">
+            <thead>
+              <tr><th>반쪽 반응</th><th>Ag⁺/Ag</th><th>Cu²⁺/Cu</th><th>2H⁺/H₂</th><th>Fe²⁺/Fe</th><th>Zn²⁺/Zn</th><th>Mg²⁺/Mg</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>E° (V)</strong></td><td>+0.80</td><td>+0.34</td><td>0.00</td><td>−0.45</td><td>−0.76</td><td>−2.37</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: INTERACTIVE DANIELL / GALVANIC CELL SIMULATOR -->
+      <section class="slide" data-title="실습 · 금속 쌍 선택 화학 전지 시뮬레이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 가상 실험 · 갈바니 전지</div>
+            <h2>두 반쪽 전지를 조합해 <span class="ac">E°전지와 전자·염다리 이동</span> 확인</h2>
+          </div>
+        </div>
+        <div class="sim-layout">
+          <div class="ed-card sim-controls">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>왼쪽 반쪽 전지 (A)</span></div>
+              <select id="sel23L" style="width:100%;padding:10px;border:2px solid #141414;border-radius:10px;font-size:16px;font-weight:700">
+                <option value="0">Mg / Mg²⁺ (E° = −2.37 V)</option>
+                <option value="1" selected>Zn / Zn²⁺ (E° = −0.76 V)</option>
+                <option value="2">Fe / Fe²⁺ (E° = −0.45 V)</option>
+                <option value="3">Cu / Cu²⁺ (E° = +0.34 V)</option>
+                <option value="4">Ag / Ag⁺ (E° = +0.80 V)</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>오른쪽 반쪽 전지 (B)</span></div>
+              <select id="sel23R" style="width:100%;padding:10px;border:2px solid #141414;border-radius:10px;font-size:16px;font-weight:700">
+                <option value="0">Mg / Mg²⁺ (E° = −2.37 V)</option>
+                <option value="1">Zn / Zn²⁺ (E° = −0.76 V)</option>
+                <option value="2">Fe / Fe²⁺ (E° = −0.45 V)</option>
+                <option value="3" selected>Cu / Cu²⁺ (E° = +0.34 V)</option>
+                <option value="4">Ag / Ag⁺ (E° = +0.80 V)</option>
+              </select>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>표준 전지 전위 E°전지</small><strong id="ro23V">+1.10 V</strong></div>
+              <div class="readout-box"><small>전자 이동 방향</small><strong id="ro23Dir">Zn → Cu</strong></div>
+              <div class="readout-box"><small>(-)극 · 산화(질량↓)</small><strong id="ro23An">Zn</strong></div>
+              <div class="readout-box"><small>(+)극 · 환원(질량↑)</small><strong id="ro23Ca">Cu</strong></div>
+            </div>
+          </div>
+          <div class="ed-card sim-canvas-wrap">
+            <canvas id="cv23" width="760" height="430"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 계산 예제 -->
+      <section class="slide" data-title="표준 전지 전위 계산 실전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 계산 · 교과서 p.55</div>
+            <h2>Cu-Ag 전지에서 <span class="ac">계수 2배 함정</span> 피하기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>전체 반응식: Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)</small>
+            <p>• (-)극 (산화): Cu → Cu²⁺ + 2e⁻  (E° = +0.34 V)</p>
+            <p>• (+)극 (환원): 2Ag⁺ + 2e⁻ → 2Ag  (E° = <span class="blank-pill" data-blank>+0.80 V (2배 안 함!)</span>)</p>
+            <div class="formula-box">E°전지 = (+0.80 V) − (+0.34 V) = <span class="blank-pill" data-blank>+0.46 V</span></div>
+          </div>
+          <div class="ed-card info-card">
+            <small>시험 단골 함정 · 왜 E°는 2배 하지 않을까?</small>
+            <h3>전위(V)는 전하량당 에너지(J/C) = 세기 성질!</h3>
+            <p>• 계수를 2배 해도 이동하는 전자 수와 총 에너지가 함께 2배 되어 <strong>비율(전압 V)은 일정</strong>하다.</p>
+            <p>• 비교: 다니엘 전지(Zn−Cu) = (+0.34) − (−0.76) = <span class="blank-pill" data-blank>+1.10 V</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 퀴즈 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 실험 도식 &amp; 전지 비교</div>
+            <h2><span class="ac">금속의 반응성 실험</span> &amp; 볼타 vs 다니엘 전지</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="CuSO₄(aq)에 넣은 아연판(구리 석출)과 묽은 염산에 넣은 아연(H₂ 발생) vs 구리(무반응)">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-3_fig1.svg" alt="CuSO₄(aq)에 넣은 아연판(구리 석출)과 묽은 염산에 넣은 아연(H₂ 발생) vs 구리(무반응)" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">CuSO₄(aq)에 넣은 아연판(구리 석출)과 묽은 염산에 넣은 아연(H₂ 발생) vs 구리(무반응)</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="분극 현상이 일어나는 볼타 전지(좌)와 염다리로 이를 극복한 다니엘 전지(우) 비교">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-3_fig2.svg" alt="분극 현상이 일어나는 볼타 전지(좌)와 염다리로 이를 극복한 다니엘 전지(우) 비교" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">분극 현상이 일어나는 볼타 전지(좌)와 염다리로 이를 극복한 다니엘 전지(우) 비교</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="개념 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">형성 평가</div>
+            <h2>Ⅱ-1-3 <span class="ac">개념 확인 퀴즈</span></h2>
+          </div>
+        </div>
+        <div class="split-50">
+          <div class="ed-card quiz-card" data-quiz data-answer="1">
+            <div class="q-badge">Q1</div>
+            <p class="q-stem">다니엘 전지(Zn-Cu)가 작동할 때 염다리 속 음이온(Cl⁻)이 이동하는 방향과 아연판의 질량 변화는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 구리 반쪽 전지 쪽 · 질량 증가</button>
+              <button class="q-opt" data-opt="1">② 아연 반쪽 전지 쪽 · 질량 감소</button>
+              <button class="q-opt" data-opt="2">③ 구리 반쪽 전지 쪽 · 질량 감소</button>
+              <button class="q-opt" data-opt="3">④ 아연 반쪽 전지 쪽 · 질량 증가</button>
+            </div>
+            <div class="q-feedback">정답 ②! Zn이 Zn²⁺으로 녹아 질량이 감소하므로, 양전하를 중화하려 염다리 음이온(Cl⁻)이 아연 쪽으로 이동합니다.</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">Q2</div>
+            <p class="q-stem">E°(Fe²⁺/Fe) = −0.45 V, E°(Cu²⁺/Cu) = +0.34 V 일 때 Fe-Cu 전지의 표준 전지 전위(E°전지)는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① +0.11 V</button>
+              <button class="q-opt" data-opt="1">② +0.45 V</button>
+              <button class="q-opt" data-opt="2">③ +0.79 V</button>
+              <button class="q-opt" data-opt="3">④ +1.10 V</button>
+            </div>
+            <div class="q-feedback">정답 ③! E°전지 = E°(+극, Cu) − E°(−극, Fe) = (+0.34) − (−0.45) = +0.79 V 입니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: 정리 -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>표준 환원 전위(E°)로 금속 반응성 및 (-)극 추론 (교과서 p.71 Q07)</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">금속 A, B와 구리(Cu)의 표준 환원 전위가 E°(A) > E°(Cu) > E°(B) 일 때 이온화 경향과 전지 구성을 예측하시오.</p>
+            <div class="step-box"><strong>이온화 경향</strong> : E°가 작을수록 산화 잘 됨 → <span class="blank-pill" data-blank>B > Cu > A</span></div>
+              <div class="step-box"><strong>Cu-A 전지</strong> : E° 작은 <span class="blank-pill" data-blank>Cu가 (-)극(산화)</span>, A가 (+)극(환원)</div>
+              <div class="step-box"><strong>Cu-B 전지</strong> : E° 작은 <span class="blank-pill" data-blank>B가 (-)극</span> → 작동 시 B판 질량 <span class="blank-pill" data-blank>감소</span>!</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="1">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">볼타 전지에서 전류가 흐를수록 전압이 급격히 떨어지는 '분극 현상'이 발생하는 까닭은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① (-)극 아연판이 너무 빨리 두꺼워지기 때문이다.</button>
+              <button class="q-opt" data-opt="1">② (+)극 구리판 표면에 발생한 수소 기체(H₂)가 H⁺의 환원을 방해하기 때문이다.</button>
+              <button class="q-opt" data-opt="2">③ 염다리 속 K⁺ 이온이 다 떨어지기 때문이다.</button>
+              <button class="q-opt" data-opt="3">④ 도선으로 전자가 (+)극에서 (-)극으로 흐르기 때문이다.</button>
+            </div>
+            <div class="q-feedback">정답 ②! (+)극 구리판 표면에 달라붙은 수소 기체 기포가 전자의 전달과 H⁺의 환원을 막아 전압이 떨어집니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 다음 차시">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">차시 마무리</div>
+            <h2>오늘 배운 내용 <span class="ac">3줄 요약</span></h2>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="ed-card summary-item"><div class="s-num">01</div><h3>다니엘 전지</h3><p>이온화 경향이 큰 Zn(-)이 산화되어 질량 감소, Cu(+)는 환원되어 질량 증가.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">02</div><h3>염다리</h3><p>음이온은 (-)극, 양이온은 (+)극으로 이동하여 두 수용액의 전기적 중성을 유지한다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">03</div><h3>E°전지 공식</h3><p>E°전지 = E°(환원) − E°(산화). 반응 계수를 곱해도 E° 값은 변하지 않는다.</p></div>
+        </div>
+        <div class="ed-card next-banner">
+          <span>다음 차시 예고</span>
+          <strong>Ⅱ-1-4 전기 분해 (NaCl 용융액·수용액, 은도금, 구리 전해 정련)</strong>
+          <a class="ed-btn primary" href="2-4-electrolysis.html">다음 차시로 →</a>
+        </div>
+      </section>
+    
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    (function(){
+      const cv = document.getElementById('cv23');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const METALS = [
+        { sym:'Mg', ion:'Mg²⁺', e:-2.37, col:'#94A3B8', sol:'#F1F5F9' },
+        { sym:'Zn', ion:'Zn²⁺', e:-0.76, col:'#64748B', sol:'#E2E8F0' },
+        { sym:'Fe', ion:'Fe²⁺', e:-0.45, col:'#78716C', sol:'#DCFCE7' },
+        { sym:'Cu', ion:'Cu²⁺', e:+0.34, col:'#D97706', sol:'#DBEAFE' },
+        { sym:'Ag', ion:'Ag⁺',  e:+0.80, col:'#CBD5E1', sol:'#F8FAFC' }
+      ];
+      const sL = document.getElementById('sel23L'), sR = document.getElementById('sel23R');
+      let t = 0;
+
+      function draw() {
+        const L = METALS[Number(sL.value)], R = METALS[Number(sR.value)];
+        const same = (L.sym === R.sym);
+        const lIsAnode = L.e < R.e;
+        const eCell = Math.abs(R.e - L.e);
+        const anode = lIsAnode ? L : R, cathode = lIsAnode ? R : L;
+
+        document.getElementById('ro23V').textContent = same ? '0.00 V' : '+' + eCell.toFixed(2) + ' V';
+        document.getElementById('ro23Dir').textContent = same ? '흐름 없음' : `${anode.sym} → ${cathode.sym}`;
+        document.getElementById('ro23An').textContent = same ? '-' : anode.sym;
+        document.getElementById('ro23Ca').textContent = same ? '-' : cathode.sym;
+
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = '#FAF8F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+
+        // Two beakers
+        ctx.fillStyle = L.sol; ctx.fillRect(62, 200, 230, 180);
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3; ctx.strokeRect(62, 200, 230, 180);
+        ctx.fillStyle = R.sol; ctx.fillRect(468, 200, 230, 180);
+        ctx.strokeRect(468, 200, 230, 180);
+
+        // Electrodes
+        ctx.fillStyle = L.col; ctx.fillRect(110, 130, 44, 195); ctx.strokeRect(110, 130, 44, 195);
+        ctx.fillStyle = R.col; ctx.fillRect(606, 130, 44, 195); ctx.strokeRect(606, 130, 44, 195);
+
+        // Salt bridge
+        ctx.strokeStyle = 'rgba(15,118,110,0.28)'; ctx.lineWidth = 28; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(245, 250); ctx.lineTo(245, 160); ctx.lineTo(515, 160); ctx.lineTo(515, 250); ctx.stroke();
+        ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(245, 250); ctx.lineTo(245, 160); ctx.lineTo(515, 160); ctx.lineTo(515, 250); ctx.stroke();
+        ctx.fillStyle = '#0F766E'; ctx.font = '800 14px Pretendard'; ctx.textAlign = 'center';
+        ctx.fillText('염다리 (KCl)', 380, 140);
+
+        // Wire & Voltmeter
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(132, 130); ctx.lineTo(132, 62); ctx.lineTo(340, 62); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(420, 62); ctx.lineTo(628, 62); ctx.lineTo(628, 130); ctx.stroke();
+        ctx.fillStyle = '#FEF08A'; ctx.beginPath(); ctx.arc(380, 62, 38, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 17px Pretendard';
+        ctx.fillText(eCell.toFixed(2)+'V', 380, 68);
+
+        // Animated electrons on wire
+        if (!same) {
+          for (let k = 0; k < 4; k++) {
+            const u = ((t * 0.008 + k * 0.25) % 1);
+            const ex = lIsAnode ? (132 + u * (628 - 132)) : (628 - u * (628 - 132));
+            if (Math.abs(ex - 380) > 42) {
+              ctx.fillStyle = '#DC2626'; ctx.beginPath(); ctx.arc(ex, 62, 10, 0, Math.PI*2); ctx.fill();
+              ctx.fillStyle = '#FFF'; ctx.font = '800 10px Pretendard'; ctx.fillText('e⁻', ex, 65);
+            }
+          }
+          // Salt bridge ion arrows
+          ctx.fillStyle = '#0F766E'; ctx.font = '800 13px Pretendard';
+          ctx.fillText(lIsAnode ? '← Cl⁻ 이동' : 'K⁺ 이동 ←', 310, 185);
+          ctx.fillText(lIsAnode ? 'K⁺ 이동 →' : '→ Cl⁻ 이동', 450, 185);
+        }
+
+        // Labels
+        ctx.font = '900 17px Pretendard';
+        ctx.fillStyle = same ? '#475569' : (lIsAnode ? '#DC2626' : '#1D4ED8');
+        ctx.fillText(`${L.sym} ${same?'':(lIsAnode?'(-)극 산화':'(+)극 환원')}`, 177, 408);
+        ctx.fillStyle = same ? '#475569' : (!lIsAnode ? '#DC2626' : '#1D4ED8');
+        ctx.fillText(`${R.sym} ${same?'':(!lIsAnode?'(-)극 산화':'(+)극 환원')}`, 583, 408);
+        ctx.fillStyle = '#334155'; ctx.font = '800 14px Pretendard';
+        ctx.fillText(`1 M ${L.ion}`, 177, 365); ctx.fillText(`1 M ${R.ion}`, 583, 365);
+
+        t++;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+    
+  </script>
+</body>
+</html>

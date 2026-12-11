@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="물과 이산화 탄소의 상평형 그림 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">물(H₂O) vs 이산화 탄소(CO₂) 상평형 그림 비교</text>
+  <!-- Left: Water -->
+  <rect x="24" y="58" width="384" height="440" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <text x="216" y="92" text-anchor="middle" font-size="20" font-weight="900" fill="#1D4ED8">물 (H₂O) — 융해 곡선 음(−)의 기울기</text>
+  <line x1="74" y1="396" x2="380" y2="396" stroke="#141414" stroke-width="3"/>
+  <line x1="74" y1="396" x2="74" y2="115" stroke="#141414" stroke-width="3"/>
+  <text x="376" y="422" text-anchor="end" font-size="14" font-weight="900">온도 (℃)</text>
+  <text x="64" y="124" text-anchor="end" font-size="14" font-weight="900">P</text>
+  <!-- 1 atm -->
+  <line x1="74" y1="224" x2="372" y2="224" stroke="#DC2626" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="68" y="229" text-anchor="end" font-size="13" font-weight="900" fill="#DC2626">1 atm</text>
+  <!-- Triple point (206, 305) -->
+  <path d="M 88 386 Q 150 365 206 305" fill="none" stroke="#141414" stroke-width="4"/>
+  <!-- Melting curve slopes LEFT! -->
+  <path d="M 206 305 L 170 128" fill="none" stroke="#DC2626" stroke-width="4.5"/>
+  <!-- Vapor curve -->
+  <path d="M 206 305 Q 290 265 358 148" fill="none" stroke="#1D4ED8" stroke-width="4.5"/>
+  <circle cx="206" cy="305" r="7" fill="#D9FF00" stroke="#141414" stroke-width="2.5"/>
+  <text x="122" y="200" font-size="18" font-weight="900" fill="#1E3A8A">고체</text>
+  <text x="234" y="185" font-size="18" font-weight="900" fill="#0F766E">액체</text>
+  <text x="296" y="348" font-size="18" font-weight="900" fill="#64748B">기체</text>
+  <text x="190" y="388" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1D4ED8">0℃</text>
+  <text x="314" y="388" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1D4ED8">100℃</text>
+  <rect x="42" y="438" width="348" height="44" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="216" y="466" text-anchor="middle" font-size="15" font-weight="900" fill="#1D4ED8">압력 ↑ → 어는점 ↓ (얼음 밀도 &lt; 물)</text>
+
+  <!-- Right: CO2 -->
+  <rect x="432" y="58" width="384" height="440" rx="18" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <text x="624" y="92" text-anchor="middle" font-size="20" font-weight="900" fill="#EA580C">이산화 탄소 (CO₂) — 1 atm 승화</text>
+  <line x1="482" y1="396" x2="788" y2="396" stroke="#141414" stroke-width="3"/>
+  <line x1="482" y1="396" x2="482" y2="115" stroke="#141414" stroke-width="3"/>
+  <text x="784" y="422" text-anchor="end" font-size="14" font-weight="900">온도 (℃)</text>
+  <text x="472" y="124" text-anchor="end" font-size="14" font-weight="900">P</text>
+  <!-- 5.1 atm triple point (626, 265), 1 atm BELOW triple point (y=342) -->
+  <line x1="482" y1="342" x2="780" y2="342" stroke="#DC2626" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="478" y="346" text-anchor="end" font-size="13" font-weight="900" fill="#DC2626">1 atm</text>
+  <text x="612" y="256" text-anchor="end" font-size="13" font-weight="900" fill="#EA580C">삼중점 5.1 atm</text>
+  <path d="M 498 386 Q 575 352 626 265" fill="none" stroke="#141414" stroke-width="4"/>
+  <!-- Melting curve slopes RIGHT (+) -->
+  <path d="M 626 265 L 670 124" fill="none" stroke="#EA580C" stroke-width="4.5"/>
+  <!-- Vapor curve -->
+  <path d="M 626 265 Q 705 232 764 150" fill="none" stroke="#0F766E" stroke-width="4.5"/>
+  <circle cx="626" cy="265" r="7" fill="#D9FF00" stroke="#141414" stroke-width="2.5"/>
+  <text x="536" y="210" font-size="18" font-weight="900" fill="#9A3412">고체</text>
+  <text x="688" y="178" font-size="18" font-weight="900" fill="#0F766E">액체</text>
+  <text x="708" y="322" font-size="18" font-weight="900" fill="#64748B">기체</text>
+  <circle cx="578" cy="342" r="6" fill="#DC2626"/>
+  <text x="578" y="388" text-anchor="middle" font-size="13.5" font-weight="900" fill="#DC2626">−78.5℃ 승화</text>
+  <rect x="450" y="438" width="348" height="44" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <text x="624" y="466" text-anchor="middle" font-size="15" font-weight="900" fill="#EA580C">삼중점(5.1 atm) &gt; 1 atm → 상압에서 바로 승화!</text>
+
+</svg>

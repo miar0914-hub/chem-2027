@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅳ-2-1 중화 반응의 양적 관계와 중화 적정</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ================= LESSON 4-3 CUSTOM STYLES ================= */
+    :root {
+      --ion-h: #EF4444;
+      --ion-oh: #2563EB;
+      --ion-cl: #10B981;
+      --ion-na: #F59E0B;
+      --ion-so4: #7C3AED;
+      --ion-ca: #0D9488;
+    }
+
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.62;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Ion badges */
+    .ion-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 3px 13px; border-radius: 999px; font-weight: 900; font-size: 0.9em;
+      border: 2.5px solid var(--ink); color: #FFFFFF; line-height: 1.25;
+      vertical-align: middle; margin: 0 2px;
+    }
+    .ion-pill.h { background: var(--ion-h); }
+    .ion-pill.oh { background: var(--ion-oh); }
+    .ion-pill.cl { background: var(--ion-cl); }
+    .ion-pill.na { background: var(--ion-na); color: var(--ink); }
+    .ion-pill.so4 { background: var(--ion-so4); }
+    .ion-pill.ca { background: var(--ion-ca); }
+    .ion-pill.h2o { background: #E0F2FE; color: var(--ink); }
+
+    /* Visual + Content Split */
+    .visual-split {
+      flex: 1; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 34px;
+      min-height: 0; align-items: stretch;
+    }
+    .visual-box {
+      padding: 24px 28px; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; gap: 16px; background: #FFFFFF;
+    }
+    .visual-box svg { width: 100%; height: auto; max-height: 100%; display: block; }
+    .info-stack {
+      display: flex; flex-direction: column; gap: 18px; justify-content: center; min-height: 0;
+    }
+    .step-row {
+      padding: 20px 24px; border-radius: 18px; background: #FFFFFF;
+      border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+      display: flex; align-items: center; gap: 18px;
+      font-size: 24px; font-weight: 800; line-height: 1.5;
+    }
+    .step-row.soft { background: var(--bg-subtle); box-shadow: none; border-width: 2.5px; }
+    .step-row.unit { background: var(--unit-soft); }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 13px; background: var(--ink); color: var(--lime);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 21px; font-weight: 900; flex-shrink: 0;
+    }
+    .step-num.unit { background: var(--unit-ac); color: #FFFFFF; }
+
+    /* Legend bar */
+    .ion-legend {
+      display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+      padding: 10px 18px; border-radius: 14px; background: var(--bg-subtle);
+      border: 2px solid var(--ink); font-size: 17px; font-weight: 900; width: 100%;
+    }
+    .ion-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .ion-dot {
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink);
+      display: inline-block; flex-shrink: 0;
+    }
+
+    /* Concept cards inside two-grid */
+    .concept-card {
+      padding: 26px 30px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .concept-card h3 {
+      font-size: 32px; font-weight: 900; padding-bottom: 12px;
+      border-bottom: 3px solid var(--ink); display: flex; align-items: center; justify-content: space-between;
+    }
+    .concept-card p { font-size: 23px; font-weight: 700; line-height: 1.54; color: var(--ink-2); }
+    .tag-chip {
+      padding: 5px 14px; border-radius: 999px; background: var(--unit-soft);
+      border: 2px solid var(--ink); font-size: 15px; font-weight: 900; color: var(--unit-ac);
+    }
+
+    /* Formula derivation hero */
+    .formula-giant {
+      padding: 30px 44px; border-radius: 24px; background: var(--lime);
+      border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+      font-size: 56px; font-weight: 900; letter-spacing: 0.02em; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 18px;
+    }
+    .formula-giant .c-acid { color: #DC2626; }
+    .formula-giant .c-base { color: #1D4ED8; }
+    .formula-meta-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%;
+    }
+    .formula-meta {
+      padding: 18px 22px; border-radius: 16px; background: #FFFFFF;
+      border: 2.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+      text-align: center;
+    }
+    .formula-meta small { display: block; font-size: 15px; font-weight: 900; color: var(--unit-ac); }
+    .formula-meta b { display: block; font-size: 26px; font-weight: 900; margin: 4px 0; }
+    .formula-meta span { font-size: 18px; font-weight: 700; color: var(--ink-2); }
+
+    /* Valence strip */
+    .valence-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px;
+    }
+    .v-chip {
+      padding: 16px 20px; border-radius: 16px; background: #FFFFFF;
+      border: 2.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+    }
+    .v-chip small { display: block; font-size: 14px; font-weight: 900; color: var(--unit-ac); }
+    .v-chip b { display: block; font-size: 23px; font-weight: 900; margin-top: 4px; }
+
+    /* Simulator Controls & Layout */
+    .sim-range-bar {
+      display: flex; align-items: center; gap: 16px; padding: 12px 18px;
+      border-radius: 14px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+    }
+    .sim-range-bar label { font-size: 19px; font-weight: 900; white-space: nowrap; }
+    .sim-range-bar input[type="range"] {
+      flex: 1; height: 10px; accent-color: var(--unit-ac); cursor: pointer;
+    }
+    .sim-val-pill {
+      min-width: 92px; text-align: center; padding: 6px 12px; border-radius: 10px;
+      background: var(--ink); color: var(--lime); font-size: 20px; font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-row.four { grid-template-columns: repeat(4, 1fr); }
+
+    /* Titration Lab specific */
+    .titr-split {
+      flex: 1; display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 30px;
+      min-height: 0; align-items: stretch;
+    }
+    .titr-calc-box {
+      padding: 16px 20px; border-radius: 16px; background: var(--unit-soft);
+      border: 2.5px solid var(--ink); font-size: 19px; font-weight: 800; line-height: 1.55;
+      min-height: 118px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    }
+    .titr-calc-box.done { background: var(--lime); }
+    .titr-calc-box.over { background: var(--err-soft); }
+    .titr-btn-primary {
+      background: var(--unit-ac); color: #FFFFFF; border-color: var(--ink);
+    }
+    .titr-btn-fine {
+      background: var(--lime); color: var(--ink); border-color: var(--ink);
+    }
+
+    /* Indicator color bar inside table */
+    .ind-swatch {
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .sw-dot {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink);
+      display: inline-block; vertical-align: middle;
+    }
+
+    /* 4-card summary grid */
+    .quad-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      gap: 24px; min-height: 0;
+    }
+    .quad-card {
+      padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .quad-head {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .quad-head h3 { font-size: 30px; font-weight: 900; }
+    .quad-card p { font-size: 22px; font-weight: 700; line-height: 1.55; color: var(--ink-2); }
+    .quad-foot {
+      padding: 12px 18px; border-radius: 12px; background: var(--unit-soft);
+      border: 2px solid var(--ink); font-size: 21px; font-weight: 900; color: var(--ink);
+    }
+
+    /* Restored Hook Slides (Fish + Bee/Hornet) */
+    .hook-banner {
+      margin-top: 20px; padding: 20px 30px; border-radius: 18px;
+      background: var(--ink); color: #FFFFFF; border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--unit-ac);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      font-size: 24px; font-weight: 900; line-height: 1.45;
+    }
+    .hook-banner b { color: var(--lime); }
+    .bee-visual {
+      height: 270px; border-bottom: 3px solid var(--ink);
+      position: relative; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .bee-visual svg { width: 100%; max-width: 560px; height: 220px; display: block; }
+
+    /* Study mode responsive overrides */
+    body.study-mode .visual-split,
+    body.study-mode .titr-split,
+    body.study-mode .quad-grid,
+    body.study-mode .formula-meta-grid,
+    body.study-mode .valence-strip {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+    body.study-mode .hook-banner { font-size: 18px; padding: 16px 18px; }
+    body.study-mode .bee-visual { height: 200px; }
+    body.study-mode .stat-row.four { grid-template-columns: 1fr 1fr; }
+    body.study-mode .formula-giant { font-size: 30px; padding: 18px 22px; }
+    body.study-mode .step-row { font-size: 18px; padding: 14px 16px; }
+    body.study-mode .concept-card h3 { font-size: 24px; }
+    body.study-mode .concept-card p { font-size: 18px; }
+    body.study-mode .quad-head h3 { font-size: 22px; }
+    body.study-mode .quad-card p { font-size: 17px; }
+  </style>
+</head>
+<body data-lesson-id="4-3" data-unit="u4">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- =================================================================
+           SLIDE 1 (idx 0) : COVER + AMBIENT H+ / OH- NEUTRALIZATION CANVAS
+           ================================================================= -->
+      <section class="slide active" data-title="표지 · 중화 반응의 양적 관계와 중화 적정">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <span class="kicker-pill unit">Ⅳ-2-1 · 역동적인 화학 반응 · [12화학04-04][12화학04-05]</span>
+          <h1 class="h-title" style="font-size:74px;margin-top:8px">
+            중화 반응의 <span class="ac">양적 관계</span>와 <span class="ac">중화 적정</span>
+          </h1>
+          <p class="h-sub" style="margin-top:4px;font-size:27px;font-weight:700">
+            알짜 이온 반응식부터 이온 수·온도 추적, 시판 식초 산도 검증 실험까지
+          </p>
+
+          <div class="eq-banner unit" style="margin-top:4px;padding:18px 34px;font-size:32px">
+            <span class="ion-pill h">H<sup>+</sup>(aq)</span>
+            <span>+</span>
+            <span class="ion-pill oh">OH<sup>−</sup>(aq)</span>
+            <span>→</span>
+            <span class="ion-pill h2o">H<sub>2</sub>O(l)</span>
+            <span style="color:var(--ink-muted);font-size:24px;margin:0 8px">|</span>
+            <span style="color:var(--unit-ac)">n M V = n' M' V'</span>
+          </div>
+
+          <div class="cover-goals">
+            <div class="goal-pill">
+              <i>1</i>
+              <span>중화 반응을 알짜 이온 반응식으로 표현하고 구경꾼 이온을 구분할 수 있다.</span>
+            </div>
+            <div class="goal-pill">
+              <i>2</i>
+              <span>중화 반응 진행에 따른 이온 수·액성·혼합 용액의 온도 변화를 해석할 수 있다.</span>
+            </div>
+            <div class="goal-pill">
+              <i>3</i>
+              <span>중화점 조건(nMV = n'M'V')으로 1가·2가 산과 염기의 양적 관계를 계산할 수 있다.</span>
+            </div>
+            <div class="goal-pill">
+              <i>4</i>
+              <span>중화 적정 실험 원리를 이해하고 식초 속 아세트산의 농도를 정량 산출할 수 있다.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           도입 1 : 생선 비린내와 레몬즙의 화학
+           ================================================================= -->
+      <section class="slide" data-title="도입 1 · 생선 비린내와 레몬즙의 화학">
+        <div class="slide-head" style="margin-bottom:22px">
+          <div>
+            <span class="kicker-pill unit">도입 1 · 생활 속 중화 반응 ①</span>
+            <h2>생선 구이에 <span class="ac">레몬즙</span>을 뿌리면 왜 비린내가 사라질까?</h2>
+          </div>
+          <div class="ed-chip">염기성 아민 + 산성 레몬즙</div>
+        </div>
+
+        <div class="visual-split">
+          <div class="ed-card visual-box" style="padding:20px 24px">
+            <svg viewBox="0 0 760 520" aria-label="생선 비린내 원인 트리메틸아민이 레몬즙의 수소 이온과 만나 비휘발성 염으로 변해 냄새가 제거되는 과정">
+              <!-- Top Panel: Before (Volatile Amine Gas) -->
+              <rect x="18" y="16" width="724" height="222" rx="20" fill="#EFF6FF" stroke="#141414" stroke-width="3.5"/>
+              <rect x="36" y="32" width="210" height="34" rx="17" fill="#2563EB"/>
+              <text x="141" y="55" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">BEFORE · 비린내 발생</text>
+
+              <!-- Grilled Fish Silhouette -->
+              <g transform="translate(185, 162)">
+                <path d="M-112 0 C-74 -44, 24 -44, 78 0 C24 44, -74 44, -112 0 Z" fill="#FDE68A" stroke="#141414" stroke-width="4"/>
+                <polygon points="74,0 116,-32 106,0 116,32" fill="#F59E0B" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="-74" cy="-8" r="5" fill="#141414"/>
+                <path d="M-34 -22 L-16 20 M-4 -26 L14 22 M26 -20 L42 18" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Rising Volatile N(CH3)3 Gas Clouds -->
+              <path d="M366 184 Q346 146 376 110 T386 48" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="7 5"/>
+              <path d="M472 190 Q452 146 482 108 T492 48" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="7 5"/>
+              <rect x="328" y="72" width="142" height="44" rx="22" fill="#2563EB" stroke="#141414" stroke-width="3"/>
+              <text x="399" y="100" text-anchor="middle" font-size="19" font-weight="900" fill="#FFFFFF">N(CH₃)₃ (g)</text>
+              <rect x="492" y="114" width="224" height="86" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+              <text x="604" y="148" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">트리메틸아민 (염기성)</text>
+              <text x="604" y="180" text-anchor="middle" font-size="17" font-weight="800" fill="#3F3F46">기체로 날아가 비린내 유발!</text>
+
+              <!-- Center Transition Badge: Lemon Juice H+ -->
+              <rect x="190" y="246" width="380" height="46" rx="23" fill="#FEF08A" stroke="#141414" stroke-width="3.5"/>
+              <circle cx="232" cy="269" r="14" fill="#EF4444" stroke="#141414" stroke-width="2.5"/>
+              <text x="232" y="274" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">H⁺</text>
+              <text x="404" y="276" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">+ 산성 레몬즙 (시트르산 · H⁺ 제공)</text>
+
+              <!-- Bottom Panel: After (Non-volatile Salt) -->
+              <rect x="18" y="302" width="724" height="202" rx="20" fill="#ECFDF5" stroke="#141414" stroke-width="3.5"/>
+              <rect x="36" y="318" width="218" height="34" rx="17" fill="#059669"/>
+              <text x="145" y="341" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">AFTER · 비린내 제거!</text>
+
+              <!-- Reaction Equation Box -->
+              <rect x="38" y="370" width="684" height="110" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+              <rect x="60" y="392" width="136" height="48" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="3"/>
+              <text x="128" y="423" text-anchor="middle" font-size="21" font-weight="900" fill="#1D4ED8">N(CH₃)₃</text>
+              <text x="218" y="424" text-anchor="middle" font-size="28" font-weight="900" fill="#141414">+</text>
+              <circle cx="262" cy="416" r="24" fill="#EF4444" stroke="#141414" stroke-width="3"/>
+              <text x="262" y="424" text-anchor="middle" font-size="20" font-weight="900" fill="#FFFFFF">H⁺</text>
+              <path d="M302 416 L346 416" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+              <polygon points="342,406 360,416 342,426" fill="#141414"/>
+              <rect x="374" y="388" width="326" height="58" rx="16" fill="#D9FF00" stroke="#141414" stroke-width="3"/>
+              <text x="537" y="416" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">HN(CH₃)₃⁺ (비휘발성 염)</text>
+              <text x="537" y="438" text-anchor="middle" font-size="15" font-weight="800" fill="#3F3F46">물에 잘 녹아 공기 중으로 날아가지 못함</text>
+              <text x="380" y="468" text-anchor="middle" font-size="16" font-weight="900" fill="#059669">기체(휘발성) → 이온 결합 염(비휘발성)으로 변환되어 냄새 차단</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="step-row">
+              <div class="step-num">1</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">비린내의 주범 · 트리메틸아민 N(CH<sub>3</sub>)<sub>3</sub></div>
+                <div>기체로 잘 날아가는 <span class="blank-pill" data-blank>염기성</span> 물질</div>
+              </div>
+            </div>
+
+            <div class="step-row soft">
+              <div class="step-num">2</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">레몬즙 속 시트르산의 역할</div>
+                <div>수소 이온(<span class="ion-pill h">H<sup>+</sup></span>)을 내놓는 <span class="blank-pill" data-blank>산성</span> 물질</div>
+              </div>
+            </div>
+
+            <div class="step-row unit">
+              <div class="step-num unit">3</div>
+              <div>
+                <div style="font-size:16px;color:var(--unit-ac)">중화 반응의 결과</div>
+                <div>물에 잘 녹는 <span class="blank-pill" data-blank>비휘발성 염(Salt)</span>으로 바뀌어 냄새 제거!</div>
+              </div>
+            </div>
+
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                염기성 비린내 분자가 산성 레몬즙(H<sup>+</sup>)과 중화되어 날아가지 않는 <b>염</b>으로 변하기 때문!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           도입 2 : 꿀벌 독 vs 장수말벌 독, 엇갈린 중화 처방
+           ================================================================= -->
+      <section class="slide" data-title="도입 2 · 꿀벌 독 vs 장수말벌 독, 엇갈린 처방">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">도입 2 · 생활 속 중화 반응 ②</span>
+            <h2>꿀벌 독 vs 장수말벌 독, <span class="ac">엇갈린 중화 처방</span></h2>
+          </div>
+          <div class="ed-chip">같은 벌인데 처방이 정반대인 이유</div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="bee-visual" style="background:#FEF2F2">
+              <span class="tri-origin">꿀벌 (Honeybee)</span>
+              <svg viewBox="0 0 540 210" aria-label="꿀벌의 산성 폼산 독을 약염기성 베이킹소다로 중화하는 도식">
+                <!-- Cute Honeybee -->
+                <g transform="translate(128, 112)">
+                  <ellipse cx="-14" cy="-34" rx="22" ry="14" fill="#E0F2FE" stroke="#141414" stroke-width="3" transform="rotate(-18 -14 -34)"/>
+                  <ellipse cx="14" cy="-34" rx="20" ry="13" fill="#E0F2FE" stroke="#141414" stroke-width="3" transform="rotate(18 14 -34)"/>
+                  <ellipse cx="0" cy="0" rx="54" ry="34" fill="#FACC15" stroke="#141414" stroke-width="4"/>
+                  <line x1="-18" y1="-31" x2="-18" y2="31" stroke="#141414" stroke-width="9"/>
+                  <line x1="6" y1="-33" x2="6" y2="33" stroke="#141414" stroke-width="9"/>
+                  <line x1="28" y1="-28" x2="28" y2="28" stroke="#141414" stroke-width="8"/>
+                  <circle cx="-36" cy="-6" r="5" fill="#141414"/>
+                  <polygon points="52,0 74,-7 74,7" fill="#EF4444" stroke="#141414" stroke-width="2.5"/>
+                </g>
+                <rect x="64" y="162" width="132" height="34" rx="17" fill="#EF4444"/>
+                <text x="130" y="185" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">산성 독 (H⁺)</text>
+
+                <!-- Arrow -->
+                <path d="M232 112 L292 112" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="288,100 310,112 288,124" fill="#141414"/>
+                <text x="266" y="92" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">중화 처방</text>
+
+                <!-- Baking Soda Box -->
+                <rect x="334" y="42" width="174" height="122" rx="18" fill="#DBEAFE" stroke="#141414" stroke-width="4"/>
+                <rect x="352" y="58" width="138" height="34" rx="10" fill="#2563EB"/>
+                <text x="421" y="81" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">베이킹소다</text>
+                <text x="421" y="122" text-anchor="middle" font-size="22" font-weight="900" fill="#1D4ED8">NaHCO₃</text>
+                <text x="421" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#141414">약염기성 용액</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:34px">꿀벌 독</h3>
+              <p style="font-size:23px">독의 주성분 : <span class="blank-pill" data-blank>산성 · 폼산 (HCOOH)</span></p>
+              <p style="font-size:23px">중화 처방 : 약염기성 <span class="blank-pill" data-blank>베이킹소다</span></p>
+            </div>
+            <div class="tri-foot" style="background:var(--ion-h);color:#FFFFFF">산성 독 → 약염기성 물질로 중화!</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="bee-visual" style="background:#EFF6FF">
+              <span class="tri-origin">장수말벌 (Hornet)</span>
+              <svg viewBox="0 0 540 210" aria-label="장수말벌의 염기성 아민류 독을 약산성 레몬즙과 식초로 중화하는 도식">
+                <!-- Sharp Giant Hornet -->
+                <g transform="translate(128, 112)">
+                  <path d="M-24 -22 L10 -58 L34 -24 Z" fill="#E0F2FE" stroke="#141414" stroke-width="3"/>
+                  <path d="M-64 2 C-42 -26, 22 -30, 62 0 C22 30, -42 26, -64 2 Z" fill="#F97316" stroke="#141414" stroke-width="4"/>
+                  <line x1="-18" y1="-22" x2="-10" y2="22" stroke="#141414" stroke-width="9"/>
+                  <line x1="10" y1="-24" x2="18" y2="24" stroke="#141414" stroke-width="9"/>
+                  <line x1="34" y1="-18" x2="40" y2="18" stroke="#141414" stroke-width="8"/>
+                  <circle cx="-44" cy="-5" r="5" fill="#141414"/>
+                  <polygon points="60,0 84,-8 84,8" fill="#2563EB" stroke="#141414" stroke-width="2.5"/>
+                </g>
+                <rect x="54" y="162" width="152" height="34" rx="17" fill="#2563EB"/>
+                <text x="130" y="185" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">염기성 독 (아민)</text>
+
+                <!-- Arrow -->
+                <path d="M232 112 L292 112" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="288,100 310,112 288,124" fill="#141414"/>
+                <text x="266" y="92" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">중화 처방</text>
+
+                <!-- Lemon & Vinegar Bottle -->
+                <rect x="334" y="42" width="174" height="122" rx="18" fill="#FEE2E2" stroke="#141414" stroke-width="4"/>
+                <rect x="352" y="58" width="138" height="34" rx="10" fill="#EF4444"/>
+                <text x="421" y="81" text-anchor="middle" font-size="17" font-weight="900" fill="#FFFFFF">레몬즙 · 식초</text>
+                <text x="421" y="122" text-anchor="middle" font-size="21" font-weight="900" fill="#B91C1C">시트르산·아세트산</text>
+                <text x="421" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#141414">약산성 용액</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:34px">장수말벌 독</h3>
+              <p style="font-size:23px">독의 주성분 : <span class="blank-pill" data-blank>염기성 · 아민류</span></p>
+              <p style="font-size:23px">중화 처방 : 약산성 <span class="blank-pill" data-blank>레몬즙 · 식초</span></p>
+            </div>
+            <div class="tri-foot" style="background:var(--ion-oh);color:#FFFFFF">염기성 독 → 약산성 물질로 중화!</div>
+          </div>
+        </div>
+
+        <div class="hook-banner">
+          <span>같은 벌인데 왜 처방이 정반대일까?</span>
+          <span>산과 염기가 만나 서로의 성질을 잃는 <span class="blank-pill" data-blank style="min-width:160px">중화 반응</span>!</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 2 (idx 1) : HOOK — EVERYDAY NEUTRALIZATION
+           ================================================================= -->
+      <section class="slide" data-title="도입 · 일상 속 산과 염기의 만남">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">도입 · 실생활 현상</span>
+            <h2>속 쓰림, 생선 비린내, 산성 토양의 공통 해법은?</h2>
+          </div>
+        </div>
+
+        <div class="center-stage" style="gap:38px">
+          <div class="icon-trio">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <rect x="26" y="42" width="68" height="36" rx="18" fill="#EDE9FE" stroke="#141414" stroke-width="3.5"/>
+                <line x1="60" y1="42" x2="60" y2="78" stroke="#141414" stroke-width="3.5"/>
+                <path d="M26 60 A18 18 0 0 1 44 42 L60 42 L60 78 L44 78 A18 18 0 0 1 26 60 Z" fill="#2563EB" opacity="0.28"/>
+                <circle cx="44" cy="24" r="6" fill="#EF4444" stroke="#141414" stroke-width="2.5"/>
+                <circle cx="76" cy="24" r="6" fill="#2563EB" stroke="#141414" stroke-width="2.5"/>
+                <path d="M52 24 L68 24" stroke="#141414" stroke-width="2.5"/>
+              </svg>
+              <b>위산 + 제산제</b>
+            </div>
+
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M22 64 C38 38, 76 38, 94 60 C76 82, 38 82, 22 64 Z" fill="#E0F2FE" stroke="#141414" stroke-width="3.5"/>
+                <polygon points="94,60 110,45 110,75" fill="#93C5FD" stroke="#141414" stroke-width="3.5"/>
+                <circle cx="38" cy="58" r="3.5" fill="#141414"/>
+                <ellipse cx="42" cy="26" rx="14" ry="9" fill="#FEF08A" stroke="#141414" stroke-width="3"/>
+                <path d="M42 35 L42 44 M35 37 L32 45 M49 37 L52 45" stroke="#EF4444" stroke-width="2.8"/>
+              </svg>
+              <b>비린내 + 레몬즙</b>
+            </div>
+
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M18 86 Q60 66 102 86 L102 98 L18 98 Z" fill="#D6CFC2" stroke="#141414" stroke-width="3.5"/>
+                <path d="M60 76 L60 40" stroke="#10B981" stroke-width="4"/>
+                <path d="M60 54 C42 48, 38 30, 56 34 C60 36, 60 44, 60 54 Z" fill="#10B981" stroke="#141414" stroke-width="3"/>
+                <path d="M60 46 C78 40, 82 22, 64 26 C60 28, 60 36, 60 46 Z" fill="#34D399" stroke="#141414" stroke-width="3"/>
+                <circle cx="34" cy="64" r="5" fill="#F59E0B" stroke="#141414" stroke-width="2.2"/>
+                <circle cx="86" cy="66" r="5" fill="#F59E0B" stroke="#141414" stroke-width="2.2"/>
+              </svg>
+              <b>산성 토양 + 석회</b>
+            </div>
+          </div>
+
+          <p class="prompt-q" style="font-size:38px">
+            위산(HCl)에는 염기성 제산제, 염기성 비린내(아민)에는 산성 레몬즙, 산성 토양에는 염기성 석회 가루!
+          </p>
+
+          <div class="reveal-box" data-flip-card style="width:100%;max-width:1360px">
+            <div class="rv-body" style="font-size:30px">
+              산과 염기가 만나 서로의 성질을 잃고 물과 염을 생성하는 반응 — <span style="color:var(--unit-ac)">중화 반응 (Neutralization)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 3 (idx 2) : NET IONIC EQUATION & SPECTATOR IONS
+           ================================================================= -->
+      <section class="slide" data-title="알짜 이온 반응식과 구경꾼 이온">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">개념 1 · 중화 반응의 이온식</span>
+            <h2>알짜 이온 반응식과 구경꾼 이온</h2>
+          </div>
+        </div>
+
+        <div class="visual-split">
+          <div class="ed-card visual-box">
+            <svg viewBox="0 0 760 540" aria-label="염산과 수산화 나트륨의 중화 반응 모형">
+              <!-- Acid Beaker -->
+              <rect x="26" y="42" width="190" height="210" rx="18" fill="#FEF2F2" stroke="#141414" stroke-width="3.5"/>
+              <path d="M26 112 L216 112" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="121" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">HCl(aq)</text>
+              <circle cx="76" cy="154" r="24" fill="#EF4444" stroke="#141414" stroke-width="3"/>
+              <text x="76" y="162" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">H⁺</text>
+              <circle cx="160" cy="154" r="24" fill="#10B981" stroke="#141414" stroke-width="3"/>
+              <text x="160" y="162" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">Cl⁻</text>
+              <circle cx="84" cy="216" r="24" fill="#EF4444" stroke="#141414" stroke-width="3"/>
+              <text x="84" y="224" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">H⁺</text>
+              <circle cx="164" cy="216" r="24" fill="#10B981" stroke="#141414" stroke-width="3"/>
+              <text x="164" y="224" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">Cl⁻</text>
+
+              <!-- Plus -->
+              <text x="248" y="164" text-anchor="middle" font-size="42" font-weight="900" fill="#141414">+</text>
+
+              <!-- Base Beaker -->
+              <rect x="280" y="42" width="190" height="210" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3.5"/>
+              <path d="M280 112 L470 112" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="375" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">NaOH(aq)</text>
+              <circle cx="332" cy="154" r="24" fill="#F59E0B" stroke="#141414" stroke-width="3"/>
+              <text x="332" y="162" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">Na⁺</text>
+              <circle cx="416" cy="154" r="24" fill="#2563EB" stroke="#141414" stroke-width="3"/>
+              <text x="416" y="162" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">OH⁻</text>
+              <circle cx="336" cy="216" r="24" fill="#F59E0B" stroke="#141414" stroke-width="3"/>
+              <text x="336" y="224" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">Na⁺</text>
+              <circle cx="418" cy="216" r="24" fill="#2563EB" stroke="#141414" stroke-width="3"/>
+              <text x="418" y="224" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">OH⁻</text>
+
+              <!-- Arrow -->
+              <path d="M488 152 L530 152" stroke="#6D28D9" stroke-width="6" stroke-linecap="round"/>
+              <polygon points="528,140 548,152 528,164" fill="#6D28D9"/>
+
+              <!-- Mixed Beaker -->
+              <rect x="556" y="42" width="184" height="210" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3.5"/>
+              <path d="M556 96 L740 96" stroke="#10B981" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="648" y="30" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">혼합 용액 (중성)</text>
+              <circle cx="602" cy="134" r="22" fill="#F59E0B" stroke="#141414" stroke-width="2.8"/>
+              <text x="602" y="141" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">Na⁺</text>
+              <circle cx="694" cy="134" r="22" fill="#10B981" stroke="#141414" stroke-width="2.8"/>
+              <text x="694" y="141" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">Cl⁻</text>
+              <circle cx="602" cy="222" r="22" fill="#10B981" stroke="#141414" stroke-width="2.8"/>
+              <text x="602" y="229" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">Cl⁻</text>
+              <circle cx="694" cy="222" r="22" fill="#F59E0B" stroke="#141414" stroke-width="2.8"/>
+              <text x="694" y="229" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">Na⁺</text>
+              <!-- Water molecules in center -->
+              <g transform="translate(648,176)">
+                <rect x="-46" y="-20" width="92" height="40" rx="20" fill="#D9FF00" stroke="#141414" stroke-width="2.8"/>
+                <text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">2 H₂O</text>
+              </g>
+
+              <!-- Net reaction highlight panel -->
+              <rect x="26" y="286" width="714" height="232" rx="22" fill="#F6F2E8" stroke="#141414" stroke-width="3"/>
+              <text x="54" y="328" font-size="21" font-weight="900" fill="#6D28D9">핵심 결합 · 알짜 이온 반응</text>
+              <!-- H+ + OH- -> H2O graphic -->
+              <circle cx="144" cy="410" r="36" fill="#EF4444" stroke="#141414" stroke-width="3.5"/>
+              <text x="144" y="420" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">H⁺</text>
+              <text x="218" y="422" text-anchor="middle" font-size="38" font-weight="900" fill="#141414">+</text>
+              <circle cx="294" cy="410" r="36" fill="#2563EB" stroke="#141414" stroke-width="3.5"/>
+              <text x="294" y="420" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">OH⁻</text>
+              <path d="M362 410 L422 410" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="418,398 440,410 418,422" fill="#141414"/>
+              <!-- H2O molecule -->
+              <g transform="translate(524,410)">
+                <circle cx="-26" cy="18" r="16" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="-26" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#141414">H</text>
+                <circle cx="26" cy="18" r="16" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="26" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#141414">H</text>
+                <circle cx="0" cy="-8" r="26" fill="#EF4444" stroke="#141414" stroke-width="3.5"/>
+                <text x="0" y="0" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">O</text>
+              </g>
+              <text x="650" y="405" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">H₂O(l)</text>
+              <text x="650" y="436" text-anchor="middle" font-size="18" font-weight="800" fill="#6D28D9">+ 중화열 방출</text>
+              <text x="383" y="494" text-anchor="middle" font-size="18" font-weight="800" fill="#3F3F46">※ 브뢴스테드·라우리 산·염기 수용액 표기 : H₃O⁺(aq) + OH⁻(aq) → 2H₂O(l)</text>
+            </svg>
+            <div class="ion-legend">
+              <span><i class="ion-dot" style="background:var(--ion-h)"></i>H⁺ (산성)</span>
+              <span><i class="ion-dot" style="background:var(--ion-oh)"></i>OH⁻ (염기성)</span>
+              <span><i class="ion-dot" style="background:var(--ion-cl)"></i>Cl⁻ (구경꾼)</span>
+              <span><i class="ion-dot" style="background:var(--ion-na)"></i>Na⁺ (구경꾼)</span>
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="step-row">
+              <div class="step-num">1</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">전체 화학 반응식</div>
+                <div>HCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(l)</div>
+              </div>
+            </div>
+
+            <div class="step-row soft">
+              <div class="step-num">2</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">이온 반응식 (강전해질 해리)</div>
+                <div style="font-size:21px">
+                  <span class="ion-pill h">H<sup>+</sup></span> +
+                  <span class="ion-pill cl">Cl<sup>−</sup></span> +
+                  <span class="ion-pill na">Na<sup>+</sup></span> +
+                  <span class="ion-pill oh">OH<sup>−</sup></span> →
+                  <span class="ion-pill na">Na<sup>+</sup></span> +
+                  <span class="ion-pill cl">Cl<sup>−</sup></span> + H<sub>2</sub>O(l)
+                </div>
+              </div>
+            </div>
+
+            <div class="step-row unit">
+              <div class="step-num unit">3</div>
+              <div>
+                <div style="font-size:16px;color:var(--unit-ac)">알짜 이온 반응식 (실제 반응 참여)</div>
+                <div style="margin-top:4px">
+                  <span class="blank-pill" data-blank>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-num">4</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">구경꾼 이온 (반응 전후 변화 없음)</div>
+                <div style="margin-top:4px">
+                  용액 속에 그대로 남는 이온 :
+                  <span class="blank-pill" data-blank>Na<sup>+</sup>, Cl<sup>−</sup></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 4 (idx 3) : 1:1 MOLAR RATIO & MONOPROTIC IONIZATION
+           ================================================================= -->
+      <section class="slide" data-title="중화 반응의 기본 원리 · 1 : 1 알짜 이온 결합">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">개념 2 · 양적 관계 기초</span>
+            <h2>중화 반응의 1 : 1 몰비와 1가 산·염기의 이온화</h2>
+          </div>
+        </div>
+
+        <div class="eq-banner unit" style="width:100%;margin-bottom:24px;font-size:30px">
+          중화 반응에서는 항상 <span class="ion-pill h">H<sup>+</sup></span> 와 <span class="ion-pill oh">OH<sup>−</sup></span> 가
+          <span class="blank-pill" data-blank>1 : 1</span> 의 몰비로 반응하여 물을 생성한다.
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card concept-card">
+            <h3><span>Q1. 염산(HCl) 1 mol의 이온화</span><span class="tag-chip">1가 산</span></h3>
+            <div style="padding:18px;border-radius:16px;background:#FEF2F2;border:2.5px solid var(--ink);text-align:center;font-size:26px;font-weight:900">
+              HCl(aq) → H<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)
+            </div>
+            <p>1 mol의 HCl은 물에 녹아 <span class="ion-pill h">H<sup>+</sup></span> <span class="blank-pill" data-blank>1 mol</span> 과 <span class="ion-pill cl">Cl<sup>−</sup></span> <span class="blank-pill" data-blank>1 mol</span> 을 생성한다.</p>
+            <div style="margin-top:auto;padding:16px 20px;border-radius:14px;background:var(--bg-subtle);border:2px solid var(--ink);font-size:21px;font-weight:800">
+              1 mol당 내놓는 H<sup>+</sup>가 1 mol → <b>1가 산</b> (HCl, HNO<sub>3</sub>, CH<sub>3</sub>COOH)
+            </div>
+          </div>
+
+          <div class="ed-card concept-card">
+            <h3><span>Q2. 수산화 나트륨(NaOH) 1 mol의 이온화</span><span class="tag-chip">1가 염기</span></h3>
+            <div style="padding:18px;border-radius:16px;background:#EFF6FF;border:2.5px solid var(--ink);text-align:center;font-size:26px;font-weight:900">
+              NaOH(aq) → Na<sup>+</sup>(aq) + OH<sup>−</sup>(aq)
+            </div>
+            <p>1 mol의 NaOH는 물에 녹아 <span class="ion-pill na">Na<sup>+</sup></span> <span class="blank-pill" data-blank>1 mol</span> 과 <span class="ion-pill oh">OH<sup>−</sup></span> <span class="blank-pill" data-blank>1 mol</span> 을 생성한다.</p>
+            <div style="margin-top:auto;padding:16px 20px;border-radius:14px;background:var(--bg-subtle);border:2px solid var(--ink);font-size:21px;font-weight:800">
+              1 mol당 내놓는 OH<sup>−</sup>가 1 mol → <b>1가 염기</b> (NaOH, KOH)
+            </div>
+          </div>
+        </div>
+
+        <div class="ed-card" style="margin-top:22px;padding:22px 30px;background:var(--ink);color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:24px;font-weight:900">
+          <span>일반화 추론 (Q3~Q5) · NaOH 1 mol → HCl 1 mol · NaOH 2 mol → HCl 2 mol</span>
+          <span style="color:var(--lime)">a mol NaOH 완전 중화 → HCl <span class="blank-pill" data-blank>a mol</span> 필요</span>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 5 (idx 4) : PARTICLE MODEL — SAME VS DIFFERENT CONCENTRATION
+           ================================================================= -->
+      <section class="slide" data-title="입자 모형 · 농도에 따른 혼합 용액의 액성">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">탐구 모형 · 이온 수 비교</span>
+            <h2>혼합 용액 속 남아 있는 이온과 액성 판별</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <!-- Case 1 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#FFFFFF">
+              <span class="tri-origin">사례 ① 농도가 같은 경우</span>
+              <svg viewBox="0 0 640 240" aria-label="0.1 M HCl 100 mL와 0.1 M NaOH 100 mL 혼합">
+                <!-- Left beaker -->
+                <rect x="20" y="42" width="146" height="174" rx="14" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+                <text x="93" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">0.1 M HCl 100 mL</text>
+                <circle cx="62" cy="106" r="19" fill="#EF4444" stroke="#141414" stroke-width="2.5"/><text x="62" y="112" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">H⁺</text>
+                <circle cx="122" cy="106" r="19" fill="#10B981" stroke="#141414" stroke-width="2.5"/><text x="122" y="112" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">Cl⁻</text>
+                <circle cx="62" cy="166" r="19" fill="#EF4444" stroke="#141414" stroke-width="2.5"/><text x="62" y="172" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">H⁺</text>
+                <circle cx="122" cy="166" r="19" fill="#10B981" stroke="#141414" stroke-width="2.5"/><text x="122" y="172" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">Cl⁻</text>
+
+                <text x="190" y="140" text-anchor="middle" font-size="30" font-weight="900" fill="#141414">+</text>
+
+                <!-- Mid beaker -->
+                <rect x="214" y="42" width="146" height="174" rx="14" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+                <text x="287" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">0.1 M NaOH 100 mL</text>
+                <circle cx="256" cy="106" r="19" fill="#F59E0B" stroke="#141414" stroke-width="2.5"/><text x="256" y="112" text-anchor="middle" font-size="14" font-weight="900" fill="#141414">Na⁺</text>
+                <circle cx="318" cy="106" r="19" fill="#2563EB" stroke="#141414" stroke-width="2.5"/><text x="318" y="112" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">OH⁻</text>
+                <circle cx="256" cy="166" r="19" fill="#F59E0B" stroke="#141414" stroke-width="2.5"/><text x="256" y="172" text-anchor="middle" font-size="14" font-weight="900" fill="#141414">Na⁺</text>
+                <circle cx="318" cy="166" r="19" fill="#2563EB" stroke="#141414" stroke-width="2.5"/><text x="318" y="172" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">OH⁻</text>
+
+                <text x="390" y="140" text-anchor="middle" font-size="30" font-weight="900" fill="#6D28D9">→</text>
+
+                <!-- Mixed beaker -->
+                <rect x="420" y="42" width="198" height="174" rx="14" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+                <text x="519" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#059669">혼합 용액 (200 mL)</text>
+                <circle cx="464" cy="96" r="18" fill="#F59E0B" stroke="#141414" stroke-width="2.5"/><text x="464" y="102" text-anchor="middle" font-size="13" font-weight="900" fill="#141414">Na⁺</text>
+                <circle cx="574" cy="96" r="18" fill="#10B981" stroke="#141414" stroke-width="2.5"/><text x="574" y="102" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">Cl⁻</text>
+                <rect x="480" y="118" width="78" height="32" rx="16" fill="#D9FF00" stroke="#141414" stroke-width="2.4"/>
+                <text x="519" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">2 H₂O</text>
+                <circle cx="464" cy="182" r="18" fill="#10B981" stroke="#141414" stroke-width="2.5"/><text x="464" y="188" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">Cl⁻</text>
+                <circle cx="574" cy="182" r="18" fill="#F59E0B" stroke="#141414" stroke-width="2.5"/><text x="574" y="188" text-anchor="middle" font-size="13" font-weight="900" fill="#141414">Na⁺</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>H<sup>+</sup> 0.01 mol + OH<sup>−</sup> 0.01 mol</h3>
+              <p>반응 후 용액 속에 남아 있는 이온 : <span class="blank-pill" data-blank>Na<sup>+</sup> 2개, Cl<sup>−</sup> 2개</span></p>
+              <p>H<sup>+</sup>와 OH<sup>−</sup>가 남김없이 반응 → 혼합 용액의 액성 : <span class="blank-pill" data-blank>중성 (완전 중화)</span></p>
+            </div>
+            <div class="tri-foot">알짜 이온 0개 · 구경꾼 이온만 존재 (pH = 7)</div>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#FFFFFF">
+              <span class="tri-origin">사례 ② 농도가 다른 경우</span>
+              <svg viewBox="0 0 640 240" aria-label="0.2 M HCl 100 mL와 0.1 M NaOH 100 mL 혼합">
+                <!-- Left beaker (0.2M HCl: 4H+, 4Cl-) -->
+                <rect x="20" y="42" width="154" height="174" rx="14" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+                <text x="97" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">0.2 M HCl 100 mL</text>
+                <circle cx="52" cy="84" r="15" fill="#EF4444" stroke="#141414" stroke-width="2"/><text x="52" y="89" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">H⁺</text>
+                <circle cx="96" cy="84" r="15" fill="#10B981" stroke="#141414" stroke-width="2"/><text x="96" y="89" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">Cl⁻</text>
+                <circle cx="140" cy="84" r="15" fill="#EF4444" stroke="#141414" stroke-width="2"/><text x="140" y="89" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">H⁺</text>
+                <circle cx="52" cy="134" r="15" fill="#10B981" stroke="#141414" stroke-width="2"/><text x="52" y="139" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">Cl⁻</text>
+                <circle cx="96" cy="134" r="15" fill="#EF4444" stroke="#141414" stroke-width="2"/><text x="96" y="139" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">H⁺</text>
+                <circle cx="140" cy="134" r="15" fill="#10B981" stroke="#141414" stroke-width="2"/><text x="140" y="139" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">Cl⁻</text>
+                <circle cx="72" cy="184" r="15" fill="#EF4444" stroke="#141414" stroke-width="2"/><text x="72" y="189" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">H⁺</text>
+                <circle cx="120" cy="184" r="15" fill="#10B981" stroke="#141414" stroke-width="2"/><text x="120" y="189" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">Cl⁻</text>
+
+                <text x="196" y="140" text-anchor="middle" font-size="30" font-weight="900" fill="#141414">+</text>
+
+                <!-- Mid beaker -->
+                <rect x="218" y="42" width="142" height="174" rx="14" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+                <text x="289" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">0.1 M NaOH 100 mL</text>
+                <circle cx="258" cy="106" r="18" fill="#F59E0B" stroke="#141414" stroke-width="2.5"/><text x="258" y="112" text-anchor="middle" font-size="13" font-weight="900" fill="#141414">Na⁺</text>
+                <circle cx="320" cy="106" r="18" fill="#2563EB" stroke="#141414" stroke-width="2.5"/><text x="320" y="112" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">OH⁻</text>
+                <circle cx="258" cy="166" r="18" fill="#F59E0B" stroke="#141414" stroke-width="2.5"/><text x="258" y="172" text-anchor="middle" font-size="13" font-weight="900" fill="#141414">Na⁺</text>
+                <circle cx="320" cy="166" r="18" fill="#2563EB" stroke="#141414" stroke-width="2.5"/><text x="320" y="172" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">OH⁻</text>
+
+                <text x="386" y="140" text-anchor="middle" font-size="30" font-weight="900" fill="#6D28D9">→</text>
+
+                <!-- Mixed acidic beaker -->
+                <rect x="412" y="42" width="208" height="174" rx="14" fill="#FEF9C3" stroke="#141414" stroke-width="3"/>
+                <text x="516" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">혼합 용액 (H⁺ 잔류)</text>
+                <circle cx="448" cy="86" r="15" fill="#EF4444" stroke="#141414" stroke-width="2.4"/><text x="448" y="91" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">H⁺</text>
+                <circle cx="584" cy="86" r="15" fill="#EF4444" stroke="#141414" stroke-width="2.4"/><text x="584" y="91" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">H⁺</text>
+                <rect x="478" y="70" width="76" height="30" rx="15" fill="#D9FF00" stroke="#141414" stroke-width="2.2"/>
+                <text x="516" y="90" text-anchor="middle" font-size="14" font-weight="900" fill="#141414">2 H₂O</text>
+                <circle cx="448" cy="136" r="15" fill="#10B981" stroke="#141414" stroke-width="2"/><text x="448" y="141" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">Cl⁻</text>
+                <circle cx="494" cy="136" r="15" fill="#F59E0B" stroke="#141414" stroke-width="2"/><text x="494" y="141" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">Na⁺</text>
+                <circle cx="540" cy="136" r="15" fill="#10B981" stroke="#141414" stroke-width="2"/><text x="540" y="141" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">Cl⁻</text>
+                <circle cx="584" cy="136" r="15" fill="#F59E0B" stroke="#141414" stroke-width="2"/><text x="584" y="141" text-anchor="middle" font-size="12" font-weight="900" fill="#141414">Na⁺</text>
+                <circle cx="484" cy="184" r="15" fill="#10B981" stroke="#141414" stroke-width="2"/><text x="484" y="189" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">Cl⁻</text>
+                <circle cx="548" cy="184" r="15" fill="#10B981" stroke="#141414" stroke-width="2"/><text x="548" y="189" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">Cl⁻</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>H<sup>+</sup> 0.02 mol + OH<sup>−</sup> 0.01 mol</h3>
+              <p>반응 후 남은 알짜 이온 : <span class="blank-pill" data-blank>H<sup>+</sup> 2개</span> → 액성 : <span class="blank-pill" data-blank>산성</span></p>
+              <p>완전 중화를 위해 추가로 넣어야 할 0.1 M NaOH 부피 : <span class="blank-pill" data-blank>100 mL</span></p>
+            </div>
+            <div class="tri-foot">남은 H⁺ 0.01 mol을 없애려면 OH⁻ 0.01 mol 추가 필요</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 6 (idx 5) : TRACKING ION COUNTS DURING NEUTRALIZATION
+           ================================================================= -->
+      <section class="slide" data-title="중화 반응 시 이온 수 변화 추적">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">개념 3 · 이온 수 그래프 해석</span>
+            <h2>일정량의 HCl(aq)에 NaOH(aq)를 가할 때 이온 수 변화</h2>
+          </div>
+        </div>
+
+        <div class="visual-split">
+          <div class="ed-card visual-box" style="padding:20px 24px">
+            <svg viewBox="0 0 760 540" aria-label="중화 반응 시 각 이온 수와 전체 이온 수 그래프">
+              <!-- Axes -->
+              <line x1="88" y1="450" x2="710" y2="450" stroke="#141414" stroke-width="3.5"/>
+              <line x1="88" y1="450" x2="88" y2="48" stroke="#141414" stroke-width="3.5"/>
+              <!-- Grid lines -->
+              <line x1="88" y1="355" x2="700" y2="355" stroke="#E5DFD3" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <line x1="88" y1="260" x2="700" y2="260" stroke="#E5DFD3" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <line x1="88" y1="165" x2="700" y2="165" stroke="#E5DFD3" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <line x1="88" y1="70" x2="700" y2="70" stroke="#E5DFD3" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <!-- Equivalence vertical line -->
+              <line x1="388" y1="54" x2="388" y2="450" stroke="#6D28D9" stroke-width="3" stroke-dasharray="8 6"/>
+              <rect x="330" y="18" width="116" height="32" rx="16" fill="#6D28D9"/>
+              <text x="388" y="40" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">중화점 (V = 4)</text>
+
+              <!-- Y labels -->
+              <text x="72" y="456" text-anchor="end" font-size="18" font-weight="800" fill="#3F3F46">0</text>
+              <text x="72" y="361" text-anchor="end" font-size="18" font-weight="800" fill="#3F3F46">4</text>
+              <text x="72" y="266" text-anchor="end" font-size="18" font-weight="800" fill="#3F3F46">8</text>
+              <text x="72" y="171" text-anchor="end" font-size="18" font-weight="800" fill="#3F3F46">12</text>
+              <text x="72" y="76" text-anchor="end" font-size="18" font-weight="800" fill="#3F3F46">16</text>
+              <text x="30" y="255" text-anchor="middle" font-size="20" font-weight="900" fill="#141414" transform="rotate(-90 30 255)">이온 수 (상댓값)</text>
+
+              <!-- X labels -->
+              <text x="88" y="482" text-anchor="middle" font-size="18" font-weight="800" fill="#3F3F46">0</text>
+              <text x="238" y="482" text-anchor="middle" font-size="18" font-weight="800" fill="#3F3F46">2</text>
+              <text x="388" y="482" text-anchor="middle" font-size="19" font-weight="900" fill="#6D28D9">4</text>
+              <text x="538" y="482" text-anchor="middle" font-size="18" font-weight="800" fill="#3F3F46">6</text>
+              <text x="688" y="482" text-anchor="middle" font-size="18" font-weight="800" fill="#3F3F46">8</text>
+              <text x="398" y="520" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">가한 NaOH(aq)의 부피</text>
+
+              <!-- Total ions (violet dashed): 8 constant until x=388, then rises to 16 at x=688 -->
+              <polyline points="88,260 388,260 688,70" fill="none" stroke="#6D28D9" stroke-width="5" stroke-dasharray="10 6"/>
+              <text x="580" y="114" font-size="20" font-weight="900" fill="#6D28D9">전체 이온 수</text>
+
+              <!-- Cl- (green horizontal at y=355 (4)) -->
+              <line x1="88" y1="355" x2="688" y2="355" stroke="#10B981" stroke-width="5"/>
+              <text x="652" y="344" font-size="20" font-weight="900" fill="#059669">Cl⁻</text>
+
+              <!-- Na+ (amber diagonal: (88,450) -> (388,355) -> (688,260)) -->
+              <line x1="88" y1="450" x2="688" y2="260" stroke="#F59E0B" stroke-width="5"/>
+              <text x="652" y="250" font-size="20" font-weight="900" fill="#D97706">Na⁺</text>
+
+              <!-- H+ (red down: (88,355) -> (388,450) -> (688,450)) -->
+              <polyline points="88,355 388,450 688,450" fill="none" stroke="#EF4444" stroke-width="5"/>
+              <text x="150" y="396" font-size="20" font-weight="900" fill="#DC2626">H⁺</text>
+
+              <!-- OH- (blue: (88,450) -> (388,450) -> (688,355)) -->
+              <polyline points="88,450 388,450 688,355" fill="none" stroke="#2563EB" stroke-width="5"/>
+              <text x="586" y="422" font-size="20" font-weight="900" fill="#2563EB">OH⁻</text>
+
+              <!-- Equivalence intersection dot -->
+              <circle cx="388" cy="355" r="8" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+              <circle cx="388" cy="260" r="8" fill="#D9FF00" stroke="#141414" stroke-width="3"/>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="step-row">
+              <div class="step-num" style="background:var(--ion-cl);color:#fff">Cl⁻</div>
+              <div>
+                반응에 참여하지 않는 구경꾼 이온 → 개수가 항상 <span class="blank-pill" data-blank>일정</span>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-num" style="background:var(--ion-na);color:#141414">Na⁺</div>
+              <div>
+                계속 공급되는 구경꾼 이온 → 가한 NaOH에 비례해 <span class="blank-pill" data-blank>계속 증가</span>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-num" style="background:var(--ion-h);color:#fff">H⁺</div>
+              <div>
+                OH⁻와 결합해 물 생성 → 감소하다가 중화점에서 <span class="blank-pill" data-blank>0</span> (이후 OH⁻ 증가)
+              </div>
+            </div>
+
+            <div class="step-row unit">
+              <div class="step-num unit">합</div>
+              <div>
+                <div style="font-size:16px;color:var(--unit-ac)">1가 산 + 1가 염기 · 전체 이온 수</div>
+                <div>중화점까지 <span class="blank-pill" data-blank>일정</span> 하다가 중화점 이후 <span class="blank-pill" data-blank>증가</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 7 (idx 6) : HEAT OF NEUTRALIZATION & TEMPERATURE PEAK
+           ================================================================= -->
+      <section class="slide" data-title="중화열과 혼합 용액의 온도 변화">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">개념 4 · 중화열과 온도</span>
+            <h2>왜 중화점에서 혼합 용액의 온도가 가장 높을까?</h2>
+          </div>
+        </div>
+
+        <div class="visual-split">
+          <div class="ed-card visual-box">
+            <svg viewBox="0 0 740 520" aria-label="중화 반응 진행에 따른 혼합 용액 온도 변화 곡선">
+              <!-- Axes -->
+              <line x1="88" y1="430" x2="690" y2="430" stroke="#141414" stroke-width="3.5"/>
+              <line x1="88" y1="430" x2="88" y2="54" stroke="#141414" stroke-width="3.5"/>
+              <!-- Region fills -->
+              <rect x="88" y="60" width="290" height="370" fill="#FEF9C3" opacity="0.45"/>
+              <rect x="378" y="60" width="290" height="370" fill="#DBEAFE" opacity="0.45"/>
+              <!-- Equivalence line -->
+              <line x1="378" y1="54" x2="378" y2="430" stroke="#6D28D9" stroke-width="3" stroke-dasharray="8 6"/>
+              <text x="233" y="96" text-anchor="middle" font-size="20" font-weight="900" fill="#B45309">산성 영역 (물 생성 증가)</text>
+              <text x="523" y="96" text-anchor="middle" font-size="20" font-weight="900" fill="#1D4ED8">염기성 영역 (반응 종료)</text>
+
+              <!-- Temperature Peak Curve -->
+              <polyline points="88,372 378,128 668,268" fill="none" stroke="#EF4444" stroke-width="6.5" stroke-linejoin="round"/>
+              <circle cx="378" cy="128" r="13" fill="#D9FF00" stroke="#141414" stroke-width="3.5"/>
+
+              <!-- Peak callout -->
+              <rect x="278" y="148" width="200" height="58" rx="14" fill="#141414"/>
+              <text x="378" y="174" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">중화점 · 최고 온도</text>
+              <text x="378" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">생성된 H₂O의 양 최대!</text>
+
+              <!-- Water count bar chart hint at bottom -->
+              <rect x="130" y="388" width="38" height="42" rx="6" fill="#0EA5E9" opacity="0.7" stroke="#141414" stroke-width="2"/>
+              <rect x="246" y="352" width="38" height="78" rx="6" fill="#0EA5E9" opacity="0.7" stroke="#141414" stroke-width="2"/>
+              <rect x="359" y="316" width="38" height="114" rx="6" fill="#0EA5E9" opacity="0.9" stroke="#141414" stroke-width="2.5"/>
+              <rect x="474" y="316" width="38" height="114" rx="6" fill="#0EA5E9" opacity="0.55" stroke="#141414" stroke-width="2"/>
+              <rect x="590" y="316" width="38" height="114" rx="6" fill="#0EA5E9" opacity="0.55" stroke="#141414" stroke-width="2"/>
+              <text x="378" y="408" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">H₂O</text>
+
+              <!-- Labels -->
+              <text x="34" y="242" text-anchor="middle" font-size="21" font-weight="900" fill="#141414" transform="rotate(-90 34 242)">혼합 용액의 온도 (°C)</text>
+              <text x="380" y="486" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">가한 NaOH(aq)의 부피 (일정량 HCl 기준)</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="step-row unit">
+              <div class="step-num unit">열</div>
+              <div>
+                H<sup>+</sup>와 OH<sup>−</sup>가 결합해 물이 생성될 때 열을 방출하는
+                <span class="blank-pill" data-blank>발열 반응</span> (중화열 발생)
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-num">1</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">중화점 이전</div>
+                <div>NaOH를 넣을수록 생성되는 물 분자 수가 증가 → 온도 <span class="blank-pill" data-blank>상승</span></div>
+              </div>
+            </div>
+
+            <div class="step-row" style="background:var(--lime)">
+              <div class="step-num">2</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink)">중화점 도달</div>
+                <div>생성된 물의 양이 최대 → 혼합 용액의 온도 <span class="blank-pill" data-blank>최고</span></div>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-num">3</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">중화점 이후</div>
+                <div>더 이상 물이 생기지 않고 실온의 NaOH만 추가 → 온도 <span class="blank-pill" data-blank>하강</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 8 (idx 7) : INTERACTIVE NEUTRALIZATION SIMULATOR (CANVAS)
+           ================================================================= -->
+      <section class="slide" data-title="시뮬레이션 · 중화 반응 이온 수·온도·지시약">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill unit">가상 탐구 ① · 실시간 이온·온도·지시약</span>
+            <h2 style="font-size:48px">HCl(4단위)에 NaOH(0~8단위) 가하기 시뮬레이터</h2>
+          </div>
+        </div>
+
+        <div class="sim-split">
+          <!-- Left: Beaker Canvas + Controls -->
+          <div class="ed-card sim-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:21px;font-weight:900">혼합 비커 · BTB 지시약 · 온도계</strong>
+              <span id="neutStateBadge" class="tag-chip" style="font-size:16px;background:#FEF08A;color:#141414">산성 · 노란색</span>
+            </div>
+            <canvas id="neutBeakerCanvas" class="sim-canvas" width="820" height="460" style="min-height:380px"></canvas>
+            <div class="sim-range-bar">
+              <label for="neutSlider">NaOH 투입량</label>
+              <input id="neutSlider" type="range" min="0" max="8" step="1" value="0" />
+              <span id="neutVolLabel" class="sim-val-pill">0 단위</span>
+            </div>
+            <div class="ctrl-row" id="neutPresets">
+              <button class="pill-btn on" data-v="0">0 (초기)</button>
+              <button class="pill-btn" data-v="2">2 (산성)</button>
+              <button class="pill-btn" data-v="4">4 (중화점)</button>
+              <button class="pill-btn" data-v="6">6 (염기성)</button>
+              <button class="pill-btn" data-v="8">8 (과량)</button>
+            </div>
+          </div>
+
+          <!-- Right: Live 4-Ion & Temp Graph + Readout Stats -->
+          <div class="ed-card sim-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:21px;font-weight:900">실시간 4종 이온 수 &amp; 온도 곡선</strong>
+              <span style="font-size:15px;font-weight:800;color:var(--ink-muted)">초기 HCl = H⁺ 4개, Cl⁻ 4개 고정</span>
+            </div>
+            <canvas id="neutGraphCanvas" class="sim-canvas" width="760" height="420" style="min-height:360px"></canvas>
+            <div class="stat-row four">
+              <div class="stat-box" style="border-color:var(--ion-h)">
+                <small>H⁺ (빨강)</small>
+                <b id="cntH" style="color:var(--ion-h)">4</b>
+              </div>
+              <div class="stat-box" style="border-color:var(--ion-cl)">
+                <small>Cl⁻ (초록)</small>
+                <b id="cntCl" style="color:var(--ion-cl)">4</b>
+              </div>
+              <div class="stat-box" style="border-color:var(--ion-na)">
+                <small>Na⁺ (노랑)</small>
+                <b id="cntNa" style="color:#D97706">0</b>
+              </div>
+              <div class="stat-box" style="border-color:var(--ion-oh)">
+                <small>OH⁻ (파랑)</small>
+                <b id="cntOH" style="color:var(--ion-oh)">0</b>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-box" style="background:var(--unit-soft)">
+                <small>전체 이온 수</small>
+                <b id="cntTotal">8 개</b>
+              </div>
+              <div class="stat-box">
+                <small>생성된 H₂O</small>
+                <b id="cntWater" style="color:#0284C7">0 개</b>
+              </div>
+              <div class="stat-box">
+                <small>혼합 용액 온도</small>
+                <b id="cntTemp" style="color:#DC2626">22.0 °C</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 9 (idx 8) : DIVALENT ACIDS & BASES (VALENCE n, n')
+           ================================================================= -->
+      <section class="slide" data-title="2가 산과 2가 염기의 이온화와 가수">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">개념 5 · 가수가 다른 산과 염기</span>
+            <h2>분자 1개가 이온을 2개 내놓는다면? — 산·염기의 가수</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <!-- H2SO4 -->
+          <div class="ed-card concept-card">
+            <h3><span>2가 산 · 황산 (H<sub>2</sub>SO<sub>4</sub>)</span><span class="tag-chip">n = 2</span></h3>
+            <div style="padding:18px;border-radius:16px;background:#FEF2F2;border:2.5px solid var(--ink);text-align:center;font-size:25px;font-weight:900">
+              H<sub>2</sub>SO<sub>4</sub>(aq) → <span class="ion-pill h">2 H<sup>+</sup></span> + <span class="ion-pill so4">SO<sub>4</sub><sup>2−</sup></span>
+            </div>
+            <p>
+              <b>0.1 M H<sub>2</sub>SO<sub>4</sub> 100 mL</b> 속 H<sup>+</sup>의 총 몰수 = 2 × 0.1 M × 0.1 L = <b>0.02 mol</b>
+            </p>
+            <p>
+              이를 완전히 중화하는 데 필요한 <b>0.1 M NaOH</b>의 부피는?
+              <span class="blank-pill" data-blank>200 mL</span>
+            </p>
+          </div>
+
+          <!-- Ca(OH)2 -->
+          <div class="ed-card concept-card">
+            <h3><span>2가 염기 · 수산화 칼슘 (Ca(OH)<sub>2</sub>)</span><span class="tag-chip">n' = 2</span></h3>
+            <div style="padding:18px;border-radius:16px;background:#EFF6FF;border:2.5px solid var(--ink);text-align:center;font-size:25px;font-weight:900">
+              Ca(OH)<sub>2</sub>(aq) → <span class="ion-pill ca">Ca<sup>2+</sup></span> + <span class="ion-pill oh">2 OH<sup>−</sup></span>
+            </div>
+            <p>
+              <b>Q6.</b> Ca(OH)<sub>2</sub> 1 mol이 물에서 완전히 이온화하면 OH<sup>−</sup>는
+              <span class="blank-pill" data-blank>2 mol</span> 생성된다.
+            </p>
+            <p>
+              <b>Q7.</b> Ca(OH)<sub>2</sub> 1 mol을 완전히 중화하려면 1가 산 HCl은
+              <span class="blank-pill" data-blank>2 mol</span> 필요하다.
+            </p>
+          </div>
+        </div>
+
+        <div class="valence-strip">
+          <div class="v-chip"><small>1가 산 (n = 1)</small><b>HCl, HNO<sub>3</sub>, CH<sub>3</sub>COOH</b></div>
+          <div class="v-chip" style="background:#FEF2F2"><small>2가 산 (n = 2)</small><b>H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>CO<sub>3</sub></b></div>
+          <div class="v-chip"><small>1가 염기 (n' = 1)</small><b>NaOH, KOH, NH<sub>3</sub></b></div>
+          <div class="v-chip" style="background:#EFF6FF"><small>2가 염기 (n' = 2)</small><b>Ca(OH)<sub>2</sub>, Ba(OH)<sub>2</sub>, Mg(OH)<sub>2</sub></b></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 10 (idx 9) : DERIVATION OF nMV = n'M'V'
+           ================================================================= -->
+      <section class="slide" data-title="중화 반응의 양적 관계 공식 유도">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">개념 6 · 핵심 일반식 유도</span>
+            <h2>완전 중화 조건에서 n M V = n' M' V' 유도하기</h2>
+          </div>
+        </div>
+
+        <div class="center-stage" style="gap:24px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%">
+            <div class="step-row">
+              <div class="step-num" style="background:var(--ion-h);color:#fff">산</div>
+              <div style="text-align:left">
+                <div style="font-size:17px;color:var(--ink-muted)">산이 내놓은 총 H<sup>+</sup> 몰수 (n × 산의 몰수)</div>
+                <div style="margin-top:4px;font-size:26px">n(H<sup>+</sup>) = <span class="blank-pill" data-blank>n × M × V</span></div>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-num" style="background:var(--ion-oh);color:#fff">염기</div>
+              <div style="text-align:left">
+                <div style="font-size:17px;color:var(--ink-muted)">염기가 내놓은 총 OH<sup>−</sup> 몰수 (n' × 염기의 몰수)</div>
+                <div style="margin-top:4px;font-size:26px">n(OH<sup>−</sup>) = <span class="blank-pill" data-blank>n' × M' × V'</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:26px;font-weight:900;color:var(--unit-ac)">
+            완전 중화점 조건 : n(H<sup>+</sup>) = n(OH<sup>−</sup>)
+          </div>
+
+          <div class="formula-giant">
+            <span class="c-acid">n M V</span>
+            <span>=</span>
+            <span class="c-base">n' M' V'</span>
+          </div>
+
+          <div class="formula-meta-grid">
+            <div class="formula-meta">
+              <small>가수 (Valence)</small>
+              <b>n , n'</b>
+              <span>분자 1 mol당 내놓는 H⁺·OH⁻ 몰수</span>
+            </div>
+            <div class="formula-meta">
+              <small>몰농도 (Molarity)</small>
+              <b>M , M' (mol/L)</b>
+              <span>용액 1 L 속에 녹아 있는 용질의 몰수</span>
+            </div>
+            <div class="formula-meta">
+              <small>부피 (Volume)</small>
+              <b>V , V' (L 또는 mL)</b>
+              <span>양변 단위가 같으면 mL 대입 가능 · 몰수 산출 시 L 환산</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 11 (idx 10) : INQUIRY HOOK — VERIFYING COMMERCIAL VINEGAR
+           ================================================================= -->
+      <section class="slide" data-title="탐구 도입 · 시판 식초의 산도 표시 검증">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">탐구 연결 · 정량 분석</span>
+            <h2>시판 식초 라벨의 ‘총산도 6~7%’는 정말 정확할까?</h2>
+          </div>
+        </div>
+
+        <div class="visual-split">
+          <div class="ed-card visual-box" style="background:#FFFBEB">
+            <svg viewBox="0 0 680 500" aria-label="시판 식초 병 라벨 총산도 6~7% 확대 모식도">
+              <!-- Bottle body -->
+              <rect x="115" y="132" width="170" height="320" rx="28" fill="#FEF3C7" stroke="#141414" stroke-width="4"/>
+              <!-- Bottle neck -->
+              <rect x="166" y="48" width="68" height="84" rx="10" fill="#FFFBEB" stroke="#141414" stroke-width="4"/>
+              <rect x="158" y="34" width="84" height="24" rx="8" fill="#DC2626" stroke="#141414" stroke-width="3.5"/>
+              <!-- Liquid fill -->
+              <rect x="122" y="188" width="156" height="256" rx="22" fill="#FDE68A"/>
+              <!-- Bottle label -->
+              <rect x="126" y="236" width="148" height="148" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+              <text x="200" y="274" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">양조 식초</text>
+              <rect x="140" y="290" width="120" height="36" rx="8" fill="#D9FF00" stroke="#141414" stroke-width="2.2"/>
+              <text x="200" y="315" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">총산도 6~7%</text>
+              <text x="200" y="356" text-anchor="middle" font-size="14" font-weight="800" fill="#6B7280">주성분: CH₃COOH</text>
+
+              <!-- Magnifier zoom connector -->
+              <line x1="274" y1="308" x2="352" y2="230" stroke="#6D28D9" stroke-width="3.5" stroke-dasharray="7 5"/>
+              <line x1="274" y1="308" x2="352" y2="396" stroke="#6D28D9" stroke-width="3.5" stroke-dasharray="7 5"/>
+
+              <!-- Zoom Card -->
+              <rect x="352" y="82" width="302" height="340" rx="22" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+              <rect x="352" y="82" width="302" height="58" rx="20" fill="#6D28D9"/>
+              <text x="503" y="119" text-anchor="middle" font-size="21" font-weight="900" fill="#FFFFFF">식품 표시 성분 분석</text>
+              <text x="380" y="182" font-size="19" font-weight="900" fill="#141414">• 주요 산 성분 : 아세트산</text>
+              <text x="398" y="214" font-size="22" font-weight="900" fill="#DC2626">CH₃COOH (1가 약산)</text>
+              <text x="380" y="262" font-size="19" font-weight="900" fill="#141414">• 라벨 표기 총산도</text>
+              <text x="398" y="294" font-size="22" font-weight="900" fill="#6D28D9">식초 100 g 중 6 ~ 7 g</text>
+              <rect x="378" y="328" width="250" height="72" rx="14" fill="#EDE9FE" stroke="#141414" stroke-width="2.5"/>
+              <text x="503" y="358" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">직접 화학 실험으로</text>
+              <text x="503" y="384" text-anchor="middle" font-size="18" font-weight="900" fill="#6D28D9">실제 몰농도(M) 검증하기</text>
+            </svg>
+          </div>
+
+          <div class="info-stack">
+            <div class="step-row">
+              <div class="step-num">1</div>
+              <div>
+                식초 속 <b>아세트산(CH<sub>3</sub>COOH)</b>과 과일주스 속 유기산은 모두 수용액에서 H<sup>+</sup>를 내놓는 산성 물질이다.
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-num">2</div>
+              <div>
+                농도를 모르는 식초에 <b>농도를 정확히 아는 염기 수용액(NaOH)</b>을 가해 완전 중화 지점을 찾으면, <b>nMV = n'M'V'</b>로 미지 농도를 계산할 수 있다.
+              </div>
+            </div>
+
+            <div class="reveal-box" data-flip-card style="margin-top:8px">
+              <div class="rv-body" style="font-size:28px">
+                중화 반응의 양적 관계를 이용해 미지 산·염기의 농도를 알아내는 실험 방법 — <span style="color:var(--unit-ac)">중화 적정 (Acid-Base Titration)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 12 (idx 11) : TITRATION PRINCIPLE — STANDARD VS ANALYTE
+           ================================================================= -->
+      <section class="slide" data-title="중화 적정의 원리와 핵심 용액 구분">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">개념 7 · 중화 적정 기본</span>
+            <h2>중화 적정에 사용하는 두 가지 핵심 용액</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:260px;background:#EFF6FF">
+              <span class="tri-origin">기준 용액 · 뷰렛에 투입</span>
+              <svg viewBox="0 0 420 200" aria-label="표준 용액 모식도">
+                <rect x="64" y="28" width="120" height="148" rx="16" fill="#DBEAFE" stroke="#141414" stroke-width="3.5"/>
+                <rect x="96" y="10" width="56" height="22" rx="6" fill="#141414"/>
+                <rect x="78" y="68" width="92" height="72" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                <text x="124" y="98" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">0.10 M</text>
+                <text x="124" y="124" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">NaOH</text>
+                <text x="292" y="88" text-anchor="middle" font-size="22" font-weight="900" fill="#1D4ED8">농도 확정 (M')</text>
+                <text x="292" y="124" text-anchor="middle" font-size="19" font-weight="800" fill="#3F3F46">소비 부피(V') 측정</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>표준 용액 (Standard Solution)</h3>
+              <p>농도를 정확하게 알고 있는 산이나 염기 수용액으로, 적정 시 정량 계산의 기준이 된다.</p>
+              <div class="tri-eq">주로 <span class="blank-pill" data-blank>뷰렛</span> 에 넣어 한 방울씩 천천히 적하한다.</div>
+            </div>
+            <div class="tri-foot">예 : 0.10 M NaOH 수용액 (부피 플라스크로 정밀 제조)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:260px;background:#FEF2F2">
+              <span class="tri-origin">분석 대상 · 삼각 플라스크에 투입</span>
+              <svg viewBox="0 0 420 200" aria-label="미지 용액 모식도">
+                <polygon points="104,34 144,34 176,170 72,170" fill="#FEF9C3" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+                <rect x="98" y="16" width="52" height="18" rx="4" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text x="124" y="124" text-anchor="middle" font-size="22" font-weight="900" fill="#DC2626">M = ?</text>
+                <text x="124" y="152" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">CH₃COOH</text>
+                <text x="296" y="88" text-anchor="middle" font-size="22" font-weight="900" fill="#DC2626">미지 농도 (M = ?)</text>
+                <text x="296" y="124" text-anchor="middle" font-size="19" font-weight="800" fill="#3F3F46">일정 부피(V) 정확 채취</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>분석(미지) 용액 (Analyte)</h3>
+              <p>농도를 몰라 알아내고자 하는 산 또는 염기 수용액으로, 지시약을 2~3방울 떨어뜨려 준비한다.</p>
+              <div class="tri-eq"><span class="blank-pill" data-blank>피펫</span> 으로 취해 <span class="blank-pill" data-blank>삼각 플라스크</span> 에 담는다.</div>
+            </div>
+            <div class="tri-foot">예 : 묽힌 식초 10.0 mL + 페놀프탈레인 지시약</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 13 (idx 12) : TITRATION GLASSWARE & ROLES
+           ================================================================= -->
+      <section class="slide" data-title="중화 적정 필수 실험 기구">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">실험 기구 · 정밀 조작</span>
+            <h2>중화 적정에 꼭 필요한 3대 유리 기구</h2>
+          </div>
+        </div>
+
+        <div class="tri-grid">
+          <!-- Burette -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:260px;background:#EDE9FE">
+              <span class="tri-origin">표준 용액 적하</span>
+              <svg viewBox="0 0 260 220" aria-label="뷰렛">
+                <rect x="116" y="14" width="28" height="136" rx="4" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <rect x="119" y="54" width="22" height="94" fill="#93C5FD"/>
+                <!-- Ticks -->
+                <line x1="116" y1="36" x2="128" y2="36" stroke="#141414" stroke-width="2"/>
+                <line x1="116" y1="62" x2="132" y2="62" stroke="#141414" stroke-width="2"/>
+                <line x1="116" y1="88" x2="128" y2="88" stroke="#141414" stroke-width="2"/>
+                <line x1="116" y1="114" x2="132" y2="114" stroke="#141414" stroke-width="2"/>
+                <text x="96" y="41" text-anchor="end" font-size="14" font-weight="900" fill="#141414">0</text>
+                <text x="96" y="120" text-anchor="end" font-size="14" font-weight="900" fill="#141414">25</text>
+                <!-- Stopcock -->
+                <rect x="104" y="152" width="52" height="16" rx="6" fill="#F59E0B" stroke="#141414" stroke-width="3"/>
+                <circle cx="130" cy="160" r="9" fill="#141414"/>
+                <!-- Tip & drop -->
+                <polygon points="122,168 138,168 133,194 127,194" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                <path d="M130 200 C134 206, 134 214, 130 214 C126 214, 126 206, 130 200 Z" fill="#2563EB" stroke="#141414" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>뷰렛 (Burette)</h3>
+              <p>위쪽이 0 mL, 아래로 갈수록 숫자가 커지는 눈금 구조. 콕으로 한 방울씩 정밀하게 떨어뜨린다.</p>
+              <div class="tri-eq">소비 부피 = 나중 눈금 − 처음 눈금</div>
+            </div>
+            <div class="tri-foot">사용 전 넣을 표준 용액으로 소량 헹구기</div>
+          </div>
+
+          <!-- Pipette -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:260px;background:#D6F5F0">
+              <span class="tri-origin">미지 용액 정밀 채취</span>
+              <svg viewBox="0 0 260 220" aria-label="홀 피펫과 필러">
+                <!-- Filler bulb -->
+                <circle cx="130" cy="36" r="22" fill="#EF4444" stroke="#141414" stroke-width="3"/>
+                <!-- Stem -->
+                <rect x="123" y="56" width="14" height="44" fill="#FFFFFF" stroke="#141414" stroke-width="2.8"/>
+                <!-- Calibration mark -->
+                <line x1="118" y1="78" x2="142" y2="78" stroke="#6D28D9" stroke-width="3"/>
+                <text x="152" y="84" font-size="14" font-weight="900" fill="#6D28D9">표선</text>
+                <!-- Middle bulb -->
+                <ellipse cx="130" cy="126" rx="22" ry="30" fill="#FEF08A" stroke="#141414" stroke-width="3"/>
+                <!-- Lower tip -->
+                <polygon points="123,154 137,154 132,206 128,206" fill="#FEF08A" stroke="#141414" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>피펫 (Pipette)</h3>
+              <p>눈금실린더보다 오차가 훨씬 작아 미지 용액을 정확히 10.0 mL 취해 옮길 때 사용한다.</p>
+              <div class="tri-eq">반드시 <span class="blank-pill" data-blank>피펫 필러</span> 사용 (입으로 빨지 않음)</div>
+            </div>
+            <div class="tri-foot">오목한 메니스커스 아랫면을 눈높이로 맞추기</div>
+          </div>
+
+          <!-- Erlenmeyer Flask -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:260px;background:#FFF7ED">
+              <span class="tri-origin">반응 및 변색 관찰</span>
+              <svg viewBox="0 0 260 220" aria-label="삼각 플라스크">
+                <!-- White paper base -->
+                <rect x="44" y="182" width="172" height="16" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                <!-- Flask -->
+                <path d="M110 34 L150 34 L150 76 L192 174 C194 180 189 184 182 184 L78 184 C71 184 66 180 68 174 L110 76 Z" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+                <!-- Pale pink liquid -->
+                <path d="M90 128 L170 128 L190 174 C192 179 187 182 181 182 L79 182 C73 182 68 179 70 174 Z" fill="#F9A8D4" opacity="0.72"/>
+                <rect x="104" y="26" width="52" height="10" rx="4" fill="#FFFFFF" stroke="#141414" stroke-width="2.8"/>
+                <!-- Swirl arrows -->
+                <path d="M54 114 Q42 132 58 148" fill="none" stroke="#6D28D9" stroke-width="3" stroke-linecap="round"/>
+                <path d="M206 114 Q218 132 202 148" fill="none" stroke="#6D28D9" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>삼각 플라스크</h3>
+              <p>입구가 좁고 바닥이 넓어 적정하는 동안 용액을 <span class="blank-pill" data-blank>흔들어 섞어도 튀지 않음</span></p>
+              <div class="tri-eq">바닥에 흰 종이를 깔아 옅은 변색 판별</div>
+            </div>
+            <div class="tri-foot">안에 증류수가 조금 남아 있어도 오차 없음!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           실험 디테일 ① : 뷰렛(Burette) 사용법 & 자석 젓개(Magnetic Stirrer)
+           ================================================================= -->
+      <section class="slide" data-title="실험 디테일 ① · 뷰렛 사용법 &amp; 자석 젓개">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">실험 디테일 ① · 정밀 적정 기구 조작</span>
+            <h2>뷰렛(<span class="ac">Burette</span>) 사용법 &amp; 자석 젓개(<span class="ac">Magnetic Stirrer</span>)</h2>
+          </div>
+          <div class="ed-chip">0.1 M NaOH 표준 용액 적정 준비</div>
+        </div>
+
+        <div class="two-grid">
+          <!-- Left: Burette Operation & Air Bubble Removal -->
+          <div class="ed-card concept-card" style="gap:14px">
+            <h3><span>① 뷰렛(Burette) 정밀 조작법</span><span class="tag-chip">표준 용액 투입</span></h3>
+            <div style="height:245px;border-radius:16px;border:2.5px solid var(--ink);background:#F8FAFC;display:flex;align-items:center;justify-content:center;padding:8px">
+              <svg viewBox="0 0 620 230" style="width:100%;height:100%" aria-label="뷰렛에 깔때기로 표준 용액을 채운 뒤 깔때기를 제거하고, 꼭지를 열어 끝부분 공기 방울을 빼낸 후 나중 눈금에서 처음 눈금을 빼는 과정">
+                <!-- Step 1: Funnel fill & remove -->
+                <rect x="14" y="14" width="176" height="202" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                <text x="102" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#6D28D9">1. 주입 후 깔때기 제거</text>
+                <path d="M84 52h36l-13 22v10h-10V74L84 52z" fill="#FEF3C7" stroke="#141414" stroke-width="2.4"/>
+                <path d="M126 60 Q148 56 154 72" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <text x="152" y="88" text-anchor="middle" font-size="13" font-weight="900" fill="#DC2626">제거!</text>
+                <rect x="92" y="86" width="20" height="108" fill="#EFF6FF" stroke="#141414" stroke-width="2.6"/>
+                <rect x="94" y="114" width="16" height="78" fill="#93C5FD"/>
+                <text x="102" y="208" text-anchor="middle" font-size="13" font-weight="800" fill="#3F3F46">꼭지 잠근 채 주입</text>
+
+                <!-- Step 2: Purge Air Bubble -->
+                <rect x="218" y="14" width="184" height="202" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                <text x="310" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#DC2626">2. 꼭지 아래 공기 빼기</text>
+                <rect x="298" y="54" width="24" height="62" fill="#93C5FD" stroke="#141414" stroke-width="2.5"/>
+                <rect x="288" y="116" width="44" height="14" rx="5" fill="#10B981" stroke="#141414" stroke-width="2.4"/>
+                <polygon points="303,130 317,130 313,164 307,164" fill="#93C5FD" stroke="#141414" stroke-width="2.2"/>
+                <!-- Air bubble escaping -->
+                <circle cx="310" cy="146" r="5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+                <path d="M310 170 v12" stroke="#2563EB" stroke-width="3" stroke-dasharray="3 3"/>
+                <path d="M278 182h64v22a6 6 0 0 1-6 6h-52a6 6 0 0 1-6-6z" fill="#E0F2FE" stroke="#141414" stroke-width="2.2"/>
+                <text x="364" y="150" text-anchor="middle" font-size="13" font-weight="900" fill="#DC2626">공기 제거</text>
+
+                <!-- Step 3: Read V2 - V1 -->
+                <rect x="430" y="14" width="176" height="202" rx="14" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.8"/>
+                <text x="518" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#141414">3. 눈금 차 계산</text>
+                <rect x="478" y="54" width="32" height="122" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                <rect x="480" y="132" width="28" height="42" fill="#93C5FD"/>
+                <line x1="478" y1="80" x2="520" y2="80" stroke="#DC2626" stroke-width="2.8"/>
+                <text x="556" y="85" text-anchor="middle" font-size="14" font-weight="900" fill="#DC2626">처음 V₁</text>
+                <line x1="478" y1="132" x2="520" y2="132" stroke="#2563EB" stroke-width="2.8"/>
+                <text x="556" y="137" text-anchor="middle" font-size="14" font-weight="900" fill="#2563EB">나중 V₂</text>
+                <text x="466" y="72" text-anchor="end" font-size="12" font-weight="900" fill="#3F3F46">0</text>
+                <text x="466" y="168" text-anchor="end" font-size="12" font-weight="900" fill="#3F3F46">25</text>
+                <text x="518" y="204" text-anchor="middle" font-size="15" font-weight="900" fill="#6D28D9">사용 부피 = V₂ − V₁</text>
+              </svg>
+            </div>
+            <div class="step-row soft" style="padding:13px 18px;font-size:20px">
+              <div class="step-num" style="width:38px;height:38px;font-size:17px">1</div>
+              <div>꼭지를 잠그고 깔때기로 <span class="blank-pill" data-blank>표준 용액</span>을 채운 뒤, 방울 낙하 오차를 막기 위해 <b>깔때기를 제거</b>한다.</div>
+            </div>
+            <div class="step-row soft" style="padding:13px 18px;font-size:20px">
+              <div class="step-num" style="width:38px;height:38px;font-size:17px">2</div>
+              <div>꼭지를 열어 끝부분의 <span class="blank-pill" data-blank>공기 방울</span>을 완전히 빼낸 뒤 처음 부피를 읽는다.</div>
+            </div>
+            <div class="step-row unit" style="padding:13px 18px;font-size:20px;box-shadow:none">
+              <div class="step-num unit" style="width:38px;height:38px;font-size:17px">3</div>
+              <div>사용한 부피 = <span class="blank-pill" data-blank>나중 눈금</span> − <span class="blank-pill" data-blank>처음 눈금</span> (위→아래로 눈금 증가)</div>
+            </div>
+          </div>
+
+          <!-- Right: Magnetic Stirrer & Apparatus Placement Q1/Q2 -->
+          <div class="ed-card concept-card" style="gap:14px">
+            <h3><span>② 자석 젓개(Magnetic Stirrer) &amp; 배치</span><span class="tag-chip">균일 혼합</span></h3>
+            <div style="height:245px;border-radius:16px;border:2.5px solid var(--ink);background:#F8FAFC;display:flex;align-items:center;justify-content:center;padding:8px">
+              <svg viewBox="0 0 620 230" style="width:100%;height:100%" aria-label="자석 젓개 위에 올려진 삼각 플라스크 안에서 마그네틱 바가 회전하며 용액을 균일하게 섞는 장치">
+                <!-- Left: Magnetic Stirrer + Conical Flask -->
+                <rect x="64" y="168" width="232" height="46" rx="12" fill="#334155" stroke="#141414" stroke-width="3.2"/>
+                <circle cx="114" cy="191" r="11" fill="#D9FF00" stroke="#141414" stroke-width="2.4"/>
+                <circle cx="152" cy="191" r="8" fill="#10B981" stroke="#141414" stroke-width="2"/>
+                <text x="228" y="196" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">자석 젓개</text>
+                <!-- White paper pad -->
+                <rect x="100" y="158" width="160" height="10" rx="4" fill="#FFFFFF" stroke="#141414" stroke-width="2.2"/>
+                <!-- Conical Flask -->
+                <path d="M158 34h44v34l44 82a8 8 0 0 1-7 10H121a8 8 0 0 1-7-10l44-82V34z" fill="#FFFFFF" stroke="#141414" stroke-width="3.2"/>
+                <path d="M138 106h84l22 42a6 6 0 0 1-5 9H121a6 6 0 0 1-5-9z" fill="#FCE7F3"/>
+                <!-- Swirling vortex lines -->
+                <ellipse cx="180" cy="126" rx="34" ry="8" fill="none" stroke="#6D28D9" stroke-width="2.4" stroke-dasharray="6 4"/>
+                <!-- Spinning magnetic stir bar -->
+                <rect x="160" y="143" width="40" height="11" rx="5.5" fill="#FFFFFF" stroke="#141414" stroke-width="2.6"/>
+                <path d="M148 148 Q154 136 164 139 M212 148 Q206 136 196 139" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+                <text x="180" y="22" text-anchor="middle" font-size="15" font-weight="900" fill="#141414">삼각 플라스크 + 마그네틱 바</text>
+
+                <!-- Right: Apparatus Summary Box -->
+                <rect x="334" y="20" width="268" height="194" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="2.8"/>
+                <rect x="350" y="34" width="236" height="32" rx="10" fill="#141414"/>
+                <text x="468" y="55" text-anchor="middle" font-size="15" font-weight="900" fill="#D9FF00">적정 장치 4대 핵심 포인트</text>
+                <text x="354" y="92" font-size="16" font-weight="900" fill="#1D4ED8">• 뷰렛 : 0.1 M NaOH (표준 용액)</text>
+                <text x="354" y="122" font-size="16" font-weight="900" fill="#DC2626">• 삼각 플라스크 : 미지 산 + 지시약</text>
+                <text x="354" y="152" font-size="16" font-weight="900" fill="#6D28D9">• 자석 젓개 : 잔잔한 속도로 균일 교반</text>
+                <text x="354" y="182" font-size="16" font-weight="900" fill="#059669">• 흰 종이 : 옅은 변색 순간 선명 판별</text>
+              </svg>
+            </div>
+            <div class="step-row soft" style="padding:13px 18px;font-size:20px">
+              <div class="step-num" style="width:38px;height:38px;font-size:17px">교반</div>
+              <div><b>자석 젓개</b>로 마그네틱 바를 돌려 국소 변색을 막고 <span class="blank-pill" data-blank>균일한 혼합</span>을 유도 (없으면 손으로 흔듦)</div>
+            </div>
+            <div class="step-row soft" style="padding:13px 18px;font-size:20px">
+              <div class="step-num" style="width:38px;height:38px;font-size:17px">Q1</div>
+              <div>농도를 모르는 산(피펫으로 정밀 채취)을 넣는 기구는? <span class="blank-pill" data-blank>삼각 플라스크</span></div>
+            </div>
+            <div class="step-row unit" style="padding:13px 18px;font-size:20px;box-shadow:none">
+              <div class="step-num unit" style="width:38px;height:38px;font-size:17px">Q2</div>
+              <div>0.1 M NaOH 표준 용액을 넣어 소비 부피를 재는 기구는? <span class="blank-pill" data-blank>뷰렛</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           실험 디테일 ② : 식초·미지 산 중화 적정 단계별 과정 & 종말점 부피 측정
+           ================================================================= -->
+      <section class="slide" data-title="실험 디테일 ② · 중화 적정 단계별 과정 &amp; 종말점 부피 측정">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">실험 디테일 ② · 적정 절차 ①~⑥ &amp; 수치 대입</span>
+            <h2>식초·미지 산 중화 적정 <span class="ac">단계별 과정</span> &amp; <span class="ac">종말점 부피 측정</span></h2>
+          </div>
+          <div class="ed-chip">a M V = b M' V' 실전 대입</div>
+        </div>
+
+        <div class="visual-split">
+          <!-- Left: 4-Stage Visual Flow -->
+          <div class="ed-card visual-box" style="padding:18px 22px">
+            <svg viewBox="0 0 740 520" aria-label="피펫으로 식초 10 mL 취하기, 지시약 2~3방울 투입, 0.1 M NaOH 적하, 옅은 붉은색 종말점 확인 및 뷰렛 눈금 11.00 - 1.00 = 10.00 mL 읽기">
+              <!-- Step 1 -->
+              <rect x="16" y="16" width="342" height="226" rx="18" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+              <rect x="32" y="30" width="110" height="30" rx="15" fill="#DC2626"/>
+              <text x="87" y="51" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">STEP 1 · 채취</text>
+              <text x="156" y="51" font-size="17" font-weight="900" fill="#141414">피펫으로 산 10.00 mL</text>
+              <!-- Pipette & Flask mini SVG -->
+              <circle cx="96" cy="86" r="14" fill="#EF4444" stroke="#141414" stroke-width="2.5"/>
+              <rect x="91" y="100" width="10" height="58" fill="#FFFFFF" stroke="#141414" stroke-width="2.4"/>
+              <path d="M84 166h24l18 46H66z" fill="#FEF9C3" stroke="#141414" stroke-width="2.6"/>
+              <text x="234" y="124" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">식초(또는 미지 산)</text>
+              <text x="234" y="154" text-anchor="middle" font-size="22" font-weight="900" fill="#DC2626">V = 10.00 mL</text>
+              <text x="234" y="186" text-anchor="middle" font-size="15" font-weight="800" fill="#3F3F46">피펫 눈금 수평 판독</text>
+              <text x="234" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="#3F3F46">삼각 플라스크에 이송</text>
+
+              <!-- Step 2 -->
+              <rect x="382" y="16" width="342" height="226" rx="18" fill="#FFFBEB" stroke="#141414" stroke-width="3"/>
+              <rect x="398" y="30" width="122" height="30" rx="15" fill="#D97706"/>
+              <text x="459" y="51" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">STEP 2 · 지시약</text>
+              <text x="532" y="51" font-size="17" font-weight="900" fill="#141414">지시약 2~3방울</text>
+              <!-- Dropper -->
+              <rect x="444" y="76" width="12" height="46" rx="4" fill="#FFFFFF" stroke="#141414" stroke-width="2.4"/>
+              <circle cx="450" cy="136" r="5" fill="#EC4899"/>
+              <path d="M438 156h24l18 52H420z" fill="#FFFFFF" stroke="#141414" stroke-width="2.6"/>
+              <rect x="504" y="88" width="202" height="62" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="2.2"/>
+              <text x="605" y="114" text-anchor="middle" font-size="16" font-weight="900" fill="#BE185D">페놀프탈레인</text>
+              <text x="605" y="138" text-anchor="middle" font-size="15" font-weight="800" fill="#141414">무색 → 옅은 붉은색</text>
+              <rect x="504" y="160" width="202" height="62" rx="12" fill="#FEF3C7" stroke="#141414" stroke-width="2.2"/>
+              <text x="605" y="186" text-anchor="middle" font-size="16" font-weight="900" fill="#059669">BTB 용액 (대안)</text>
+              <text x="605" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="#141414">노란색 → 초록색</text>
+
+              <!-- Step 3 -->
+              <rect x="16" y="264" width="342" height="240" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+              <rect x="32" y="278" width="110" height="30" rx="15" fill="#2563EB"/>
+              <text x="87" y="299" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">STEP 3 · 적하</text>
+              <text x="156" y="299" font-size="17" font-weight="900" fill="#141414">0.1 M NaOH 천천히</text>
+              <!-- Burette dripping into spinning flask -->
+              <rect x="86" y="322" width="18" height="68" fill="#93C5FD" stroke="#141414" stroke-width="2.4"/>
+              <line x1="80" y1="396" x2="110" y2="396" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="95" cy="414" r="4.5" fill="#2563EB"/>
+              <path d="M84 428h22l18 48H66z" fill="#FCE7F3" stroke="#141414" stroke-width="2.6"/>
+              <rect x="60" y="476" width="70" height="14" rx="4" fill="#334155"/>
+              <text x="234" y="360" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">자석 젓개 작동 (균일 혼합)</text>
+              <text x="234" y="392" text-anchor="middle" font-size="16" font-weight="800" fill="#141414">종말점 직전: 한 방울씩!</text>
+              <rect x="144" y="416" width="194" height="66" rx="12" fill="#FFFFFF" stroke="#EC4899" stroke-width="2.6"/>
+              <text x="241" y="444" text-anchor="middle" font-size="16" font-weight="900" fill="#BE185D">옅은 붉은색이 사라지지</text>
+              <text x="241" y="468" text-anchor="middle" font-size="16" font-weight="900" fill="#BE185D">않고 유지되면 꼭지 잠금!</text>
+
+              <!-- Step 4 -->
+              <rect x="382" y="264" width="342" height="240" rx="18" fill="#EDE9FE" stroke="#6D28D9" stroke-width="3.2"/>
+              <rect x="398" y="278" width="132" height="30" rx="15" fill="#6D28D9"/>
+              <text x="464" y="299" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">STEP 4 · 눈금 읽기</text>
+              <text x="542" y="299" font-size="17" font-weight="900" fill="#141414">소비 부피 산출</text>
+              <rect x="404" y="324" width="298" height="160" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+              <text x="424" y="358" font-size="17" font-weight="900" fill="#3F3F46">• 처음 눈금 (V₁) : 1.00 mL</text>
+              <text x="424" y="390" font-size="17" font-weight="900" fill="#2563EB">• 나중 눈금 (V₂) : 11.00 mL</text>
+              <line x1="422" y1="406" x2="684" y2="406" stroke="#E5DFD3" stroke-width="2"/>
+              <text x="553" y="438" text-anchor="middle" font-size="21" font-weight="900" fill="#6D28D9">사용한 부피 = 11.00 − 1.00</text>
+              <rect x="464" y="448" width="178" height="28" rx="8" fill="#D9FF00" stroke="#141414" stroke-width="2"/>
+              <text x="553" y="468" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">= 10.00 mL (0.010 L)</text>
+            </svg>
+          </div>
+
+          <!-- Right: Measurement & Formula Substitution -->
+          <div class="info-stack" style="gap:15px">
+            <div class="step-row">
+              <div class="step-num">측정</div>
+              <div style="font-size:21px">
+                <div style="font-size:15px;color:var(--ink-muted)">종말점 도달 후 0.1 M NaOH 소비 부피</div>
+                <div>나중 <span class="blank-pill" data-blank>11.00 mL</span> − 처음 1.00 mL = <span class="blank-pill" data-blank>10.00 mL</span></div>
+              </div>
+            </div>
+
+            <div class="step-row soft">
+              <div class="step-num">원리</div>
+              <div style="font-size:21px">
+                <div style="font-size:15px;color:var(--ink-muted)">완전 중화 조건 · 알짜 이온 1 : 1 몰비</div>
+                <div>표준 용액 속 <span class="blank-pill" data-blank>OH⁻의 양</span> = 미지 용액 속 <span class="blank-pill" data-blank>H⁺의 양</span></div>
+              </div>
+            </div>
+
+            <div class="step-row unit">
+              <div class="step-num unit">대입</div>
+              <div style="font-size:21px">
+                <div style="font-size:15px;color:var(--unit-ac)">양적 관계식 a M V = b M' V' (1가 산 10.00 mL 기준)</div>
+                <div>(1) × M × (10.00 mL) = (1) × (0.1 M) × (10.00 mL) → M = <span class="blank-pill" data-blank>0.1 M</span></div>
+              </div>
+            </div>
+
+            <div class="step-row" style="background:var(--lime)">
+              <div class="step-num">식초</div>
+              <div style="font-size:20px">
+                <div style="font-size:15px;color:var(--ink)">식초 원액 10 mL 적정 예시 (BTB 노란색 → 초록색 · NaOH 100 mL 소비)</div>
+                <div>1 × M × 10 mL = 1 × 0.1 M × 100 mL → 식초 속 CH<sub>3</sub>COOH = <span class="blank-pill" data-blank>1.0 M</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 14 (idx 13) : INDICATORS & ENDPOINT SELECTION
+           ================================================================= -->
+      <section class="slide" data-title="지시약의 변색 범위와 종말점">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">개념 8 · 지시약 선택</span>
+            <h2>지시약의 색 변화와 중화 적정 종말점</h2>
+          </div>
+        </div>
+
+        <table class="chem-table">
+          <thead>
+            <tr>
+              <th style="width:23%">지시약</th>
+              <th style="width:17%">변색 범위 (pH)</th>
+              <th style="width:18%">산성</th>
+              <th style="width:18%">중성</th>
+              <th style="width:24%">염기성 · 추천 적정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>페놀프탈레인</b></td>
+              <td><b>8.2 ~ 10.0</b></td>
+              <td><span class="ind-swatch"><i class="sw-dot" style="background:#FFFFFF"></i><span class="blank-pill" data-blank>무색</span></span></td>
+              <td><span class="ind-swatch"><i class="sw-dot" style="background:#FFFFFF"></i>무색</span></td>
+              <td><span class="ind-swatch"><i class="sw-dot" style="background:#EC4899"></i><span class="blank-pill" data-blank>붉은색</span></span><div style="font-size:15px;color:var(--unit-ac);margin-top:4px">식초(약산) + NaOH(강염기)</div></td>
+            </tr>
+            <tr>
+              <td><b>BTB 용액</b></td>
+              <td><b>6.0 ~ 7.6</b></td>
+              <td><span class="ind-swatch"><i class="sw-dot" style="background:#FACC15"></i><span class="blank-pill" data-blank>노란색</span></span></td>
+              <td><span class="ind-swatch"><i class="sw-dot" style="background:#10B981"></i><span class="blank-pill" data-blank>초록색</span></span></td>
+              <td><span class="ind-swatch"><i class="sw-dot" style="background:#2563EB"></i><span class="blank-pill" data-blank>파란색</span></span><div style="font-size:15px;color:var(--ink-muted);margin-top:4px">강산 + 강염기 적정</div></td>
+            </tr>
+            <tr>
+              <td><b>메틸 오렌지</b></td>
+              <td><b>3.1 ~ 4.4</b></td>
+              <td><span class="ind-swatch"><i class="sw-dot" style="background:#EF4444"></i><span class="blank-pill" data-blank>빨간색</span></span></td>
+              <td><span class="ind-swatch"><i class="sw-dot" style="background:#FACC15"></i>노란색</span></td>
+              <td><span class="ind-swatch"><i class="sw-dot" style="background:#FACC15"></i>노란색</span><div style="font-size:15px;color:var(--ink-muted);margin-top:4px">강산 + 약염기 적정</div></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="two-grid" style="margin-top:24px;flex:0 0 auto">
+          <div class="ed-card" style="padding:22px 28px;background:var(--unit-soft)">
+            <div style="font-size:16px;font-weight:900;color:var(--unit-ac)">이론적 지점 · 중화점 (당량점)</div>
+            <div style="font-size:23px;font-weight:800;margin-top:6px">
+              산의 H<sup>+</sup> 몰수와 염기의 OH<sup>−</sup> 몰수가 정확히 일치하는 지점
+            </div>
+          </div>
+          <div class="ed-card" style="padding:22px 28px;background:var(--lime)">
+            <div style="font-size:16px;font-weight:900;color:var(--ink)">실험적 지점 · 종말점 (Endpoint)</div>
+            <div style="font-size:23px;font-weight:800;margin-top:6px">
+              지시약의 색 변화가 관찰되어 <span class="blank-pill" data-blank>뷰렛 콕을 잠그는 순간</span> (약산+강염기: pH &gt; 7이므로 페놀프탈레인 적합)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 15 (idx 14) : STEP-BY-STEP VINEGAR TITRATION PROCEDURE
+           ================================================================= -->
+      <section class="slide" data-title="식초 속 아세트산 중화 적정 실험 절차">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">실험 설계 · 단계별 조작</span>
+            <h2>식초 속 아세트산(CH<sub>3</sub>COOH) 농도 측정 절차</h2>
+          </div>
+        </div>
+
+        <div class="quad-grid">
+          <div class="ed-card quad-card">
+            <div class="quad-head">
+              <div class="step-num unit">①</div>
+              <h3>식초 희석 및 시료 채취</h3>
+            </div>
+            <p>시판 식초는 농도가 진해 표준 용액이 너무 많이 소비되므로 <b>10배 묽힌 식초 10.0 mL</b>를 <span class="blank-pill" data-blank>피펫</span> 으로 정확히 취해 삼각 플라스크에 넣는다.</p>
+            <div class="quad-foot">부피 오차 최소화 · 묽힘 배수(×10) 반드시 기록</div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-head">
+              <div class="step-num unit">②</div>
+              <h3>지시약 첨가</h3>
+            </div>
+            <p>삼각 플라스크에 <b>페놀프탈레인 용액</b>을 2~3방울 떨어뜨린다. 아세트산 수용액은 산성이므로 초기 용액의 색은 <span class="blank-pill" data-blank>무색</span> 을 띤다.</p>
+            <div class="quad-foot">지시약 자체도 약산·약염기이므로 소량(2~3방울)만 첨가</div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-head">
+              <div class="step-num unit">③</div>
+              <h3>뷰렛에 표준 용액 채우기</h3>
+            </div>
+            <p>뷰렛에 <span class="blank-pill" data-blank>표준 용액</span> 인 <b>0.10 M NaOH 수용액</b>을 넣고, 콕 아래 끝부분의 공기 방울을 제거한 뒤 <b>처음 눈금</b>을 읽는다.</p>
+            <div class="quad-foot">눈금 읽을 때 메니스커스 아랫면과 시선을 수평으로 일치</div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-head">
+              <div class="step-num unit">④</div>
+              <h3>적정 및 종말점 판정</h3>
+            </div>
+            <p>삼각 플라스크를 흔들며 NaOH를 천천히 가하다가, 용액 전체가 옅은 <span class="blank-pill" data-blank>붉은색(분홍색)</span> 으로 변해 30초 이상 유지되면 콕을 잠그고 나중 눈금을 읽는다.</p>
+            <div class="quad-foot">변색 직전에는 한 방울씩 정밀 적하 (과적정 주의)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 16 (idx 15) : INTERACTIVE VINEGAR TITRATION VIRTUAL LAB
+           ================================================================= -->
+      <section class="slide" data-title="가상 실험 · 식초 속 아세트산 중화 적정">
+        <div class="slide-head" style="margin-bottom:16px">
+          <div>
+            <span class="kicker-pill unit">가상 탐구 ② · 중화 적정 실험실</span>
+            <h2 style="font-size:46px">0.10 M NaOH로 10배 묽힌 식초(10.0 mL) 적정하기</h2>
+          </div>
+        </div>
+
+        <div class="titr-split">
+          <!-- Left: Burette + Conical Flask Canvas & Controls -->
+          <div class="ed-card sim-panel" style="gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:20px;font-weight:900">뷰렛 적하 &amp; 페놀프탈레인 변색 관찰</strong>
+              <span id="titrPhaseBadge" class="tag-chip" style="font-size:15px">적정 전 · 무색</span>
+            </div>
+            <canvas id="titrLabCanvas" class="sim-canvas" width="760" height="530" style="min-height:430px"></canvas>
+            <div class="ctrl-row" style="justify-content:space-between">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button id="btnAdd10" class="ed-btn titr-btn-primary">+1 mL 넣기</button>
+                <button id="btnAdd02" class="ed-btn titr-btn-fine">+0.2 mL 정밀 적하</button>
+              </div>
+              <button id="btnTitrReset" class="ed-btn ghost">초기화</button>
+            </div>
+          </div>
+
+          <!-- Right: Live Titration Curve + Readout + Auto Calculation -->
+          <div class="ed-card sim-panel" style="gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:20px;font-weight:900">실시간 적정 곡선 (pH vs NaOH 부피)</strong>
+              <span style="font-size:15px;font-weight:800;color:var(--ink-muted)">표준 용액: 0.10 M NaOH · 시료: 묽힌 식초 10.0 mL</span>
+            </div>
+            <canvas id="titrCurveCanvas" class="sim-canvas" width="820" height="360" style="min-height:300px"></canvas>
+
+            <div class="stat-row">
+              <div class="stat-box">
+                <small>투입한 NaOH 부피 (V')</small>
+                <b id="titrVolRead">0.0 mL</b>
+              </div>
+              <div class="stat-box">
+                <small>혼합 용액 pH</small>
+                <b id="titrPhRead" style="color:#DC2626">2.84</b>
+              </div>
+              <div class="stat-box">
+                <small>지시약 상태</small>
+                <b id="titrIndRead" style="font-size:21px;color:var(--ink)">무색 (산성)</b>
+              </div>
+            </div>
+
+            <div id="titrCalcBox" class="titr-calc-box">
+              <div style="color:var(--unit-ac);font-size:16px">자동 정량 계산 · n M V = n' M' V'</div>
+              <div>+1 mL로 빠르게 접근하다가 분홍빛 잔상이 나타나면 <b>+0.2 mL 정밀 적하</b>로 종말점(12.0 mL)을 찾아 보세요.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 17 (idx 16) : PRACTICE 1 — VINEGAR MOLARITY & MASS %
+           ================================================================= -->
+      <section class="slide" data-title="실전 풀이 ① · 식초 아세트산 몰농도와 질량 백분율">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">실전 계산 ① · 실험 결과 해석</span>
+            <h2>적정 데이터로 식초 속 아세트산의 농도 구하기</h2>
+          </div>
+        </div>
+
+        <div class="visual-split">
+          <div class="ed-card concept-card" style="background:var(--bg-subtle)">
+            <h3><span>실험 측정 조건</span><span class="tag-chip">가상 실험 결과</span></h3>
+            <div class="step-row" style="box-shadow:none">
+              <div class="step-num" style="background:var(--ion-h);color:#fff">산</div>
+              <div>시판 식초 10.0 mL를 <b>10배 묽힌 용액</b> 중 <b>V = 10.0 mL</b> 취함 (1가 산, n = 1)</div>
+            </div>
+            <div class="step-row" style="box-shadow:none">
+              <div class="step-num" style="background:var(--ion-oh);color:#fff">염기</div>
+              <div><b>0.10 M NaOH</b> 표준 용액 소비 부피 <b>V' = 12.0 mL</b> (1가 염기, n' = 1)</div>
+            </div>
+            <div class="step-row" style="box-shadow:none;background:#FFFFFF">
+              <div class="step-num">상수</div>
+              <div>CH<sub>3</sub>COOH 분자량 = <b>60 g/mol</b> · 시판 식초 밀도 = <b>1.05 g/mL</b></div>
+            </div>
+            <div style="margin-top:auto;padding:16px 20px;border-radius:14px;background:var(--ink);color:var(--lime);font-size:20px;font-weight:900">
+              목표 : 묽힌 식초 몰농도 → 원액 몰농도 → 질량 백분율(w/w %) 검증
+            </div>
+          </div>
+
+          <div class="info-stack">
+            <div class="step-row">
+              <div class="step-num unit">1</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">묽힌 식초의 몰농도 M (1 × M × 10.0 = 1 × 0.10 × 12.0)</div>
+                <div>M = <span class="blank-pill" data-blank>0.12 M</span></div>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-num unit">2</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">10배 묽히기 전 원액 식초의 몰농도 M<sub>0</sub></div>
+                <div>M<sub>0</sub> = 0.12 M × 10 = <span class="blank-pill" data-blank>1.20 M</span></div>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-num unit">3</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink-muted)">원액 식초 100 mL (105 g) 속 아세트산의 질량</div>
+                <div>0.120 mol × 60 g/mol = <span class="blank-pill" data-blank>7.20 g</span></div>
+              </div>
+            </div>
+
+            <div class="step-row" style="background:var(--lime)">
+              <div class="step-num">4</div>
+              <div>
+                <div style="font-size:16px;color:var(--ink)">식초 속 아세트산의 질량 백분율 (w/w %)</div>
+                <div>(7.20 g ÷ 105 g) × 100 = <span class="blank-pill" data-blank>6.86 %</span> (표기 6~7% 일치)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 18 (idx 17) : PRACTICE 2 — BURETTE READING & ERROR ANALYSIS
+           ================================================================= -->
+      <section class="slide" data-title="실전 풀이 ② · 뷰렛 눈금 읽기와 실험 오차 분석">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">실전 계산 ② · 측정과 오차</span>
+            <h2>뷰렛 눈금 읽기 및 실험 오차 요인 분석</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <!-- Left: Burette reading problem -->
+          <div class="ed-card concept-card">
+            <h3><span>뷰렛 눈금 판독 (1가 산 10.00 mL 적정)</span><span class="tag-chip">0.10 M NaOH</span></h3>
+            <svg viewBox="0 0 560 220" aria-label="뷰렛 처음 눈금 1.00 mL와 나중 눈금 11.00 mL 비교" style="width:100%;height:auto">
+              <!-- Initial reading -->
+              <rect x="34" y="18" width="210" height="186" rx="16" fill="#F8FAFC" stroke="#141414" stroke-width="2.5"/>
+              <text x="139" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">처음 눈금 (V₁)</text>
+              <rect x="96" y="64" width="46" height="122" fill="#FFFFFF" stroke="#141414" stroke-width="2.8"/>
+              <path d="M98 112 Q119 124 140 112 L140 184 L98 184 Z" fill="#93C5FD"/>
+              <line x1="96" y1="84" x2="114" y2="84" stroke="#141414" stroke-width="2"/>
+              <line x1="96" y1="118" x2="120" y2="118" stroke="#DC2626" stroke-width="2.5"/>
+              <line x1="96" y1="152" x2="114" y2="152" stroke="#141414" stroke-width="2"/>
+              <text x="86" y="89" text-anchor="end" font-size="14" font-weight="900" fill="#3F3F46">0.0</text>
+              <text x="86" y="123" text-anchor="end" font-size="15" font-weight="900" fill="#DC2626">1.0</text>
+              <text x="86" y="157" text-anchor="end" font-size="14" font-weight="900" fill="#3F3F46">2.0</text>
+              <text x="192" y="124" text-anchor="middle" font-size="19" font-weight="900" fill="#DC2626">1.00 mL</text>
+
+              <!-- Arrow -->
+              <text x="280" y="122" text-anchor="middle" font-size="30" font-weight="900" fill="#6D28D9">→</text>
+
+              <!-- Final reading -->
+              <rect x="316" y="18" width="210" height="186" rx="16" fill="#F8FAFC" stroke="#141414" stroke-width="2.5"/>
+              <text x="421" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">나중 눈금 (V₂)</text>
+              <rect x="378" y="64" width="46" height="122" fill="#FFFFFF" stroke="#141414" stroke-width="2.8"/>
+              <path d="M380 112 Q401 124 422 112 L422 184 L380 184 Z" fill="#93C5FD"/>
+              <line x1="378" y1="84" x2="396" y2="84" stroke="#141414" stroke-width="2"/>
+              <line x1="378" y1="118" x2="402" y2="118" stroke="#2563EB" stroke-width="2.5"/>
+              <line x1="378" y1="152" x2="396" y2="152" stroke="#141414" stroke-width="2"/>
+              <text x="368" y="89" text-anchor="end" font-size="14" font-weight="900" fill="#3F3F46">10.0</text>
+              <text x="368" y="123" text-anchor="end" font-size="15" font-weight="900" fill="#2563EB">11.0</text>
+              <text x="368" y="157" text-anchor="end" font-size="14" font-weight="900" fill="#3F3F46">12.0</text>
+              <text x="476" y="124" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">11.00 mL</text>
+            </svg>
+            <p>소비된 0.10 M NaOH 부피 = 11.00 − 1.00 = <span class="blank-pill" data-blank>10.00 mL</span></p>
+            <p>1 × M × 10.00 mL = 1 × 0.10 M × 10.00 mL → 미지 산 농도 : <span class="blank-pill" data-blank>0.10 M</span></p>
+          </div>
+
+          <!-- Right: Classic Error Analysis -->
+          <div class="info-stack" style="gap:22px">
+            <div class="ed-card" style="padding:24px 28px;display:flex;flex-direction:column;gap:14px">
+              <div style="font-size:23px;font-weight:900;color:var(--err)">오차 상황 ① · 뷰렛을 증류수로만 씻고 바로 NaOH를 채웠다면?</div>
+              <div class="reveal-box" data-flip-card>
+                <div class="rv-body" style="font-size:21px">
+                  남은 물 때문에 NaOH가 묽어져 소비 부피(V') 증가 → 산출된 산의 농도는 실제보다 <span style="color:var(--err)">크게 측정</span>된다.
+                </div>
+              </div>
+            </div>
+
+            <div class="ed-card" style="padding:24px 28px;display:flex;flex-direction:column;gap:14px">
+              <div style="font-size:23px;font-weight:900;color:var(--unit-ac)">오차 상황 ② · 삼각 플라스크에 물이 묻은 채 시료 10 mL를 넣었다면?</div>
+              <div class="reveal-box" data-flip-card>
+                <div class="rv-body" style="font-size:21px">
+                  플라스크 속 산의 <b>총 H<sup>+</sup> 몰수</b>는 변하지 않으므로 소비되는 NaOH 부피는 <span style="color:var(--ok)">동일 (오차 없음)</span>하다.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 19 (idx 18) : PRACTICE 3 — DIVALENT ACID / BASE STOICHIOMETRY
+           ================================================================= -->
+      <section class="slide" data-title="실전 풀이 ③ · 2가 산(H₂SO₄)과 2가 염기(Ba(OH)₂)">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">실전 계산 ③ · 가수 주의 문항</span>
+            <h2>2가 산 H<sub>2</sub>SO<sub>4</sub>와 2가 염기 Ba(OH)<sub>2</sub>의 양적 관계</h2>
+          </div>
+        </div>
+
+        <div class="two-grid">
+          <!-- Problem A -->
+          <div class="ed-card concept-card">
+            <h3><span>문제 A · 2가 산 + 1가 염기</span><span class="tag-chip">H₂SO₄ + NaOH</span></h3>
+            <div class="tri-eq" style="background:#FEF2F2">
+              <b>0.1 M H<sub>2</sub>SO<sub>4</sub>(aq) 50 mL</b>를 완전히 중화하는 데 필요한 <b>0.2 M NaOH(aq)</b>의 부피 V'는?
+            </div>
+            <p>1단계 · 가수 확인 : H<sub>2</sub>SO<sub>4</sub>의 가수 n = <span class="blank-pill" data-blank>2</span>, NaOH의 가수 n' = 1</p>
+            <p>2단계 · 공식 대입 : 2 × 0.1 M × 50 mL = 1 × 0.2 M × V'</p>
+            <p>3단계 · 정답 산출 : 10 = 0.2 V' → V' = <span class="blank-pill" data-blank>50 mL</span></p>
+            <div style="margin-top:auto;padding:15px 18px;border-radius:12px;background:var(--bg-subtle);border:2px solid var(--ink);font-size:19px;font-weight:800">
+              확인 : H<sup>+</sup> 0.010 mol = OH<sup>−</sup> 0.010 mol (1 : 1 완전 중화)
+            </div>
+          </div>
+
+          <!-- Problem B -->
+          <div class="ed-card concept-card">
+            <h3><span>문제 B · 1가 산 + 2가 염기</span><span class="tag-chip">HCl + Ba(OH)₂</span></h3>
+            <div class="tri-eq" style="background:#EFF6FF">
+              미지 농도의 <b>Ba(OH)<sub>2</sub>(aq) 20 mL</b>를 <b>0.2 M HCl(aq) 40 mL</b>로 완전 중화했다. Ba(OH)<sub>2</sub>의 몰농도 M'는?
+            </div>
+            <p>1단계 · 공식 대입 : 1 × 0.2 M × 40 mL = <span class="blank-pill" data-blank>2</span> × M' × 20 mL</p>
+            <p>2단계 · 정답 산출 : 8 = 40 M' → M' = <span class="blank-pill" data-blank>0.2 M</span></p>
+            <p>심화 · 반응 후 용액 속 구경꾼 이온 수 비 (Ba<sup>2+</sup> : Cl<sup>−</sup>) = <span class="blank-pill" data-blank>1 : 2</span></p>
+            <div style="margin-top:auto;padding:15px 18px;border-radius:12px;background:var(--unit-soft);border:2px solid var(--ink);font-size:19px;font-weight:800">
+              이유 : 전하량 보존 — Ba<sup>2+</sup>(+2) 1개당 Cl<sup>−</sup>(−1) 2개 대응
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 20 (idx 19) : LESSON SUMMARY
+           ================================================================= -->
+      <section class="slide" data-title="핵심 정리 · 한눈에 보는 중화 반응과 적정">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">핵심 정리</span>
+            <h2>Ⅳ-2-1 중화 반응과 중화 적정 한눈에 정리</h2>
+          </div>
+        </div>
+
+        <div class="quad-grid">
+          <div class="ed-card quad-card">
+            <div class="quad-head">
+              <div class="step-num unit">1</div>
+              <h3>알짜 이온 반응식과 중화열</h3>
+            </div>
+            <p>모든 산·염기 중화의 본질은 <b>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</b>이며, 생성된 물이 최대인 <span class="blank-pill" data-blank>중화점</span> 에서 온도가 가장 높다.</p>
+            <div class="quad-foot">Na⁺, Cl⁻ 등 구경꾼 이온은 반응 전후 개수 보존</div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-head">
+              <div class="step-num unit">2</div>
+              <h3>이온 수 변화 추적</h3>
+            </div>
+            <p>일정량의 1가 산에 1가 염기를 가하면, H<sup>+</sup> 1개가 사라질 때 Na<sup>+</sup> 1개가 들어오므로 전체 이온 수는 중화점까지 <span class="blank-pill" data-blank>일정</span> 하다.</p>
+            <div class="quad-foot">중화점 이후부터는 가한 이온만큼 전체 이온 수 증가</div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-head">
+              <div class="step-num unit">3</div>
+              <h3>중화 반응의 양적 관계</h3>
+            </div>
+            <p>완전 중화 조건 <b>n(H<sup>+</sup>) = n(OH<sup>−</sup>)</b>에서 유도되는 일반식은 <span class="blank-pill" data-blank>n M V = n' M' V'</span> 이다.</p>
+            <div class="quad-foot">H₂SO₄(n=2), Ca(OH)₂(n'=2) 등 가수 확인 필수</div>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="quad-head">
+              <div class="step-num unit">4</div>
+              <h3>중화 적정과 지시약</h3>
+            </div>
+            <p>뷰렛의 표준 용액으로 삼각 플라스크의 미지 용액을 적정한다. 약산(식초)+강염기(NaOH) 적정에는 <span class="blank-pill" data-blank>페놀프탈레인</span> 이 적합하다.</p>
+            <div class="quad-foot">옅은 붉은색이 30초 이상 유지되는 순간이 종말점</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           학습지 훈련 ① : 중화 반응 양적 관계 (a·x = b·y, nMV = n'M'V') 묶음 훈련
+           ================================================================= -->
+      <!-- =================================================================
+           학습지 훈련 ② : 중화 적정 & 혼합 용액 액성 판별 실전 기출
+           ================================================================= -->
+      <!-- =================================================================
+           SLIDE 21 (idx 20) : CLOSING O/X CHECK
+           ================================================================= -->
+      <section class="slide" data-title="마무리 확인 · O/X 퀴즈">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">형성 평가 · O/X 확인</span>
+            <h2>오늘 배운 핵심 개념 확인하기</h2>
+          </div>
+        </div>
+
+        <div class="ox-list">
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X). Na⁺과 Cl⁻은 반응에 참여하지 않는 구경꾼 이온으로 수용액 속에 이온 상태로 그대로 남아 있습니다."
+               data-no="다시 확인해 보세요. NaCl은 물에 잘 녹는 강전해질이므로 Na⁺과 Cl⁻은 앙금을 만들지 않고 구경꾼 이온으로 남습니다.">
+            <p>(1) 염산(HCl)과 수산화 나트륨(NaOH) 수용액이 반응하면 Na<sup>+</sup>과 Cl<sup>−</sup>이 결합해 흰색 앙금을 생성한다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O). H⁺ 1개가 물로 사라질 때마다 Na⁺ 1개가 들어오므로 중화점까지는 전체 이온 수가 일정하게 유지됩니다."
+               data-no="다시 확인해 보세요. 1가 산에 1가 염기를 가할 때 중화점 이전까지는 전체 이온 수가 변하지 않습니다.">
+            <p>(2) 일정량의 HCl 수용액에 NaOH 수용액을 가할 때, 중화점 이전까지 혼합 용액 속 전체 이온 수는 일정하게 유지된다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X). H₂SO₄는 2가 산(n = 2)이므로 2 × 0.1 M × 100 mL = 1 × 0.1 M × V'에서 V' = 200 mL가 필요합니다."
+               data-no="다시 확인해 보세요. 황산(H₂SO₄)은 1 mol당 H⁺을 2 mol 내놓는 2가 산이므로 0.1 M NaOH가 200 mL 필요합니다.">
+            <p>(3) 0.1 M H<sub>2</sub>SO<sub>4</sub> 수용액 100 mL를 완전히 중화하려면 0.1 M NaOH 수용액 100 mL가 필요하다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O). 증류수를 추가해도 삼각 플라스크 속 아세트산(H⁺)의 총 몰수는 변하지 않으므로 소비되는 NaOH 부피는 같습니다."
+               data-no="다시 확인해 보세요. 중화점은 농도가 아니라 산이 내놓은 H⁺의 총 몰수로 결정되므로 증류수를 더 넣어도 소비 부피는 같습니다.">
+            <p>(4) 식초 10.0 mL가 담긴 삼각 플라스크에 증류수 20 mL를 더 넣고 적정해도 중화점까지 소비되는 NaOH의 부피는 같다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb">O 또는 X 선택</span>
+            </div>
+          </div>
+
+          <div style="margin-top:4px;padding:16px 24px;border-radius:16px;background:var(--unit-soft);border:2.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:900">
+            <span>Ⅳ단원 「역동적인 화학 반응」 완료 · 성취기준 [12화학04-04][12화학04-05]</span>
+            <span style="color:var(--unit-ac)">수행평가 안내 · 전공 연계 화학 메커니즘 탐구 →</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- 4-3 차시 전용 인터랙션 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* Standard Chemistry Ion Palette */
+      const ION_STYLE = {
+        H:   { fill: '#EF4444', text: '#FFFFFF', label: 'H⁺',  r: 17 },
+        OH:  { fill: '#2563EB', text: '#FFFFFF', label: 'OH⁻', r: 17 },
+        Cl:  { fill: '#10B981', text: '#FFFFFF', label: 'Cl⁻', r: 17 },
+        Na:  { fill: '#F59E0B', text: '#141414', label: 'Na⁺', r: 17 },
+        H2O: { fill: '#E0F2FE', text: '#0369A1', label: 'H₂O', r: 16 }
+      };
+
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+      }
+
+      function drawIonCircle(ctx, type, x, y, scale) {
+        const st = ION_STYLE[type];
+        const r = st.r * (scale || 1);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = st.fill;
+        ctx.fill();
+        ctx.lineWidth = 2.4 * (scale || 1);
+        ctx.strokeStyle = '#141414';
+        ctx.stroke();
+
+        // Subtle gloss highlight
+        ctx.beginPath();
+        ctx.arc(x - r * 0.3, y - r * 0.32, r * 0.24, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.36)';
+        ctx.fill();
+
+        ctx.fillStyle = st.text;
+        ctx.font = '900 ' + Math.round(13 * (scale || 1)) + 'px Pretendard, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(st.label, x, y + 0.5);
+        ctx.restore();
+      }
+
+      function drawWaterMol(ctx, x, y, scale) {
+        const s = scale || 1;
+        ctx.save();
+        ctx.translate(x, y);
+        // Two H atoms
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 2 * s;
+        ctx.beginPath(); ctx.arc(-10 * s, 7 * s, 6.5 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(10 * s, 7 * s, 6.5 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Central O atom
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath(); ctx.arc(0, -2 * s, 10.5 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '900 ' + Math.round(9.5 * s) + 'px Pretendard, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('H₂O', 0, -1.5 * s);
+        ctx.restore();
+      }
+
+      /* =================================================================
+         SLIDE 1 (index 0) : COVER AMBIENT H+ + OH- -> H2O CANVAS
+         ================================================================= */
+      const coverCanvas = document.getElementById('coverCanvas');
+      if (coverCanvas && window.ChemWidgets) {
+        const cCtx = coverCanvas.getContext('2d');
+        const cParticles = [];
+        const cRipples = [];
+        const types = ['H', 'OH', 'H', 'OH', 'Cl', 'Na', 'H2O'];
+
+        for (let i = 0; i < 34; i++) {
+          const t = types[i % types.length];
+          cParticles.push({
+            type: t,
+            x: Math.random() * 1920,
+            y: Math.random() * 1080,
+            vx: (Math.random() - 0.5) * 1.15,
+            vy: (Math.random() - 0.5) * 1.15,
+            scale: 0.95 + Math.random() * 0.45,
+            cooldown: 0
+          });
+        }
+
+        window.ChemWidgets.createManagedLoop(Array.from(document.querySelectorAll('.slide')).indexOf(coverCanvas.closest('.slide')), function () {
+          cCtx.clearRect(0, 0, 1920, 1080);
+
+          // Update & collide H+ with OH- -> soft neutralization ripple + H2O
+          for (let i = 0; i < cParticles.length; i++) {
+            const p = cParticles[i];
+            p.x += p.vx; p.y += p.vy;
+            if (p.cooldown > 0) p.cooldown--;
+            if (p.x < -40) p.x = 1960;
+            if (p.x > 1960) p.x = -40;
+            if (p.y < -40) p.y = 1120;
+            if (p.y > 1120) p.y = -40;
+          }
+
+          for (let i = 0; i < cParticles.length; i++) {
+            const a = cParticles[i];
+            if (a.type !== 'H' || a.cooldown > 0) continue;
+            for (let j = 0; j < cParticles.length; j++) {
+              const b = cParticles[j];
+              if (b.type !== 'OH' || b.cooldown > 0) continue;
+              const dx = a.x - b.x, dy = a.y - b.y;
+              if (dx * dx + dy * dy < 1850) {
+                const mx = (a.x + b.x) * 0.5;
+                const my = (a.y + b.y) * 0.5;
+                cRipples.push({ x: mx, y: my, r: 12, alpha: 0.65 });
+                a.cooldown = 160;
+                b.cooldown = 160;
+                a.vx = -a.vx; a.vy = -a.vy;
+                b.vx = -b.vx; b.vy = -b.vy;
+              }
+            }
+          }
+
+          // Draw ripples
+          for (let k = cRipples.length - 1; k >= 0; k--) {
+            const rp = cRipples[k];
+            rp.r += 1.4;
+            rp.alpha -= 0.012;
+            if (rp.alpha <= 0) {
+              cRipples.splice(k, 1);
+              continue;
+            }
+            cCtx.save();
+            cCtx.beginPath();
+            cCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            cCtx.strokeStyle = 'rgba(109, 40, 217, ' + rp.alpha.toFixed(2) + ')';
+            cCtx.lineWidth = 3.5;
+            cCtx.stroke();
+            cCtx.fillStyle = 'rgba(217, 255, 0, ' + (rp.alpha * 0.5).toFixed(2) + ')';
+            cCtx.fill();
+            cCtx.restore();
+          }
+
+          // Draw particles softly
+          cParticles.forEach(function (p) {
+            cCtx.save();
+            cCtx.globalAlpha = 0.34;
+            if (p.type === 'H2O') {
+              drawWaterMol(cCtx, p.x, p.y, p.scale * 1.15);
+            } else {
+              drawIonCircle(cCtx, p.type, p.x, p.y, p.scale * 1.1);
+            }
+            cCtx.restore();
+          });
+        });
+      }
+
+      /* =================================================================
+         SLIDE 8 (index 7) : INTERACTIVE NEUTRALIZATION SIMULATOR
+         Fixed HCl (4 H+, 4 Cl-) + variable NaOH (0..8)
+         ================================================================= */
+      const neutBeakerCanvas = document.getElementById('neutBeakerCanvas');
+      const neutGraphCanvas = document.getElementById('neutGraphCanvas');
+      const neutSlider = document.getElementById('neutSlider');
+
+      if (neutBeakerCanvas && neutGraphCanvas && neutSlider && window.ChemWidgets) {
+        const bCtx = neutBeakerCanvas.getContext('2d');
+        const gCtx = neutGraphCanvas.getContext('2d');
+
+        let naohUnits = 0;
+        let neutParticles = [];
+        let neutRipples = [];
+
+        function getNeutMetrics(v) {
+          const h = Math.max(0, 4 - v);
+          const cl = 4;
+          const na = v;
+          const oh = Math.max(0, v - 4);
+          const water = Math.min(4, v);
+          const total = h + cl + na + oh;
+          // Realistic temperature model (°C): base 22.0, peak 28.0 at v=4, cools toward 24.4 at v=8
+          const temp = v <= 4
+            ? 22.0 + (v / 4) * 6.0
+            : 28.0 - ((v - 4) / 4) * 3.2;
+          return { h: h, cl: cl, na: na, oh: oh, water: water, total: total, temp: temp };
+        }
+
+        function getBtbVisual(v) {
+          if (v < 4) return { fill: 'rgba(250, 204, 21, 0.48)', top: '#FDE047', label: '산성 · BTB 노란색', bg: '#FEF08A', color: '#141414' };
+          if (v === 4) return { fill: 'rgba(16, 185, 129, 0.45)', top: '#34D399', label: '중화점 (중성) · BTB 초록색', bg: '#A7F3D0', color: '#065F46' };
+          return { fill: 'rgba(37, 99, 235, 0.40)', top: '#60A5FA', label: '염기성 · BTB 파란색', bg: '#BFDBFE', color: '#1E3A8A' };
+        }
+
+        function rebuildNeutParticles(v, withRipple) {
+          const m = getNeutMetrics(v);
+          const list = [];
+          const bkLeft = 175, bkRight = 565;
+          const liqTop = 210 - v * 11;
+          const liqBot = 408;
+
+          function spawn(type, count) {
+            for (let i = 0; i < count; i++) {
+              list.push({
+                type: type,
+                x: bkLeft + 34 + Math.random() * (bkRight - bkLeft - 68),
+                y: liqTop + 30 + Math.random() * (liqBot - liqTop - 54),
+                vx: (Math.random() - 0.5) * 1.4,
+                vy: (Math.random() - 0.5) * 1.4
+              });
+            }
+          }
+          spawn('H', m.h);
+          spawn('Cl', m.cl);
+          spawn('Na', m.na);
+          spawn('OH', m.oh);
+          spawn('H2O', m.water);
+          neutParticles = list;
+
+          if (withRipple) {
+            neutRipples.push({ x: 370, y: liqTop + 40, r: 10, alpha: 0.9 });
+          }
+
+          // Update DOM readouts
+          document.getElementById('neutVolLabel').textContent = v + ' 단위';
+          document.getElementById('cntH').textContent = m.h;
+          document.getElementById('cntCl').textContent = m.cl;
+          document.getElementById('cntNa').textContent = m.na;
+          document.getElementById('cntOH').textContent = m.oh;
+          document.getElementById('cntTotal').textContent = m.total + ' 개';
+          document.getElementById('cntWater').textContent = m.water + ' 개';
+          document.getElementById('cntTemp').textContent = m.temp.toFixed(1) + ' °C';
+
+          const btb = getBtbVisual(v);
+          const badge = document.getElementById('neutStateBadge');
+          badge.textContent = btb.label;
+          badge.style.background = btb.bg;
+          badge.style.color = btb.color;
+
+          document.querySelectorAll('#neutPresets .pill-btn').forEach(function (btn) {
+            btn.classList.toggle('on', parseInt(btn.dataset.v, 10) === v);
+          });
+        }
+
+        neutSlider.addEventListener('input', function () {
+          naohUnits = parseInt(neutSlider.value, 10);
+          rebuildNeutParticles(naohUnits, true);
+        });
+
+        document.querySelectorAll('#neutPresets .pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            naohUnits = parseInt(btn.dataset.v, 10);
+            neutSlider.value = naohUnits;
+            rebuildNeutParticles(naohUnits, true);
+          });
+        });
+
+        rebuildNeutParticles(0, false);
+
+        function drawNeutBeaker(frame) {
+          const W = neutBeakerCanvas.width, H = neutBeakerCanvas.height;
+          bCtx.clearRect(0, 0, W, H);
+
+          const m = getNeutMetrics(naohUnits);
+          const btb = getBtbVisual(naohUnits);
+          const bkLeft = 160, bkRight = 580, bkTop = 74, bkBot = 424;
+          const liqTop = 218 - naohUnits * 12;
+
+          // Subtle lab bench line
+          bCtx.fillStyle = '#E5DFD3';
+          bCtx.fillRect(0, bkBot + 2, W, H - bkBot);
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 2.5;
+          bCtx.beginPath(); bCtx.moveTo(0, bkBot + 2); bCtx.lineTo(W, bkBot + 2); bCtx.stroke();
+
+          // Liquid inside beaker with gentle wave
+          bCtx.save();
+          bCtx.beginPath();
+          bCtx.moveTo(bkLeft + 4, liqTop);
+          for (let x = bkLeft + 4; x <= bkRight - 4; x += 12) {
+            const wy = liqTop + Math.sin(x * 0.03 + frame * 0.06) * 3;
+            bCtx.lineTo(x, wy);
+          }
+          bCtx.lineTo(bkRight - 4, bkBot - 16);
+          bCtx.quadraticCurveTo(bkRight - 4, bkBot - 4, bkRight - 18, bkBot - 4);
+          bCtx.lineTo(bkLeft + 18, bkBot - 4);
+          bCtx.quadraticCurveTo(bkLeft + 4, bkBot - 4, bkLeft + 4, bkBot - 16);
+          bCtx.closePath();
+          bCtx.fillStyle = btb.fill;
+          bCtx.fill();
+
+          // Surface meniscus line
+          bCtx.strokeStyle = btb.top;
+          bCtx.lineWidth = 3;
+          bCtx.beginPath();
+          for (let x = bkLeft + 4; x <= bkRight - 4; x += 12) {
+            const wy = liqTop + Math.sin(x * 0.03 + frame * 0.06) * 3;
+            if (x === bkLeft + 4) bCtx.moveTo(x, wy);
+            else bCtx.lineTo(x, wy);
+          }
+          bCtx.stroke();
+          bCtx.restore();
+
+          // Neutralization ripples
+          for (let k = neutRipples.length - 1; k >= 0; k--) {
+            const rp = neutRipples[k];
+            rp.r += 2.6;
+            rp.alpha -= 0.025;
+            if (rp.alpha <= 0) { neutRipples.splice(k, 1); continue; }
+            bCtx.save();
+            bCtx.beginPath();
+            bCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            bCtx.strokeStyle = 'rgba(109, 40, 217, ' + rp.alpha.toFixed(2) + ')';
+            bCtx.lineWidth = 3;
+            bCtx.stroke();
+            bCtx.restore();
+          }
+
+          // Animate floating particles inside liquid bounds
+          const minX = bkLeft + 28, maxX = bkRight - 28;
+          const minY = liqTop + 26, maxY = bkBot - 28;
+          neutParticles.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < minX) { p.x = minX; p.vx *= -1; }
+            if (p.x > maxX) { p.x = maxX; p.vx *= -1; }
+            if (p.y < minY) { p.y = minY; p.vy *= -1; }
+            if (p.y > maxY) { p.y = maxY; p.vy *= -1; }
+
+            if (p.type === 'H2O') {
+              drawWaterMol(bCtx, p.x, p.y, 1.05);
+            } else {
+              drawIonCircle(bCtx, p.type, p.x, p.y, 1.08);
+            }
+          });
+
+          // Glass beaker outline
+          bCtx.save();
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 4;
+          bCtx.lineCap = 'round';
+          bCtx.beginPath();
+          bCtx.moveTo(bkLeft - 14, bkTop);
+          bCtx.lineTo(bkLeft, bkTop + 14);
+          bCtx.lineTo(bkLeft, bkBot - 18);
+          bCtx.quadraticCurveTo(bkLeft, bkBot, bkLeft + 18, bkBot);
+          bCtx.lineTo(bkRight - 18, bkBot);
+          bCtx.quadraticCurveTo(bkRight, bkBot, bkRight, bkBot - 18);
+          bCtx.lineTo(bkRight, bkTop + 14);
+          bCtx.lineTo(bkRight + 10, bkTop);
+          bCtx.stroke();
+
+          // Beaker ticks
+          bCtx.lineWidth = 2;
+          for (let t = 0; t < 4; t++) {
+            const ty = bkBot - 60 - t * 65;
+            bCtx.beginPath(); bCtx.moveTo(bkLeft + 10, ty); bCtx.lineTo(bkLeft + 30, ty); bCtx.stroke();
+          }
+          bCtx.restore();
+
+          // Top status pill inside canvas
+          bCtx.save();
+          drawRoundRect(bCtx, 22, 16, 540, 42, 12);
+          bCtx.fillStyle = naohUnits === 4 ? '#D9FF00' : '#FFFFFF';
+          bCtx.fill();
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 2.5;
+          bCtx.stroke();
+          bCtx.fillStyle = '#141414';
+          bCtx.font = '900 17px Pretendard, sans-serif';
+          bCtx.textAlign = 'left';
+          const statusMsg = naohUnits < 4
+            ? '산성 용액 · H⁺ 잔류 (' + m.h + '개) · 중화 진행 중'
+            : (naohUnits === 4
+              ? '완전 중화점 도달! H⁺ = 0, OH⁻ = 0 · 생성된 H₂O 최대 (최고 온도)'
+              : '염기성 용액 · OH⁻ 과잉 (' + m.oh + '개) · 전체 이온 수 증가');
+          bCtx.fillText(statusMsg, 38, 43);
+          bCtx.restore();
+
+          // Right-side realistic Thermometer
+          const tx = 690, tTop = 64, tBot = 368;
+          bCtx.save();
+          // Thermometer glass tube
+          drawRoundRect(bCtx, tx - 14, tTop, 28, tBot - tTop, 14);
+          bCtx.fillStyle = '#FFFFFF';
+          bCtx.fill();
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 3;
+          bCtx.stroke();
+
+          // Mercury level (22°C -> 28°C mapped cleanly)
+          const ratio = Math.max(0.08, Math.min(1, (m.temp - 20) / 10));
+          const fillH = (tBot - tTop - 26) * ratio;
+          bCtx.fillStyle = '#EF4444';
+          bCtx.fillRect(tx - 6, tBot - fillH, 12, fillH + 10);
+
+          // Bulb
+          bCtx.beginPath();
+          bCtx.arc(tx, tBot + 16, 24, 0, Math.PI * 2);
+          bCtx.fillStyle = '#EF4444';
+          bCtx.fill();
+          bCtx.strokeStyle = '#141414';
+          bCtx.lineWidth = 3;
+          bCtx.stroke();
+
+          // Thermometer label & value
+          bCtx.fillStyle = '#141414';
+          bCtx.font = '900 17px Pretendard, sans-serif';
+          bCtx.textAlign = 'center';
+          bCtx.fillText('온도계', tx, 44);
+          bCtx.fillStyle = '#DC2626';
+          bCtx.font = '900 19px Pretendard, sans-serif';
+          bCtx.fillText(m.temp.toFixed(1) + '°C', tx, tBot + 62);
+          bCtx.restore();
+
+          // Left legend strip inside beaker canvas
+          const legItems = [
+            { t: 'H', txt: 'H⁺' },
+            { t: 'OH', txt: 'OH⁻' },
+            { t: 'Cl', txt: 'Cl⁻' },
+            { t: 'Na', txt: 'Na⁺' },
+            { t: 'H2O', txt: 'H₂O' }
+          ];
+          legItems.forEach(function (it, idx) {
+            const ly = 110 + idx * 54;
+            if (it.t === 'H2O') drawWaterMol(bCtx, 50, ly, 0.85);
+            else drawIonCircle(bCtx, it.t, 50, ly, 0.85);
+            bCtx.fillStyle = '#141414';
+            bCtx.font = '900 16px Pretendard, sans-serif';
+            bCtx.textAlign = 'left';
+            bCtx.fillText(it.txt, 74, ly + 5);
+          });
+        }
+
+        function drawNeutGraph() {
+          const W = neutGraphCanvas.width, H = neutGraphCanvas.height;
+          gCtx.clearRect(0, 0, W, H);
+
+          const padL = 68, padR = 72, padT = 46, padB = 56;
+          const gw = W - padL - padR, gh = H - padT - padB;
+          function gx(v) { return padL + (v / 8) * gw; }
+          function gyIon(n) { return padT + gh - (n / 16) * gh; }
+          function gyTemp(t) { return padT + gh - ((t - 20) / 10) * gh; }
+
+          // Grid lines
+          gCtx.strokeStyle = '#E5DFD3';
+          gCtx.lineWidth = 1.5;
+          [0, 4, 8, 12, 16].forEach(function (n) {
+            const y = gyIon(n);
+            gCtx.beginPath(); gCtx.moveTo(padL, y); gCtx.lineTo(W - padR, y); gCtx.stroke();
+            gCtx.fillStyle = '#3F3F46';
+            gCtx.font = '800 14px Pretendard, sans-serif';
+            gCtx.textAlign = 'right';
+            gCtx.fillText(String(n), padL - 10, y + 5);
+          });
+
+          // Right Y-axis (Temp °C)
+          [22, 25, 28].forEach(function (t) {
+            const y = gyTemp(t);
+            gCtx.fillStyle = '#DC2626';
+            gCtx.font = '800 13px Pretendard, sans-serif';
+            gCtx.textAlign = 'left';
+            gCtx.fillText(t + '°C', W - padR + 10, y + 5);
+          });
+
+          // Equivalence vertical line
+          gCtx.save();
+          gCtx.setLineDash([6, 5]);
+          gCtx.strokeStyle = '#6D28D9';
+          gCtx.lineWidth = 2.5;
+          gCtx.beginPath(); gCtx.moveTo(gx(4), padT); gCtx.lineTo(gx(4), padT + gh); gCtx.stroke();
+          gCtx.restore();
+
+          gCtx.fillStyle = '#6D28D9';
+          gCtx.font = '900 14px Pretendard, sans-serif';
+          gCtx.textAlign = 'center';
+          gCtx.fillText('중화점 (4)', gx(4), padT - 12);
+
+          // Axes
+          gCtx.strokeStyle = '#141414';
+          gCtx.lineWidth = 2.8;
+          gCtx.beginPath();
+          gCtx.moveTo(padL, padT); gCtx.lineTo(padL, padT + gh); gCtx.lineTo(W - padR, padT + gh);
+          gCtx.stroke();
+
+          // X ticks
+          for (let v = 0; v <= 8; v += 2) {
+            gCtx.fillStyle = v === 4 ? '#6D28D9' : '#3F3F46';
+            gCtx.font = '900 14px Pretendard, sans-serif';
+            gCtx.textAlign = 'center';
+            gCtx.fillText(String(v), gx(v), padT + gh + 22);
+          }
+          gCtx.fillStyle = '#141414';
+          gCtx.font = '900 15px Pretendard, sans-serif';
+          gCtx.fillText('가한 NaOH 투입량 (단위)', padL + gw * 0.5, H - 10);
+
+          // Faint full reference curves
+          function drawCurve(pts, color, width, dashed) {
+            gCtx.save();
+            if (dashed) gCtx.setLineDash(dashed);
+            gCtx.strokeStyle = color;
+            gCtx.lineWidth = width;
+            gCtx.lineJoin = 'round';
+            gCtx.beginPath();
+            pts.forEach(function (pt, idx) {
+              if (idx === 0) gCtx.moveTo(pt[0], pt[1]);
+              else gCtx.lineTo(pt[0], pt[1]);
+            });
+            gCtx.stroke();
+            gCtx.restore();
+          }
+
+          // Background full curves (muted)
+          drawCurve([[gx(0), gyIon(8)], [gx(4), gyIon(8)], [gx(8), gyIon(16)]], 'rgba(109,40,217,0.28)', 3.5, [7, 5]);
+          drawCurve([[gx(0), gyTemp(22)], [gx(4), gyTemp(28)], [gx(8), gyTemp(24.8)]], 'rgba(220,38,38,0.28)', 3.5, [4, 4]);
+          drawCurve([[gx(0), gyIon(4)], [gx(8), gyIon(4)]], 'rgba(16,185,129,0.28)', 3.5);
+          drawCurve([[gx(0), gyIon(0)], [gx(8), gyIon(8)]], 'rgba(245,158,11,0.28)', 3.5);
+          drawCurve([[gx(0), gyIon(4)], [gx(4), gyIon(0)], [gx(8), gyIon(0)]], 'rgba(239,68,68,0.28)', 3.5);
+          drawCurve([[gx(0), gyIon(0)], [gx(4), gyIon(0)], [gx(8), gyIon(4)]], 'rgba(37,99,235,0.28)', 3.5);
+
+          // Active plotted curves up to naohUnits
+          const ptsTotal = [], ptsTemp = [], ptsCl = [], ptsNa = [], ptsH = [], ptsOH = [];
+          for (let v = 0; v <= naohUnits; v++) {
+            const m = getNeutMetrics(v);
+            ptsTotal.push([gx(v), gyIon(m.total)]);
+            ptsTemp.push([gx(v), gyTemp(m.temp)]);
+            ptsCl.push([gx(v), gyIon(m.cl)]);
+            ptsNa.push([gx(v), gyIon(m.na)]);
+            ptsH.push([gx(v), gyIon(m.h)]);
+            ptsOH.push([gx(v), gyIon(m.oh)]);
+          }
+          if (naohUnits > 0) {
+            drawCurve(ptsTotal, '#6D28D9', 4.5, [8, 5]);
+            drawCurve(ptsTemp, '#DC2626', 4, [5, 4]);
+            drawCurve(ptsCl, '#10B981', 4.5);
+            drawCurve(ptsNa, '#F59E0B', 4.5);
+            drawCurve(ptsH, '#EF4444', 4.5);
+            drawCurve(ptsOH, '#2563EB', 4.5);
+          }
+
+          // Current vertical cursor
+          const cx = gx(naohUnits);
+          gCtx.save();
+          gCtx.strokeStyle = '#141414';
+          gCtx.lineWidth = 2;
+          gCtx.beginPath(); gCtx.moveTo(cx, padT); gCtx.lineTo(cx, padT + gh); gCtx.stroke();
+          gCtx.restore();
+
+          // Current points
+          const curM = getNeutMetrics(naohUnits);
+          [
+            { y: gyIon(curM.total), c: '#6D28D9' },
+            { y: gyTemp(curM.temp), c: '#DC2626' },
+            { y: gyIon(curM.cl),    c: '#10B981' },
+            { y: gyIon(curM.na),    c: '#F59E0B' },
+            { y: gyIon(curM.h),     c: '#EF4444' },
+            { y: gyIon(curM.oh),    c: '#2563EB' }
+          ].forEach(function (d) {
+            gCtx.beginPath();
+            gCtx.arc(cx, d.y, 6.5, 0, Math.PI * 2);
+            gCtx.fillStyle = d.c;
+            gCtx.fill();
+            gCtx.strokeStyle = '#141414';
+            gCtx.lineWidth = 2;
+            gCtx.stroke();
+          });
+
+          // Top inline legend
+          const legends = [
+            { c: '#EF4444', t: 'H⁺' },
+            { c: '#10B981', t: 'Cl⁻' },
+            { c: '#F59E0B', t: 'Na⁺' },
+            { c: '#2563EB', t: 'OH⁻' },
+            { c: '#6D28D9', t: '전체 이온' },
+            { c: '#DC2626', t: '온도(점선)' }
+          ];
+          let lx = padL;
+          legends.forEach(function (lg) {
+            gCtx.fillStyle = lg.c;
+            gCtx.fillRect(lx, 12, 16, 8);
+            gCtx.fillStyle = '#141414';
+            gCtx.font = '900 13px Pretendard, sans-serif';
+            gCtx.textAlign = 'left';
+            gCtx.fillText(lg.t, lx + 21, 20);
+            lx += lg.t.length * 12 + 44;
+          });
+        }
+
+        window.ChemWidgets.createManagedLoop(Array.from(document.querySelectorAll('.slide')).indexOf(neutBeakerCanvas.closest('.slide')), function (frame) {
+          drawNeutBeaker(frame);
+          drawNeutGraph();
+        });
+      }
+
+      /* =================================================================
+         SLIDE 16 (index 15) : INTERACTIVE VINEGAR TITRATION VIRTUAL LAB
+         0.10 M NaOH dripping into 10.0 mL diluted vinegar (0.120 M CH3COOH)
+         Equivalence point = 12.0 mL
+         ================================================================= */
+      const titrLabCanvas = document.getElementById('titrLabCanvas');
+      const titrCurveCanvas = document.getElementById('titrCurveCanvas');
+
+      if (titrLabCanvas && titrCurveCanvas && window.ChemWidgets) {
+        const lCtx = titrLabCanvas.getContext('2d');
+        const pCtx = titrCurveCanvas.getContext('2d');
+
+        const CA = 0.120;      // 10x diluted vinegar CH3COOH molarity (M)
+        const VA = 10.0;       // mL
+        const CB = 0.100;      // NaOH standard molarity (M)
+        const KA = 1.8e-5;     // CH3COOH Ka
+        const KW = 1.0e-14;
+        const VEQ = 12.0;      // Exact equivalence volume (mL)
+        const MAX_V = 20.0;
+
+        let titrVol = 0.0;     // Added NaOH volume (mL)
+        let drops = [];        // Falling droplets
+        let pinkFlash = 0.0;   // Swirling temporary pink flash intensity (0..1)
+        let stopcockOpen = 0;  // Frames remaining with stopcock open
+        let swirlEnergy = 0.0; // Liquid wave intensity
+        let curvePoints = [];
+
+        // Exact charge-balance pH solver (monotone bisection)
+        function calcTitrationPH(vb) {
+          const vt = VA + vb;
+          const caEff = (CA * VA) / vt;
+          const cbEff = (CB * vb) / vt;
+          let lo = 0.0, hi = 14.0;
+          for (let iter = 0; iter < 30; iter++) {
+            const mid = (lo + hi) * 0.5;
+            const h = Math.pow(10, -mid);
+            const f = h + cbEff - (KW / h) - (caEff * KA) / (h + KA);
+            // f decreases as pH increases (since h decreases, KW/h increases, Ka/(h+Ka) increases)
+            if (f > 0) lo = mid;
+            else hi = mid;
+          }
+          return (lo + hi) * 0.5;
+        }
+
+        // Precompute full theoretical titration curve (0 to 20 mL, fine step near 12 mL)
+        for (let v = 0; v <= MAX_V + 0.001; v += 0.2) {
+          const vr = Math.round(v * 10) / 10;
+          curvePoints.push({ v: vr, ph: calcTitrationPH(vr) });
+        }
+
+        function updateTitrationReadout() {
+          const ph = calcTitrationPH(titrVol);
+          document.getElementById('titrVolRead').textContent = titrVol.toFixed(1) + ' mL';
+          const phEl = document.getElementById('titrPhRead');
+          phEl.textContent = ph.toFixed(2);
+          phEl.style.color = ph < 6.5 ? '#DC2626' : (ph < 9.5 ? '#BE185D' : '#7C3AED');
+
+          const badge = document.getElementById('titrPhaseBadge');
+          const indEl = document.getElementById('titrIndRead');
+          const calcBox = document.getElementById('titrCalcBox');
+          calcBox.classList.remove('done', 'over');
+
+          if (titrVol < 9.8) {
+            badge.textContent = '산성 · 무색';
+            badge.style.background = '#EDE9FE'; badge.style.color = '#6D28D9';
+            indEl.textContent = '무색 (산성)'; indEl.style.color = '#141414';
+            calcBox.innerHTML =
+              '<div style="color:var(--unit-ac);font-size:16px">자동 정량 계산 · n M V = n\' M\' V\'</div>' +
+              '<div>현재 NaOH ' + titrVol.toFixed(1) + ' mL 투입. 종말점에 도달하면 몰농도와 퍼센트 농도가 자동 산출됩니다.</div>';
+          } else if (titrVol < VEQ - 0.05) {
+            badge.textContent = '종말점 근접 · 분홍 잔상 주의!';
+            badge.style.background = '#FCE7F3'; badge.style.color = '#BE185D';
+            indEl.textContent = '분홍 잔상 후 무색'; indEl.style.color = '#BE185D';
+            calcBox.innerHTML =
+              '<div style="color:#BE185D;font-size:16px">종말점 직전! +0.2 mL 정밀 적하 권장</div>' +
+              '<div>방울이 닿을 때 분홍빛이 잠깐 퍼졌다 사라집니다. 천천히 한 방울씩 넣어 종말점을 찾으세요.</div>';
+          } else if (titrVol <= VEQ + 0.05) {
+            badge.textContent = '종말점 도달! 옅은 붉은색 유지';
+            badge.style.background = '#D9FF00'; badge.style.color = '#141414';
+            indEl.textContent = '옅은 붉은색 (종말점)'; indEl.style.color = '#DB2777';
+            calcBox.classList.add('done');
+            const mDil = (1 * CB * titrVol) / (1 * VA);
+            const mOrig = mDil * 10;
+            const massPct = (mOrig * 60) / (10 * 1.05);
+            calcBox.innerHTML =
+              '<div style="font-size:16px;color:#141414">종말점 완료 · 1 × M × 10.0 mL = 1 × 0.10 M × ' + titrVol.toFixed(1) + ' mL</div>' +
+              '<div>묽힌 식초 <b>M = ' + mDil.toFixed(3) + ' M</b> → 원액(10배) <b>' + mOrig.toFixed(2) + ' M</b> → 질량 백분율 <b>' + massPct.toFixed(2) + ' %</b> (d=1.05 g/mL)</div>';
+          } else {
+            badge.textContent = '과적정! 진한 붉은색 (종말점 초과)';
+            badge.style.background = '#FFE4E6'; badge.style.color = '#E11D48';
+            indEl.textContent = '진한 붉은색 (염기성)'; indEl.style.color = '#E11D48';
+            calcBox.classList.add('over');
+            const mDil = (1 * CB * titrVol) / (1 * VA);
+            const mOrig = mDil * 10;
+            const massPct = (mOrig * 60) / (10 * 1.05);
+            calcBox.innerHTML =
+              '<div style="font-size:16px;color:#E11D48">과적정 오차 발생! (종말점 12.0 mL 초과 · 초기화 후 재도전)</div>' +
+              '<div>초과 부피(' + titrVol.toFixed(1) + ' mL)로 계산 시 M = ' + mDil.toFixed(3) + ' M (원액 ' + mOrig.toFixed(2) + ' M · ' + massPct.toFixed(2) + ' %)로 실제보다 크게 측정됨</div>';
+          }
+        }
+
+        function addTitration(delta) {
+          if (titrVol >= MAX_V) return;
+          titrVol = Math.min(MAX_V, Math.round((titrVol + delta) * 10) / 10);
+          stopcockOpen = delta >= 1.0 ? 22 : 12;
+          swirlEnergy = 1.0;
+
+          // Spawn realistic falling droplets from burette tip (x=370, y=300)
+          const numDrops = delta >= 1.0 ? 4 : 1;
+          for (let i = 0; i < numDrops; i++) {
+            drops.push({
+              x: 370 + (Math.random() - 0.5) * 2,
+              y: 298 - i * 16,
+              vy: 2.2,
+              r: delta >= 1.0 ? 5.2 : 4.2
+            });
+          }
+
+          // Near equivalence point, trigger swirling faint pink flash
+          if (titrVol >= 9.0 && titrVol < VEQ) {
+            pinkFlash = titrVol >= 10.6 ? 0.95 : 0.52;
+          } else if (titrVol < 9.0) {
+            pinkFlash = 0.24;
+          }
+
+          updateTitrationReadout();
+        }
+
+        document.getElementById('btnAdd10').addEventListener('click', function () { addTitration(1.0); });
+        document.getElementById('btnAdd02').addEventListener('click', function () { addTitration(0.2); });
+        document.getElementById('btnTitrReset').addEventListener('click', function () {
+          titrVol = 0.0;
+          drops = [];
+          pinkFlash = 0.0;
+          stopcockOpen = 0;
+          swirlEnergy = 0.0;
+          updateTitrationReadout();
+        });
+
+        updateTitrationReadout();
+
+        function drawTitrationLab(frame) {
+          const W = titrLabCanvas.width, H = titrLabCanvas.height;
+          lCtx.clearRect(0, 0, W, H);
+
+          if (stopcockOpen > 0) stopcockOpen--;
+          if (swirlEnergy > 0) swirlEnergy = Math.max(0, swirlEnergy - 0.02);
+          if (pinkFlash > 0) pinkFlash = Math.max(0, pinkFlash - (titrVol >= 10.6 ? 0.011 : 0.022));
+
+          const cx = 370; // Centerline of burette & conical flask
+
+          // 1. Retort Stand (Base + Vertical Rod + Clamp)
+          lCtx.fillStyle = '#334155';
+          lCtx.strokeStyle = '#141414';
+          lCtx.lineWidth = 3;
+          drawRoundRect(lCtx, 130, 488, 360, 22, 6);
+          lCtx.fill(); lCtx.stroke();
+          // Vertical rod
+          lCtx.fillStyle = '#94A3B8';
+          lCtx.fillRect(184, 24, 14, 464);
+          lCtx.strokeRect(184, 24, 14, 464);
+          // Burette clamp arm
+          lCtx.fillStyle = '#64748B';
+          lCtx.fillRect(198, 126, 154, 12);
+          lCtx.strokeRect(198, 126, 154, 12);
+          lCtx.fillStyle = '#141414';
+          drawRoundRect(lCtx, 178, 120, 26, 24, 5);
+          lCtx.fill();
+
+          // White porcelain tile under conical flask (for spotting pale pink!)
+          lCtx.fillStyle = '#FFFFFF';
+          drawRoundRect(lCtx, 250, 474, 240, 14, 5);
+          lCtx.fill(); lCtx.stroke();
+
+          // 2. Realistic Glass Burette (0 mL at top y=48 to 25 mL at y=228)
+          const burTop = 30, burBot = 244, burW = 34;
+          const zeroY = 50, maxTickY = 228;
+          const liquidY = zeroY + (titrVol / 25.0) * (maxTickY - zeroY);
+
+          // Burette glass body background
+          lCtx.fillStyle = 'rgba(255,255,255,0.92)';
+          lCtx.fillRect(cx - burW / 2, burTop, burW, burBot - burTop);
+
+          // NaOH solution inside burette (pale cool blue tint)
+          lCtx.fillStyle = 'rgba(147, 197, 253, 0.55)';
+          lCtx.fillRect(cx - burW / 2 + 2, liquidY, burW - 4, burBot - liquidY);
+          // Concave meniscus
+          lCtx.beginPath();
+          lCtx.moveTo(cx - burW / 2 + 2, liquidY - 2);
+          lCtx.quadraticCurveTo(cx, liquidY + 5, cx + burW / 2 - 2, liquidY - 2);
+          lCtx.strokeStyle = '#2563EB';
+          lCtx.lineWidth = 2.4;
+          lCtx.stroke();
+
+          // Burette glass walls
+          lCtx.strokeStyle = '#141414';
+          lCtx.lineWidth = 3;
+          lCtx.beginPath();
+          lCtx.moveTo(cx - burW / 2 - 5, burTop);
+          lCtx.lineTo(cx - burW / 2, burTop + 6);
+          lCtx.lineTo(cx - burW / 2, burBot);
+          lCtx.lineTo(cx - 7, burBot + 10);
+          lCtx.moveTo(cx + burW / 2 + 5, burTop);
+          lCtx.lineTo(cx + burW / 2, burTop + 6);
+          lCtx.lineTo(cx + burW / 2, burBot);
+          lCtx.lineTo(cx + 7, burBot + 10);
+          lCtx.stroke();
+
+          // Burette graduation ticks (0, 5, 10, 15, 20, 25 mL)
+          for (let ml = 0; ml <= 25; ml += 1) {
+            const ty = zeroY + (ml / 25.0) * (maxTickY - zeroY);
+            const major = ml % 5 === 0;
+            lCtx.beginPath();
+            lCtx.moveTo(cx - burW / 2, ty);
+            lCtx.lineTo(cx - burW / 2 + (major ? 14 : 7), ty);
+            lCtx.strokeStyle = '#141414';
+            lCtx.lineWidth = major ? 2 : 1.1;
+            lCtx.stroke();
+            if (major) {
+              lCtx.fillStyle = '#141414';
+              lCtx.font = '800 13px Pretendard, sans-serif';
+              lCtx.textAlign = 'left';
+              lCtx.fillText(ml + ' mL', cx + burW / 2 + 8, ty + 4);
+            }
+          }
+
+          // Burette lower stopcock assembly (rotates vertically when open!)
+          const scY = 264;
+          lCtx.fillStyle = '#FFFFFF';
+          lCtx.fillRect(cx - 7, burBot + 10, 14, 34);
+          lCtx.strokeRect(cx - 7, burBot + 10, 14, 34);
+
+          // Tapered glass tip
+          lCtx.beginPath();
+          lCtx.moveTo(cx - 7, burBot + 44);
+          lCtx.lineTo(cx - 3, 298);
+          lCtx.lineTo(cx + 3, 298);
+          lCtx.lineTo(cx + 7, burBot + 44);
+          lCtx.closePath();
+          lCtx.fillStyle = '#E0F2FE';
+          lCtx.fill(); lCtx.stroke();
+
+          // Stopcock valve body & rotating handle
+          lCtx.save();
+          lCtx.translate(cx, scY);
+          lCtx.fillStyle = '#F59E0B';
+          drawRoundRect(lCtx, -14, -7, 28, 14, 4);
+          lCtx.fill(); lCtx.stroke();
+          // Handle (horizontal = closed, vertical = open)
+          const isOpen = stopcockOpen > 0;
+          lCtx.fillStyle = isOpen ? '#10B981' : '#EF4444';
+          if (isOpen) {
+            drawRoundRect(lCtx, 12, -16, 12, 32, 4);
+          } else {
+            drawRoundRect(lCtx, 10, -5, 28, 10, 4);
+          }
+          lCtx.fill(); lCtx.stroke();
+          lCtx.restore();
+
+          // Label for burette
+          lCtx.fillStyle = '#1D4ED8';
+          lCtx.font = '900 16px Pretendard, sans-serif';
+          lCtx.textAlign = 'left';
+          lCtx.fillText('표준 용액', 462, 56);
+          lCtx.fillStyle = '#141414';
+          lCtx.font = '900 18px Pretendard, sans-serif';
+          lCtx.fillText('0.10 M NaOH', 462, 78);
+          lCtx.fillStyle = '#6B7280';
+          lCtx.font = '800 14px Pretendard, sans-serif';
+          lCtx.fillText('눈금: ' + titrVol.toFixed(1) + ' mL', 462, 100);
+
+          // 3. Falling droplets physics
+          const flaskLiqY = 418 - (titrVol / MAX_V) * 26;
+          for (let i = drops.length - 1; i >= 0; i--) {
+            const d = drops[i];
+            d.vy += 0.35;
+            d.y += d.vy;
+            if (d.y >= flaskLiqY) {
+              drops.splice(i, 1);
+              continue;
+            }
+            if (d.y >= 296) {
+              lCtx.save();
+              lCtx.beginPath();
+              lCtx.moveTo(d.x, d.y - d.r * 1.5);
+              lCtx.quadraticCurveTo(d.x + d.r, d.y, d.x, d.y + d.r);
+              lCtx.quadraticCurveTo(d.x - d.r, d.y, d.x, d.y - d.r * 1.5);
+              lCtx.fillStyle = '#2563EB';
+              lCtx.fill();
+              lCtx.strokeStyle = '#141414';
+              lCtx.lineWidth = 1.5;
+              lCtx.stroke();
+              lCtx.restore();
+            }
+          }
+
+          // 4. Conical (Erlenmeyer) Flask
+          const fkTop = 326, fkNeckBot = 360, fkBot = 474;
+          const neckHalf = 24, baseHalf = 92;
+
+          // Compute solution fill color smoothly
+          let solColor = 'rgba(241, 245, 249, 0.72)'; // colorless clear
+          let solTopStroke = '#94A3B8';
+          if (titrVol >= VEQ - 0.05 && titrVol <= VEQ + 0.05) {
+            // Permanent pale pink at exact equivalence point!
+            solColor = 'rgba(249, 168, 212, 0.62)';
+            solTopStroke = '#EC4899';
+          } else if (titrVol > VEQ + 0.05) {
+            // Over-titrated vivid magenta-pink
+            const overAmt = Math.min(1, (titrVol - VEQ) / 3.0);
+            solColor = 'rgba(236, 72, 153, ' + (0.55 + overAmt * 0.32).toFixed(2) + ')';
+            solTopStroke = '#BE185D';
+          }
+
+          // Clip inside conical flask geometry for liquid + swirling pink flash
+          lCtx.save();
+          lCtx.beginPath();
+          lCtx.moveTo(cx - neckHalf, fkTop);
+          lCtx.lineTo(cx - neckHalf, fkNeckBot);
+          lCtx.lineTo(cx - baseHalf, fkBot - 10);
+          lCtx.quadraticCurveTo(cx - baseHalf - 2, fkBot, cx - baseHalf + 12, fkBot);
+          lCtx.lineTo(cx + baseHalf - 12, fkBot);
+          lCtx.quadraticCurveTo(cx + baseHalf + 2, fkBot, cx + baseHalf, fkBot - 10);
+          lCtx.lineTo(cx + neckHalf, fkNeckBot);
+          lCtx.lineTo(cx + neckHalf, fkTop);
+          lCtx.closePath();
+          lCtx.clip();
+
+          // Liquid body with subtle swirl wave
+          const amp = 1.5 + swirlEnergy * 5.5;
+          lCtx.beginPath();
+          lCtx.moveTo(cx - baseHalf - 10, flaskLiqY);
+          for (let x = cx - baseHalf - 10; x <= cx + baseHalf + 10; x += 8) {
+            const wy = flaskLiqY + Math.sin(x * 0.05 + frame * 0.14) * amp;
+            lCtx.lineTo(x, wy);
+          }
+          lCtx.lineTo(cx + baseHalf + 10, fkBot + 4);
+          lCtx.lineTo(cx - baseHalf - 10, fkBot + 4);
+          lCtx.closePath();
+          lCtx.fillStyle = solColor;
+          lCtx.fill();
+
+          // Swirling local pink flash near drop point before equivalence!
+          if (pinkFlash > 0.01 && titrVol < VEQ - 0.05) {
+            const swirlR = 26 + (1 - pinkFlash) * 58;
+            const sx = cx + Math.sin(frame * 0.22) * 14 * pinkFlash;
+            const sy = flaskLiqY + 24;
+            const grad = lCtx.createRadialGradient(sx, sy, 4, sx, sy, swirlR);
+            grad.addColorStop(0, 'rgba(236, 72, 153, ' + (pinkFlash * 0.72).toFixed(2) + ')');
+            grad.addColorStop(1, 'rgba(249, 168, 212, 0)');
+            lCtx.fillStyle = grad;
+            lCtx.fillRect(cx - baseHalf, flaskLiqY - 8, baseHalf * 2, fkBot - flaskLiqY + 12);
+          }
+
+          // Liquid meniscus top stroke
+          lCtx.beginPath();
+          for (let x = cx - baseHalf - 10; x <= cx + baseHalf + 10; x += 8) {
+            const wy = flaskLiqY + Math.sin(x * 0.05 + frame * 0.14) * amp;
+            if (x === cx - baseHalf - 10) lCtx.moveTo(x, wy);
+            else lCtx.lineTo(x, wy);
+          }
+          lCtx.strokeStyle = solTopStroke;
+          lCtx.lineWidth = 2.5;
+          lCtx.stroke();
+          lCtx.restore();
+
+          // Conical flask glass outline
+          lCtx.save();
+          lCtx.strokeStyle = '#141414';
+          lCtx.lineWidth = 3.5;
+          lCtx.beginPath();
+          lCtx.moveTo(cx - neckHalf - 5, fkTop);
+          lCtx.lineTo(cx - neckHalf, fkTop + 4);
+          lCtx.lineTo(cx - neckHalf, fkNeckBot);
+          lCtx.lineTo(cx - baseHalf, fkBot - 10);
+          lCtx.quadraticCurveTo(cx - baseHalf - 2, fkBot, cx - baseHalf + 12, fkBot);
+          lCtx.lineTo(cx + baseHalf - 12, fkBot);
+          lCtx.quadraticCurveTo(cx + baseHalf + 2, fkBot, cx + baseHalf, fkBot - 10);
+          lCtx.lineTo(cx + neckHalf, fkNeckBot);
+          lCtx.lineTo(cx + neckHalf, fkTop + 4);
+          lCtx.lineTo(cx + neckHalf + 5, fkTop);
+          lCtx.stroke();
+
+          // Glass reflection highlight
+          lCtx.strokeStyle = 'rgba(255,255,255,0.65)';
+          lCtx.lineWidth = 4;
+          lCtx.beginPath();
+          lCtx.moveTo(cx - 34, 376);
+          lCtx.lineTo(cx - 68, 452);
+          lCtx.stroke();
+          lCtx.restore();
+
+          // Flask annotations
+          lCtx.fillStyle = '#DC2626';
+          lCtx.font = '900 16px Pretendard, sans-serif';
+          lCtx.textAlign = 'left';
+          lCtx.fillText('미지 용액 (식초)', 490, 392);
+          lCtx.fillStyle = '#141414';
+          lCtx.font = '800 15px Pretendard, sans-serif';
+          lCtx.fillText('10배 묽힌 CH₃COOH', 490, 414);
+          lCtx.fillText('10.0 mL + 페놀프탈레인', 490, 436);
+        }
+
+        function drawTitrationCurve() {
+          const W = titrCurveCanvas.width, H = titrCurveCanvas.height;
+          pCtx.clearRect(0, 0, W, H);
+
+          const padL = 62, padR = 32, padT = 26, padB = 48;
+          const gw = W - padL - padR, gh = H - padT - padB;
+          function px(v) { return padL + (v / MAX_V) * gw; }
+          function py(ph) { return padT + gh - (ph / 14.0) * gh; }
+
+          // Phenolphthalein color-change band (pH 8.2 ~ 10.0)
+          const bandTop = py(10.0), bandBot = py(8.2);
+          pCtx.fillStyle = 'rgba(244, 114, 182, 0.22)';
+          pCtx.fillRect(padL, bandTop, gw, bandBot - bandTop);
+          pCtx.fillStyle = '#BE185D';
+          pCtx.font = '800 13px Pretendard, sans-serif';
+          pCtx.textAlign = 'right';
+          pCtx.fillText('페놀프탈레인 변색 구간 (pH 8.2~10.0)', W - padR - 8, bandTop + 15);
+
+          // Grid lines
+          pCtx.strokeStyle = '#E5DFD3';
+          pCtx.lineWidth = 1.4;
+          [0, 2, 4, 6, 7, 8, 10, 12, 14].forEach(function (ph) {
+            const y = py(ph);
+            if (ph === 7) {
+              pCtx.save();
+              pCtx.setLineDash([5, 5]);
+              pCtx.strokeStyle = '#94A3B8';
+              pCtx.beginPath(); pCtx.moveTo(padL, y); pCtx.lineTo(W - padR, y); pCtx.stroke();
+              pCtx.restore();
+            } else {
+              pCtx.beginPath(); pCtx.moveTo(padL, y); pCtx.lineTo(W - padR, y); pCtx.stroke();
+            }
+            if (ph % 2 === 0 || ph === 7) {
+              pCtx.fillStyle = ph === 7 ? '#059669' : '#3F3F46';
+              pCtx.font = '800 13px Pretendard, sans-serif';
+              pCtx.textAlign = 'right';
+              pCtx.fillText(String(ph), padL - 8, y + 4);
+            }
+          });
+
+          // Equivalence vertical guide (12.0 mL)
+          pCtx.save();
+          pCtx.setLineDash([6, 5]);
+          pCtx.strokeStyle = '#6D28D9';
+          pCtx.lineWidth = 2;
+          pCtx.beginPath(); pCtx.moveTo(px(VEQ), padT); pCtx.lineTo(px(VEQ), padT + gh); pCtx.stroke();
+          pCtx.restore();
+
+          // Axes
+          pCtx.strokeStyle = '#141414';
+          pCtx.lineWidth = 2.6;
+          pCtx.beginPath();
+          pCtx.moveTo(padL, padT); pCtx.lineTo(padL, padT + gh); pCtx.lineTo(W - padR, padT + gh);
+          pCtx.stroke();
+
+          // X ticks
+          for (let v = 0; v <= MAX_V; v += 4) {
+            pCtx.fillStyle = v === 12 ? '#6D28D9' : '#3F3F46';
+            pCtx.font = '900 13px Pretendard, sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText(v + ' mL', px(v), padT + gh + 20);
+          }
+          pCtx.fillStyle = '#141414';
+          pCtx.font = '900 14px Pretendard, sans-serif';
+          pCtx.fillText('가한 0.10 M NaOH의 부피 (mL)', padL + gw * 0.5, H - 8);
+
+          // Y title
+          pCtx.save();
+          pCtx.translate(18, padT + gh * 0.5);
+          pCtx.rotate(-Math.PI / 2);
+          pCtx.fillStyle = '#141414';
+          pCtx.font = '900 15px Pretendard, sans-serif';
+          pCtx.textAlign = 'center';
+          pCtx.fillText('pH', 0, 0);
+          pCtx.restore();
+
+          // Faint full reference S-curve
+          pCtx.beginPath();
+          curvePoints.forEach(function (pt, idx) {
+            if (idx === 0) pCtx.moveTo(px(pt.v), py(pt.ph));
+            else pCtx.lineTo(px(pt.v), py(pt.ph));
+          });
+          pCtx.strokeStyle = 'rgba(109, 40, 217, 0.22)';
+          pCtx.lineWidth = 3;
+          pCtx.stroke();
+
+          // Active traced S-curve up to titrVol
+          pCtx.beginPath();
+          let started = false;
+          curvePoints.forEach(function (pt) {
+            if (pt.v <= titrVol + 0.001) {
+              if (!started) { pCtx.moveTo(px(pt.v), py(pt.ph)); started = true; }
+              else pCtx.lineTo(px(pt.v), py(pt.ph));
+            }
+          });
+          pCtx.lineTo(px(titrVol), py(calcTitrationPH(titrVol)));
+          pCtx.strokeStyle = '#6D28D9';
+          pCtx.lineWidth = 4.5;
+          pCtx.stroke();
+
+          // Equivalence point marker (once reached)
+          if (titrVol >= VEQ - 0.05) {
+            const eqPh = calcTitrationPH(VEQ);
+            pCtx.beginPath();
+            pCtx.arc(px(VEQ), py(eqPh), 8.5, 0, Math.PI * 2);
+            pCtx.fillStyle = '#D9FF00';
+            pCtx.fill();
+            pCtx.strokeStyle = '#141414';
+            pCtx.lineWidth = 2.5;
+            pCtx.stroke();
+
+            pCtx.fillStyle = '#141414';
+            pCtx.font = '900 13px Pretendard, sans-serif';
+            pCtx.textAlign = 'left';
+            pCtx.fillText('중화점 (12.0 mL, pH ' + eqPh.toFixed(2) + ')', px(VEQ) + 12, py(eqPh) + 4);
+          }
+
+          // Current point dot
+          const curPh = calcTitrationPH(titrVol);
+          pCtx.beginPath();
+          pCtx.arc(px(titrVol), py(curPh), 7.5, 0, Math.PI * 2);
+          pCtx.fillStyle = curPh >= 8.2 ? '#EC4899' : '#EF4444';
+          pCtx.fill();
+          pCtx.strokeStyle = '#141414';
+          pCtx.lineWidth = 2.5;
+          pCtx.stroke();
+        }
+
+        window.ChemWidgets.createManagedLoop(Array.from(document.querySelectorAll('.slide')).indexOf(titrLabCanvas.closest('.slide')), function (frame) {
+          drawTitrationLab(frame);
+          drawTitrationCurve();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="주요 탄화수소 4종의 구조와 실생활 활용">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">결합 방식에 따른 주요 탄화수소 4종 구조와 실생활 활용</text>
+  <!-- 2x2 grid -->
+  <rect x="28" y="64" width="382" height="200" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="48" y="82" width="170" height="32" rx="9" fill="#1D4ED8"/>
+  <text x="133" y="104" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">메테인 (CH₄ · 단일)</text>
+  <text x="220" y="164" text-anchor="middle" font-size="28" font-weight="900" fill="#141414">H–C(H)₂–H  (정사면체)</text>
+  <text x="220" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#1E40AF">천연가스(LNG) 주성분 · 가정용 도시가스</text>
+  <text x="220" y="238" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">무극성 분자 · 공기보다 가벼움</text>
+
+  <rect x="430" y="64" width="382" height="200" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <rect x="450" y="82" width="218" height="32" rx="9" fill="#059669"/>
+  <text x="559" y="104" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">프로페인·뷰테인 (C₃H₈·C₄H₁₀)</text>
+  <text x="621" y="164" text-anchor="middle" font-size="26" font-weight="900" fill="#141414">CH₃–CH₂–CH₃ (사슬 알케인)</text>
+  <text x="621" y="206" text-anchor="middle" font-size="16" font-weight="800" fill="#065F46">액화 석유 가스(LPG) · 휴대용 부탄가스</text>
+  <text x="621" y="238" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">압력으로 쉽게 액화 · 공기보다 무거움</text>
+
+  <rect x="28" y="286" width="382" height="200" rx="18" fill="#FEF3C7" stroke="#141414" stroke-width="3"/>
+  <rect x="48" y="304" width="180" height="32" rx="9" fill="#D97706"/>
+  <text x="138" y="326" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">에텐 (C₂H₄ · 이중 결합)</text>
+  <text x="220" y="386" text-anchor="middle" font-size="30" font-weight="900" fill="#92400E">H₂C = CH₂  (평면 구조)</text>
+  <text x="220" y="428" text-anchor="middle" font-size="16" font-weight="800" fill="#B45309">식물 호르몬(바나나·사과 숙성) · PE 원료</text>
+  <text x="220" y="460" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">불포화 탄화수소(알켄) → 첨가 반응 활발</text>
+
+  <rect x="430" y="286" width="382" height="200" rx="18" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+  <rect x="450" y="304" width="188" height="32" rx="9" fill="#DC2626"/>
+  <text x="544" y="326" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">에타인 (C₂H₂ · 삼중 결합)</text>
+  <text x="621" y="386" text-anchor="middle" font-size="30" font-weight="900" fill="#DC2626">H–C ≡ C–H  (직선형)</text>
+  <text x="621" y="428" text-anchor="middle" font-size="16" font-weight="800" fill="#B91C1C">초고온(3000℃) 금속 용접 · 절단 연료</text>
+  <text x="621" y="460" text-anchor="middle" font-size="14.5" font-weight="700" fill="#475569">불포화 탄화수소(알카인 · 아세틸렌)</text>
+
+</svg>

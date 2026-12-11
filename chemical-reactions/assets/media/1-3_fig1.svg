@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="강산 강염기 중화 적정 곡선">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">강산(0.1 M HCl 100 mL) + 강염기(0.1 M NaOH) 중화 적정 곡선</text>
+  <!-- Indicator color bands -->
+  <rect x="100" y="176" width="660" height="44" fill="#FCE7F3" opacity="0.8"/>
+  <text x="752" y="203" text-anchor="end" font-size="14.5" font-weight="900" fill="#BE185D">페놀프탈레인 변색 (pH 8.2~10.0)</text>
+  <rect x="100" y="294" width="660" height="36" fill="#FEF3C7" opacity="0.8"/>
+  <text x="752" y="317" text-anchor="end" font-size="14.5" font-weight="900" fill="#B45309">메틸 오렌지 변색 (pH 3.1~4.4)</text>
+
+  <!-- Axes: y pH 0=410, pH 7=250, pH 14=90 -->
+  <line x1="100" y1="410" x2="775" y2="410" stroke="#141414" stroke-width="3.5"/>
+  <line x1="100" y1="410" x2="100" y2="82" stroke="#141414" stroke-width="3.5"/>
+  <text x="775" y="400" text-anchor="end" font-size="15.5" font-weight="900" fill="#334155">넣어 준 0.1 M NaOH 부피 (mL) →</text>
+  <text x="46" y="250" text-anchor="middle" font-size="18" font-weight="900" transform="rotate(-90 46 250)">pH</text>
+
+  <g font-size="15" font-weight="900" text-anchor="end" fill="#334155">
+    <text x="90" y="96">14</text><text x="90" y="182">10</text>
+    <text x="90" y="256" fill="#059669">7</text><text x="90" y="324">4</text><text x="90" y="392">1</text>
+  </g>
+  <g font-size="15" font-weight="900" text-anchor="middle" fill="#334155">
+    <text x="100" y="434">0</text><text x="260" y="434">50</text>
+    <text x="420" y="434" fill="#DC2626">100 (당량점)</text><text x="580" y="434">150</text><text x="740" y="434">200</text>
+  </g>
+
+  <!-- S-curve -->
+  <path d="M 100 387 C 220 380, 385 372, 412 342 C 418 320, 420 280, 420 250 C 420 220, 422 178, 428 158 C 455 128, 600 120, 745 114" fill="none" stroke="#1D4ED8" stroke-width="5.5"/>
+  <!-- Equivalence point dot -->
+  <line x1="100" y1="250" x2="420" y2="250" stroke="#059669" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="420" y1="250" x2="420" y2="410" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <circle cx="420" cy="250" r="10" fill="#D9FF00" stroke="#141414" stroke-width="3"/>
+  <rect x="444" y="228" width="218" height="44" rx="10" fill="#141414"/>
+  <text x="553" y="256" text-anchor="middle" font-size="16" font-weight="900" fill="#D9FF00">중화점 (100 mL, pH 7.0)</text>
+
+  <rect x="64" y="464" width="712" height="38" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="420" y="489" text-anchor="middle" font-size="14.5" font-weight="900" fill="#1D4ED8">당량점 부근 pH 급변 구간(pH 3~11)이 넓어 메틸 오렌지 · BTB · 페놀프탈레인 모두 사용 가능!</text>
+
+</svg>

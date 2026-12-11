@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="얼음의 육각형 수소 결합 구조와 액체 물의 배열 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">얼음이 물 위에 뜨는 이유: 육각형 수소 결합의 빈 공간</text>
+  <!-- Left: Ice hexagonal ring with empty center -->
+  <rect x="28" y="64" width="378" height="428" rx="20" fill="#E0F2FE" stroke="#141414" stroke-width="3"/>
+  <rect x="52" y="84" width="212" height="36" rx="10" fill="#0284C7"/>
+  <text x="158" y="108" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">고체 얼음 (0 ℃)</text>
+  <polygon points="217,154 295,199 295,289 217,334 139,289 139,199" fill="#FFFFFF" fill-opacity="0.72" stroke="#0284C7" stroke-width="4" stroke-dasharray="9 6"/>
+  <text x="217" y="240" text-anchor="middle" font-size="20" font-weight="900" fill="#0369A1">넓은 빈 공간</text>
+  <text x="217" y="266" text-anchor="middle" font-size="15" font-weight="800" fill="#0284C7">(육각형 고리 구조)</text>
+  <!-- 6 H2O molecules at hexagon vertices -->
+  <g stroke="#141414" stroke-width="2.5">
+    <circle cx="217" cy="154" r="15" fill="#EF4444"/><circle cx="295" cy="199" r="15" fill="#EF4444"/>
+    <circle cx="295" cy="289" r="15" fill="#EF4444"/><circle cx="217" cy="334" r="15" fill="#EF4444"/>
+    <circle cx="139" cy="289" r="15" fill="#EF4444"/><circle cx="139" cy="199" r="15" fill="#EF4444"/>
+  </g>
+  <rect x="48" y="370" width="338" height="102" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="217" y="400" text-anchor="middle" font-size="18" font-weight="900" fill="#0284C7">부피 ↑ · 밀도 ↓ (0.917 g/cm³)</text>
+  <text x="217" y="430" text-anchor="middle" font-size="15.5" font-weight="800" fill="#334155">물 분자 1개가 이웃 4개와 정사면체 수소 결합</text>
+  <text x="217" y="456" text-anchor="middle" font-size="15.5" font-weight="800" fill="#334155">→ 빈 공간이 생겨 물 위에 뜸 (수중 생태계 보호)</text>
+
+  <!-- Right: Liquid water denser packing -->
+  <rect x="434" y="64" width="378" height="428" rx="20" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="458" y="84" width="212" height="36" rx="10" fill="#1D4ED8"/>
+  <text x="564" y="108" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">액체 물 (4 ℃ 최대 밀도)</text>
+  <!-- Closely packed H2O molecules -->
+  <g stroke="#141414" stroke-width="2.5">
+    <circle cx="555" cy="192" r="15" fill="#EF4444"/><circle cx="605" cy="182" r="15" fill="#EF4444"/>
+    <circle cx="655" cy="198" r="15" fill="#EF4444"/><circle cx="580" cy="232" r="15" fill="#EF4444"/>
+    <circle cx="632" cy="240" r="15" fill="#EF4444"/><circle cx="684" cy="236" r="15" fill="#EF4444"/>
+    <circle cx="548" cy="276" r="15" fill="#EF4444"/><circle cx="602" cy="284" r="15" fill="#EF4444"/>
+    <circle cx="658" cy="288" r="15" fill="#EF4444"/><circle cx="624" cy="322" r="15" fill="#EF4444"/>
+  </g>
+  <rect x="454" y="370" width="338" height="102" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="623" y="400" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">부피 ↓ · 밀도 ↑ (1.000 g/cm³)</text>
+  <text x="623" y="430" text-anchor="middle" font-size="15.5" font-weight="800" fill="#334155">얼음이 녹으면 수소 결합 일부가 끊어지며</text>
+  <text x="623" y="456" text-anchor="middle" font-size="15.5" font-weight="800" fill="#334155">분자들이 빈 공간으로 채워져 더 빽빽해짐</text>
+
+</svg>

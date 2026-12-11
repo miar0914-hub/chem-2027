@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅳ-1-3 유효 충돌과 활성화 에너지 · 2022 개정 물질과 에너지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="4-3">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅳ-1-3 유효 충돌과 활성화 에너지">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅳ. 반응 속도 · 미래엔 p.106~107</div>
+          <h1 class="cover-title">4-3 <span class="ac">유효 충돌과 활성화 에너지</span></h1>
+          <p class="cover-desc">화학 반응이 일어나기 위한 두 가지 충돌 조건(방향·에너지)과 에너지 장벽인 활성화 에너지(Ea), 반응 엔탈피(ΔH)와의 관계를 탐구합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>화학 반응이 일어나기 위한 유효 충돌의 조건을 입자 모형으로 설명할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>활성화 에너지(Ea), 활성화물, 반응 엔탈피(ΔH = Ea − Ea')의 관계를 설명할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12물에04-03]</span>
+            <span class="cover-tag">학습지 IV-1-3 연동</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>분자들이 <span class="ac">부딪히기만 하면</span> 무조건 반응이 일어날까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="대기 중 일산화 질소(NO)와 오존(O₃)의 충돌 반응">
+            <div class="media-img-wrap">
+              <img src="../assets/media/4-3_motive.webp" alt="대기 중 일산화 질소(NO)와 오존(O₃)의 충돌 반응" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">대기 중 일산화 질소(NO)와 오존(O₃)의 충돌 반응</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>공기 중 수소와 산소 분자는 1초에 수십억 번 충돌하지만 상온에서는 물이 되지 않는다. 반응이 성공하려면 어떤 조건이 필요할까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 반응이 일어나는 <span class="blank-pill" data-blank>유효 충돌</span>이 되려면 ① <strong>적절한 충돌 방향</strong> + ② <strong>충분한 운동 에너지</strong>가 모두 필요하다.</p>
+              <p>• 반응이 일어나기 위해 넘어야 할 최소 에너지 언덕이 바로 <span class="blank-pill" data-blank>활성화 에너지(Ea)</span>이다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: <strong>유효 충돌 조건</strong>과 에너지 언덕(<strong>ΔH = Ea − Ea'</strong>)을 완벽히 해석합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 유효 충돌의 2가지 조건 -->
+      <section class="slide" data-title="유효 충돌의 두 가지 조건">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 충돌 이론</div>
+            <h2>입자들이 부딪히기만 하면 모두 <span class="ac">화학 반응</span>이 일어날까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>조건 1 · 공간적 조건</small>
+            <h3>반응에 <span class="blank-pill" data-blank>적합한 방향</span>으로 충돌</h3>
+            <p>예) NO + O<sub>3</sub> → NO<sub>2</sub> + O<sub>2</sub> 반응에서는 NO의 <strong>질소(N)</strong> 쪽이 오존의 산소 원자와 부딪혀야 새 결합이 형성된다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>조건 2 · 에너지 조건</small>
+            <h3><span class="blank-pill" data-blank>활성화 에너지(E<sub>a</sub>)</span> 이상의 에너지</h3>
+            <p>기존 반응물의 화학 결합을 끊을 수 있을 만큼 충분히 빠른 속도로 충돌해야 한다. 두 조건을 모두 만족한 충돌이 <strong>유효 충돌</strong>이다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: INTERACTIVE LAB - EFFECTIVE COLLISION LAUNCHER -->
+      <section class="slide" data-title="가상 실험실 · 유효 충돌 & 에너지 장벽 실험기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">INTERACTIVE LAB · NO + O₃ → NO₂ + O₂</div>
+            <h2><span class="ac">충돌 방향 · 운동 에너지</span> 유효 충돌 발사 실험기</h2>
+          </div>
+          <button class="ed-btn" id="colFireBtn">충돌 발사 ▶</button>
+        </div>
+        <div class="lab-grid">
+          <div class="ed-card lab-canvas-card">
+            <div class="lab-hd">
+              <b>NO(파랑 N · 빨강 O) + O₃(빨강 3개) 충돌 시험</b>
+              <span class="lab-pill" id="colStatusPill">방향과 에너지를 설정하고 발사!</span>
+            </div>
+            <canvas id="eaColCanvas" class="lab-canvas" width="900" height="500"></canvas>
+          </div>
+          <div class="ed-card lab-ctrl-card">
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>충돌 운동 에너지 E (장벽 E<sub>a</sub> = 50)</span><span class="ctrl-val" id="colEVal">70</span></div>
+              <input id="colE" class="ctrl-range" type="range" min="15" max="100" step="5" value="70" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>NO 분자 충돌 방향</span></div>
+              <div class="btn-row">
+                <button class="seg-btn on" id="colDirOk">적합 방향 (O-N → O₃)</button>
+                <button class="seg-btn" id="colDirBad">부적합 방향 (N-O → O₃)</button>
+              </div>
+            </div>
+            <div class="ed-card info-card soft" style="padding:16px 18px;box-shadow:none">
+              <small>판정 결과</small>
+              <p id="colResultTxt" style="font-size:18px">발사 버튼을 눌러 유효 충돌 여부를 확인하세요!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 활성화 에너지와 반응 엔탈피 관계 -->
+      <section class="slide" data-title="Ea, Ea'와 반응 엔탈피(ΔH)의 관계">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 미래엔 p.107 핵심</div>
+            <h2>정반응·역반응 <span class="ac">활성화 에너지</span>와 <span class="ac">ΔH</span>의 관계</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="info-stack">
+            <div class="formula-bar dark">
+              <span>ΔH = <span class="blank-pill" data-blank>E<sub>a</sub> − E<sub>a</sub>'</span></span>
+            </div>
+            <div class="ed-card info-card soft">
+              <small>활성화 상태 &amp; 활성화물</small>
+              <p>에너지 장벽의 정점에서 기존 결합이 끊어지고 새 결합이 형성되기 직전의 매우 불안정한 물질을 <span class="blank-pill" data-blank>활성화물</span>이라 한다.</p>
+            </div>
+          </div>
+          <div class="ed-card info-card">
+            <small>발열·흡열과 반응 속도</small>
+            <ul>
+              <li>발열 반응 (ΔH &lt; 0) : E<sub>a</sub> <span class="blank-pill" data-blank>&lt;</span> E<sub>a</sub>'</li>
+              <li>흡열 반응 (ΔH &gt; 0) : E<sub>a</sub> <span class="blank-pill" data-blank>&gt;</span> E<sub>a</sub>'</li>
+              <li>활성화 에너지(E<sub>a</sub>)가 <span class="blank-pill" data-blank>작을수록</span> 장벽을 넘기 쉬워 반응 속도가 빠르다!</li>
+              <li>학습지 Q1 (NO + O<sub>3</sub>): E<sub>a</sub> = 10.5, E<sub>a</sub>' = 210.0 → ΔH = <span class="blank-pill" data-blank>-199.5 kJ/mol</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: QUIZ -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 모형 &amp; 에너지 도표</div>
+            <h2><span class="ac">충돌 방향 모형</span>과 <span class="ac">활성화 에너지(Ea)</span> 도표</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="NO와 O₃ 분자의 충돌 방향 비교: (가) 반응 실패 vs (나) 적절한 방향으로 유효 충돌 성공!">
+            <div class="media-img-wrap">
+              <img src="../assets/media/4-3_fig1.svg" alt="NO와 O₃ 분자의 충돌 방향 비교: (가) 반응 실패 vs (나) 적절한 방향으로 유효 충돌 성공!" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">NO와 O₃ 분자의 충돌 방향 비교: (가) 반응 실패 vs (나) 적절한 방향으로 유효 충돌 성공!</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="NO + O₃ → NO₂ + O₂ 반응 경로에 따른 활성화물, 정·역반응 활성화 에너지, ΔH 도표">
+            <div class="media-img-wrap">
+              <img src="../assets/media/4-3_fig2.svg" alt="NO + O₃ → NO₂ + O₂ 반응 경로에 따른 활성화물, 정·역반응 활성화 에너지, ΔH 도표" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">NO + O₃ → NO₂ + O₂ 반응 경로에 따른 활성화물, 정·역반응 활성화 에너지, ΔH 도표</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="대표 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 확인 퀴즈</div>
+            <h2>활성화 에너지와 <span class="ac">반응 엔탈피</span> 계산</h2>
+          </div>
+        </div>
+        <div class="ed-card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px" data-quiz>
+          <h3 style="font-size:28px;font-weight:900;line-height:1.45">
+            어떤 화학 반응에서 정반응의 활성화 에너지 E<sub>a</sub> = 120 kJ/mol, 역반응의 활성화 에너지 E<sub>a</sub>' = 80 kJ/mol일 때, 이 반응의 ΔH와 반응 유형은?
+          </h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false" data-explain="ΔH = Ea - Ea' = 120 - 80 = +40 kJ/mol (흡열 반응)입니다.">① ΔH = -40 kJ/mol, &nbsp; 발열 반응</button>
+            <button class="quiz-opt" data-correct="true" data-explain="ΔH = Ea - Ea' = 120 - 80 = +40 kJ/mol > 0이므로 열을 흡수하는 흡열 반응입니다.">② ΔH = +40 kJ/mol, &nbsp; 흡열 반응</button>
+            <button class="quiz-opt" data-correct="false" data-explain="두 값을 더하는 것이 아니라 Ea - Ea'로 빼야 합니다.">③ ΔH = +200 kJ/mol, &nbsp; 흡열 반응</button>
+            <button class="quiz-opt" data-correct="false" data-explain="Ea > Ea'이면 생성물의 엔탈피가 더 크므로 흡열 반응입니다.">④ ΔH = -200 kJ/mol, &nbsp; 발열 반응</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: CLOSING + OX -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>정·역반응 활성화 에너지(Ea, Ea')와 ΔH 도표 계산</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">NO + O₃ → NO₂ + O₂ 반응의 정반응 Ea = 10 kJ/mol, 반응 엔탈피 ΔH = −200 kJ/mol 일 때 역반응 Ea'은?</p>
+            <div class="step-box"><strong>STEP 1</strong> : 핵심 관계식 <span class="blank-pill" data-blank>ΔH = Ea − Ea'</span> 적용</div>
+              <div class="step-box"><strong>STEP 2</strong> : −200 = 10 − Ea'  ⇒  Ea' = <span class="blank-pill" data-blank>210 kJ/mol</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : 정반응 언덕(10) ≪ 역반응 언덕(210) → 정반응이 훨씬 유리!</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="3">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">유효 충돌과 활성화 에너지(E<sub>a</sub>)에 대한 설명으로 <strong>옳은 것</strong>은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 발열 반응(ΔH &lt; 0)은 활성화 에너지가 작아 상온에서 항상 빠르게 일어난다.</button>
+              <button class="q-opt" data-opt="1">② 운동 에너지가 E<sub>a</sub> 이상이면 충돌 방향과 관계없이 항상 반응이 일어난다.</button>
+              <button class="q-opt" data-opt="2">③ 흡열 반응에서는 역반응의 활성화 에너지(E<sub>a</sub>')가 정반응(E<sub>a</sub>)보다 크다.</button>
+              <button class="q-opt" data-opt="3">④ 활성화물은 반응물·생성물보다 엔탈피가 높고, E<sub>a</sub>가 작을수록 반응 속도가 빠르다.</button>
+            </div>
+            <div class="q-feedback">정답 ④! ① 수소+산소 연소처럼 큰 발열 반응도 E<sub>a</sub>가 크면 상온에서 매우 느립니다. ② 적합한 충돌 방향도 필수! ③ 흡열은 E<sub>a</sub> &gt; E<sub>a</sub>'입니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">마무리 · 학습지 확인 문제</div>
+            <h2>Ⅳ-1-3 <span class="ac">유효 충돌과 활성화 에너지</span> 핵심 정리</h2>
+          </div>
+        </div>
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <div class="summary-item"><small>핵심 1 · 유효 충돌</small>적합한 충돌 방향 + 활성화 에너지(E<sub>a</sub>) 이상의 운동 에너지</div>
+            <div class="summary-item"><small>핵심 2 · ΔH = E<sub>a</sub> − E<sub>a</sub>'</small>발열: E<sub>a</sub> &lt; E<sub>a</sub>' / 흡열: E<sub>a</sub> &gt; E<sub>a</sub>'</div>
+            <div class="summary-item"><small>핵심 3 · E<sub>a</sub>와 반응 속도</small>활성화 에너지가 작을수록 반응 속도가 빠르다</div>
+            <div class="next-banner">다음 차시 → Ⅳ-1-4 농도, 온도, 촉매에 따른 반응 속도의 변화</div>
+          </div>
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="X" data-ok="정답 · 방향이 적합하고 활성화 에너지 이상의 에너지를 가진 유효 충돌만 반응으로 이어집니다." data-no="오답 · 단순 충돌이 아니라 방향과 에너지 조건을 모두 만족해야 반응합니다.">
+              <p>1. 반응물 입자들이 서로 충돌하기만 하면 방향과 관계없이 항상 화학 반응이 일어난다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 활성화 에너지는 반응물과 에너지 장벽 정점(활성화물)의 엔탈피 차이입니다." data-no="오답 · Ea = H(활성화물) - H(반응물)입니다.">
+              <p>2. 활성화 에너지(E<sub>a</sub>)는 반응물과 활성화물의 엔탈피 차이와 같다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · ΔH = Ea - Ea' > 0이므로 흡열 반응에서는 Ea > Ea'입니다." data-no="오답 · 생성물이 반응물보다 에너지가 높아 정반응 장벽(Ea)이 더 큽니다.">
+              <p>3. 흡열 반응에서는 정반응의 활성화 에너지(E<sub>a</sub>)가 역반응의 활성화 에너지(E<sub>a</sub>')보다 크다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const cv = document.getElementById('eaColCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const eEl = document.getElementById('colE');
+      const eVal = document.getElementById('colEVal');
+      const dirOkBtn = document.getElementById('colDirOk');
+      const dirBadBtn = document.getElementById('colDirBad');
+      const fireBtn = document.getElementById('colFireBtn');
+      const statusPill = document.getElementById('colStatusPill');
+      const resTxt = document.getElementById('colResultTxt');
+
+      let goodDir = true;
+      let phase = 'ready'; // ready | approach | after
+      let t = 0;
+
+      eEl.addEventListener('input', function () { eVal.textContent = eEl.value; });
+      dirOkBtn.addEventListener('click', function () { goodDir = true; dirOkBtn.classList.add('on'); dirBadBtn.classList.remove('on'); phase = 'ready'; t = 0; });
+      dirBadBtn.addEventListener('click', function () { goodDir = false; dirBadBtn.classList.add('on'); dirOkBtn.classList.remove('on'); phase = 'ready'; t = 0; });
+      fireBtn.addEventListener('click', function () {
+        phase = 'approach'; t = 0;
+        const E = parseInt(eEl.value, 10);
+        if (goodDir && E >= 50) {
+          statusPill.textContent = '유효 충돌 성공! NO₂ + O₂ 생성';
+          resTxt.textContent = '적합한 방향(N이 O₃에 충돌) + 충분한 에너지(E=' + E + ' ≥ Ea=50) → 결합이 재편성되어 NO₂ + O₂ 생성!';
+        } else if (!goodDir) {
+          statusPill.textContent = '비유효 충돌 (충돌 방향 부적합)';
+          resTxt.textContent = '에너지가 충분해도 O 쪽이 부딪히면 새 N-O 결합을 만들 수 없어 그대로 튕겨 나갑니다.';
+        } else {
+          statusPill.textContent = '비유효 충돌 (에너지 부족 E < Ea)';
+          resTxt.textContent = '방향은 적합하지만 운동 에너지(E=' + E + ')가 활성화 에너지(50)보다 작아 결합을 끊지 못하고 튕겨 나갑니다.';
+        }
+      });
+
+      function atom(x, y, r, col, lbl) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#141414'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '900 18px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, x, y + 6);
+      }
+
+      const slideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(cv.closest('.slide'));
+      window.ChemWidgets.createManagedLoop(slideIdx, function () {
+        const E = parseInt(eEl.value, 10);
+        const success = goodDir && E >= 50;
+        if (phase === 'approach') {
+          t += 0.025 + (E / 100) * 0.025;
+          if (t >= 1) { phase = 'after'; t = 0; }
+        } else if (phase === 'after') {
+          t = Math.min(1, t + 0.025);
+        }
+
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+
+        // Energy bar gauge at bottom
+        ctx.fillStyle = '#F1F5F9'; ctx.fillRect(60, 420, 780, 34);
+        ctx.fillStyle = E >= 50 ? '#10B981' : '#F59E0B';
+        ctx.fillRect(60, 420, 780 * (E / 100), 34);
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 3; ctx.strokeRect(60, 420, 780, 34);
+        // Ea marker at 50%
+        ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(60 + 390, 405); ctx.lineTo(60 + 390, 466); ctx.stroke();
+        ctx.fillStyle = '#DC2626'; ctx.font = '900 16px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('활성화 에너지 Ea = 50', 450, 398);
+
+        let noX = 200, o3X = 630;
+        if (phase === 'approach') {
+          noX = 200 + t * 215;
+          o3X = 630 - t * 145;
+        } else if (phase === 'after') {
+          if (success) {
+            // Products NO2 moving left, O2 moving right
+            const pL = 415 - t * 170;
+            const pR = 525 + t * 170;
+            atom(pL - 38, 220, 26, '#EF4444', 'O');
+            atom(pL, 195, 28, '#2563EB', 'N');
+            atom(pL + 38, 220, 26, '#EF4444', 'O');
+            atom(pR, 210, 26, '#EF4444', 'O');
+            atom(pR + 44, 210, 26, '#EF4444', 'O');
+            ctx.fillStyle = '#059669'; ctx.font = '900 24px Pretendard, sans-serif';
+            ctx.fillText('NO₂ 생성!', pL, 285);
+            ctx.fillText('O₂ 생성!', pR + 22, 285);
+            return;
+          } else {
+            // Bounce back
+            noX = 415 - t * 190;
+            o3X = 485 + t * 150;
+          }
+        }
+
+        // Draw NO
+        if (goodDir) {
+          atom(noX - 42, 210, 26, '#EF4444', 'O');
+          atom(noX, 210, 28, '#2563EB', 'N');
+        } else {
+          atom(noX - 42, 210, 28, '#2563EB', 'N');
+          atom(noX, 210, 26, '#EF4444', 'O');
+        }
+        // Draw O3
+        atom(o3X, 210, 26, '#EF4444', 'O');
+        atom(o3X + 38, 175, 26, '#EF4444', 'O');
+        atom(o3X + 76, 210, 26, '#EF4444', 'O');
+
+        ctx.fillStyle = '#141414'; ctx.font = '900 20px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('NO', noX - 21, 275);
+        ctx.fillText('O₃', o3X + 38, 275);
+        if (phase === 'after' && !success) {
+          ctx.fillStyle = '#DC2626'; ctx.font = '900 24px Pretendard, sans-serif';
+          ctx.fillText('✕ 반응 없이 튕겨 나감 (비유효 충돌)', 450, 110);
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>

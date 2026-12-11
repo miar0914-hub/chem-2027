@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="볼타 전지와 다니엘 전지 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">볼타 전지(분극 현상) vs 다니엘 전지(염다리로 극복!) 비교</text>
+  <!-- Left: Voltaic cell -->
+  <rect x="24" y="62" width="380" height="432" rx="18" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+  <rect x="46" y="80" width="224" height="34" rx="9" fill="#DC2626"/>
+  <text x="158" y="103" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">볼타 전지 (분극 발생)</text>
+  <!-- Wire & e- -->
+  <path d="M 134 176 L 134 134 L 294 134 L 294 176" fill="none" stroke="#141414" stroke-width="3.5"/>
+  <text x="214" y="128" text-anchor="middle" font-size="15" font-weight="900" fill="#1D4ED8">e⁻ 이동 ──▶</text>
+  <!-- Beaker -->
+  <path d="M 74 206 L 84 358 L 344 358 L 354 206" fill="#E0F2FE" stroke="#141414" stroke-width="3.5"/>
+  <rect x="120" y="176" width="28" height="148" fill="#94A3B8" stroke="#141414" stroke-width="3"/>
+  <text x="134" y="168" text-anchor="middle" font-size="15" font-weight="900">Zn(−)</text>
+  <rect x="280" y="176" width="28" height="148" fill="#EA580C" stroke="#141414" stroke-width="3"/>
+  <text x="294" y="168" text-anchor="middle" font-size="15" font-weight="900" fill="#EA580C">Cu(+)</text>
+  <!-- H2 bubbles clinging to Cu -->
+  <g fill="#FFFFFF" stroke="#DC2626" stroke-width="2">
+    <circle cx="274" cy="236" r="7"/><circle cx="274" cy="260" r="7"/><circle cx="274" cy="284" r="7"/>
+    <circle cx="314" cy="248" r="7"/><circle cx="314" cy="272" r="7"/>
+  </g>
+  <text x="214" y="344" text-anchor="middle" font-size="15" font-weight="900" fill="#0369A1">묽은 황산 H₂SO₄(aq)</text>
+  <rect x="44" y="376" width="340" height="100" rx="14" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="214" y="406" text-anchor="middle" font-size="17" font-weight="900" fill="#DC2626">문제점: Cu(+)극에 H₂ 기포 부착!</text>
+  <text x="214" y="434" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">H₂ 기체가 전자 이동을 방해(분극 현상)</text>
+  <text x="214" y="460" text-anchor="middle" font-size="15" font-weight="800" fill="#DC2626">→ 전압이 빠르게 떨어짐</text>
+
+  <!-- Right: Daniell Cell with Salt Bridge -->
+  <rect x="436" y="62" width="380" height="432" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <rect x="458" y="80" width="248" height="34" rx="9" fill="#059669"/>
+  <text x="582" y="103" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">다니엘 전지 (염다리 · 1.1 V)</text>
+  <!-- Wire & e- -->
+  <path d="M 516 176 L 516 134 L 736 134 L 736 176" fill="none" stroke="#141414" stroke-width="3.5"/>
+  <text x="626" y="128" text-anchor="middle" font-size="15" font-weight="900" fill="#1D4ED8">e⁻ 이동 ──▶</text>
+  <!-- Left Half-cell ZnSO4 -->
+  <path d="M 464 210 L 470 356 L 598 356 L 604 210" fill="#F1F5F9" stroke="#141414" stroke-width="3"/>
+  <rect x="504" y="176" width="24" height="144" fill="#94A3B8" stroke="#141414" stroke-width="2.5"/>
+  <text x="534" y="344" text-anchor="middle" font-size="14" font-weight="900">ZnSO₄</text>
+  <!-- Right Half-cell CuSO4 -->
+  <path d="M 648 210 L 654 356 L 782 356 L 788 210" fill="#93C5FD" stroke="#141414" stroke-width="3"/>
+  <rect x="724" y="176" width="24" height="144" fill="#EA580C" stroke="#141414" stroke-width="2.5"/>
+  <text x="718" y="344" text-anchor="middle" font-size="14" font-weight="900" fill="#1E3A8A">CuSO₄</text>
+  <!-- Salt bridge inverted U -->
+  <path d="M 576 280 L 576 184 Q 576 164 596 164 L 656 164 Q 676 164 676 184 L 676 280" fill="none" stroke="#D9FF00" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 576 280 L 576 184 Q 576 164 596 164 L 656 164 Q 676 164 676 184 L 676 280" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+  <text x="626" y="198" text-anchor="middle" font-size="14.5" font-weight="900" fill="#065F46">염다리</text>
+  <rect x="456" y="376" width="340" height="100" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2.5"/>
+  <text x="626" y="406" text-anchor="middle" font-size="17" font-weight="900" fill="#059669">해결: Cu²⁺가 Cu로 석출 (H₂ 없음!)</text>
+  <text x="626" y="434" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">염다리가 이온(K⁺·NO₃⁻)을 공급해</text>
+  <text x="626" y="460" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">전기적 중성 유지 → 안정적 1.1 V 지속!</text>
+
+</svg>

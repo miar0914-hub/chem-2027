@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅰ-1-3 중화 적정 · 2022 개정 화학반응의 세계</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="1-3">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅰ-1-3 중화 적정">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅰ. 산 염기 평형 · 미래엔 p.16~19</div>
+          <h1 class="cover-title">1-3 <span class="ac">중화 적정</span></h1>
+          <p class="cover-desc">농도를 아는 표준 용액으로 미지 산·염기의 농도를 구하고, 강산 vs 약산의 중화 적정 곡선과 적절한 지시약 선택 원리를 탐구합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>중화 적정의 원리(nMV = n'M'V')로 미지 용액의 몰 농도를 계산할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>강산+강염기와 약산+강염기의 적정 곡선을 비교하고 적절한 지시약을 고를 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12화반01-03]</span>
+            <span class="cover-tag">학습지 I-1-3 연동</span>
+            <span class="cover-tag">실시간 중화 적정 곡선 시뮬레이터</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>식초 속 <span class="ac">아세트산 농도</span>를 실험실에서 정확히 재는 법은?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="시판 식초 병 라벨에 표시된 총 산도(아세트산 함량) 확인하기">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-3_motive.webp" alt="시판 식초 병 라벨에 표시된 총 산도(아세트산 함량) 확인하기" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">시판 식초 병 라벨에 표시된 총 산도(아세트산 함량) 확인하기</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>식초 병에 적힌 '총 산도 6~7%'가 진짜인지 확인하려면 어떻게 측정할 수 있을까? 중화 반응이 끝나는 순간을 눈으로 어떻게 알 수 있을까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 정확한 농도를 아는 <span class="blank-pill" data-blank>표준 용액(NaOH)</span>을 뷰렛으로 한 방울씩 떨어뜨려 중화점을 찾는다.</p>
+              <p>• 중화점 부근의 급격한 pH 변화 구간에서 색이 변하는 <span class="blank-pill" data-blank>지시약(페놀프탈레인)</span>을 사용한다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: <strong>nMV = n'M'V'</strong> 계산과 <strong>중화 적정 곡선 · 지시약 선택 원칙</strong>을 마스터합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 중화 적정과 표준 용액 -->
+      <section class="slide" data-title="중화 적정의 원리와 양적 관계">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 중화 적정</div>
+            <h2>농도를 모르는 산·염기를 <span class="ac">표준 용액</span>으로 측정하기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>핵심 용어</small>
+            <h3>표준 용액 · 중화점 · 종말점</h3>
+            <p>• <span class="blank-pill" data-blank>표준 용액</span> : 정확한 몰 농도를 알고 있는 용액 (뷰렛에 넣어 적하)</p>
+            <p>• <span class="blank-pill" data-blank>중화점</span> : 산의 H⁺과 염기의 OH⁻이 정확히 1:1 몰비로 반응 완료된 지점</p>
+            <p>• <span class="blank-pill" data-blank>종말점</span> : 지시약의 색이 변해 적정을 멈추는 실험적 지점</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>중화점에서의 양적 관계</small>
+            <h3>H⁺의 양(mol) = OH⁻의 양(mol)</h3>
+            <div class="formula-box">n · M · V  =  n' · M' · V'</div>
+            <p style="font-size:18px;color:var(--ink-muted)">n, n': 산·염기의 가수 / M, M': 몰 농도(M) / V, V': 부피(mL 또는 L)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 실험 기구와 과정 -->
+      <section class="slide" data-title="식초 속 아세트산 농도 적정 실험">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">탐구 · 교과서 p.17</div>
+            <h2>중화 적정 실험의 <span class="ac">필수 기구와 절차</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="summary-grid">
+          <div class="ed-card summary-item"><div class="s-num">01</div><h3>피펫 &amp; 삼각 플라스크</h3><p>미지 용액(식초 희석액)을 <span class="blank-pill" data-blank>피펫</span>으로 정확히 취해 삼각 플라스크에 담고 페놀프탈레인 2~3방울 첨가.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">02</div><h3>뷰렛 (표준 용액)</h3><p>0.1 M NaOH 표준 용액으로 <span class="blank-pill" data-blank>뷰렛</span> 내부를 헹군 뒤 채우고, 초기 눈금을 읽는다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">03</div><h3>종말점 판정</h3><p>삼각 플라스크를 흔들며 한 방울씩 떨어뜨려 <strong>붉은색이 30초 이상 유지</strong>되는 순간 멈춘다.</p></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 적정 곡선 비교 -->
+      <section class="slide" data-title="강산 vs 약산 적정 곡선 비교">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 두 가지 적정 곡선</div>
+            <h2>왜 약산 적정의 중화점은 <span class="ac">pH &gt; 7</span>일까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <table class="ed-table">
+          <thead>
+            <tr><th>비교 항목 (0.1 M 산 25 mL + 0.1 M NaOH)</th><th>강산(HCl) + 강염기(NaOH)</th><th>약산(CH₃COOH) + 강염기(NaOH)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>초기 pH (0 mL)</strong></td><td>1.00 (매우 낮음)</td><td>약 2.87 (상대적으로 높음)</td></tr>
+            <tr><td><strong>중화점 이전 구간</strong></td><td>서서히 증가</td><td><span class="blank-pill" data-blank>완충 영역</span> 존재 (반당량점 pH = pKa ≈ 4.74)</td></tr>
+            <tr><td><strong>중화점 (25 mL) pH</strong></td><td><strong>pH = 7.0</strong> (중성, NaCl)</td><td><span class="blank-pill" data-blank>pH &gt; 7 (약 8.7, 염기성)</span> ← CH₃COO⁻ 가수 분해!</td></tr>
+            <tr><td><strong>pH 급변 구간</strong></td><td>약 pH 3 ~ 11 (매우 넓음)</td><td>약 pH 7 ~ 10 (좁고 염기성 쪽 치우침)</td></tr>
+            <tr><td><strong>적절한 지시약</strong></td><td>메틸 오렌지, BTB, 페놀프탈레인 모두 가능</td><td><span class="blank-pill" data-blank>페놀프탈레인 (8.2~10.0)</span> 적합 (메틸 오렌지 불가!)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 5: INTERACTIVE TITRATION SIMULATOR -->
+      <section class="slide" data-title="실습 · 실시간 중화 적정 시뮬레이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 가상 실험 · 중화 적정</div>
+            <h2><span class="ac">NaOH 적하량</span>에 따른 pH 곡선 &amp; 지시약 색 변화</h2>
+          </div>
+        </div>
+        <div class="sim-layout">
+          <div class="ed-card sim-controls">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>피적정 산 (0.1 M, 25.0 mL)</span></div>
+              <div class="preset-row" id="titModeBtns">
+                <button class="ed-btn primary" data-m="strong">강산 HCl</button>
+                <button class="ed-btn ghost" data-m="weak">약산 CH₃COOH</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>지시약 선택</span></div>
+              <div class="preset-row" id="titIndBtns">
+                <button class="ed-btn primary" data-ind="pp">페놀프탈레인</button>
+                <button class="ed-btn ghost" data-ind="btb">BTB</button>
+                <button class="ed-btn ghost" data-ind="mo">메틸 오렌지</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>가한 0.1 M NaOH 부피</span><strong id="val13V">0.0 mL</strong></div>
+              <input type="range" id="sl13V" min="0" max="50" step="0.5" value="0" />
+              <div class="preset-row" style="margin-top:6px">
+                <button class="ed-btn ghost" id="btn13Drop">+0.5 mL 적하</button>
+                <button class="ed-btn ghost" id="btn13Eq">중화점 (25 mL)</button>
+                <button class="ed-btn ghost" id="btn13Reset">초기화</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>현재 용액 pH</small><strong id="ro13pH">1.00</strong></div>
+              <div class="readout-box"><small>지시약 적합성</small><strong id="ro13Fit">적합 ○</strong></div>
+            </div>
+          </div>
+          <div class="ed-card sim-canvas-wrap">
+            <canvas id="cv13" width="760" height="430"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 지시약 선택 기준 -->
+      <section class="slide" data-title="지시약 변색 범위와 선택 원칙">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 3 · 지시약 선택</div>
+            <h2>종말점 오차를 줄이는 <span class="ac">지시약 선택 원칙</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="info-stack">
+          <div class="ed-card info-card soft">
+            <small>핵심 기준</small>
+            <h3>지시약의 변색 범위가 적정 곡선의 <span class="blank-pill" data-blank>pH 급변 구간</span> 안에 들어가야 한다!</h3>
+          </div>
+          <table class="ed-table">
+            <thead>
+              <tr><th>지시약</th><th>변색 범위 (pH)</th><th>산성색 → 염기성색</th><th>적합한 적정</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>메틸 오렌지</strong></td><td>3.1 ~ 4.4</td><td>빨간색 → 노란색</td><td>강산+강염기, <span class="blank-pill" data-blank>강산+약염기</span></td></tr>
+              <tr><td><strong>BTB 용액</strong></td><td>6.0 ~ 7.6</td><td>노란색 → 초록 → 파란색</td><td>강산+강염기</td></tr>
+              <tr><td><strong>페놀프탈레인</strong></td><td>8.2 ~ 10.0</td><td>무색 → 붉은색</td><td>강산+강염기, <span class="blank-pill" data-blank>약산+강염기</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 퀴즈 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 그래프 &amp; 적정 장치</div>
+            <h2><span class="ac">중화 적정 곡선</span>과 뷰렛·삼각 플라스크 적정 장치</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="0.1 M HCl(aq) 100 mL를 0.1 M NaOH(aq)으로 적정할 때의 중화 적정 곡선">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-3_fig1.svg" alt="0.1 M HCl(aq) 100 mL를 0.1 M NaOH(aq)으로 적정할 때의 중화 적정 곡선" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">0.1 M HCl(aq) 100 mL를 0.1 M NaOH(aq)으로 적정할 때의 중화 적정 곡선</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="뷰렛의 표준 용액을 삼각 플라스크에 적하하며 종말점을 관찰하는 실제 중화 적정">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-3_fig2.svg" alt="뷰렛의 표준 용액을 삼각 플라스크에 적하하며 종말점을 관찰하는 실제 중화 적정" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">뷰렛의 표준 용액을 삼각 플라스크에 적하하며 종말점을 관찰하는 실제 중화 적정</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="개념 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">형성 평가</div>
+            <h2>Ⅰ-1-3 <span class="ac">개념 확인 퀴즈</span></h2>
+          </div>
+        </div>
+        <div class="split-50">
+          <div class="ed-card quiz-card" data-quiz data-answer="1">
+            <div class="q-badge">Q1</div>
+            <p class="q-stem">농도를 모르는 CH₃COOH 수용액 20 mL를 0.1 M NaOH로 중화 적정했더니 30 mL가 소모되었다. CH₃COOH의 몰 농도는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 0.10 M</button>
+              <button class="q-opt" data-opt="1">② 0.15 M</button>
+              <button class="q-opt" data-opt="2">③ 0.20 M</button>
+              <button class="q-opt" data-opt="3">④ 0.30 M</button>
+            </div>
+            <div class="q-feedback">정답 ②! 1 × M × 20 = 1 × 0.1 × 30 이므로 M = 0.15 M 입니다.</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">Q2</div>
+            <p class="q-stem">0.1 M 아세트산(약산)을 0.1 M NaOH(강염기)로 적정할 때 가장 적절한 지시약과 중화점의 액성은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 메틸 오렌지 · 산성</button>
+              <button class="q-opt" data-opt="1">② 메틸 오렌지 · 중성</button>
+              <button class="q-opt" data-opt="2">③ 페놀프탈레인 · 염기성</button>
+              <button class="q-opt" data-opt="3">④ 페놀프탈레인 · 산성</button>
+            </div>
+            <div class="q-feedback">정답 ③! 중화점에서 CH₃COO⁻이 가수 분해해 염기성(pH ≈ 8.7)이 되므로 페놀프탈레인(8.2~10.0)이 적합합니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: 정리 -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>중화점 이전 혼합 용액의 [H₃O⁺] 정량 계산 (교과서 p.31 Q05)</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">0.1 M HCl 100 mL에 0.1 M NaOH 50 mL를 넣은 지점 A에서 [H₃O⁺]를 구하시오.</p>
+            <div class="step-box"><strong>STEP 1</strong> : 남은 H₃O⁺ 몰수 = (0.1×0.1) − (0.1×0.05) = <span class="blank-pill" data-blank>0.005 mol</span></div>
+              <div class="step-box"><strong>STEP 2</strong> : 혼합 용액 전체 부피 = 0.1 L + 0.05 L = <span class="blank-pill" data-blank>0.15 L</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : [H₃O⁺] = 0.005 / 0.15 = <span class="blank-pill" data-blank>1/30 M (약 0.033 M)</span></div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="0">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">뷰렛 내부를 증류수로만 헹구고 물기가 남은 상태에서 0.1 M NaOH 표준 용액을 채워 식초를 적정하면 측정되는 식초 농도는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 실제보다 크게 측정된다.</button>
+              <button class="q-opt" data-opt="1">② 실제보다 작게 측정된다.</button>
+              <button class="q-opt" data-opt="2">③ 실제와 정확히 같다.</button>
+              <button class="q-opt" data-opt="3">④ 중화점이 나타나지 않는다.</button>
+            </div>
+            <div class="q-feedback">정답 ①! 표준 용액이 물에 묽어져 중화에 더 많은 부피(V')가 소모되므로 계산된 식초 농도가 실제보다 크게 나옵니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 다음 차시">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">차시 마무리</div>
+            <h2>오늘 배운 내용 <span class="ac">3줄 요약</span></h2>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="ed-card summary-item"><div class="s-num">01</div><h3>양적 관계</h3><p>중화점에서 H⁺과 OH⁻의 양이 같으므로 nMV = n'M'V'로 미지 농도를 구한다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">02</div><h3>약산+강염기 중화점</h3><p>생성된 염의 음이온이 가수 분해하여 중화점 pH가 7보다 큰 염기성이 된다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">03</div><h3>지시약 선택</h3><p>pH 급변 구간에 변색 범위가 포함되는 지시약을 선택해야 종말점 오차가 없다.</p></div>
+        </div>
+        <div class="ed-card next-banner">
+          <span>다음 차시 예고</span>
+          <strong>Ⅰ-1-4 염의 가수 분해 (왜 CH₃COONa는 염기성, NH₄Cl은 산성일까?)</strong>
+          <a class="ed-btn primary" href="1-4-salt-hydrolysis.html">다음 차시로 →</a>
+        </div>
+      </section>
+    
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    (function(){
+      const cv = document.getElementById('cv13');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const sl = document.getElementById('sl13V');
+      let mode = 'strong', ind = 'pp';
+      const KA = 1.8e-5, KW = 1e-14;
+      const INDS = {
+        pp: { name:'페놀프탈레인', lo:8.2, hi:10.0, c1:'#F8FAFC', c2:'#F472B6', cMid:'#FBCFE8' },
+        btb: { name:'BTB', lo:6.0, hi:7.6, c1:'#FDE047', c2:'#3B82F6', cMid:'#22C55E' },
+        mo: { name:'메틸 오렌지', lo:3.1, hi:4.4, c1:'#EF4444', c2:'#FACC15', cMid:'#FB923C' }
+      };
+
+      function calcPH(v, m) {
+        const Va = 25.0, Ca = 0.1, Cb = 0.1, Vtot = Va + v;
+        if (m === 'strong') {
+          if (Math.abs(v - 25) < 1e-6) return 7.0;
+          if (v < 25) return -Math.log10((Ca*Va - Cb*v) / Vtot);
+          const oh = (Cb*v - Ca*Va) / Vtot;
+          return 14 + Math.log10(oh);
+        } else {
+          if (v === 0) return -Math.log10(Math.sqrt(Ca * KA));
+          if (Math.abs(v - 25) < 1e-6) {
+            const Cs = (Ca*Va) / Vtot, Kb = KW / KA;
+            const oh = Math.sqrt(Cs * Kb);
+            return 14 + Math.log10(oh);
+          }
+          if (v < 25) {
+            const nA = Cb*v, nHA = Ca*Va - Cb*v;
+            return -Math.log10(KA) + Math.log10(nA / nHA);
+          }
+          const oh = (Cb*v - Ca*Va) / Vtot;
+          return 14 + Math.log10(oh);
+        }
+      }
+
+      function flaskColor(ph) {
+        const inf = INDS[ind];
+        if (ph < inf.lo) return inf.c1;
+        if (ph > inf.hi) return inf.c2;
+        return inf.cMid;
+      }
+
+      function render() {
+        const v = parseFloat(sl.value);
+        const ph = calcPH(v, mode);
+        document.getElementById('val13V').textContent = v.toFixed(1) + ' mL';
+        document.getElementById('ro13pH').textContent = ph.toFixed(2);
+        const fit = (mode === 'strong') ? '적합 ○' : (ind === 'pp' ? '적합 ○' : '부적합 ✕');
+        document.getElementById('ro13Fit').textContent = fit;
+
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = '#FAF8F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+
+        // Plot area
+        const ox = 72, oy = 370, pw = 450, phH = 310;
+        const xOf = vol => ox + (vol / 50) * pw;
+        const yOf = p => oy - (p / 14) * phH;
+
+        // Indicator band
+        const inf = INDS[ind];
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.18)';
+        if (ind === 'btb') ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+        if (ind === 'mo') ctx.fillStyle = 'rgba(251, 146, 60, 0.20)';
+        ctx.fillRect(ox, yOf(inf.hi), pw, yOf(inf.lo) - yOf(inf.hi));
+        ctx.fillStyle = '#475569'; ctx.font = '700 12px Pretendard'; ctx.textAlign = 'right';
+        ctx.fillText(`${inf.name} 변색(${inf.lo}~${inf.hi})`, ox + pw - 6, yOf((inf.lo+inf.hi)/2) + 4);
+
+        // Grid & axes
+        ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1;
+        for (let p = 0; p <= 14; p += 2) {
+          ctx.beginPath(); ctx.moveTo(ox, yOf(p)); ctx.lineTo(ox+pw, yOf(p)); ctx.stroke();
+          ctx.fillStyle = '#475569'; ctx.font = '700 12px Pretendard'; ctx.textAlign = 'right';
+          ctx.fillText(p, ox - 8, yOf(p) + 4);
+        }
+        for (let vol = 0; vol <= 50; vol += 10) {
+          ctx.beginPath(); ctx.moveTo(xOf(vol), oy); ctx.lineTo(xOf(vol), oy-phH); ctx.stroke();
+          ctx.textAlign = 'center'; ctx.fillText(vol, xOf(vol), oy + 18);
+        }
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(ox, oy-phH); ctx.lineTo(ox, oy); ctx.lineTo(ox+pw, oy); ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = '800 13px Pretendard';
+        ctx.fillText('가한 0.1 M NaOH 부피 (mL)', ox + pw/2, oy + 40);
+        ctx.save(); ctx.translate(24, oy - phH/2); ctx.rotate(-Math.PI/2); ctx.fillText('pH', 0, 0); ctx.restore();
+
+        // Curve
+        ctx.strokeStyle = mode === 'strong' ? '#1D4ED8' : '#DC2626';
+        ctx.lineWidth = 3.5; ctx.beginPath();
+        for (let vol = 0; vol <= 50; vol += 0.25) {
+          const yy = yOf(calcPH(vol, mode));
+          if (vol === 0) ctx.moveTo(xOf(vol), yy); else ctx.lineTo(xOf(vol), yy);
+        }
+        ctx.stroke();
+
+        // Equivalence point marker
+        const eqPH = calcPH(25, mode);
+        ctx.strokeStyle = '#64748B'; ctx.setLineDash([4,4]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(xOf(25), oy); ctx.lineTo(xOf(25), yOf(eqPH)); ctx.lineTo(ox, yOf(eqPH)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#0F766E'; ctx.beginPath(); ctx.arc(xOf(25), yOf(eqPH), 5, 0, Math.PI*2); ctx.fill();
+        ctx.font = '800 12px Pretendard'; ctx.textAlign = 'right';
+        ctx.fillText(`중화점 (25 mL, pH ${eqPH.toFixed(1)})`, xOf(25) - 10, yOf(eqPH) - 10);
+
+        // Current point
+        ctx.fillStyle = '#FF5A1F'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(xOf(v), yOf(ph), 8, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+        // Flask preview on right
+        const fx = 645, fy = 260;
+        // Burette tip
+        ctx.fillStyle = '#E2E8F0'; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.5;
+        ctx.fillRect(fx - 10, 62, 20, 95); ctx.strokeRect(fx - 10, 62, 20, 95);
+        ctx.fillStyle = '#0F172A'; ctx.font = '800 13px Pretendard'; ctx.textAlign = 'center';
+        ctx.fillText('뷰렛 (NaOH)', fx, 48);
+        // Erlenmeyer flask
+        ctx.beginPath();
+        ctx.moveTo(fx - 18, 185); ctx.lineTo(fx - 18, 225); ctx.lineTo(fx - 72, 345);
+        ctx.lineTo(fx + 72, 345); ctx.lineTo(fx + 18, 225); ctx.lineTo(fx + 18, 185); ctx.closePath();
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        // Liquid inside flask
+        ctx.save(); ctx.clip();
+        ctx.fillStyle = flaskColor(ph);
+        ctx.fillRect(fx - 80, 278 - v * 0.6, 160, 100);
+        ctx.restore();
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(fx - 18, 185); ctx.lineTo(fx - 18, 225); ctx.lineTo(fx - 72, 345);
+        ctx.lineTo(fx + 72, 345); ctx.lineTo(fx + 18, 225); ctx.lineTo(fx + 18, 185); ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 16px Pretendard';
+        ctx.fillText(`pH ${ph.toFixed(2)}`, fx, 376);
+        ctx.fillStyle = '#475569'; ctx.font = '700 13px Pretendard';
+        ctx.fillText(inf.name, fx, 396);
+      }
+
+      document.querySelectorAll('#titModeBtns button').forEach(b => b.addEventListener('click', () => {
+        mode = b.dataset.m;
+        document.querySelectorAll('#titModeBtns button').forEach(x => x.className = 'ed-btn ghost');
+        b.className = 'ed-btn primary'; render();
+      }));
+      document.querySelectorAll('#titIndBtns button').forEach(b => b.addEventListener('click', () => {
+        ind = b.dataset.ind;
+        document.querySelectorAll('#titIndBtns button').forEach(x => x.className = 'ed-btn ghost');
+        b.className = 'ed-btn primary'; render();
+      }));
+      sl.addEventListener('input', render);
+      document.getElementById('btn13Drop').addEventListener('click', () => { sl.value = Math.min(50, parseFloat(sl.value)+0.5); render(); });
+      document.getElementById('btn13Eq').addEventListener('click', () => { sl.value = 25; render(); });
+      document.getElementById('btn13Reset').addEventListener('click', () => { sl.value = 0; render(); });
+      render();
+    })();
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="금속 반응성 실험 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">금속의 상대적 반응성(산화 경향) 비교 실험: Zn &gt; (H) &gt; Cu</text>
+  <!-- Beaker 1: Zn in CuSO4 -->
+  <rect x="24" y="68" width="252" height="360" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <text x="150" y="102" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">① CuSO₄(aq) + Zn판</text>
+  <path d="M 70 156 L 80 318 L 220 318 L 230 156" fill="#93C5FD" stroke="#141414" stroke-width="3.5"/>
+  <rect x="134" y="128" width="32" height="168" rx="4" fill="#94A3B8" stroke="#141414" stroke-width="3"/>
+  <!-- Copper reddish coating on submerged part -->
+  <rect x="132" y="210" width="36" height="88" rx="4" fill="#EA580C" stroke="#141414" stroke-width="2.5"/>
+  <text x="150" y="356" text-anchor="middle" font-size="16" font-weight="900" fill="#EA580C">붉은 구리(Cu) 석출!</text>
+  <text x="150" y="384" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">푸른색 옅어짐 (Cu²⁺ 감소)</text>
+  <text x="150" y="410" text-anchor="middle" font-size="15.5" font-weight="900" fill="#1D4ED8">⇒ 반응성: Zn &gt; Cu</text>
+
+  <!-- Beaker 2: Zn in HCl -->
+  <rect x="294" y="68" width="252" height="360" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <text x="420" y="102" text-anchor="middle" font-size="18" font-weight="900" fill="#059669">② 묽은 HCl + Zn 조각</text>
+  <path d="M 340 156 L 350 318 L 490 318 L 500 156" fill="#E0F2FE" stroke="#141414" stroke-width="3.5"/>
+  <polygon points="392,312 414,284 448,312" fill="#64748B" stroke="#141414" stroke-width="3"/>
+  <!-- H2 Bubbles -->
+  <g fill="#FFFFFF" stroke="#0284C7" stroke-width="2">
+    <circle cx="412" cy="264" r="6"/><circle cx="428" cy="240" r="7"/><circle cx="406" cy="216" r="5"/><circle cx="422" cy="188" r="6"/>
+  </g>
+  <text x="420" y="356" text-anchor="middle" font-size="16" font-weight="900" fill="#059669">수소(H₂) 기포 발생!</text>
+  <text x="420" y="384" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">Zn + 2H⁺ → Zn²⁺ + H₂↑</text>
+  <text x="420" y="410" text-anchor="middle" font-size="15.5" font-weight="900" fill="#059669">⇒ 반응성: Zn &gt; (H)</text>
+
+  <!-- Beaker 3: Cu in HCl -->
+  <rect x="564" y="68" width="252" height="360" rx="18" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <text x="690" y="102" text-anchor="middle" font-size="18" font-weight="900" fill="#EA580C">③ 묽은 HCl + Cu 조각</text>
+  <path d="M 610 156 L 620 318 L 760 318 L 770 156" fill="#E0F2FE" stroke="#141414" stroke-width="3.5"/>
+  <polygon points="662,312 684,284 718,312" fill="#EA580C" stroke="#141414" stroke-width="3"/>
+  <text x="690" y="238" text-anchor="middle" font-size="20" font-weight="900" fill="#94A3B8">변화 없음</text>
+  <text x="690" y="356" text-anchor="middle" font-size="16" font-weight="900" fill="#9A3412">기체 발생 없음 (무반응)</text>
+  <text x="690" y="384" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">Cu가 H⁺에 전자 못 줌</text>
+  <text x="690" y="410" text-anchor="middle" font-size="15.5" font-weight="900" fill="#EA580C">⇒ 반응성: (H) &gt; Cu</text>
+
+  <rect x="24" y="448" width="792" height="46" rx="12" fill="#141414"/>
+  <text x="420" y="477" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">금속 반응성(전자를 잃고 산화되기 쉬운 순서): Zn &gt; (H) &gt; Cu  →  Zn이 (−)극, Cu가 (+)극!</text>
+
+</svg>

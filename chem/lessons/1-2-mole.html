@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅰ-1-2 몰과 물질의 양 · 2022 개정 화학</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ================= 1-2 LESSON-SPECIFIC VISUAL STYLES ================= */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.58;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Accent visual bands */
+    .tri-visual.soft-blue { background: var(--unit-soft); }
+    .tri-visual.soft-mint { background: #D6F5F0; }
+    .tri-visual.soft-warm { background: #FFE7DC; }
+    .tri-visual.soft-sand { background: #F6EEDB; }
+    .tri-visual svg { width: 184px; height: 184px; }
+
+    /* Big Number & Fraction Display */
+    .avo-digits {
+      font-family: var(--font-mono);
+      font-size: 46px; font-weight: 900; letter-spacing: 0.04em;
+      padding: 22px 38px; border-radius: 22px;
+      background: var(--ink); color: var(--lime);
+      border: 3.5px solid var(--ink); box-shadow: 8px 8px 0 var(--unit-ac);
+      font-variant-numeric: tabular-nums;
+    }
+    .avo-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      width: 100%; max-width: 1460px; margin-top: 8px;
+    }
+    .avo-card {
+      padding: 26px 32px; display: flex; flex-direction: column; gap: 10px; text-align: left;
+    }
+    .avo-card small { font-size: 16px; font-weight: 900; color: var(--unit-ac); letter-spacing: 0.03em; }
+    .avo-card b { font-size: 30px; font-weight: 900; line-height: 1.4; }
+    .avo-card p { font-size: 21px; font-weight: 700; color: var(--ink-2); line-height: 1.5; }
+
+    /* Fraction Math Block */
+    .frac-box {
+      display: inline-flex; align-items: center; gap: 18px;
+      padding: 18px 26px; border-radius: 18px;
+      background: var(--bg-subtle); border: 2.5px solid var(--ink);
+      font-size: 28px; font-weight: 900; color: var(--ink);
+    }
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; line-height: 1.25;
+    }
+    .frac-num { padding: 4px 16px 8px; border-bottom: 3.5px solid var(--ink); text-align: center; }
+    .frac-den { padding: 8px 16px 4px; text-align: center; }
+
+    /* Atom Mass Grid */
+    .atom-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 6px;
+    }
+    .atom-tile {
+      padding: 18px 22px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #fff; box-shadow: 4px 4px 0 var(--ink);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 26px; font-weight: 900;
+    }
+    .atom-sym {
+      width: 56px; height: 56px; border-radius: 14px; background: var(--unit-soft);
+      border: 2.5px solid var(--ink); color: var(--unit-ac);
+      display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900;
+    }
+
+    /* Slide 8: Mole Particle Explorer */
+    .mol-stage {
+      flex: 1; min-height: 290px; border-radius: 18px; border: 2.5px solid var(--ink);
+      background: #F8FAFC; padding: 20px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 14px; overflow: hidden;
+    }
+    .mol-clusters {
+      flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px;
+    }
+    .mol-bundle {
+      padding: 12px 16px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #fff; box-shadow: 4px 4px 0 var(--ink);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      min-width: 128px; transition: transform 0.2s;
+    }
+    .mol-bundle.half { border-style: dashed; background: var(--bg-subtle); }
+    .mol-bundle small { font-size: 14px; font-weight: 900; color: var(--unit-ac); }
+    .mol-atom-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      padding-top: 12px; border-top: 2px dashed var(--border-soft);
+    }
+    .atom-chip {
+      padding: 10px 14px; border-radius: 12px; background: var(--unit-soft);
+      border: 2px solid var(--ink); font-size: 18px; font-weight: 900;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .range-row {
+      display: flex; align-items: center; gap: 16px; font-size: 20px; font-weight: 900;
+    }
+    .range-row input[type="range"] { flex: 1; height: 9px; accent-color: var(--unit-ac); }
+
+    /* Slide 11 & 12: Unit Cancellation Chalkboard */
+    .cancel-item {
+      padding: 20px 24px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: var(--bg-subtle); display: flex; flex-direction: column; gap: 10px;
+    }
+    .cancel-item.good { background: var(--ok-soft); border-color: var(--ok); }
+    .cancel-item.bad { background: var(--err-soft); border-color: var(--err); }
+    .cancel-item small { font-size: 16px; font-weight: 900; color: var(--ink-2); }
+    .cancel-eq { font-size: 27px; font-weight: 900; line-height: 1.45; color: var(--ink); }
+    .u-strike {
+      position: relative; display: inline-block; padding: 0 5px;
+      color: var(--err); font-weight: 900;
+    }
+    .u-strike::after {
+      content: ''; position: absolute; left: -3px; right: -3px; top: 50%;
+      height: 4px; background: var(--err); transform: rotate(-18deg); border-radius: 2px;
+    }
+    .u-keep {
+      display: inline-block; padding: 2px 12px; border-radius: 10px;
+      background: var(--lime); color: var(--ink); border: 2.5px solid var(--ink);
+      font-weight: 900;
+    }
+
+    .calc-board {
+      flex: 1; min-height: 250px; border-radius: 18px; border: 3px solid var(--ink);
+      background: #141414; color: #F8FAFC; padding: 28px 32px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.06);
+    }
+    .calc-formula {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 16px;
+      font-size: 38px; font-weight: 900; font-variant-numeric: tabular-nums;
+    }
+    .calc-frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      padding: 4px 12px; border-radius: 14px; background: rgba(255,255,255,0.08);
+    }
+    .calc-frac .cn { padding: 2px 14px 6px; border-bottom: 3px solid #94A3B8; }
+    .calc-frac .cd { padding: 6px 14px 2px; }
+    .calc-strike {
+      position: relative; display: inline-block; color: #FDA4AF; padding: 0 4px;
+    }
+    .calc-strike::after {
+      content: ''; position: absolute; left: -3px; right: -3px; top: 50%;
+      height: 4px; background: #FB7185; transform: rotate(-20deg);
+    }
+    .calc-keep {
+      display: inline-block; padding: 2px 14px; border-radius: 10px;
+      background: var(--lime); color: #141414;
+    }
+    .calc-note {
+      font-size: 20px; font-weight: 700; color: #CBD5E1; text-align: center; line-height: 1.5;
+    }
+    .scale-readout {
+      padding: 20px 24px; border-radius: 18px; border: 3px solid var(--ink);
+      background: #fff; box-shadow: 5px 5px 0 var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .scale-lcd {
+      padding: 12px 24px; border-radius: 12px; background: #0F172A; color: var(--lime);
+      font-family: var(--font-mono); font-size: 36px; font-weight: 900;
+      min-width: 210px; text-align: right; font-variant-numeric: tabular-nums;
+    }
+
+    /* Slide 15: Gas Density Bar */
+    .density-meter {
+      padding: 18px 22px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #fff; display: flex; flex-direction: column; gap: 10px;
+    }
+    .density-track {
+      height: 22px; border-radius: 999px; background: var(--bg-subtle);
+      border: 2px solid var(--ink); overflow: hidden;
+    }
+    .density-fill {
+      height: 100%; background: var(--unit-ac); transition: width 0.3s ease;
+    }
+
+    /* Slide 16: Mole Triangle Interactive Hub */
+    .tri-map-wrap {
+      flex: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; min-height: 0; align-items: stretch;
+    }
+    .tri-diagram-card {
+      padding: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;
+    }
+    .mole-svg { width: 100%; max-width: 820px; height: auto; overflow: visible; }
+    .tri-node-btn {
+      cursor: pointer; transition: transform 0.16s ease;
+    }
+    .tri-node-btn:hover rect, .tri-node-btn:hover circle { filter: brightness(0.96); }
+    .tri-path-btn { cursor: pointer; }
+    .tri-path-btn .p-pill { transition: fill 0.18s; }
+    .tri-path-btn.active .p-pill { fill: #D9FF00; }
+    .tri-path-btn.active .p-txt { fill: #141414; }
+    .path-detail-card {
+      padding: 30px 32px; display: flex; flex-direction: column; gap: 18px; justify-content: space-between;
+    }
+
+    /* Slide 17-18: Worked Problem Cards */
+    .prob-card {
+      padding: 30px 34px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .prob-q {
+      padding: 18px 22px; border-radius: 16px; background: var(--unit-soft);
+      border: 2.5px solid var(--ink); font-size: 26px; font-weight: 900; line-height: 1.42;
+    }
+    .step-list { display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+    .step-row {
+      padding: 18px 22px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #fff; display: flex; flex-direction: column; gap: 8px;
+    }
+    .step-row small { font-size: 16px; font-weight: 900; color: var(--unit-ac); }
+    .step-row .step-math { font-size: 25px; font-weight: 900; line-height: 1.5; color: var(--ink); }
+
+    /* Slide 20: Matching & O/X */
+    .s-check { flex: 1; display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 32px; min-height: 0; }
+    .match-box, .ox-box { padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; align-content: center; }
+    .m-list { display: flex; flex-direction: column; gap: 12px; }
+    .m-item {
+      padding: 16px 16px; border-radius: 14px; border: 2.5px solid var(--ink); background: #fff;
+      font-size: 19px; font-weight: 800; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .m-item.sel { background: var(--lime); box-shadow: 4px 4px 0 var(--ink); }
+    .m-item.done { background: var(--ok-soft); border-color: var(--ok); color: #065F46; animation: chemPop 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .m-item.err { background: var(--err-soft); border-color: var(--err); }
+    .m-tag { font-size: 14px; font-weight: 900; padding: 2px 8px; border-radius: 6px; background: var(--ink); color: var(--lime); flex-shrink: 0; }
+
+    /* Restored Motivation Hook Banner & Box Analogy */
+    .hook-banner {
+      margin-top: 22px; padding: 18px 28px; border-radius: 18px;
+      background: var(--ink); color: #F8FAFC;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      font-size: 24px; font-weight: 900; line-height: 1.4;
+      box-shadow: 6px 6px 0 var(--unit-ac);
+    }
+    .hook-banner .hb-q { color: #F8FAFC; }
+    .hook-banner .hb-q em { font-style: normal; color: var(--lime); }
+    .hook-banner .blank-pill { background: var(--unit-ac); min-width: 240px; font-size: 23px; padding: 6px 20px; }
+    .hook-banner .blank-pill.open { background: var(--lime); color: var(--ink); }
+    .bundle-val { font-size: 32px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+    /* Compact table & choice block inside .drill-group-card */
+    .drill-table {
+      width: 100%; border-collapse: collapse;
+      border: 2px solid var(--ink); border-radius: 12px; overflow: hidden;
+      font-size: 17px; font-weight: 800; background: #FFFFFF;
+    }
+    .drill-table th, .drill-table td {
+      padding: 7px 10px; text-align: center;
+      border-bottom: 1.5px solid var(--border-soft);
+      border-right: 1.5px solid var(--border-soft);
+    }
+    .drill-table th { background: var(--ink); color: var(--lime); font-size: 16px; }
+    .drill-table tr:last-child td { border-bottom: 0; }
+    .drill-table th:last-child, .drill-table td:last-child { border-right: 0; }
+    .drill-choices {
+      display: grid; grid-template-columns: 1fr; gap: 4px;
+      padding: 10px 14px; border-radius: 12px;
+      background: #FAF8F2; border: 2px solid rgba(20, 20, 20, 0.14);
+      font-size: 17.5px; font-weight: 800; line-height: 1.42; color: var(--ink);
+    }
+    .drill-q-pane.dense { gap: 10px; }
+    .drill-q-pane.dense .drill-group-card { padding: 14px 20px; gap: 8px; }
+    .drill-q-pane.dense .drill-group-hd { padding-bottom: 7px; }
+    .drill-q-pane.dense .drill-group-hd b { font-size: 19px; }
+    .drill-q-pane.dense .drill-list { gap: 7px; }
+    .drill-q-pane.dense .drill-row { padding: 8px 14px; font-size: 18.5px; }
+    .drill-q-pane.dense .drill-row .blank-pill { font-size: 17.5px; min-width: 104px; }
+
+    /* Study Mode Overrides */
+    body.study-mode #coverCanvas { display: none; }
+    body.study-mode .avo-grid,
+    body.study-mode .atom-grid,
+    body.study-mode .mol-atom-bar,
+    body.study-mode .tri-map-wrap,
+    body.study-mode .s-check { grid-template-columns: 1fr; gap: 16px; }
+    body.study-mode .avo-digits { font-size: 20px; padding: 14px 16px; word-break: break-all; }
+    body.study-mode .calc-formula { font-size: 22px; }
+    body.study-mode .scale-readout { flex-direction: column; align-items: stretch; }
+    body.study-mode .match-cols { grid-template-columns: 1fr; }
+    body.study-mode .hook-banner { flex-direction: column; align-items: flex-start; font-size: 18px; padding: 16px 18px; }
+    body.study-mode .hook-banner .blank-pill { min-width: 160px; font-size: 18px; }
+  </style>
+</head>
+<body data-lesson-id="1-2">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- 1. 표지 & 학습 목표 -->
+      <section class="slide active" data-title="표지 · 몰과 물질의 양">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <div class="kicker-pill unit">Ⅰ-1-2 · 몰과 물질의 양</div>
+          <h1 class="h-title" style="font-size:74px;margin-top:0">
+            눈에 보이지 않는 원자를<br />
+            <span class="ac">어떻게 저울로 달고 셀까?</span>
+          </h1>
+          <div class="cover-goals">
+            <div class="goal-pill"><i>1</i><span>원자량·분자량·화학식량의 의미를 알고, 물질의 양을 몰(mol) 단위로 표현할 수 있다.</span></div>
+            <div class="goal-pill"><i>2</i><span>몰질량(g/mol)과 기체 1몰의 부피(L/mol)를 이용해 입자 수·질량·부피를 환산할 수 있다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 도입 · 일상의 묶음 단위 (계란 1판 · 연필 1타 · 오징어 1축) -->
+      <section class="slide" data-title="도입 · 일상의 묶음 단위">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">도입 ① · 일상의 묶음 단위</div>
+            <h2>하나씩 세기 번거로울 때 우리는 <span class="ac">묶어서</span> 센다</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">정답 공개</button>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-sand" style="height:290px">
+              <span class="tri-origin">묶음 ①</span>
+              <svg viewBox="0 0 220 170" style="width:210px;height:165px">
+                <rect x="22" y="24" width="176" height="122" rx="18" fill="#FFFDF7" stroke="#141414" stroke-width="4"/>
+                <g fill="#FDE68A" stroke="#141414" stroke-width="3">
+                  <ellipse cx="56" cy="58" rx="14" ry="18"/><ellipse cx="92" cy="58" rx="14" ry="18"/>
+                  <ellipse cx="128" cy="58" rx="14" ry="18"/><ellipse cx="164" cy="58" rx="14" ry="18"/>
+                  <ellipse cx="56" cy="112" rx="14" ry="18"/><ellipse cx="92" cy="112" rx="14" ry="18"/>
+                  <ellipse cx="128" cy="112" rx="14" ry="18"/><ellipse cx="164" cy="112" rx="14" ry="18"/>
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body" style="justify-content:center;text-align:center">
+              <h3>계란 한 판</h3>
+              <div class="bundle-val"><span>한 판 =</span><span class="blank-pill" data-blank>30 개</span></div>
+            </div>
+            <div class="tri-foot">마트에서 30알을 통째로 묶어 거래</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue" style="height:290px">
+              <span class="tri-origin">묶음 ②</span>
+              <svg viewBox="0 0 220 170" style="width:210px;height:165px">
+                <g stroke="#141414" stroke-width="3.5" stroke-linejoin="round">
+                  <rect x="50" y="34" width="22" height="106" rx="4" fill="#FCD34D"/>
+                  <polygon points="50,34 61,14 72,34" fill="#FDE68A"/>
+                  <polygon points="57,21 61,14 65,21" fill="#141414"/>
+                  <rect x="78" y="34" width="22" height="106" rx="4" fill="#1D4ED8"/>
+                  <polygon points="78,34 89,14 100,34" fill="#FDE68A"/>
+                  <polygon points="85,21 89,14 93,21" fill="#141414"/>
+                  <rect x="106" y="34" width="22" height="106" rx="4" fill="#FF5A1F"/>
+                  <polygon points="106,34 117,14 128,34" fill="#FDE68A"/>
+                  <polygon points="113,21 117,14 121,21" fill="#141414"/>
+                  <rect x="134" y="34" width="22" height="106" rx="4" fill="#059669"/>
+                  <polygon points="134,34 145,14 156,34" fill="#FDE68A"/>
+                  <polygon points="141,21 145,14 149,21" fill="#141414"/>
+                </g>
+                <rect x="42" y="88" width="122" height="22" rx="6" fill="#D9FF00" stroke="#141414" stroke-width="3.5"/>
+                <text x="103" y="104" text-anchor="middle" fill="#141414" font-size="14" font-weight="900">1 DOZEN</text>
+              </svg>
+            </div>
+            <div class="tri-body" style="justify-content:center;text-align:center">
+              <h3>연필 한 타 (다스)</h3>
+              <div class="bundle-val"><span>한 타 =</span><span class="blank-pill" data-blank>12 자루</span></div>
+            </div>
+            <div class="tri-foot">문구점에서 12자루를 1상자로 포장</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-warm" style="height:290px">
+              <span class="tri-origin">묶음 ③</span>
+              <svg viewBox="0 0 220 170" style="width:210px;height:165px">
+                <g stroke="#141414" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Squid silhouette -->
+                  <polygon points="110,18 76,56 144,56" fill="#FB923C"/>
+                  <path d="M84,54 L136,54 L128,110 L92,110 Z" fill="#FED7AA"/>
+                  <circle cx="98" cy="100" r="4" fill="#141414"/>
+                  <circle cx="122" cy="100" r="4" fill="#141414"/>
+                  <path d="M92,110 C86,130 76,142 72,152" fill="none"/>
+                  <path d="M101,110 C98,132 94,144 92,154" fill="none"/>
+                  <path d="M110,110 L110,155" fill="none"/>
+                  <path d="M119,110 C122,132 126,144 128,154" fill="none"/>
+                  <path d="M128,110 C134,130 144,142 148,152" fill="none"/>
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body" style="justify-content:center;text-align:center">
+              <h3>오징어 한 축</h3>
+              <div class="bundle-val"><span>한 축 =</span><span class="blank-pill" data-blank>20 마리</span></div>
+            </div>
+            <div class="tri-foot">건어물 시장에서 20마리씩 묶어 판매</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 도입 · 쌀은 어떻게 살까? -->
+      <section class="slide" data-title="도입 · 쌀은 어떻게 살까?">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">도입 ② · 쌀은 어떻게 살까?</div>
+            <h2>쌀 5만 톨을 <span class="ac">하나씩 세어</span> 살 수 있을까?</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">핵심 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-sand" style="height:285px">
+              <span class="tri-origin">낱개 세기 · 한계</span>
+              <svg viewBox="0 0 340 190" style="width:320px;height:180px">
+                <!-- Stylized open palm -->
+                <path d="M52,134 C66,112 98,108 134,114 L214,116 C230,116 238,128 228,138 L194,148 C164,158 112,162 72,154 Z" fill="#FED7AA" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Single tiny rice grain on palm -->
+                <ellipse cx="148" cy="103" rx="11" ry="5.5" transform="rotate(-14 148 103)" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                <!-- Magnifying callout -->
+                <circle cx="238" cy="58" r="40" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <ellipse cx="238" cy="58" rx="22" ry="11" transform="rotate(-18 238 58)" fill="#FEF3C7" stroke="#141414" stroke-width="3"/>
+                <line x1="162" y1="96" x2="202" y2="74" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="5 4"/>
+                <text x="238" y="120" text-anchor="middle" fill="#1D4ED8" font-size="16" font-weight="900">쌀 1톨 ≈ 0.02 g</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>손바닥 위 쌀 한 톨</h3>
+              <p>1 kg에만 약 <b>5만 톨</b>이 들어 있다. 한 톨씩 세어 사고파는 것은 사실상 불가능하다.</p>
+            </div>
+            <div class="tri-foot soft">입자가 작고 수가 너무 많으면 낱개 세기 불가</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue" style="height:285px">
+              <span class="tri-origin">질량 묶음 · 해결</span>
+              <svg viewBox="0 0 340 190" style="width:320px;height:180px">
+                <!-- 10 kg rice sack -->
+                <path d="M52,58 L138,58 L148,162 C148,170 140,174 130,174 L60,174 C50,174 42,170 42,162 Z" fill="#FFFFFF" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M68,42 L122,42 L132,58 L58,58 Z" fill="#D9FF00" stroke="#141414" stroke-width="3.5"/>
+                <rect x="60" y="92" width="70" height="42" rx="10" fill="#1D4ED8" stroke="#141414" stroke-width="3"/>
+                <text x="95" y="119" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="900">10 kg</text>
+                <!-- 20 kg rice sack -->
+                <path d="M180,38 L286,38 L298,162 C298,170 290,174 280,174 L186,174 C176,174 168,170 168,162 Z" fill="#FFFDF7" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M198,20 L268,20 L278,38 L188,38 Z" fill="#FF5A1F" stroke="#141414" stroke-width="3.5"/>
+                <rect x="192" y="82" width="82" height="48" rx="12" fill="#141414"/>
+                <text x="233" y="113" text-anchor="middle" fill="#D9FF00" font-size="24" font-weight="900">20 kg</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>10 kg · 20 kg 쌀포대</h3>
+              <p>수십만 톨을 세는 대신 <b>일정한 무게(kg)</b>로 묶어 포대 단위로 거래한다.</p>
+            </div>
+            <div class="tri-foot">→ 매우 많은 작은 알갱이는 무게로 묶어 다룬다</div>
+          </div>
+        </div>
+        <div class="ed-card hook-banner">
+          <div class="hb-q">Q. 5만 톨을 하나씩 세지 않고 왜 무게(kg)로 묶어 팔까?</div>
+          <span class="blank-pill" data-blank>개수 세기 → 질량 측정</span>
+        </div>
+      </section>
+
+      <!-- 4. 도입 · 가벼워도 너무 가벼운 원자 -->
+      <section class="slide" data-title="도입 · 가벼워도 너무 가벼운 원자">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">도입 ③ · 가벼워도 너무 가벼운 원자</div>
+            <h2>정밀 저울에 탄소 원자 12개를 올리면 <span class="ac">몇 g일까?</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">핵심 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-warm" style="height:285px">
+              <span class="tri-origin">원자 12개 · 정밀 저울</span>
+              <svg viewBox="0 0 340 190" style="width:320px;height:180px">
+                <!-- 12 tiny C atoms on scale pan -->
+                <g fill="#334155" stroke="#141414" stroke-width="1.8">
+                  <circle cx="132" cy="70" r="6"/><circle cx="146" cy="70" r="6"/><circle cx="160" cy="70" r="6"/>
+                  <circle cx="174" cy="70" r="6"/><circle cx="188" cy="70" r="6"/><circle cx="202" cy="70" r="6"/>
+                  <circle cx="139" cy="58" r="6"/><circle cx="153" cy="58" r="6"/><circle cx="167" cy="58" r="6"/>
+                  <circle cx="181" cy="58" r="6"/><circle cx="195" cy="58" r="6"/><circle cx="167" cy="46" r="6"/>
+                </g>
+                <text x="170" y="28" text-anchor="middle" fill="#141414" font-size="15" font-weight="900">탄소 원자(¹²C) 12개</text>
+                <!-- Balance pan & body -->
+                <rect x="86" y="79" width="168" height="12" rx="4" fill="#94A3B8" stroke="#141414" stroke-width="3"/>
+                <rect x="64" y="91" width="212" height="82" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <rect x="86" y="106" width="168" height="48" rx="10" fill="#0F172A"/>
+                <text x="170" y="137" text-anchor="middle" fill="#FB7185" font-size="22" font-weight="900" font-family="monospace">0.0000 g · 측정 불가!</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>아무리 정밀한 저울도 눈금 0</h3>
+              <p>¹²C 원자 1개의 질량은 <b>1.99 × 10⁻²³ g</b>. 12개는커녕 1억 개를 올려도 <span class="blank-pill" data-blank>측정 불가!</span></p>
+            </div>
+            <div class="tri-foot soft">일상의 묶음(12개, 30개)으로는 원자를 잴 수 없다</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue" style="height:285px">
+              <span class="tri-origin">화학의 묶음 · 1몰 마법 상자</span>
+              <svg viewBox="0 0 340 190" style="width:320px;height:180px">
+                <!-- Magic 1 mol Box on scale -->
+                <rect x="108" y="16" width="124" height="68" rx="14" fill="#D9FF00" stroke="#141414" stroke-width="4"/>
+                <text x="170" y="45" text-anchor="middle" fill="#141414" font-size="22" font-weight="900">1 mol 상자</text>
+                <text x="170" y="70" text-anchor="middle" fill="#1D4ED8" font-size="16" font-weight="900">6.02 × 10²³ 개</text>
+                <!-- Balance pan & body -->
+                <rect x="86" y="86" width="168" height="12" rx="4" fill="#94A3B8" stroke="#141414" stroke-width="3"/>
+                <rect x="64" y="98" width="212" height="76" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <rect x="86" y="112" width="168" height="44" rx="10" fill="#0F172A"/>
+                <text x="170" y="141" text-anchor="middle" fill="#D9FF00" font-size="25" font-weight="900" font-family="monospace">12.0 g</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>일상 저울(g)로 다루는 마법 상자</h3>
+              <p>탄소 원자를 <b>12 g</b>이 될 때까지 꾹꾹 눌러 담은 화학만의 초대형 묶음 단위</p>
+            </div>
+            <div class="tri-foot">→ 미시 입자를 거시 저울(g)과 연결하는 1몰(mol)</div>
+          </div>
+        </div>
+        <div class="ed-card hook-banner">
+          <div class="hb-q">Q. 도대체 몇 개를 묶어야 일상 저울(g)로 다룰 수 있을까?</div>
+          <span class="blank-pill" data-blank>6.02 × 10²³ 개 = 1 몰(mol) 마법 상자</span>
+        </div>
+      </section>
+
+      <!-- 4. 생각 열기 · 질량으로 개수 세기 (jellybeans.jpg) -->
+      <section class="slide" data-title="도입 · 질량으로 개수 세기">
+        <div class="photo-layout">
+          <div class="photo-frame light">
+            <img src="../assets/1-2/ai_jellybeans.webp" alt="저울 위에 올린 젤리빈 100g" loading="lazy" />
+          </div>
+          <div class="photo-side">
+            <div class="kicker-pill unit">생각 열기 · 저울과 개수</div>
+            <h2>젤리빈 100 g 속에 몇 개가 들어 있을까?</h2>
+            <p>쌀알이나 젤리빈처럼 수가 매우 많을 때는 하나씩 세지 않고 <b>저울로 질량을 재어</b> 개수를 파악한다. 그렇다면 원자 1개의 질량은 어떻게 나타낼까?</p>
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                ¹²C 원자 1개의 실제 질량은 <b>1.99 × 10⁻²³ g</b>으로 지나치게 작다.<br />
+                따라서 실제 질량 대신 기준 원자와 비교한 <b>상대적 질량(원자량)</b>을 사용한다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 화학식량 ① · 원자량 -->
+      <section class="slide" data-title="화학식량 · 원자량의 정의">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">1. 화학식량 · (1) 원자량</div>
+            <h2>기준 탄소와 비교한 <span class="ac">상대적 질량</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue" style="height:290px">
+              <span class="tri-origin">원자량의 기준</span>
+              <svg viewBox="0 0 360 190" style="width:330px;height:180px">
+                <line x1="180" y1="26" x2="180" y2="154" stroke="#141414" stroke-width="5"/>
+                <rect x="130" y="154" width="100" height="16" rx="6" fill="#141414"/>
+                <line x1="66" y1="54" x2="294" y2="54" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+                <line x1="66" y1="54" x2="48" y2="110" stroke="#141414" stroke-width="3"/>
+                <line x1="66" y1="54" x2="84" y2="110" stroke="#141414" stroke-width="3"/>
+                <line x1="294" y1="54" x2="276" y2="110" stroke="#141414" stroke-width="3"/>
+                <line x1="294" y1="54" x2="312" y2="110" stroke="#141414" stroke-width="3"/>
+                <rect x="34" y="110" width="64" height="10" rx="4" fill="#141414"/>
+                <rect x="262" y="110" width="64" height="10" rx="4" fill="#141414"/>
+                <circle cx="66" cy="88" r="21" fill="#1D4ED8" stroke="#141414" stroke-width="3"/>
+                <text x="66" y="94" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900">¹²C</text>
+                <g fill="#FFFFFF" stroke="#141414" stroke-width="2">
+                  <circle cx="276" cy="102" r="7"/><circle cx="290" cy="102" r="7"/><circle cx="304" cy="102" r="7"/><circle cx="318" cy="102" r="7"/>
+                  <circle cx="276" cy="88" r="7"/><circle cx="290" cy="88" r="7"/><circle cx="304" cy="88" r="7"/><circle cx="318" cy="88" r="7"/>
+                  <circle cx="276" cy="74" r="7"/><circle cx="290" cy="74" r="7"/><circle cx="304" cy="74" r="7"/><circle cx="318" cy="74" r="7"/>
+                </g>
+                <text x="297" y="144" text-anchor="middle" fill="#141414" font-size="15" font-weight="900">H 원자 12개</text>
+                <text x="66" y="144" text-anchor="middle" fill="#1D4ED8" font-size="15" font-weight="900">C 원자 1개</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>원자량</h3>
+              <p>질량수가 12인 탄소 원자(¹²C)의 질량을 <span class="blank-pill" data-blank>12</span>로 정하고, 이를 기준으로 비교한 다른 원자들의 상대적 질량</p>
+              <div class="tri-eq">단위: <span class="blank-pill" data-blank>없음</span> (상댓값)</div>
+            </div>
+            <div class="tri-foot">→ ¹²C 1개와 ¹H 12개의 질량이 같으므로 H의 원자량은 1</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-body" style="justify-content:space-between">
+              <div>
+                <div class="kicker-pill unit" style="margin-bottom:14px">Q1 · 자주 쓰이는 원자량</div>
+                <h3>주요 원자의 원자량 확인</h3>
+                <p style="margin-top:8px">¹²C 1개의 실제 질량 = 1.99 × 10⁻²³ g → 기준값 <b>12</b></p>
+              </div>
+              <div class="atom-grid">
+                <div class="atom-tile">
+                  <div style="display:flex;align-items:center;gap:12px"><span class="atom-sym">H</span><span>수소</span></div>
+                  <span class="blank-pill" data-blank>1</span>
+                </div>
+                <div class="atom-tile">
+                  <div style="display:flex;align-items:center;gap:12px"><span class="atom-sym">C</span><span>탄소</span></div>
+                  <span class="blank-pill" data-blank>12</span>
+                </div>
+                <div class="atom-tile">
+                  <div style="display:flex;align-items:center;gap:12px"><span class="atom-sym">N</span><span>질소</span></div>
+                  <span class="blank-pill" data-blank>14</span>
+                </div>
+                <div class="atom-tile">
+                  <div style="display:flex;align-items:center;gap:12px"><span class="atom-sym">O</span><span>산소</span></div>
+                  <span class="blank-pill" data-blank>16</span>
+                </div>
+              </div>
+              <div class="tri-eq">실제 질량비 (H : C : N : O) = 1 : 12 : 14 : 16</div>
+            </div>
+            <div class="tri-foot soft">참고: Na = 23 · Cl = 35.5 (문제에서 조건으로 제시)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 화학식량 ② · 분자량과 화학식량 -->
+      <section class="slide" data-title="화학식량 · 분자량과 화학식량">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">1. 화학식량 · (2) 분자량 &amp; 화학식량</div>
+            <h2>원자량을 모두 더한 <span class="ac">분자량과 화학식량</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue">
+              <span class="tri-origin">분자 · H₂O</span>
+              <svg viewBox="0 0 220 170">
+                <line x1="110" y1="68" x2="62" y2="112" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+                <line x1="110" y1="68" x2="158" y2="112" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="110" cy="68" r="32" fill="#E11D48" stroke="#141414" stroke-width="3.5"/>
+                <text x="110" y="76" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">O</text>
+                <circle cx="62" cy="112" r="20" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+                <text x="62" y="119" text-anchor="middle" fill="#141414" font-size="18" font-weight="900">H</text>
+                <circle cx="158" cy="112" r="20" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+                <text x="158" y="119" text-anchor="middle" fill="#141414" font-size="18" font-weight="900">H</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>물 (H₂O)</h3>
+              <p>분자를 이루는 모든 원자의 원자량 합</p>
+              <div class="tri-eq">1 × 2 + 16 = <span class="blank-pill" data-blank>18</span></div>
+            </div>
+            <div class="tri-foot">→ 분자량: 상댓값이므로 단위 없음</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-mint">
+              <span class="tri-origin">분자 · CO₂</span>
+              <svg viewBox="0 0 240 170">
+                <line x1="56" y1="80" x2="184" y2="80" stroke="#141414" stroke-width="5"/>
+                <line x1="56" y1="92" x2="184" y2="92" stroke="#141414" stroke-width="5"/>
+                <circle cx="54" cy="86" r="27" fill="#E11D48" stroke="#141414" stroke-width="3.5"/>
+                <text x="54" y="94" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">O</text>
+                <circle cx="120" cy="86" r="30" fill="#334155" stroke="#141414" stroke-width="3.5"/>
+                <text x="120" y="94" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">C</text>
+                <circle cx="186" cy="86" r="27" fill="#E11D48" stroke="#141414" stroke-width="3.5"/>
+                <text x="186" y="94" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">O</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>이산화 탄소 (CO₂)</h3>
+              <p>탄소 1개 + 산소 2개의 원자량 합</p>
+              <div class="tri-eq">12 + 16 × 2 = <span class="blank-pill" data-blank>44</span></div>
+            </div>
+            <div class="tri-foot">→ 산소(O₂) = 16 × 2 = 32</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-warm">
+              <span class="tri-origin">이온 결정 · NaCl</span>
+              <svg viewBox="0 0 220 170">
+                <g stroke="#141414" stroke-width="3">
+                  <circle cx="72" cy="60" r="22" fill="#059669"/><circle cx="148" cy="60" r="16" fill="#6366F1"/>
+                  <circle cx="72" cy="116" r="16" fill="#6366F1"/><circle cx="148" cy="116" r="22" fill="#059669"/>
+                </g>
+                <text x="72" y="66" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">Cl⁻</text>
+                <text x="148" y="65" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">Na⁺</text>
+                <text x="72" y="121" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">Na⁺</text>
+                <text x="148" y="122" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">Cl⁻</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>염화 나트륨 (NaCl)</h3>
+              <p>분자로 존재하지 않는 이온 결합 물질도 화학식량으로 계산</p>
+              <div class="tri-eq">23 + 35.5 = <span class="blank-pill" data-blank>58.5</span></div>
+            </div>
+            <div class="tri-foot">→ 화학식량 = 원자량·분자량을 모두 포괄</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 몰(mol)과 아보가드로 수 -->
+      <section class="slide" data-title="몰(mol) · 아보가드로 수의 정의">
+        <div class="center-stage" style="gap:26px">
+          <div class="kicker-pill unit">2. 몰(mol) · 화학의 묶음 단위</div>
+          <div class="prompt-q">원자·분자를 저울로 잴 수 있도록 정한 <span class="ac">거대한 묶음 단위</span></div>
+          <div class="eq-banner unit" style="font-size:42px;padding:26px 44px">
+            <span>1 mol</span>
+            <span>=</span>
+            <span class="blank-pill" data-blank>6.02 × 10²³</span>
+            <span>개 (아보가드로 수, Nₐ)</span>
+          </div>
+          <div class="avo-digits">602,000,000,000,000,000,000,000 개</div>
+          <div class="avo-grid">
+            <div class="ed-card avo-card">
+              <small>왜 하필 6.02 × 10²³ 개일까?</small>
+              <b>¹²C 원자 1개 = 1.99 × 10⁻²³ g</b>
+              <p>원자 1개로는 너무 가벼워 어떤 저울로도 직접 측정할 수 없다.</p>
+            </div>
+            <div class="ed-card avo-card" style="background:var(--unit-soft)">
+              <small>거시 저울과의 완벽한 연결</small>
+              <b>¹²C 1 mol = 1.99×10⁻²³ g × 6.02×10²³ = <span class="blank-pill" data-blank>12 g</span></b>
+              <p>¹²C 12 g 속에 들어 있는 탄소 원자 수가 바로 1 mol이다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. 직관 비유 · CO₂ 1상자(12개)에서 1몰 상자로 -->
+      <section class="slide" data-title="직관 비유 · CO₂ 1상자에서 1몰 상자로">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">직관 비유 · 상자 묶음 → 1몰 상자</div>
+            <h2>CO₂ 1상자(12개)에서 <span class="ac">1몰 상자</span>로 확장하기</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-sand" style="height:265px">
+              <span class="tri-origin">일상 비유 · 1상자 = 12개</span>
+              <svg viewBox="0 0 360 180" style="width:340px;height:170px">
+                <rect x="28" y="22" width="304" height="138" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <!-- 4x3 = 12 miniature CO2 molecules -->
+                <g stroke="#141414" stroke-width="2">
+                  <g transform="translate(72,54)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(144,54)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(216,54)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(288,54)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(72,92)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(144,92)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(216,92)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(288,92)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(72,130)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(144,130)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(216,130)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                  <g transform="translate(288,130)"><circle cx="-12" cy="0" r="6" fill="#E11D48"/><circle cx="0" cy="0" r="7" fill="#334155"/><circle cx="12" cy="0" r="6" fill="#E11D48"/></g>
+                </g>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>CO₂ 1상자 (= 12개)</h3>
+              <div class="tri-eq">C 원자 = <span class="blank-pill" data-blank>12 개</span> (1상자)</div>
+              <div class="tri-eq">O 원자 = <span class="blank-pill" data-blank>24 개</span> (2상자)</div>
+            </div>
+            <div class="tri-foot soft">분자 1개당 C 1개, O 2개 → 상자 수에 그대로 곱하기</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue" style="height:265px">
+              <span class="tri-origin">화학 상자 · 1몰 = 6.02 × 10²³개</span>
+              <svg viewBox="0 0 360 180" style="width:340px;height:170px">
+                <rect x="34" y="20" width="292" height="140" rx="20" fill="#141414" stroke="#141414" stroke-width="4"/>
+                <rect x="48" y="34" width="264" height="112" rx="14" fill="#E6ECFF" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="7 5"/>
+                <g transform="translate(180,74)" stroke="#141414" stroke-width="3">
+                  <line x1="-38" y1="-4" x2="38" y2="-4"/><line x1="-38" y1="4" x2="38" y2="4"/>
+                  <circle cx="-38" cy="0" r="16" fill="#E11D48"/><circle cx="0" cy="0" r="19" fill="#334155"/><circle cx="38" cy="0" r="16" fill="#E11D48"/>
+                </g>
+                <rect x="82" y="106" width="196" height="32" rx="9" fill="#D9FF00" stroke="#141414" stroke-width="3"/>
+                <text x="180" y="128" text-anchor="middle" fill="#141414" font-size="18" font-weight="900">CO₂ × 6.02 × 10²³ 개</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>CO₂ 1몰 상자 (= 1 mol)</h3>
+              <div class="tri-eq" style="background:var(--unit-soft)">C 원자 = <span class="blank-pill" data-blank>1 mol</span> · O 원자 = <span class="blank-pill" data-blank>2 mol</span></div>
+              <div class="tri-eq">총 원자 수 = <span class="blank-pill" data-blank>3 mol</span> (3 × 6.02×10²³개)</div>
+            </div>
+            <div class="tri-foot">→ "1상자"라는 말만 "1몰"로 바꾸면 계산 원리 동일!</div>
+          </div>
+        </div>
+        <div class="ed-card hook-banner">
+          <div class="hb-q"><em>상자 비유 → 공식 직결:</em> CO₂ 2몰 상자 속 산소(O) 원자는 몇 몰?</div>
+          <span class="blank-pill" data-blank>2 mol × 2 = 4 mol</span>
+        </div>
+      </section>
+
+      <!-- 10. 인터랙티브 · 1몰 입자 수 & 구성 원자 몰수 탐색기 -->
+      <section class="slide" data-title="탐구 · 1몰 입자 수와 구성 원자 몰수">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 탐색기 · 분자 몰수 vs 원자 몰수</div>
+            <h2>분자 1몰 속에 <span class="ac">원자는 몇 몰</span> 들어 있을까?</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <div class="ctrl-row" id="expSubBtns">
+              <button class="pill-btn on" data-sub="H2O">H₂O (물)</button>
+              <button class="pill-btn" data-sub="CO2">CO₂ (이산화 탄소)</button>
+              <button class="pill-btn" data-sub="NH3">NH₃ (암모니아)</button>
+              <button class="pill-btn" data-sub="CH4">CH₄ (메테인)</button>
+            </div>
+            <div class="ctrl-row" id="expMolBtns">
+              <button class="pill-btn" data-mol="0.5">0.5 mol</button>
+              <button class="pill-btn on" data-mol="1">1 mol</button>
+              <button class="pill-btn" data-mol="2">2 mol</button>
+              <button class="pill-btn" data-mol="3">3 mol</button>
+            </div>
+            <div class="range-row">
+              <span>물질의 양</span>
+              <input id="expRange" type="range" min="0.5" max="3" step="0.5" value="1" />
+              <span id="expMolText" style="min-width:86px;text-align:right;color:var(--unit-ac)">1.0 mol</span>
+            </div>
+            <div class="mol-stage">
+              <div class="mol-clusters" id="expClusters"></div>
+              <div class="mol-atom-bar" id="expAtomBar"></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-box"><small>분자 수</small><b id="expMolCount">6.02 × 10²³</b></div>
+              <div class="stat-box"><small id="expA1Lbl">H 원자 몰수</small><b id="expA1Val">2.0 mol</b></div>
+              <div class="stat-box"><small id="expA2Lbl">O 원자 몰수</small><b id="expA2Val">1.0 mol</b></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;justify-content:space-between">
+            <div class="ed-card" style="padding:26px 28px;display:flex;flex-direction:column;gap:14px">
+              <div class="kicker-pill">구성 원자 몰수 원리</div>
+              <div style="font-size:26px;font-weight:900;line-height:1.45" id="expFormulaLine">
+                H₂O 분자 1개 = H 원자 2개 + O 원자 1개
+              </div>
+              <div class="tri-eq" style="background:var(--unit-soft)" id="expRatioLine">
+                H₂O 1.0 mol → H 원자 2.0 mol + O 원자 1.0 mol (총 원자 3.0 mol)
+              </div>
+            </div>
+
+            <div class="ed-card" style="padding:26px 28px;display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center">
+              <strong style="font-size:23px;color:var(--unit-ac)">Q2. 분자 몰수에서 구성 원자 몰수 구하기</strong>
+              <div style="font-size:24px;font-weight:800;line-height:1.6">
+                ① CO₂ 1 mol 속 C 원자는 <span class="blank-pill" data-blank>1 mol</span>, O 원자는 <span class="blank-pill" data-blank>2 mol</span>
+              </div>
+              <div style="font-size:24px;font-weight:800;line-height:1.6">
+                ② H₂O 2 mol 속 H 원자는 <span class="blank-pill" data-blank>4 mol</span>, O 원자는 <span class="blank-pill" data-blank>2 mol</span>
+              </div>
+              <div style="font-size:24px;font-weight:800;line-height:1.6">
+                ③ CH₄ 0.5 mol 속 H 원자는 <span class="blank-pill" data-blank>2 mol</span> (총 원자 <span class="blank-pill" data-blank>2.5 mol</span>)
+              </div>
+            </div>
+
+            <div class="ed-card" style="padding:18px 24px;background:var(--ink);color:var(--lime);font-size:21px;font-weight:900">
+              구성 원자 몰수 = 분자 몰수 × 분자 1개당 해당 원자 수
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. 1몰의 실제 질량과 몰질량 (g/mol) -->
+      <section class="slide" data-title="몰질량 · 화학식량에 g/mol을 붙이면">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">3. 1몰의 질량 · 몰질량 (Molar Mass)</div>
+            <h2>물질 1몰의 실제 질량, <span class="ac">몰질량 (g/mol)</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue">
+              <span class="tri-origin">원자량 12 · C</span>
+              <svg viewBox="0 0 220 170">
+                <circle cx="110" cy="54" r="28" fill="#334155" stroke="#141414" stroke-width="3.5"/>
+                <text x="110" y="62" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">C</text>
+                <rect x="44" y="92" width="132" height="12" rx="4" fill="#94A3B8" stroke="#141414" stroke-width="3"/>
+                <rect x="34" y="104" width="152" height="52" rx="12" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+                <rect x="58" y="114" width="104" height="32" rx="6" fill="#0F172A"/>
+                <text x="110" y="136" text-anchor="middle" fill="#D9FF00" font-size="19" font-weight="900">12.0 g</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>탄소 원자 (C)</h3>
+              <p>C 원자 6.02 × 10²³개(1 mol)를 저울에 올리면 실제 질량은 <span class="blank-pill" data-blank>12 g</span></p>
+              <div class="tri-eq">몰질량 = <span class="blank-pill" data-blank>12 g/mol</span></div>
+            </div>
+            <div class="tri-foot">→ 1 mol당 질량 = 화학식량 + g/mol</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-warm">
+              <span class="tri-origin">분자량 32 · O₂</span>
+              <svg viewBox="0 0 220 170">
+                <circle cx="88" cy="54" r="23" fill="#E11D48" stroke="#141414" stroke-width="3.5"/>
+                <circle cx="132" cy="54" r="23" fill="#E11D48" stroke="#141414" stroke-width="3.5"/>
+                <text x="88" y="61" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">O</text>
+                <text x="132" y="61" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">O</text>
+                <rect x="44" y="92" width="132" height="12" rx="4" fill="#94A3B8" stroke="#141414" stroke-width="3"/>
+                <rect x="34" y="104" width="152" height="52" rx="12" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+                <rect x="58" y="114" width="104" height="32" rx="6" fill="#0F172A"/>
+                <text x="110" y="136" text-anchor="middle" fill="#D9FF00" font-size="19" font-weight="900">32.0 g</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>산소 분자 (O₂)</h3>
+              <p>O₂ 분자 6.02 × 10²³개(1 mol)의 실제 질량은 <span class="blank-pill" data-blank>32 g</span></p>
+              <div class="tri-eq">몰질량 = <span class="blank-pill" data-blank>32 g/mol</span></div>
+            </div>
+            <div class="tri-foot">→ 주의: O 원자는 16 g/mol, O₂ 분자는 32 g/mol</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-mint">
+              <span class="tri-origin">H₂O · CO₂ · NaCl</span>
+              <svg viewBox="0 0 220 170">
+                <rect x="24" y="28" width="172" height="38" rx="10" fill="#fff" stroke="#141414" stroke-width="3"/>
+                <text x="110" y="53" text-anchor="middle" fill="#1D4ED8" font-size="19" font-weight="900">H₂O : 18 g/mol</text>
+                <rect x="24" y="76" width="172" height="38" rx="10" fill="#fff" stroke="#141414" stroke-width="3"/>
+                <text x="110" y="101" text-anchor="middle" fill="#0F766E" font-size="19" font-weight="900">CO₂ : 44 g/mol</text>
+                <rect x="24" y="124" width="172" height="38" rx="10" fill="#fff" stroke="#141414" stroke-width="3"/>
+                <text x="110" y="149" text-anchor="middle" fill="#141414" font-size="19" font-weight="900">NaCl : 58.5 g/mol</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>대표 물질의 몰질량</h3>
+              <p>H₂O = <span class="blank-pill" data-blank>18 g/mol</span><br />CO₂ = <span class="blank-pill" data-blank>44 g/mol</span></p>
+              <div class="tri-eq">단위: g/mol (1몰당 그램)</div>
+            </div>
+            <div class="tri-foot">→ 1몰 상자 하나의 무게를 뜻하는 단위</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 단위 속에 공식이 숨어 있다! (km/h → g/mol) -->
+      <section class="slide" data-title="핵심 원리 · 단위 속에 공식이 있다">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">단위 기반 공식 유도</div>
+            <h2>단위만 읽어도 <span class="ac">공식이 바로 보인다</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-sand" style="height:260px">
+              <span class="tri-origin">일상의 단위 · 속도</span>
+              <div style="font-size:74px;font-weight:900;letter-spacing:-0.03em;color:var(--ink)">
+                60 <span style="color:var(--unit-ac)">km</span> <span style="color:var(--u3-ac)">/</span> <span style="color:var(--u2-ac)">h</span>
+              </div>
+              <div style="font-size:22px;font-weight:800;color:var(--ink-2)">슬래시( / ) 기호는 수학에서 <b>나누기(분수선)</b>를 뜻한다</div>
+            </div>
+            <div class="tri-body">
+              <h3>km/h 속의 공식</h3>
+              <div class="frac-box" style="justify-content:center">
+                <span>속도</span>
+                <span>=</span>
+                <span class="frac">
+                  <span class="frac-num"><span class="blank-pill" data-blank>거리 (km)</span></span>
+                  <span class="frac-den"><span class="blank-pill" data-blank>시간 (h)</span></span>
+                </span>
+              </div>
+              <p>속도 공식을 외우지 않아도 단위 km/h 자체가 <b>거리 ÷ 시간</b>을 알려 준다.</p>
+            </div>
+            <div class="tri-foot soft">단위를 분수로 읽으면 공식이 된다</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue" style="height:260px">
+              <span class="tri-origin">화학의 단위 · 몰질량</span>
+              <div style="font-size:74px;font-weight:900;letter-spacing:-0.03em;color:var(--ink)">
+                18 <span style="color:var(--unit-ac)">g</span> <span style="color:var(--u3-ac)">/</span> <span style="color:var(--u2-ac)">mol</span>
+              </div>
+              <div style="font-size:22px;font-weight:800;color:var(--ink-2)">그램(g)을 물질의 양(mol)으로 나눈 값</div>
+            </div>
+            <div class="tri-body">
+              <h3>g/mol 속의 공식</h3>
+              <div class="frac-box" style="justify-content:center;background:var(--unit-soft)">
+                <span>몰질량</span>
+                <span>=</span>
+                <span class="frac">
+                  <span class="frac-num"><span class="blank-pill" data-blank>질량 (g)</span></span>
+                  <span class="frac-den"><span class="blank-pill" data-blank>물질의 양 (mol)</span></span>
+                </span>
+              </div>
+              <p>단위를 보면 공식이 보이고, 공식을 알면 단위가 자연스럽게 따라온다.</p>
+            </div>
+            <div class="tri-foot">→ M(g/mol) = w(g) ÷ n(mol)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. 단위 약분으로 곱하기·나누기 자가 검증 -->
+      <section class="slide" data-title="단위 약분 · 곱할까 나눌까 검증">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">단위 약분 검증</div>
+            <h2>곱할지 나눌지 헷갈리면 <span class="ac">단위를 약분</span>하라</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card" style="padding:30px 32px;display:flex;flex-direction:column;gap:20px;justify-content:space-between">
+            <div>
+              <div class="kicker-pill unit" style="margin-bottom:14px">일상 묶음과의 1:1 대응</div>
+              <h3 style="font-size:36px;font-weight:900">이미 우리는 이 계산을 안다</h3>
+            </div>
+            <div class="cancel-item">
+              <small>일상의 계산 · 달걀 1판 10,000원</small>
+              <div class="cancel-eq">30,000원 ÷ 10,000원/판 = <b>3판</b></div>
+            </div>
+            <div class="cancel-item" style="background:var(--unit-soft)">
+              <small>화학의 계산 · 물 1몰 18 g/mol, 비커 속 물 54 g</small>
+              <div class="cancel-eq">54 g ÷ 18 g/mol = <span class="blank-pill" data-blank>3 mol</span></div>
+            </div>
+            <div class="tri-eq" style="background:var(--ink);color:var(--lime)">
+              물질의 양(mol) = 질량(g) ÷ 몰질량(g/mol)
+            </div>
+          </div>
+
+          <div class="ed-card" style="padding:30px 32px;display:flex;flex-direction:column;gap:18px;justify-content:space-between">
+            <div>
+              <div class="kicker-pill" style="margin-bottom:14px">단위 약분 자가 점검</div>
+              <h3 style="font-size:36px;font-weight:900">구하려는 단위만 남으면 정답</h3>
+            </div>
+            <div class="cancel-item bad">
+              <small>① 질량(g) × 몰질량(g/mol)을 해 본다면?</small>
+              <div class="cancel-eq">g × (g / mol) = <span class="blank-pill" data-blank>g²/mol</span> (원하는 mol이 아님 · X)</div>
+            </div>
+            <div class="cancel-item good">
+              <small>② 질량(g) ÷ 몰질량(g/mol)을 하면?</small>
+              <div class="cancel-eq"><span class="u-strike">g</span> × (mol / <span class="u-strike">g</span>) = <span class="blank-pill" data-blank>mol</span> (원하는 단위만 남음 · O)</div>
+            </div>
+            <div class="cancel-item good">
+              <small>③ 반대로 몰(mol) → 질량(g)을 구할 때는?</small>
+              <div class="cancel-eq"><span class="u-strike">mol</span> × (g / <span class="u-strike">mol</span>) = <span class="blank-pill" data-blank>g</span> (mol 약분, g만 남음 · O)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. 인터랙티브 · 단위 약분 계산기 / 몰-질량 변환 실험실 -->
+      <section class="slide" data-title="실험실 · 단위 약분 몰-질량 변환기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 실험실 · 단위 약분 계산기</div>
+            <h2>물질을 골라 <span class="ac">단위가 약분되는 과정</span>을 확인하자</h2>
+          </div>
+          <div class="ctrl-row" id="calcDirBtns">
+            <button class="pill-btn on" data-dir="g2mol">질량(g) → 몰(mol)</button>
+            <button class="pill-btn" data-dir="mol2g">몰(mol) → 질량(g)</button>
+          </div>
+        </div>
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <div class="ctrl-row" id="calcSubBtns">
+              <button class="pill-btn on" data-csub="H2O">H₂O (18 g/mol)</button>
+              <button class="pill-btn" data-csub="CO2">CO₂ (44 g/mol)</button>
+              <button class="pill-btn" data-csub="CH4">CH₄ (16 g/mol)</button>
+              <button class="pill-btn" data-csub="O2">O₂ (32 g/mol)</button>
+            </div>
+            <div class="range-row">
+              <span id="calcSliderLbl">질량 조절</span>
+              <input id="calcRange" type="range" min="0.5" max="4" step="0.5" value="2" />
+              <span id="calcInputVal" style="min-width:110px;text-align:right;color:var(--unit-ac)">36 g</span>
+            </div>
+            <div class="calc-board">
+              <div class="calc-formula" id="calcFormula"></div>
+              <div class="calc-note" id="calcNote"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;justify-content:space-between">
+            <div class="scale-readout">
+              <div>
+                <div style="font-size:15px;font-weight:900;color:var(--ink-muted)">전자 저울 측정값</div>
+                <div style="font-size:28px;font-weight:900;margin-top:4px" id="calcSubTitle">물 (H₂O)</div>
+              </div>
+              <div class="scale-lcd" id="calcScaleLcd">36.0 g</div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-box"><small>몰질량 (M)</small><b id="calcStatM">18 g/mol</b></div>
+              <div class="stat-box"><small>물질의 양 (n)</small><b id="calcStatN">2.0 mol</b></div>
+              <div class="stat-box"><small>실제 질량 (w)</small><b id="calcStatW">36.0 g</b></div>
+            </div>
+
+            <div class="ed-card" style="padding:24px 28px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center;background:var(--unit-soft)">
+              <strong style="font-size:22px;color:var(--unit-ac)">단위 약분 핵심 정리</strong>
+              <p style="font-size:21px;font-weight:800;line-height:1.58">
+                • 질량(g) → 몰(mol): 몰질량으로 <b>나누어</b> g을 약분하고 mol을 남긴다.<br />
+                • 몰(mol) → 질량(g): 몰질량을 <b>곱하여</b> mol을 약분하고 g을 남긴다.
+              </p>
+            </div>
+
+            <div class="ed-card" style="padding:18px 24px;background:var(--ink);color:var(--lime);font-size:20px;font-weight:900" id="calcQuickCheck">
+              검증 완료: 36 g ÷ 18 g/mol = 2.0 mol (분자 12.04 × 10²³개)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. 아보가드로 법칙 도입 · 뚱뚱한 기체 vs 홀쭉한 기체 -->
+      <section class="slide" data-title="아보가드로 법칙 · 기체의 크기와 부피">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">4. 기체 1몰의 부피 · 생각 열기</div>
+            <h2>분자 크기가 22배 다른데, <span class="ac">1몰 부피는 어떨까?</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue" style="height:300px">
+              <span class="tri-origin">같은 온도 · 같은 압력 · 각 1 mol</span>
+              <svg viewBox="0 0 360 190" style="width:340px;height:185px">
+                <circle cx="96" cy="84" r="64" fill="#E6ECFF" stroke="#141414" stroke-width="3.5"/>
+                <circle cx="264" cy="84" r="64" fill="#FFE7DC" stroke="#141414" stroke-width="3.5"/>
+                <circle cx="84" cy="70" r="6" fill="#fff" stroke="#141414" stroke-width="2"/>
+                <circle cx="94" cy="70" r="6" fill="#fff" stroke="#141414" stroke-width="2"/>
+                <circle cx="106" cy="100" r="6" fill="#fff" stroke="#141414" stroke-width="2"/>
+                <circle cx="116" cy="100" r="6" fill="#fff" stroke="#141414" stroke-width="2"/>
+                <g>
+                  <circle cx="238" cy="72" r="10" fill="#E11D48" stroke="#141414" stroke-width="2"/>
+                  <circle cx="256" cy="72" r="11" fill="#334155" stroke="#141414" stroke-width="2"/>
+                  <circle cx="274" cy="72" r="10" fill="#E11D48" stroke="#141414" stroke-width="2"/>
+                  <circle cx="246" cy="104" r="10" fill="#E11D48" stroke="#141414" stroke-width="2"/>
+                  <circle cx="264" cy="104" r="11" fill="#334155" stroke="#141414" stroke-width="2"/>
+                  <circle cx="282" cy="104" r="10" fill="#E11D48" stroke="#141414" stroke-width="2"/>
+                </g>
+                <text x="96" y="176" text-anchor="middle" fill="#1D4ED8" font-size="18" font-weight="900">H₂ (분자량 2 · 2 g)</text>
+                <text x="264" y="176" text-anchor="middle" fill="#FF5A1F" font-size="18" font-weight="900">CO₂ (분자량 44 · 44 g)</text>
+                <text x="180" y="94" text-anchor="middle" fill="#141414" font-size="38" font-weight="900">?</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>실험 결과 비교</h3>
+              <p>H₂는 작고 가볍지만, CO₂는 덩치가 크고 22배 무겁다. 같은 온도·압력에서 1 mol씩 담으면?</p>
+              <div class="tri-eq">H₂ 풍선의 부피 <span class="blank-pill" data-blank>=</span> CO₂ 풍선의 부피</div>
+            </div>
+            <div class="tri-foot">→ 기체 종류가 달라도 1몰 부피는 완벽히 같다</div>
+          </div>
+
+          <div class="ed-card" style="padding:32px 34px;display:flex;flex-direction:column;gap:22px;justify-content:center">
+            <div class="kicker-pill unit">왜 크기가 달라도 부피가 같을까?</div>
+            <h3 style="font-size:38px;font-weight:900;line-height:1.28">기체는 몸집보다 <span style="color:var(--unit-ac)">빈 공간</span>이 압도적으로 크다</h3>
+            <p style="font-size:24px;font-weight:700;line-height:1.6;color:var(--ink-2)">
+              기체 상태에서는 분자 자체의 크기에 비해 분자 사이의 <span class="blank-pill" data-blank>거리(빈 공간)</span>가 매우 멀다.
+            </p>
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                따라서 기체의 부피는 분자 자체의 크기가 아니라,<br />
+                같은 온도와 압력에서 <b>분자의 개수(몰수)</b>가 결정한다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. 아보가드로 법칙과 기체 1몰의 부피 (0°C vs 25°C) -->
+      <section class="slide" data-title="아보가드로 법칙 · 0°C(22.4 L) vs 25°C(24 L)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">4. 아보가드로 법칙 · 기체 1몰의 부피</div>
+            <h2>온도·압력이 같으면 <span class="ac">기체 1몰의 부피</span>는 일정하다</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+
+        <div class="eq-banner unit" style="width:100%;margin-bottom:24px;font-size:28px;padding:20px 30px">
+          <span>아보가드로 법칙: 같은 T, P에서 기체의 종류에 관계없이 같은 부피 속에는</span>
+          <span class="blank-pill" data-blank>같은 수의 분자</span>
+          <span>가 들어 있다.</span>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-body" style="justify-content:space-between">
+              <div>
+                <div class="kicker-pill unit" style="margin-bottom:14px">0 °C, 1기압</div>
+                <h3>기체 1몰의 부피 = <span class="blank-pill" data-blank>22.4 L</span></h3>
+                <p style="margin-top:10px">1몰당 부피 단위: <b>22.4 L/mol</b></p>
+              </div>
+              <div class="frac-box" style="justify-content:center;background:var(--unit-soft)">
+                <span>n (mol)</span>
+                <span>=</span>
+                <span class="frac">
+                  <span class="frac-num">기체의 부피 (L)</span>
+                  <span class="frac-den"><span class="blank-pill" data-blank>22.4 L/mol</span></span>
+                </span>
+              </div>
+              <div class="tri-eq">H₂ 1 mol = 22.4 L (2 g) · CO₂ 1 mol = 22.4 L (44 g)</div>
+            </div>
+            <div class="tri-foot">→ 단위 약분: L ÷ (L/mol) = mol</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-body" style="justify-content:space-between">
+              <div>
+                <div class="kicker-pill" style="margin-bottom:14px">25 °C, 1기압 (실온)</div>
+                <h3>기체 1몰의 부피 = <span class="blank-pill" data-blank>24 L</span></h3>
+                <p style="margin-top:10px">1몰당 부피 단위: <b>24 L/mol</b></p>
+              </div>
+              <div class="frac-box" style="justify-content:center;background:var(--bg-subtle)">
+                <span>n (mol)</span>
+                <span>=</span>
+                <span class="frac">
+                  <span class="frac-num">기체의 부피 (L)</span>
+                  <span class="frac-den"><span class="blank-pill" data-blank>24 L/mol</span></span>
+                </span>
+              </div>
+              <div class="tri-eq">온도가 높아지면 분자 운동이 활발해져 1몰 부피가 22.4 L → 24 L로 증가</div>
+            </div>
+            <div class="tri-foot soft">문제에 제시된 T, P 조건(22.4 L 또는 24 L)을 반드시 확인</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. 인터랙티브 · 기체 상자 시뮬레이터 (index 14) -->
+      <section class="slide" data-title="시뮬레이션 · 아보가드로 기체 상자">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 시뮬레이션 · 기체 상자</div>
+            <h2>기체 종류를 바꾸면 <span class="ac">부피 · 분자 수 · 밀도</span>는?</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <div class="ctrl-row" id="gasTypeBtns">
+              <button class="pill-btn on" data-gas="H2">H₂ (2 g/mol)</button>
+              <button class="pill-btn" data-gas="CH4">CH₄ (16 g/mol)</button>
+              <button class="pill-btn" data-gas="O2">O₂ (32 g/mol)</button>
+              <button class="pill-btn" data-gas="CO2">CO₂ (44 g/mol)</button>
+            </div>
+            <div class="ctrl-row">
+              <div class="ctrl-row" id="gasCondBtns">
+                <button class="pill-btn on" data-cond="0">0 °C, 1기압 (22.4 L/mol)</button>
+                <button class="pill-btn" data-cond="25">25 °C, 1기압 (24 L/mol)</button>
+              </div>
+              <div class="ctrl-row" id="gasMolBtns" style="margin-left:auto">
+                <button class="pill-btn on" data-gmol="1">1 mol</button>
+                <button class="pill-btn" data-gmol="2">2 mol</button>
+              </div>
+            </div>
+            <canvas id="gasCanvas" class="sim-canvas" width="840" height="400"></canvas>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;justify-content:space-between">
+            <div class="stat-row">
+              <div class="stat-box"><small>분자 수</small><b id="gasStatN">6.02×10²³</b></div>
+              <div class="stat-box"><small>기체 부피 (V)</small><b id="gasStatV">22.4 L</b></div>
+              <div class="stat-box"><small>실제 질량 (w)</small><b id="gasStatW">2.0 g</b></div>
+            </div>
+
+            <div class="density-meter">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:900">
+                <span>기체의 밀도 (d = 질량 / 부피)</span>
+                <span id="gasDensVal" style="color:var(--unit-ac);font-variant-numeric:tabular-nums">0.089 g/L</span>
+              </div>
+              <div class="density-track"><div class="density-fill" id="gasDensBar" style="width:6%"></div></div>
+              <div style="font-size:17px;font-weight:700;color:var(--ink-2)" id="gasNote">
+                H₂는 가장 가벼워 같은 T, P에서 밀도가 가장 작지만 1몰 부피는 22.4 L로 동일하다.
+              </div>
+            </div>
+
+            <div class="ed-card" style="padding:24px 26px;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center;background:var(--unit-soft)">
+              <strong style="font-size:22px;color:var(--unit-ac)">시뮬레이션 관찰 정리</strong>
+              <p style="font-size:22px;font-weight:800;line-height:1.58">
+                • 같은 T, P, 부피에서 분자 수는 기체 종류와 무관하게 <span class="blank-pill" data-blank>같다</span>.<br />
+                • 같은 T, P에서 기체의 밀도비는 <span class="blank-pill" data-blank>몰질량(분자량)비</span>와 같다.
+              </p>
+            </div>
+
+            <div class="ed-card" style="padding:18px 24px;background:var(--ink);color:var(--lime);font-size:20px;font-weight:900">
+              같은 T, P에서: 부피비 = 몰수비 = 분자 수비 · 밀도비 = 분자량비
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. 몰 삼각형 통합 맵 (인터랙티브 경로 탐색) -->
+      <section class="slide" data-title="통합 맵 · 몰(mol) 삼각형 환산 지도">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 통합 · 몰 삼각형 맵</div>
+            <h2>모든 양적 환산은 <span class="ac">중앙의 몰(mol)</span>을 거친다</h2>
+          </div>
+          <div class="ctrl-row" id="mapBtns">
+            <button class="pill-btn on" data-path="particles">입자 수 ↔ 몰</button>
+            <button class="pill-btn" data-path="mass">질량 ↔ 몰</button>
+            <button class="pill-btn" data-path="volume">기체 부피 ↔ 몰</button>
+            <button class="pill-btn" data-path="bridge">질량 → 몰 → 부피</button>
+          </div>
+        </div>
+
+        <div class="tri-map-wrap">
+          <div class="ed-card tri-diagram-card">
+            <svg class="mole-svg" viewBox="0 0 760 540" id="moleMapSvg">
+              <!-- Arms -->
+              <line id="armP" x1="380" y1="270" x2="380" y2="95" stroke="#1D4ED8" stroke-width="8" stroke-linecap="round"/>
+              <line id="armM" x1="380" y1="270" x2="150" y2="435" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+              <line id="armV" x1="380" y1="270" x2="610" y2="435" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+
+              <!-- Arm labels (clickable pills) -->
+              <g class="tri-path-btn active" data-path="particles">
+                <rect class="p-pill" x="282" y="146" width="196" height="44" rx="12" fill="#141414" stroke="#141414" stroke-width="3"/>
+                <text class="p-txt" x="380" y="175" text-anchor="middle" fill="#D9FF00" font-size="18" font-weight="900">× / ÷ 6.02×10²³ /mol</text>
+              </g>
+              <g class="tri-path-btn" data-path="mass">
+                <rect class="p-pill" x="128" y="316" width="190" height="44" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text class="p-txt" x="223" y="345" text-anchor="middle" fill="#141414" font-size="18" font-weight="900">× / ÷ 몰질량 (g/mol)</text>
+              </g>
+              <g class="tri-path-btn" data-path="volume">
+                <rect class="p-pill" x="442" y="316" width="214" height="44" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+                <text class="p-txt" x="549" y="345" text-anchor="middle" fill="#141414" font-size="18" font-weight="900">× / ÷ 22.4 L/mol (0°C)</text>
+              </g>
+
+              <!-- Outer Nodes -->
+              <g class="tri-node-btn" data-path="particles">
+                <rect x="245" y="18" width="270" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <text x="380" y="54" text-anchor="middle" fill="#141414" font-size="25" font-weight="900">입자 수 (개)</text>
+                <text x="380" y="82" text-anchor="middle" fill="#6B7280" font-size="16" font-weight="800">원자 · 분자 · 이온의 수</text>
+              </g>
+              <g class="tri-node-btn" data-path="mass">
+                <rect x="24" y="424" width="260" height="88" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <text x="154" y="462" text-anchor="middle" fill="#141414" font-size="25" font-weight="900">질량 (g)</text>
+                <text x="154" y="490" text-anchor="middle" fill="#6B7280" font-size="16" font-weight="800">고체 · 액체 · 기체 모두</text>
+              </g>
+              <g class="tri-node-btn" data-path="volume">
+                <rect x="476" y="424" width="260" height="88" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+                <text x="606" y="462" text-anchor="middle" fill="#141414" font-size="25" font-weight="900">기체 부피 (L)</text>
+                <text x="606" y="490" text-anchor="middle" fill="#6B7280" font-size="16" font-weight="800">기체 상태 (0°C · 25°C)</text>
+              </g>
+
+              <!-- Center Hub -->
+              <g class="tri-node-btn" data-path="bridge">
+                <circle cx="380" cy="270" r="68" fill="#1D4ED8" stroke="#141414" stroke-width="4.5"/>
+                <text x="380" y="264" text-anchor="middle" fill="#D9FF00" font-size="28" font-weight="900">몰 (mol)</text>
+                <text x="380" y="294" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800">물질의 양 n</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="ed-card path-detail-card">
+            <div>
+              <div class="kicker-pill" id="mapKicker">경로 ① · 입자 수 ↔ 몰</div>
+              <h3 style="font-size:36px;font-weight:900;margin-top:14px;line-height:1.25" id="mapTitle">아보가드로 수로 개수와 몰 연결</h3>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="tri-eq" style="background:var(--unit-soft)" id="mapEq1">
+                입자 수(개) → 몰(mol): 입자 수 ÷ (6.02 × 10²³ 개/mol)
+              </div>
+              <div class="tri-eq" id="mapEq2">
+                몰(mol) → 입자 수(개): n(mol) × (6.02 × 10²³ 개/mol)
+              </div>
+            </div>
+            <div class="ed-card" style="padding:20px 24px;background:var(--bg-subtle);box-shadow:none">
+              <small style="font-size:15px;font-weight:900;color:var(--unit-ac)">대표 예시 (CO₂)</small>
+              <p style="font-size:21px;font-weight:800;line-height:1.55;margin-top:6px" id="mapExample">
+                CO₂ 12.04 × 10²³개 ÷ (6.02 × 10²³ 개/mol) = 2 mol
+              </p>
+            </div>
+            <div class="ed-card" style="padding:16px 22px;background:var(--ink);color:var(--lime);font-size:19px;font-weight:900;box-shadow:none" id="mapFoot">
+              기체 부피 환산은 반드시 기체 상태에서만 적용한다
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17. 실전 연습 1 · 입자 수와 질량 환산 (Q3 · Q4) -->
+      <section class="slide" data-title="실전 연습 1 · 입자 수와 질량 환산">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">실전 연습 · 단위 약분 적용 ①</div>
+            <h2>입자 수 · <span class="ac">구성 원자 몰수 · 질량</span> 환산</h2>
+          </div>
+          <div class="ctrl-row">
+            <span class="ed-chip">원자량: H=1, C=12, N=14, O=16</span>
+            <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+          </div>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card prob-card">
+            <div class="prob-q">Q3. 암모니아(NH₃) 분자 12.04 × 10²³개에 들어 있는 수소 원자(H)의 몰수는?</div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · 암모니아 분자의 몰수 구하기</small>
+                <div class="step-math">12.04 × 10²³개 ÷ (6.02 × 10²³개/mol) = <span class="blank-pill" data-blank>2 mol</span></div>
+              </div>
+              <div class="step-row">
+                <small>2단계 · 분자 1개당 H 원자 3개 곱하기</small>
+                <div class="step-math">NH₃ 2 mol × 3 = <span class="blank-pill" data-blank>6 mol</span></div>
+              </div>
+            </div>
+            <div class="tri-eq" style="background:var(--ink);color:var(--lime)">정답: 수소 원자 6 mol</div>
+          </div>
+
+          <div class="ed-card prob-card">
+            <div class="prob-q">Q4. 이산화 탄소(CO₂) 분자 12.04 × 10²³개의 실제 질량은 몇 g인가?</div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · CO₂ 분자의 몰수와 몰질량 확인</small>
+                <div class="step-math">n = <span class="blank-pill" data-blank>2 mol</span> · 몰질량 = 12 + 16 × 2 = <span class="blank-pill" data-blank>44 g/mol</span></div>
+              </div>
+              <div class="step-row">
+                <small>2단계 · 단위 약분으로 질량(g) 구하기</small>
+                <div class="step-math">2 <span class="u-strike">mol</span> × (44 g / <span class="u-strike">mol</span>) = <span class="blank-pill" data-blank>88 g</span></div>
+              </div>
+            </div>
+            <div class="tri-eq" style="background:var(--ink);color:var(--lime)">정답: 88 g</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 18. 실전 연습 2 · 질량/입자 수 → 기체 부피 환산 (Q5) -->
+      <section class="slide" data-title="실전 연습 2 · 기체 부피 환산">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">실전 연습 · 단위 약분 적용 ②</div>
+            <h2>질량과 입자 수를 <span class="ac">기체 부피(L)</span>로 환산</h2>
+          </div>
+          <div class="ctrl-row">
+            <span class="ed-chip">0 °C, 1기압 (22.4 L/mol) · H=1, O=16</span>
+            <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+          </div>
+        </div>
+        <div class="two-grid">
+          <div class="ed-card prob-card">
+            <div class="prob-q">Q5-①. 0 °C, 1기압에서 수증기(H₂O) 9 g이 차지하는 부피는 몇 L인가?</div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · 수증기(H₂O)의 몰질량 구하기</small>
+                <div class="step-math">H(1) × 2 + O(16) = <span class="blank-pill" data-blank>18 g/mol</span></div>
+              </div>
+              <div class="step-row">
+                <small>2단계 · 질량을 몰(mol)로 바꾸기</small>
+                <div class="step-math">9 g ÷ (18 g/mol) = <span class="blank-pill" data-blank>0.5 mol</span></div>
+              </div>
+              <div class="step-row">
+                <small>3단계 · 몰을 기체 부피(L)로 바꾸기</small>
+                <div class="step-math">0.5 <span class="u-strike">mol</span> × (22.4 L / <span class="u-strike">mol</span>) = <span class="blank-pill" data-blank>11.2 L</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card prob-card">
+            <div class="prob-q">Q5-②. 0 °C, 1기압에서 산소 기체(O₂) 9.03 × 10²³개의 부피는 몇 L인가?</div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · 입자 수를 몰(mol)로 바꾸기</small>
+                <div class="step-math">9.03 × 10²³개 ÷ (6.02 × 10²³개/mol) = <span class="blank-pill" data-blank>1.5 mol</span></div>
+              </div>
+              <div class="step-row">
+                <small>2단계 · 몰을 기체 부피(L)로 바꾸기</small>
+                <div class="step-math">1.5 <span class="u-strike">mol</span> × (22.4 L / <span class="u-strike">mol</span>) = <span class="blank-pill" data-blank>33.6 L</span></div>
+              </div>
+              <div class="step-row" style="background:var(--unit-soft)">
+                <small>보너스 · 이 산소 기체 1.5 mol의 질량은?</small>
+                <div class="step-math">1.5 <span class="u-strike">mol</span> × (32 g / <span class="u-strike">mol</span>) = <span class="blank-pill" data-blank>48 g</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 19. 실전 연습 3 · 서로 다른 기체 3종 비교 표 -->
+      <section class="slide" data-title="실전 연습 3 · 기체 3종 통합 비교">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">실전 연습 · 기체 3종 비교 (0 °C, 1기압)</div>
+            <h2>질량이 다를 때 <span class="ac">몰수와 부피</span> 비교하기</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 공개</button>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px">
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th>기체 종류</th>
+                <th>몰질량 (g/mol)</th>
+                <th>주어진 질량 (g)</th>
+                <th>물질의 양 (mol)</th>
+                <th>기체 부피 (0 °C, 1기압)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>수소 (H₂)</td>
+                <td>2 g/mol</td>
+                <td>2 g</td>
+                <td><span class="blank-pill" data-blank>1 mol</span></td>
+                <td><span class="blank-pill" data-blank>22.4 L</span></td>
+              </tr>
+              <tr>
+                <td>이산화 탄소 (CO₂)</td>
+                <td>44 g/mol</td>
+                <td>88 g</td>
+                <td><span class="blank-pill" data-blank>2 mol</span></td>
+                <td><span class="blank-pill" data-blank>44.8 L</span></td>
+              </tr>
+              <tr>
+                <td>에테인 (C₂H₆)</td>
+                <td>30 g/mol</td>
+                <td>15 g</td>
+                <td><span class="blank-pill" data-blank>0.5 mol</span></td>
+                <td><span class="blank-pill" data-blank>11.2 L</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="two-grid" style="flex:none">
+            <div class="ed-card" style="padding:24px 28px;font-size:23px;font-weight:800;line-height:1.55">
+              Q. 세 기체 중 <b>분자 수</b>가 가장 많은 기체는? → <span class="blank-pill" data-blank>CO₂ (2 mol)</span>
+            </div>
+            <div class="ed-card" style="padding:24px 28px;font-size:23px;font-weight:800;line-height:1.55;background:var(--unit-soft)">
+              Q. <b>같은 부피(22.4 L)</b>일 때 가장 무거운 기체는? → <span class="blank-pill" data-blank>CO₂ (44 g)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 23. 형성평가 · 물질의 양(몰) 종합 계산 -->
+      <!-- 24. 고2·고3 학평 기출 · 용기 속 기체 조건 분석 & 원자량 비교 -->
+      <!-- 25. 확인 문제 · 개념 짝짓기 & O/X 점검 -->
+      <section class="slide" data-title="확인 문제 · 짝짓기 & O/X 점검">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">단원 마무리 · 핵심 점검</div>
+            <h2>개념 짝짓기 &amp; <span class="ac">O / X 확인</span></h2>
+          </div>
+          <a class="ed-btn ghost" href="../index.html" style="text-decoration:none">전체 목차로</a>
+        </div>
+
+        <div class="s-check">
+          <div class="ed-card match-box">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:21px">1. 핵심 개념과 알맞은 단위·값을 짝지어 보자.</strong>
+              <button class="ed-btn ghost" id="resetMatch" style="height:36px;padding:0 14px;font-size:14px">초기화</button>
+            </div>
+            <div class="match-cols">
+              <div class="m-list" id="matchLeft">
+                <button class="m-item" data-key="c"><span>(1) 원자량 · 분자량</span></button>
+                <button class="m-item" data-key="a"><span>(2) 1 mol의 입자 수</span></button>
+                <button class="m-item" data-key="d"><span>(3) 몰질량의 단위</span></button>
+                <button class="m-item" data-key="b"><span>(4) 0 °C, 1기압 기체 1 mol</span></button>
+              </div>
+              <div class="m-list" id="matchRight">
+                <button class="m-item" data-val="a"><span>㉠ 6.02 × 10²³개</span></button>
+                <button class="m-item" data-val="b"><span>㉡ 22.4 L</span></button>
+                <button class="m-item" data-val="c"><span>㉢ 단위 없음 (상댓값)</span></button>
+                <button class="m-item" data-val="d"><span>㉣ g/mol</span></button>
+              </div>
+            </div>
+            <div id="matchFb" style="padding:14px 18px;border-radius:14px;background:var(--bg-subtle);font-size:18px;font-weight:700">왼쪽 항목을 고른 뒤, 맞는 오른쪽 보기를 선택하세요.</div>
+          </div>
+
+          <div class="ed-card ox-box">
+            <strong style="font-size:21px">2. 옳은 것은 O, 옳지 않은 것은 X를 고르자.</strong>
+            <div class="ox-item" data-ox="O" data-ok="정답(O). 아보가드로 법칙에 따라 같은 T, P에서 기체 1 mol의 부피는 종류와 무관하게 22.4 L로 같습니다." data-no="다시 확인해 보세요. 기체 부피는 분자 크기가 아니라 분자 수(몰수)가 결정합니다.">
+              <p>(1) 0 °C, 1기압에서 H₂ 1 mol과 CO₂ 1 mol이 차지하는 부피는 22.4 L로 같다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb">O 또는 X 선택</span>
+              </div>
+            </div>
+            <div class="ox-item" data-ox="X" data-ok="정답(X). H₂O 분자 1개에는 H 원자가 2개 들어 있으므로, 물 1 mol 속 H 원자는 2 mol입니다." data-no="다시 확인해 보세요. H₂O의 아래첨자 2를 곱해야 H 원자의 몰수가 됩니다.">
+              <p>(2) 물(H₂O) 1 mol에 들어 있는 수소 원자(H)의 양은 1 mol이다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb">O 또는 X 선택</span>
+              </div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답(O). 같은 T, P에서 같은 부피 속 몰수가 같으므로 질량비 = 밀도비 = 몰질량비입니다." data-no="다시 확인해 보세요. 밀도 = 질량/부피이며, 같은 부피(1 mol)일 때 질량이 곧 몰질량입니다.">
+              <p>(3) 같은 온도와 압력에서 기체의 밀도는 몰질량(분자량)에 비례한다.</p>
+              <div class="ox-row">
+                <button class="ox-btn" data-pick="O">O</button>
+                <button class="ox-btn" data-pick="X">X</button>
+                <span class="ox-fb">O 또는 X 선택</span>
+              </div>
+            </div>
+            <div style="margin-top:auto;padding:12px 18px;border-radius:14px;background:var(--unit-soft);font-size:18px;font-weight:800">
+              다음 차시 · Ⅰ-2-1 화학 반응식의 의미와 양적 관계
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- 1-2 인터랙션 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* ===== SLIDE 1 (index 0): AMBIENT FLOATING ATOM & MOLE CANVAS ===== */
+      const cCanvas = document.getElementById('coverCanvas');
+      if (cCanvas) {
+        const cCtx = cCanvas.getContext('2d');
+        const items = [];
+        const kinds = ['H2O', 'CO2', 'C', 'mol'];
+        for (let i = 0; i < 16; i++) {
+          items.push({
+            kind: kinds[i % kinds.length],
+            x: Math.random() * 1920,
+            y: Math.random() * 1080,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: -0.25 - Math.random() * 0.45,
+            a: Math.random() * 6.28,
+            va: (Math.random() - 0.5) * 0.007,
+            s: 0.75 + Math.random() * 0.55
+          });
+        }
+        window.ChemWidgets.createManagedLoop(
+          Array.from(document.querySelectorAll('.slide')).indexOf(cCanvas.closest('.slide')),
+          function () {
+          cCtx.clearRect(0, 0, 1920, 1080);
+          items.forEach(function (m) {
+            m.x += m.vx; m.y += m.vy; m.a += m.va;
+            if (m.y < -80) m.y = 1150;
+            if (m.x < -80) m.x = 1990;
+            if (m.x > 1990) m.x = -80;
+            cCtx.save();
+            cCtx.translate(m.x, m.y);
+            cCtx.rotate(m.a);
+            cCtx.scale(m.s, m.s);
+            if (m.kind === 'H2O') {
+              cCtx.strokeStyle = 'rgba(29, 78, 216, 0.25)';
+              cCtx.lineWidth = 3;
+              cCtx.beginPath(); cCtx.moveTo(0, 0); cCtx.lineTo(-18, 16); cCtx.moveTo(0, 0); cCtx.lineTo(18, 16); cCtx.stroke();
+              cCtx.beginPath(); cCtx.arc(0, 0, 15, 0, Math.PI * 2); cCtx.fillStyle = 'rgba(29, 78, 216, 0.14)'; cCtx.fill(); cCtx.stroke();
+              [-18, 18].forEach(function (dx) {
+                cCtx.beginPath(); cCtx.arc(dx, 16, 9, 0, Math.PI * 2); cCtx.fillStyle = 'rgba(255, 255, 255, 0.75)'; cCtx.fill(); cCtx.stroke();
+              });
+            } else if (m.kind === 'CO2') {
+              cCtx.strokeStyle = 'rgba(15, 118, 110, 0.25)';
+              cCtx.lineWidth = 2.5;
+              cCtx.beginPath(); cCtx.moveTo(-24, -3); cCtx.lineTo(24, -3); cCtx.moveTo(-24, 3); cCtx.lineTo(24, 3); cCtx.stroke();
+              [-24, 0, 24].forEach(function (dx, idx) {
+                cCtx.beginPath(); cCtx.arc(dx, 0, idx === 1 ? 13 : 11, 0, Math.PI * 2);
+                cCtx.fillStyle = idx === 1 ? 'rgba(20, 20, 20, 0.12)' : 'rgba(15, 118, 110, 0.14)';
+                cCtx.fill(); cCtx.stroke();
+              });
+            } else if (m.kind === 'C') {
+              cCtx.beginPath(); cCtx.arc(0, 0, 18, 0, Math.PI * 2);
+              cCtx.fillStyle = 'rgba(29, 78, 216, 0.11)'; cCtx.fill();
+              cCtx.strokeStyle = 'rgba(29, 78, 216, 0.28)'; cCtx.lineWidth = 2.5; cCtx.stroke();
+              cCtx.fillStyle = 'rgba(29, 78, 216, 0.34)'; cCtx.font = '900 16px Pretendard, sans-serif';
+              cCtx.textAlign = 'center'; cCtx.textBaseline = 'middle'; cCtx.fillText('¹²C', 0, 1);
+            } else {
+              cCtx.strokeStyle = 'rgba(20, 20, 20, 0.16)'; cCtx.lineWidth = 2;
+              cCtx.strokeRect(-34, -15, 68, 30);
+              cCtx.fillStyle = 'rgba(29, 78, 216, 0.26)'; cCtx.font = '900 15px Pretendard, sans-serif';
+              cCtx.textAlign = 'center'; cCtx.textBaseline = 'middle'; cCtx.fillText('1 mol', 0, 1);
+            }
+            cCtx.restore();
+          });
+        });
+      }
+
+      /* ===== SLIDE 8 (index 7): MOLE PARTICLE & CONSTITUENT ATOM EXPLORER ===== */
+      const expSpecs = {
+        H2O: { name: 'H₂O', a1: { sym: 'H', n: 2 }, a2: { sym: 'O', n: 1 }, color1: '#FFFFFF', color2: '#E11D48' },
+        CO2: { name: 'CO₂', a1: { sym: 'C', n: 1 }, a2: { sym: 'O', n: 2 }, color1: '#334155', color2: '#E11D48' },
+        NH3: { name: 'NH₃', a1: { sym: 'N', n: 1 }, a2: { sym: 'H', n: 3 }, color1: '#1D4ED8', color2: '#FFFFFF' },
+        CH4: { name: 'CH₄', a1: { sym: 'C', n: 1 }, a2: { sym: 'H', n: 4 }, color1: '#334155', color2: '#FFFFFF' }
+      };
+      let expSub = 'H2O';
+      let expMol = 1.0;
+
+      function miniMolSvg(sub) {
+        if (sub === 'H2O') {
+          return '<svg viewBox="0 0 80 54" width="72" height="48"><line x1="40" y1="20" x2="22" y2="38" stroke="#141414" stroke-width="3"/><line x1="40" y1="20" x2="58" y2="38" stroke="#141414" stroke-width="3"/><circle cx="40" cy="20" r="12" fill="#E11D48" stroke="#141414" stroke-width="2.5"/><circle cx="22" cy="38" r="8" fill="#fff" stroke="#141414" stroke-width="2.5"/><circle cx="58" cy="38" r="8" fill="#fff" stroke="#141414" stroke-width="2.5"/></svg>';
+        }
+        if (sub === 'CO2') {
+          return '<svg viewBox="0 0 90 54" width="80" height="48"><line x1="20" y1="24" x2="70" y2="24" stroke="#141414" stroke-width="2.5"/><line x1="20" y1="30" x2="70" y2="30" stroke="#141414" stroke-width="2.5"/><circle cx="20" cy="27" r="10" fill="#E11D48" stroke="#141414" stroke-width="2.5"/><circle cx="45" cy="27" r="11" fill="#334155" stroke="#141414" stroke-width="2.5"/><circle cx="70" cy="27" r="10" fill="#E11D48" stroke="#141414" stroke-width="2.5"/></svg>';
+        }
+        if (sub === 'NH3') {
+          return '<svg viewBox="0 0 80 54" width="72" height="48"><line x1="40" y1="20" x2="20" y2="38" stroke="#141414" stroke-width="2.5"/><line x1="40" y1="20" x2="40" y2="42" stroke="#141414" stroke-width="2.5"/><line x1="40" y1="20" x2="60" y2="38" stroke="#141414" stroke-width="2.5"/><circle cx="40" cy="20" r="12" fill="#1D4ED8" stroke="#141414" stroke-width="2.5"/><circle cx="20" cy="38" r="7.5" fill="#fff" stroke="#141414" stroke-width="2"/><circle cx="40" cy="42" r="7.5" fill="#fff" stroke="#141414" stroke-width="2"/><circle cx="60" cy="38" r="7.5" fill="#fff" stroke="#141414" stroke-width="2"/></svg>';
+        }
+        return '<svg viewBox="0 0 80 54" width="72" height="48"><line x1="40" y1="27" x2="40" y2="9" stroke="#141414" stroke-width="2.5"/><line x1="40" y1="27" x2="20" y2="39" stroke="#141414" stroke-width="2.5"/><line x1="40" y1="27" x2="60" y2="39" stroke="#141414" stroke-width="2.5"/><line x1="40" y1="27" x2="40" y2="45" stroke="#141414" stroke-width="2.5"/><circle cx="40" cy="27" r="11" fill="#334155" stroke="#141414" stroke-width="2.5"/><circle cx="40" cy="9" r="6.5" fill="#fff" stroke="#141414" stroke-width="2"/><circle cx="20" cy="39" r="6.5" fill="#fff" stroke="#141414" stroke-width="2"/><circle cx="60" cy="39" r="6.5" fill="#fff" stroke="#141414" stroke-width="2"/><circle cx="40" cy="45" r="6.5" fill="#fff" stroke="#141414" stroke-width="2"/></svg>';
+      }
+
+      function renderExplorer() {
+        const sp = expSpecs[expSub];
+        const whole = Math.floor(expMol);
+        const hasHalf = (expMol - whole) > 0.1;
+        let html = '';
+        for (let i = 0; i < whole; i++) {
+          html += '<div class="mol-bundle">' + miniMolSvg(expSub) + '<small>1 mol 상자</small></div>';
+        }
+        if (hasHalf) {
+          html += '<div class="mol-bundle half">' + miniMolSvg(expSub) + '<small>0.5 mol 상자</small></div>';
+        }
+        document.getElementById('expClusters').innerHTML = html;
+
+        const a1Mol = (expMol * sp.a1.n).toFixed(1).replace(/\.0$/, '');
+        const a2Mol = (expMol * sp.a2.n).toFixed(1).replace(/\.0$/, '');
+        const totalAtomMol = (expMol * (sp.a1.n + sp.a2.n)).toFixed(1).replace(/\.0$/, '');
+        const countCoeff = (expMol * 6.02).toFixed(2);
+
+        document.getElementById('expMolText').textContent = expMol.toFixed(1) + ' mol';
+        document.getElementById('expMolCount').textContent = countCoeff + ' × 10²³';
+        document.getElementById('expA1Lbl').textContent = sp.a1.sym + ' 원자 몰수';
+        document.getElementById('expA1Val').textContent = a1Mol + ' mol';
+        document.getElementById('expA2Lbl').textContent = sp.a2.sym + ' 원자 몰수';
+        document.getElementById('expA2Val').textContent = a2Mol + ' mol';
+
+        document.getElementById('expAtomBar').innerHTML =
+          '<div class="atom-chip"><span>' + sp.a1.sym + ' 원자</span><span>' + expMol + ' × ' + sp.a1.n + ' = ' + a1Mol + ' mol</span></div>' +
+          '<div class="atom-chip"><span>' + sp.a2.sym + ' 원자</span><span>' + expMol + ' × ' + sp.a2.n + ' = ' + a2Mol + ' mol</span></div>';
+
+        document.getElementById('expFormulaLine').textContent =
+          sp.name + ' 분자 1개 = ' + sp.a1.sym + ' 원자 ' + sp.a1.n + '개 + ' + sp.a2.sym + ' 원자 ' + sp.a2.n + '개';
+        document.getElementById('expRatioLine').textContent =
+          sp.name + ' ' + expMol + ' mol → ' + sp.a1.sym + ' 원자 ' + a1Mol + ' mol + ' + sp.a2.sym + ' 원자 ' + a2Mol + ' mol (총 원자 ' + totalAtomMol + ' mol)';
+
+        document.querySelectorAll('#expSubBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', b.dataset.sub === expSub);
+        });
+        document.querySelectorAll('#expMolBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', parseFloat(b.dataset.mol) === expMol);
+        });
+        document.getElementById('expRange').value = expMol;
+      }
+
+      document.querySelectorAll('#expSubBtns .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { expSub = btn.dataset.sub; renderExplorer(); });
+      });
+      document.querySelectorAll('#expMolBtns .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { expMol = parseFloat(btn.dataset.mol); renderExplorer(); });
+      });
+      document.getElementById('expRange').addEventListener('input', function () {
+        expMol = parseFloat(this.value);
+        renderExplorer();
+      });
+      renderExplorer();
+
+      /* ===== SLIDE 12 (index 11): UNIT CANCELLATION LAB ===== */
+      const calcSubs = {
+        H2O: { label: '물 (H₂O)', M: 18 },
+        CO2: { label: '이산화 탄소 (CO₂)', M: 44 },
+        CH4: { label: '메테인 (CH₄)', M: 16 },
+        O2:  { label: '산소 (O₂)', M: 32 }
+      };
+      let calcSub = 'H2O';
+      let calcDir = 'g2mol';
+      let calcMoles = 2.0;
+
+      function fmtNum(v) {
+        return Number.isInteger(v) ? String(v) : v.toFixed(1).replace(/\.0$/, '');
+      }
+
+      function renderCalcLab() {
+        const s = calcSubs[calcSub];
+        const mass = calcMoles * s.M;
+        const nStr = fmtNum(calcMoles);
+        const wStr = fmtNum(mass);
+        const avoStr = (calcMoles * 6.02).toFixed(2);
+
+        document.getElementById('calcSubTitle').textContent = s.label;
+        document.getElementById('calcScaleLcd').textContent = mass.toFixed(1) + ' g';
+        document.getElementById('calcStatM').textContent = s.M + ' g/mol';
+        document.getElementById('calcStatN').textContent = nStr + ' mol';
+        document.getElementById('calcStatW').textContent = wStr + ' g';
+
+        if (calcDir === 'g2mol') {
+          document.getElementById('calcSliderLbl').textContent = '질량 조절';
+          document.getElementById('calcInputVal').textContent = wStr + ' g';
+          document.getElementById('calcFormula').innerHTML =
+            '<span>' + wStr + ' <span class="calc-strike">g</span></span>' +
+            '<span>×</span>' +
+            '<span class="calc-frac"><span class="cn">1 <span class="calc-keep">mol</span></span><span class="cd">' + s.M + ' <span class="calc-strike">g</span></span></span>' +
+            '<span>=</span>' +
+            '<span>' + nStr + ' <span class="calc-keep">mol</span></span>';
+          document.getElementById('calcNote').innerHTML =
+            '분자와 분모의 <b style="color:#FDA4AF">g</b> 단위가 약분되고, 구하려는 <b style="color:#D9FF00">mol</b> 단위만 남습니다.';
+          document.getElementById('calcQuickCheck').textContent =
+            '검증 완료: ' + wStr + ' g ÷ ' + s.M + ' g/mol = ' + nStr + ' mol (분자 ' + avoStr + ' × 10²³개)';
+        } else {
+          document.getElementById('calcSliderLbl').textContent = '몰수 조절';
+          document.getElementById('calcInputVal').textContent = nStr + ' mol';
+          document.getElementById('calcFormula').innerHTML =
+            '<span>' + nStr + ' <span class="calc-strike">mol</span></span>' +
+            '<span>×</span>' +
+            '<span class="calc-frac"><span class="cn">' + s.M + ' <span class="calc-keep">g</span></span><span class="cd">1 <span class="calc-strike">mol</span></span></span>' +
+            '<span>=</span>' +
+            '<span>' + wStr + ' <span class="calc-keep">g</span></span>';
+          document.getElementById('calcNote').innerHTML =
+            '분자와 분모의 <b style="color:#FDA4AF">mol</b> 단위가 약분되고, 구하려는 <b style="color:#D9FF00">g</b> 단위만 남습니다.';
+          document.getElementById('calcQuickCheck').textContent =
+            '검증 완료: ' + nStr + ' mol × ' + s.M + ' g/mol = ' + wStr + ' g (분자 ' + avoStr + ' × 10²³개)';
+        }
+
+        document.querySelectorAll('#calcSubBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', b.dataset.csub === calcSub);
+        });
+        document.querySelectorAll('#calcDirBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', b.dataset.dir === calcDir);
+        });
+      }
+
+      document.querySelectorAll('#calcSubBtns .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { calcSub = btn.dataset.csub; renderCalcLab(); });
+      });
+      document.querySelectorAll('#calcDirBtns .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { calcDir = btn.dataset.dir; renderCalcLab(); });
+      });
+      document.getElementById('calcRange').addEventListener('input', function () {
+        calcMoles = parseFloat(this.value);
+        renderCalcLab();
+      });
+      renderCalcLab();
+
+      /* ===== SLIDE 15 (index 14): AVOGADRO GAS BOX SIMULATOR ===== */
+      const gasSpecs = {
+        H2:  { name: 'H₂', M: 2,  r: 8,  spd: 3.1, note: 'H₂는 가장 가벼워 밀도가 가장 작지만, 같은 T·P에서 1몰 부피는 동일하다.' },
+        CH4: { name: 'CH₄', M: 16, r: 12, spd: 2.2, note: 'CH₄(분자량 16)는 H₂보다 8배 무거워 밀도도 정확히 8배 크다.' },
+        O2:  { name: 'O₂', M: 32, r: 13, spd: 1.7, note: 'O₂(분자량 32)는 H₂보다 16배 무겁지만, 같은 부피 속 분자 수는 같다.' },
+        CO2: { name: 'CO₂', M: 44, r: 15, spd: 1.4, note: 'CO₂(분자량 44)는 가장 무거워 밀도가 최대이지만, 1몰 부피는 H₂와 완벽히 같다.' }
+      };
+      let curGas = 'H2';
+      let curCond = 0;   // 0 -> 22.4 L/mol, 25 -> 24 L/mol
+      let curGMol = 1;   // 1 or 2
+
+      const gCanvas = document.getElementById('gasCanvas');
+      const gCtx = gCanvas.getContext('2d');
+      const gasParticles = [];
+
+      function initGasParticles() {
+        gasParticles.length = 0;
+        const count = curGMol === 1 ? 14 : 28;
+        const boxW = getGasBoxWidth();
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          gasParticles.push({
+            x: 60 + Math.random() * (boxW - 90),
+            y: 72 + Math.random() * 270,
+            dx: Math.cos(ang),
+            dy: Math.sin(ang),
+            a: Math.random() * 6.28
+          });
+        }
+      }
+
+      function getGasBoxWidth() {
+        const vol = (curCond === 0 ? 22.4 : 24) * curGMol;
+        // Max vol = 48 L -> maps to ~740 px
+        return Math.round(280 + (vol / 48) * 460);
+      }
+
+      function updateGasUI() {
+        const sp = gasSpecs[curGas];
+        const vPerMol = curCond === 0 ? 22.4 : 24;
+        const vol = vPerMol * curGMol;
+        const mass = sp.M * curGMol;
+        const dens = mass / vol;
+        const countCoeff = (curGMol * 6.02).toFixed(2);
+
+        document.getElementById('gasStatN').textContent = countCoeff + '×10²³';
+        document.getElementById('gasStatV').textContent = vol.toFixed(1).replace(/\.0$/, '') + ' L';
+        document.getElementById('gasStatW').textContent = mass.toFixed(1) + ' g';
+        document.getElementById('gasDensVal').textContent = dens.toFixed(3) + ' g/L';
+        const pct = Math.min(100, Math.max(5, (dens / (44 / 22.4)) * 100));
+        document.getElementById('gasDensBar').style.width = pct.toFixed(1) + '%';
+        document.getElementById('gasNote').textContent = sp.note;
+
+        document.querySelectorAll('#gasTypeBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', b.dataset.gas === curGas);
+        });
+        document.querySelectorAll('#gasCondBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', parseInt(b.dataset.cond, 10) === curCond);
+        });
+        document.querySelectorAll('#gasMolBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', parseInt(b.dataset.gmol, 10) === curGMol);
+        });
+      }
+
+      function drawGasSim() {
+        const W = gCanvas.width, H = gCanvas.height;
+        const sp = gasSpecs[curGas];
+        const boxX = 36, boxY = 50, boxH = 316;
+        const boxW = getGasBoxWidth();
+        const tMult = curCond === 25 ? 1.18 : 1.0;
+        const spd = sp.spd * tMult;
+
+        gCtx.clearRect(0, 0, W, H);
+
+        // Cylinder track background
+        gCtx.fillStyle = '#E2E8F0';
+        gCtx.fillRect(boxX, boxY, W - 72, boxH);
+        gCtx.strokeStyle = '#94A3B8';
+        gCtx.lineWidth = 2;
+        gCtx.setLineDash([8, 6]);
+        gCtx.strokeRect(boxX, boxY, W - 72, boxH);
+        gCtx.setLineDash([]);
+
+        // Active gas chamber
+        gCtx.fillStyle = curCond === 25 ? '#FFF7ED' : '#EFF6FF';
+        gCtx.fillRect(boxX, boxY, boxW, boxH);
+        gCtx.strokeStyle = '#141414';
+        gCtx.lineWidth = 3.5;
+        gCtx.strokeRect(boxX, boxY, boxW, boxH);
+
+        // Movable piston
+        gCtx.fillStyle = '#334155';
+        gCtx.fillRect(boxX + boxW - 14, boxY, 18, boxH);
+        gCtx.strokeRect(boxX + boxW - 14, boxY, 18, boxH);
+        gCtx.fillStyle = '#94A3B8';
+        gCtx.fillRect(boxX + boxW + 4, boxY + boxH / 2 - 10, 44, 20);
+        gCtx.strokeRect(boxX + boxW + 4, boxY + boxH / 2 - 10, 44, 20);
+
+        // Top HUD label
+        const vol = (curCond === 0 ? 22.4 : 24) * curGMol;
+        gCtx.fillStyle = '#141414';
+        gCtx.font = '900 18px Pretendard, sans-serif';
+        gCtx.fillText(sp.name + ' · ' + curGMol + ' mol (' + (curCond === 0 ? '0 °C' : '25 °C') + ', 1기압) → 부피 ' + vol.toFixed(1).replace(/\.0$/, '') + ' L', boxX, 32);
+
+        // Update & draw molecules
+        const minX = boxX + sp.r + 8;
+        const maxX = boxX + boxW - sp.r - 22;
+        const minY = boxY + sp.r + 8;
+        const maxY = boxY + boxH - sp.r - 8;
+
+        gasParticles.forEach(function (p) {
+          p.x += p.dx * spd;
+          p.y += p.dy * spd;
+          p.a += 0.025 * spd;
+          if (p.x < minX) { p.x = minX; p.dx = Math.abs(p.dx); }
+          if (p.x > maxX) { p.x = maxX; p.dx = -Math.abs(p.dx); }
+          if (p.y < minY) { p.y = minY; p.dy = Math.abs(p.dy); }
+          if (p.y > maxY) { p.y = maxY; p.dy = -Math.abs(p.dy); }
+
+          gCtx.save();
+          gCtx.translate(p.x, p.y);
+          gCtx.rotate(p.a);
+          gCtx.strokeStyle = '#141414';
+          gCtx.lineWidth = 2;
+
+          if (curGas === 'H2') {
+            [-4.5, 4.5].forEach(function (dx) {
+              gCtx.beginPath(); gCtx.arc(dx, 0, 5.5, 0, Math.PI * 2);
+              gCtx.fillStyle = '#FFFFFF'; gCtx.fill(); gCtx.stroke();
+            });
+          } else if (curGas === 'O2') {
+            [-7, 7].forEach(function (dx) {
+              gCtx.beginPath(); gCtx.arc(dx, 0, 8.5, 0, Math.PI * 2);
+              gCtx.fillStyle = '#E11D48'; gCtx.fill(); gCtx.stroke();
+            });
+          } else if (curGas === 'CH4') {
+            [[0, -10], [0, 10], [-10, 0], [10, 0]].forEach(function (pt) {
+              gCtx.beginPath(); gCtx.arc(pt[0], pt[1], 5, 0, Math.PI * 2);
+              gCtx.fillStyle = '#FFFFFF'; gCtx.fill(); gCtx.stroke();
+            });
+            gCtx.beginPath(); gCtx.arc(0, 0, 8, 0, Math.PI * 2);
+            gCtx.fillStyle = '#334155'; gCtx.fill(); gCtx.stroke();
+          } else {
+            [-12, 12].forEach(function (dx) {
+              gCtx.beginPath(); gCtx.arc(dx, 0, 8, 0, Math.PI * 2);
+              gCtx.fillStyle = '#E11D48'; gCtx.fill(); gCtx.stroke();
+            });
+            gCtx.beginPath(); gCtx.arc(0, 0, 8.5, 0, Math.PI * 2);
+            gCtx.fillStyle = '#334155'; gCtx.fill(); gCtx.stroke();
+          }
+          gCtx.restore();
+        });
+      }
+
+      document.querySelectorAll('#gasTypeBtns .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { curGas = btn.dataset.gas; updateGasUI(); });
+      });
+      document.querySelectorAll('#gasCondBtns .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { curCond = parseInt(btn.dataset.cond, 10); updateGasUI(); });
+      });
+      document.querySelectorAll('#gasMolBtns .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          curGMol = parseInt(btn.dataset.gmol, 10);
+          initGasParticles();
+          updateGasUI();
+        });
+      });
+
+      initGasParticles();
+      updateGasUI();
+      window.ChemWidgets.createManagedLoop(
+        Array.from(document.querySelectorAll('.slide')).indexOf(gCanvas.closest('.slide')),
+        drawGasSim
+      );
+
+      /* ===== SLIDE 16 (index 15): MOLE TRIANGLE INTERACTIVE MAP ===== */
+      const mapData = {
+        particles: {
+          kicker: '경로 ① · 입자 수 ↔ 몰(mol)',
+          title: '아보가드로 수로 개수와 몰 연결',
+          eq1: '입자 수(개) → 몰(mol): 입자 수 ÷ (6.02 × 10²³ 개/mol)',
+          eq2: '몰(mol) → 입자 수(개): n(mol) × (6.02 × 10²³ 개/mol)',
+          ex: 'CO₂ 12.04 × 10²³개 ÷ (6.02 × 10²³ 개/mol) = 2 mol',
+          foot: '원자 몰수를 물을 때는 분자 몰수에 분자 1개당 원자 수를 곱한다',
+          arms: ['armP']
+        },
+        mass: {
+          kicker: '경로 ② · 질량(g) ↔ 몰(mol)',
+          title: '몰질량(g/mol)으로 저울과 몰 연결',
+          eq1: '질량(g) → 몰(mol): 질량(g) ÷ 몰질량(g/mol)',
+          eq2: '몰(mol) → 질량(g): n(mol) × 몰질량(g/mol)',
+          ex: 'CO₂ 88 g ÷ (44 g/mol) = 2 mol · 반대로 2 mol × 44 g/mol = 88 g',
+          foot: '고체·액체·기체 상태와 관계없이 모든 물질에 적용할 수 있다',
+          arms: ['armM']
+        },
+        volume: {
+          kicker: '경로 ③ · 기체 부피(L) ↔ 몰(mol)',
+          title: '기체 1몰 부피(L/mol)로 부피와 몰 연결',
+          eq1: '기체 부피(L) → 몰(mol): 부피(L) ÷ 22.4 L/mol (0 °C, 1기압)',
+          eq2: '몰(mol) → 기체 부피(L): n(mol) × 22.4 L/mol (25 °C는 24 L/mol)',
+          ex: 'CO₂ 44.8 L ÷ (22.4 L/mol) = 2 mol',
+          foot: '기체 상태일 때만 성립하며, 온도와 압력 조건을 반드시 확인한다',
+          arms: ['armV']
+        },
+        bridge: {
+          kicker: '통합 경로 · 질량(g) → 몰(mol) → 기체 부피(L)',
+          title: '질량에서 부피로 바로 가지 말고 몰을 거쳐라',
+          eq1: '1단계 (질량 → 몰): w(g) ÷ 몰질량(g/mol) = n(mol)',
+          eq2: '2단계 (몰 → 부피): n(mol) × 22.4 L/mol = V(L)',
+          ex: 'CO₂ 88 g → (÷ 44 g/mol) → 2 mol → (× 22.4 L/mol) → 44.8 L',
+          foot: '중앙의 몰(mol)만 구하면 입자 수·질량·기체 부피를 자유롭게 오간다',
+          arms: ['armM', 'armV']
+        }
+      };
+
+      function setMapPath(key) {
+        const d = mapData[key] || mapData.particles;
+        document.getElementById('mapKicker').textContent = d.kicker;
+        document.getElementById('mapTitle').textContent = d.title;
+        document.getElementById('mapEq1').textContent = d.eq1;
+        document.getElementById('mapEq2').textContent = d.eq2;
+        document.getElementById('mapExample').textContent = d.ex;
+        document.getElementById('mapFoot').textContent = d.foot;
+
+        ['armP', 'armM', 'armV'].forEach(function (id) {
+          const el = document.getElementById(id);
+          const on = d.arms.indexOf(id) >= 0;
+          el.setAttribute('stroke', on ? '#1D4ED8' : '#94A3B8');
+          el.setAttribute('stroke-width', on ? '9' : '6');
+        });
+        document.querySelectorAll('#mapBtns .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', b.dataset.path === key);
+        });
+        document.querySelectorAll('#moleMapSvg .tri-path-btn').forEach(function (g) {
+          const active = (key === 'bridge')
+            ? (g.dataset.path === 'mass' || g.dataset.path === 'volume')
+            : (g.dataset.path === key);
+          g.classList.toggle('active', active);
+          const pill = g.querySelector('.p-pill');
+          const txt = g.querySelector('.p-txt');
+          pill.setAttribute('fill', active ? '#141414' : '#FFFFFF');
+          txt.setAttribute('fill', active ? '#D9FF00' : '#141414');
+        });
+      }
+
+      document.querySelectorAll('#mapBtns .pill-btn, #moleMapSvg [data-path]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setMapPath(el.dataset.path);
+        });
+      });
+      setMapPath('particles');
+
+      /* ===== SLIDE 20 (index 19): MATCHING WIDGET (O/X handled by shared widgets.js) ===== */
+      let selLeft = null, matchedCount = 0;
+      const matchFb = document.getElementById('matchFb');
+      function resetMatching() {
+        selLeft = null; matchedCount = 0;
+        document.querySelectorAll('#matchLeft .m-item, #matchRight .m-item').forEach(function (b) {
+          b.classList.remove('sel', 'done', 'err');
+          const tag = b.querySelector('.m-tag'); if (tag) tag.remove();
+        });
+        matchFb.textContent = '왼쪽 항목을 고른 뒤, 맞는 오른쪽 보기를 선택하세요.';
+      }
+      document.querySelectorAll('#matchLeft .m-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.classList.contains('done')) return;
+          document.querySelectorAll('#matchLeft .m-item').forEach(function (b) { b.classList.remove('sel'); });
+          btn.classList.add('sel'); selLeft = btn;
+        });
+      });
+      document.querySelectorAll('#matchRight .m-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!selLeft || btn.classList.contains('done')) return;
+          if (selLeft.dataset.key === btn.dataset.val) {
+            selLeft.classList.remove('sel'); selLeft.classList.add('done'); btn.classList.add('done');
+            matchedCount++;
+            selLeft.insertAdjacentHTML('beforeend', '<span class="m-tag">' + matchedCount + '</span>');
+            btn.insertAdjacentHTML('beforeend', '<span class="m-tag">' + matchedCount + '</span>');
+            selLeft = null;
+            matchFb.textContent = matchedCount === 4 ? '모두 정답! (1)-㉢, (2)-㉠, (3)-㉣, (4)-㉡' : '정답 (' + matchedCount + '/4)';
+          } else {
+            btn.classList.add('err');
+            matchFb.textContent = '연결이 맞지 않습니다. 다시 선택해 보세요.';
+            setTimeout(function () { btn.classList.remove('err'); }, 600);
+          }
+        });
+      });
+      document.getElementById('resetMatch').addEventListener('click', resetMatching);
+    });
+  </script>
+</body>
+</html>

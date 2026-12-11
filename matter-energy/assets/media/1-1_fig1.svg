@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="섭씨온도와 절대온도에 따른 기체의 부피 그래프">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="42" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">기체의 부피(V)와 온도(t · T) 관계 — 샤를 법칙 외삽</text>
+  <!-- Grid -->
+  <g stroke="#E2E8F0" stroke-width="1.5">
+    <line x1="80" y1="110" x2="770" y2="110"/><line x1="80" y1="180" x2="770" y2="180"/>
+    <line x1="80" y1="250" x2="770" y2="250"/><line x1="80" y1="320" x2="770" y2="320"/>
+    <line x1="400" y1="80" x2="400" y2="390"/><line x1="570" y1="80" x2="570" y2="390"/>
+    <line x1="740" y1="80" x2="740" y2="390"/>
+  </g>
+  <!-- Axes -->
+  <line x1="70" y1="390" x2="785" y2="390" stroke="#141414" stroke-width="3.5"/>
+  <polygon points="792,390 778,383 778,397" fill="#141414"/>
+  <line x1="400" y1="390" x2="400" y2="75" stroke="#141414" stroke-width="3.5"/>
+  <polygon points="400,66 393,80 407,80" fill="#141414"/>
+  <text x="414" y="88" font-size="18" font-weight="900" fill="#141414">부피 V (L)</text>
+  <text x="780" y="422" text-anchor="end" font-size="17" font-weight="900" fill="#141414">온도</text>
+
+  <!-- Line A (n large, low P) -->
+  <line x1="120" y1="390" x2="400" y2="210" stroke="#1D4ED8" stroke-width="4" stroke-dasharray="10 7"/>
+  <line x1="400" y1="210" x2="665" y2="105" stroke="#1D4ED8" stroke-width="5"/>
+  <text x="675" y="110" font-size="16" font-weight="900" fill="#1D4ED8">기체 A (압력 P₁)</text>
+
+  <!-- Line B (higher P) -->
+  <line x1="120" y1="390" x2="400" y2="280" stroke="#FF5A1F" stroke-width="4" stroke-dasharray="10 7"/>
+  <line x1="400" y1="280" x2="665" y2="205" stroke="#FF5A1F" stroke-width="5"/>
+  <text x="675" y="210" font-size="16" font-weight="900" fill="#FF5A1F">기체 B (P₂ &gt; P₁)</text>
+
+  <!-- Absolute zero dot -->
+  <circle cx="120" cy="390" r="10" fill="#DC2626" stroke="#141414" stroke-width="3"/>
+  <circle cx="400" cy="210" r="7" fill="#1D4ED8" stroke="#141414" stroke-width="2.5"/>
+  <text x="386" y="202" text-anchor="end" font-size="18" font-weight="900" fill="#1D4ED8">V₀</text>
+
+  <!-- Dual x-axis scale (℃ and K) -->
+  <rect x="74" y="432" width="706" height="64" rx="14" fill="#F8FAFC" stroke="#141414" stroke-width="2.5"/>
+  <text x="120" y="458" text-anchor="middle" font-size="17" font-weight="900" fill="#DC2626">−273 ℃</text>
+  <text x="120" y="484" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">0 K (절대 영도)</text>
+  <text x="400" y="458" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">0 ℃</text>
+  <text x="400" y="484" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">273 K</text>
+  <text x="570" y="458" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">100 ℃</text>
+  <text x="570" y="484" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">373 K</text>
+  <text x="720" y="458" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">273 ℃</text>
+  <text x="720" y="484" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">546 K</text>
+  <rect x="150" y="102" width="218" height="62" rx="12" fill="#FEF3C7" stroke="#141414" stroke-width="2.5"/>
+  <text x="259" y="128" text-anchor="middle" font-size="16" font-weight="900" fill="#92400E">T(K) = t(℃) + 273</text>
+  <text x="259" y="152" text-anchor="middle" font-size="15" font-weight="800" fill="#141414">V ∝ T (절대 온도 비례)</text>
+
+</svg>

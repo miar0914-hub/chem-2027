@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="물의 양쪽성 물질 작용과 짝산 짝염기 평형">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">상대에 따라 산도 되고 염기도 되는 양쪽성 물질: 물(H₂O)</text>
+  <!-- Center H2O hub -->
+  <circle cx="420" cy="245" r="78" fill="#D9FF00" stroke="#141414" stroke-width="4.5"/>
+  <text x="420" y="240" text-anchor="middle" font-size="34" font-weight="900" fill="#141414">H₂O</text>
+  <text x="420" y="274" text-anchor="middle" font-size="16" font-weight="900" fill="#334155">양쪽성 물질</text>
+
+  <!-- Left branch: H2O acts as BASE (accepts H+ -> H3O+) -->
+  <path d="M 336 245 L 256 245" stroke="#1D4ED8" stroke-width="6"/>
+  <polygon points="244,245 262,234 262,256" fill="#1D4ED8"/>
+  <text x="296" y="226" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">+ H⁺ 받음</text>
+  <rect x="28" y="130" width="212" height="230" rx="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3.5"/>
+  <text x="134" y="170" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">산(HCl 등)을 만나면</text>
+  <text x="134" y="206" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">염기로 작용</text>
+  <circle cx="134" cy="276" r="38" fill="#FEE2E2" stroke="#DC2626" stroke-width="3.5"/>
+  <text x="134" y="285" text-anchor="middle" font-size="24" font-weight="900" fill="#DC2626">H₃O⁺</text>
+  <text x="134" y="340" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">짝산 형성</text>
+
+  <!-- Right branch: H2O acts as ACID (donates H+ -> OH-) -->
+  <path d="M 504 245 L 584 245" stroke="#DC2626" stroke-width="6"/>
+  <polygon points="596,245 578,234 578,256" fill="#DC2626"/>
+  <text x="544" y="226" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">− H⁺ 내놓음</text>
+  <rect x="600" y="130" width="212" height="230" rx="20" fill="#FEF2F2" stroke="#DC2626" stroke-width="3.5"/>
+  <text x="706" y="170" text-anchor="middle" font-size="17" font-weight="900" fill="#DC2626">염기(NH₃ 등)를 만나면</text>
+  <text x="706" y="206" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">산으로 작용</text>
+  <circle cx="706" cy="276" r="38" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3.5"/>
+  <text x="706" y="285" text-anchor="middle" font-size="24" font-weight="900" fill="#1D4ED8">OH⁻</text>
+  <text x="706" y="340" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">짝염기 형성</text>
+
+  <rect x="64" y="410" width="712" height="78" rx="16" fill="#141414"/>
+  <text x="420" y="442" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">다른 양쪽성 물질 예시: HCO₃⁻ (탄산수소 이온), HSO₄⁻, H₂PO₄⁻</text>
+  <text x="420" y="472" text-anchor="middle" font-size="15.5" font-weight="700" fill="#CBD5E1">짝산–짝염기 쌍은 항상 H⁺(양성자) 딱 1개 차이!</text>
+
+</svg>

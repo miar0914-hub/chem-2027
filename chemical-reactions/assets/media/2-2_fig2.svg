@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="다양한 화학 전지의 구조와 활용 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">화학 전지의 발전: 1차 전지 · 2차 전지 · 연료 전지 4대 비교</text>
+  <!-- 2x2 grid -->
+  <rect x="30" y="66" width="380" height="198" rx="18" fill="#F8FAFC" stroke="#141414" stroke-width="3"/>
+  <rect x="50" y="84" width="154" height="32" rx="9" fill="#475569"/>
+  <text x="127" y="106" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">1차 전지 (충전 X)</text>
+  <text x="52" y="150" font-size="21" font-weight="900">망가니즈 · 알칼라인 · 단추형</text>
+  <text x="52" y="186" font-size="16" font-weight="700" fill="#334155">• 음극(Zn) 산화 · 양극(MnO₂/Ag₂O) 환원</text>
+  <text x="52" y="214" font-size="16" font-weight="700" fill="#334155">• 리모컨, 시계, 보청기 등 소형 기기</text>
+  <text x="52" y="244" font-size="15.5" font-weight="900" fill="#475569">전압 약 1.5 V (휴대성·저렴한 가격)</text>
+
+  <rect x="430" y="66" width="380" height="198" rx="18" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <rect x="450" y="84" width="164" height="32" rx="9" fill="#EA580C"/>
+  <text x="532" y="106" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">2차 전지 (납축전지)</text>
+  <text x="452" y="150" font-size="21" font-weight="900">자동차 시동용 납축전지</text>
+  <text x="452" y="186" font-size="16" font-weight="700" fill="#334155">• (−)Pb / (+)PbO₂ / 묽은 황산(H₂SO₄)</text>
+  <text x="452" y="214" font-size="16" font-weight="700" fill="#334155">• 방전 시 PbSO₄ 생성, 충전 시 역반응 복원</text>
+  <text x="452" y="244" font-size="15.5" font-weight="900" fill="#EA580C">2 V 셀 6개 직렬 → 12 V (높은 출력)</text>
+
+  <rect x="30" y="286" width="380" height="198" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="50" y="304" width="174" height="32" rx="9" fill="#1D4ED8"/>
+  <text x="137" y="326" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">2차 전지 (리튬 이온)</text>
+  <text x="52" y="370" font-size="21" font-weight="900">스마트폰 · 노트북 · 전기차</text>
+  <text x="52" y="406" font-size="16" font-weight="700" fill="#334155">• Li⁺가 흑연 음극 ↔ 리튬 금속 산화물 양극 이동</text>
+  <text x="52" y="434" font-size="16" font-weight="700" fill="#334155">• 높은 에너지 밀도 · 가벼운 질량</text>
+  <text x="52" y="464" font-size="15.5" font-weight="900" fill="#1D4ED8">셀당 약 3.7 V (현대 IT·모빌리티 핵심)</text>
+
+  <rect x="430" y="286" width="380" height="198" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <rect x="450" y="304" width="184" height="32" rx="9" fill="#059669"/>
+  <text x="542" y="326" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">친환경 수소 연료 전지</text>
+  <text x="452" y="370" font-size="21" font-weight="900">연료 공급 시 연속 발전</text>
+  <text x="452" y="406" font-size="16" font-weight="700" fill="#334155">• 전체 반응: 2H₂ + O₂ → 2H₂O + 전기</text>
+  <text x="452" y="434" font-size="16" font-weight="700" fill="#334155">• 배출물이 순수한 물(H₂O)뿐인 청정 에너지</text>
+  <text x="452" y="464" font-size="15.5" font-weight="900" fill="#059669">수소 전기 자동차 · 우주선 · 발전소</text>
+
+</svg>

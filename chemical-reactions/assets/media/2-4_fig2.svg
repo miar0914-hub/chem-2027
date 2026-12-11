@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="구리 전해 정련 및 친환경 전기 분해 활용">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">전기 분해의 산업적 활용: 구리 전해 정련 &amp; 친환경 수전해</text>
+  <!-- Left: Copper electrorefining -->
+  <rect x="26" y="64" width="444" height="428" rx="18" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <rect x="46" y="82" width="234" height="34" rx="9" fill="#EA580C"/>
+  <text x="163" y="105" text-anchor="middle" font-size="16.5" font-weight="900" fill="#fff">구리(Cu)의 전해 정련 (99.99%)</text>
+  <!-- Tank -->
+  <rect x="64" y="176" width="368" height="196" rx="14" fill="#93C5FD" stroke="#141414" stroke-width="3.5"/>
+  <!-- Impure Cu (+) -->
+  <rect x="116" y="148" width="48" height="162" rx="4" fill="#9A3412" stroke="#141414" stroke-width="3"/>
+  <text x="140" y="138" text-anchor="middle" font-size="15" font-weight="900" fill="#9A3412">(+) 불순한 구리(조동)</text>
+  <!-- Pure Cu (-) -->
+  <rect x="332" y="148" width="40" height="162" rx="4" fill="#F97316" stroke="#141414" stroke-width="3"/>
+  <text x="352" y="138" text-anchor="middle" font-size="15" font-weight="900" fill="#EA580C">(−) 순수한 구리 석출</text>
+  <!-- Cu2+ transfer arrow -->
+  <path d="M 172 226 L 316 226" stroke="#1D4ED8" stroke-width="5"/>
+  <polygon points="326,226 310,217 310,235" fill="#1D4ED8"/>
+  <text x="248" y="214" text-anchor="middle" font-size="16" font-weight="900" fill="#1E3A8A">Cu → Cu²⁺ → Cu</text>
+  <!-- Anode sludge -->
+  <ellipse cx="140" cy="356" rx="46" ry="12" fill="#FACC15" stroke="#141414" stroke-width="2"/>
+  <text x="194" y="362" font-size="13.5" font-weight="900" fill="#854D0E">◀ 양극 찌꺼기 (Au · Ag 귀금속 회수!)</text>
+  <rect x="46" y="388" width="404" height="86" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="248" y="418" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">반응성: Zn, Fe (용액 잔류) &gt; Cu (석출) &gt; Ag, Au (침전)</text>
+  <text x="248" y="450" text-anchor="middle" font-size="15" font-weight="800" fill="#EA580C">전압 조절로 오직 순수한 Cu²⁺만 (−)극에 석출!</text>
+
+  <!-- Right: Eco Applications -->
+  <rect x="492" y="64" width="322" height="204" rx="18" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <rect x="512" y="84" width="184" height="32" rx="9" fill="#059669"/>
+  <text x="604" y="106" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">그린 수소 (수전해)</text>
+  <text x="514" y="152" font-size="19" font-weight="900" fill="#141414">재생 에너지 + 물 전기 분해</text>
+  <text x="514" y="186" font-size="15.5" font-weight="700" fill="#334155">2H₂O(l) → 2H₂(g) + O₂(g)</text>
+  <text x="514" y="218" font-size="15" font-weight="800" fill="#065F46">CO₂ 배출 0% 청정 수소 연료 생산</text>
+
+  <rect x="492" y="288" width="322" height="204" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="512" y="308" width="184" height="32" rx="9" fill="#1D4ED8"/>
+  <text x="604" y="330" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fff">전기 도금 &amp; 폐수 정화</text>
+  <text x="514" y="376" font-size="19" font-weight="900" fill="#141414">금속 부식 방지 · 중금속 회수</text>
+  <text x="514" y="410" font-size="15.5" font-weight="700" fill="#334155">• (−)극에 물체를 걸어 Au·Ag·Cr 코팅</text>
+  <text x="514" y="442" font-size="15.5" font-weight="700" fill="#334155">• 공장 폐수 속 중금속 이온 환원 제거</text>
+
+</svg>

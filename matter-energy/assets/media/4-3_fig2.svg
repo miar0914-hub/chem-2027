@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="반응 경로에 따른 활성화 에너지와 반응 엔탈피 도표">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">반응 경로와 에너지 도표 — 활성화 에너지(Ea)와 반응 엔탈피(ΔH)</text>
+  <line x1="90" y1="436" x2="775" y2="436" stroke="#141414" stroke-width="3.5"/>
+  <line x1="90" y1="436" x2="90" y2="76" stroke="#141414" stroke-width="3.5"/>
+  <text x="775" y="424" text-anchor="end" font-size="16" font-weight="900" fill="#334155">반응 경로 →</text>
+  <text x="44" y="255" text-anchor="middle" font-size="17" font-weight="900" transform="rotate(-90 44 255)">퍼텐셜 에너지</text>
+
+  <!-- Curve: Reactant y=250 -> Peak y=112 -> Product y=374 -->
+  <path d="M 110 250 L 230 250 C 310 250, 350 112, 420 112 C 490 112, 540 374, 620 374 L 746 374" fill="none" stroke="#141414" stroke-width="5.5"/>
+  <!-- Reference dashed lines -->
+  <line x1="230" y1="250" x2="620" y2="250" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="340" y1="112" x2="540" y2="112" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Transition state badge -->
+  <circle cx="420" cy="112" r="9" fill="#D9FF00" stroke="#141414" stroke-width="3"/>
+  <rect x="332" y="64" width="176" height="34" rx="10" fill="#141414"/>
+  <text x="420" y="87" text-anchor="middle" font-size="16" font-weight="900" fill="#D9FF00">활성화물 (전이 상태)</text>
+
+  <!-- Labels for Reactants & Products -->
+  <text x="172" y="236" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">반응물 (NO + O₃)</text>
+  <text x="684" y="360" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">생성물 (NO₂ + O₂)</text>
+
+  <!-- Ea (forward) -->
+  <line x1="354" y1="248" x2="354" y2="118" stroke="#EA580C" stroke-width="4.5"/>
+  <polygon points="354,112 346,126 362,126" fill="#EA580C"/>
+  <text x="342" y="186" text-anchor="end" font-size="18" font-weight="900" fill="#EA580C">Ea(정)</text>
+
+  <!-- Ea (reverse) -->
+  <line x1="524" y1="370" x2="524" y2="118" stroke="#6D28D9" stroke-width="4.5"/>
+  <polygon points="524,112 516,126 532,126" fill="#6D28D9"/>
+  <text x="536" y="218" font-size="18" font-weight="900" fill="#6D28D9">Ea(역)</text>
+
+  <!-- ΔH -->
+  <line x1="594" y1="254" x2="594" y2="368" stroke="#DC2626" stroke-width="4.5"/>
+  <polygon points="594,374 586,360 602,360" fill="#DC2626"/>
+  <text x="608" y="320" font-size="18" font-weight="900" fill="#DC2626">ΔH &lt; 0</text>
+
+  <rect x="112" y="458" width="620" height="42" rx="12" fill="#141414"/>
+  <text x="422" y="485" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">ΔH = Ea(정) − Ea(역)   |   활성화 에너지(Ea)가 작을수록 반응 속도 ↑</text>
+
+</svg>

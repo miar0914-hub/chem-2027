@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅰ-1-4 염의 가수 분해 · 2022 개정 화학반응의 세계</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="1-4">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅰ-1-4 염의 가수 분해">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅰ. 산 염기 평형 · 미래엔 p.20~23</div>
+          <h1 class="cover-title">1-4 <span class="ac">염의 가수 분해</span></h1>
+          <p class="cover-desc">중화 반응으로 만들어진 염 수용액이 산성·중성·염기성을 나타내는 까닭을 이온의 가수 분해와 Ka × Kb = Kw로 설명합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>염을 이루는 이온과 물의 반응(가수 분해)으로 염 수용액의 액성을 예측할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>짝산·짝염기 관계식 Ka × Kb = Kw를 이용해 염 수용액의 pH를 구할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12화반01-04]</span>
+            <span class="cover-tag">학습지 I-1-4 연동</span>
+            <span class="cover-tag">염 가수 분해 실험기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>산과 염기가 만나 생긴 <span class="ac">염(Salt)</span>인데 왜 중성이 아닐까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="산성화된 토양이나 어항 물의 pH를 탄산수소 나트륨(염)으로 조절하는 모습">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-4_motive.webp" alt="산성화된 토양이나 어항 물의 pH를 탄산수소 나트륨(염)으로 조절하는 모습" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">산성화된 토양이나 어항 물의 pH를 탄산수소 나트륨(염)으로 조절하는 모습</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>어항이나 밭의 pH를 조절할 때 강염기 대신 탄산수소 나트륨(NaHCO₃) 같은 '염'을 넣으면 염기성이 되는 까닭은 무엇일까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 염을 이루는 이온 중 <span class="blank-pill" data-blank>약산의 음이온</span>이나 <span class="blank-pill" data-blank>약염기의 양이온</span>이 물과 반응해 OH⁻ 또는 H₃O⁺을 만든다!</p>
+              <p>• 이 반응이 바로 <span class="blank-pill" data-blank>염의 가수 분해</span>이다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: 염의 조합별 <strong>액성 예측</strong>과 <strong>Ka × Kb = Kw</strong>를 이용한 pH 계산을 익힙니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 염의 조합별 액성 -->
+      <section class="slide" data-title="염의 종류와 수용액의 액성">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 염의 가수 분해</div>
+            <h2>모든 염 수용액이 <span class="ac">중성</span>은 아니다!</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <table class="ed-table">
+          <thead>
+            <tr><th>염의 조합</th><th>대표 염</th><th>가수 분해하는 이온</th><th>수용액 액성</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>강산 + 강염기</strong></td><td>NaCl, KNO₃</td><td>없음 (둘 다 매우 약한 짝)</td><td><span class="blank-pill" data-blank>중성 (pH = 7)</span></td></tr>
+            <tr><td><strong>약산 + 강염기</strong></td><td>CH₃COONa, NaHCO₃, KCN</td><td>약산의 음이온(A⁻) → OH⁻ 생성</td><td><span class="blank-pill" data-blank>염기성 (pH &gt; 7)</span></td></tr>
+            <tr><td><strong>강산 + 약염기</strong></td><td>NH₄Cl, NH₄NO₃</td><td>약염기의 양이온(BH⁺) → H₃O⁺ 생성</td><td><span class="blank-pill" data-blank>산성 (pH &lt; 7)</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 3: 가수 분해 반응식 -->
+      <section class="slide" data-title="대표 염의 가수 분해 반응식">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 반응식으로 이해하기</div>
+            <h2><span class="ac">약산·약염기 유래 이온</span>만 물과 반응한다</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>① 아세트산 나트륨 (CH₃COONa) → 염기성</small>
+            <p>물에 녹아 Na⁺과 CH₃COO⁻으로 완전 해리.</p>
+            <div class="formula-box">CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻</div>
+            <p>Na⁺은 가수 분해하지 않으며, <span class="blank-pill" data-blank>CH₃COO⁻</span>이 물에서 H⁺을 받아 <span class="blank-pill" data-blank>OH⁻</span>을 생성한다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>② 염화 암모늄 (NH₄Cl) → 산성</small>
+            <p>물에 녹아 NH₄⁺과 Cl⁻으로 완전 해리.</p>
+            <div class="formula-box">NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺</div>
+            <p>Cl⁻은 가수 분해하지 않으며, <span class="blank-pill" data-blank>NH₄⁺</span>이 물에 H⁺을 주어 <span class="blank-pill" data-blank>H₃O⁺</span>을 생성한다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Ka × Kb = Kw -->
+      <section class="slide" data-title="Ka × Kb = Kw 와 pH 계산">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 3 · 정량 관계</div>
+            <h2>짝산·짝염기 상수의 곱: <span class="ac">Ka × Kb = Kw</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>항상 성립하는 핵심 공식 (25 ℃)</small>
+            <div class="formula-box">Ka(짝산) × Kb(짝염기) = Kw = 1.0 × 10⁻¹⁴</div>
+            <p>• CH₃COOH의 Ka = 1.8×10⁻⁵ 이면,<br/>CH₃COO⁻의 Kb = Kw / Ka = <span class="blank-pill" data-blank>5.6 × 10⁻¹⁰</span></p>
+          </div>
+          <div class="ed-card info-card">
+            <small>0.1 M CH₃COONa 수용액의 pH 계산</small>
+            <p>① [OH⁻] ≈ √(C · Kb) = √(0.1 × 5.6×10⁻¹⁰) ≈ <span class="blank-pill" data-blank>7.5 × 10⁻⁶ M</span></p>
+            <p>② pOH ≈ 5.13  ⇒  pH = 14 − pOH ≈ <span class="blank-pill" data-blank>8.87 (염기성)</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: INTERACTIVE SALT HYDROLYSIS LAB -->
+      <section class="slide" data-title="실습 · 염의 가수 분해 & 액성 예측 실험기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 탐구 · 염 수용액 실험실</div>
+            <h2>여러 가지 <span class="ac">0.1 M 염 수용액</span>의 가수 분해와 pH 확인</h2>
+          </div>
+        </div>
+        <div class="sim-layout">
+          <div class="ed-card sim-controls">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>염 선택 (0.1 M 수용액, 25 ℃)</span></div>
+              <div class="preset-row" id="salt14Btns">
+                <button class="ed-btn ghost" data-s="0">NaCl</button>
+                <button class="ed-btn primary" data-s="1">CH₃COONa</button>
+                <button class="ed-btn ghost" data-s="2">NH₄Cl</button>
+                <button class="ed-btn ghost" data-s="3">NaF</button>
+                <button class="ed-btn ghost" data-s="4">KCN</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>예측 pH (0.1 M)</small><strong id="ro14pH">8.87</strong></div>
+              <div class="readout-box"><small>수용액 액성</small><strong id="ro14Type">염기성</strong></div>
+            </div>
+            <div class="ed-card" style="padding:14px;background:#EFF6FF;font-size:17px;line-height:1.55" id="ro14Eq">
+              가수 분해식: CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻ (Kb = 5.6×10⁻¹⁰)
+            </div>
+          </div>
+          <div class="ed-card sim-canvas-wrap">
+            <canvas id="cv14" width="760" height="430"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 퀴즈 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 풀이 도식 &amp; 물의 양쪽성</div>
+            <h2><span class="ac">CH₃COONa 가수 분해</span> pH 계산 &amp; 물의 산·염기 작용</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="0.1 M CH₃COONa 수용액에서 CH₃COO⁻의 가수 분해와 Kb = Kw / Ka 유도 과정">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-4_fig1.svg" alt="0.1 M CH₃COONa 수용액에서 CH₃COO⁻의 가수 분해와 Kb = Kw / Ka 유도 과정" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">0.1 M CH₃COONa 수용액에서 CH₃COO⁻의 가수 분해와 Kb = Kw / Ka 유도 과정</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="상대 물질에 따라 산으로도, 염기로도 작용하는 물과 짝산·짝염기 평형">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-4_fig2.svg" alt="상대 물질에 따라 산으로도, 염기로도 작용하는 물과 짝산·짝염기 평형" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">상대 물질에 따라 산으로도, 염기로도 작용하는 물과 짝산·짝염기 평형</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="개념 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">형성 평가</div>
+            <h2>Ⅰ-1-4 <span class="ac">개념 확인 퀴즈</span></h2>
+          </div>
+        </div>
+        <div class="split-50">
+          <div class="ed-card quiz-card" data-quiz data-answer="0">
+            <div class="q-badge">Q1</div>
+            <p class="q-stem">다음 0.1 M 염 수용액 중 pH가 7보다 작은(산성) 것은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① NH₄Cl</button>
+              <button class="q-opt" data-opt="1">② NaCl</button>
+              <button class="q-opt" data-opt="2">③ CH₃COONa</button>
+              <button class="q-opt" data-opt="3">④ KNO₃</button>
+            </div>
+            <div class="q-feedback">정답 ①! NH₄Cl은 강산(HCl)과 약염기(NH₃)의 염으로 NH₄⁺이 가수 분해해 H₃O⁺을 만듭니다.</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">Q2</div>
+            <p class="q-stem">0.1 M NaF와 0.1 M KCN 수용액의 pH를 비교할 때 옳은 것은? (Ka: HF &gt; HCN)</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① NaF가 더 큰 pH를 가진다.</button>
+              <button class="q-opt" data-opt="1">② 둘 다 중성(pH = 7)이다.</button>
+              <button class="q-opt" data-opt="2">③ KCN이 더 큰 pH를 가진다.</button>
+              <button class="q-opt" data-opt="3">④ 둘 다 산성(pH &lt; 7)이다.</button>
+            </div>
+            <div class="q-feedback">정답 ③! HCN이 더 약한 산이므로 짝염기 CN⁻의 Kb가 F⁻보다 커서 OH⁻을 더 많이 생성합니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 정리 -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>Ka × Kb = Kw로 0.2 M NH₄Cl 수용액 pH 구하기 (교과서 p.22)</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">25 ℃에서 0.2 M NH₄Cl 수용액의 pH를 구하시오. (NH₃의 Kb = 1.8×10⁻⁵, Kw = 1.0×10⁻¹⁴)</p>
+            <div class="step-box"><strong>STEP 1</strong> : NH₄⁺의 Ka = Kw / Kb = 1.0×10⁻¹⁴ / 1.8×10⁻⁵ = <span class="blank-pill" data-blank>5.6 × 10⁻¹⁰</span></div>
+              <div class="step-box"><strong>STEP 2</strong> : [H₃O⁺] = √(0.2 × 5.6×10⁻¹⁰) ≈ <span class="blank-pill" data-blank>1.1 × 10⁻⁵ M</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : pH = −log(1.1 × 10⁻⁵) ≈ <span class="blank-pill" data-blank>5.0 (산성)</span></div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="0">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">25 ℃에서 0.1 M CH₃COONa 수용액 속에 들어 있는 이온 중 몰 농도가 가장 큰 이온은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① Na⁺</button>
+              <button class="q-opt" data-opt="1">② CH₃COO⁻</button>
+              <button class="q-opt" data-opt="2">③ OH⁻</button>
+              <button class="q-opt" data-opt="3">④ H₃O⁺</button>
+            </div>
+            <div class="q-feedback">정답 ①! Na⁺은 구경꾼 이온으로 0.1 M 그대로 유지되지만, CH₃COO⁻은 일부 가수 분해되어 0.1 M보다 살짝 줄어듭니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 다음 차시">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">차시 마무리</div>
+            <h2>오늘 배운 내용 <span class="ac">3줄 요약</span></h2>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="ed-card summary-item"><div class="s-num">01</div><h3>가수 분해 주체</h3><p>강산·강염기 유래 이온은 반응하지 않고, 약산 음이온(염기성)과 약염기 양이온(산성)만 물과 반응한다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">02</div><h3>Ka × Kb = Kw</h3><p>약산이 약할수록 짝염기의 Kb가 커져 염 수용액의 염기성이 더 강해진다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">03</div><h3>실생활 응용</h3><p>베이킹소다(NaHCO₃, 약염기성)나 비료(NH₄NO₃, 약산성)의 액성도 염의 가수 분해 때문이다.</p></div>
+        </div>
+        <div class="ed-card next-banner">
+          <span>다음 차시 예고</span>
+          <strong>Ⅰ-1-5 완충 작용 (혈액 pH 7.4를 지키는 화학 평형의 비밀)</strong>
+          <a class="ed-btn primary" href="1-5-buffer.html">다음 차시로 →</a>
+        </div>
+      </section>
+    
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    (function(){
+      const cv = document.getElementById('cv14');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const SALTS = [
+        { name:'NaCl', cat:'Na⁺', ani:'Cl⁻', hyd:'none', ph:7.00, type:'중성', col:'#22C55E',
+          eq:'가수 분해 없음: Na⁺(강염기 유래)과 Cl⁻(강산 유래) 모두 물과 반응하지 않음.' },
+        { name:'CH₃COONa', cat:'Na⁺', ani:'CH₃COO⁻', hyd:'ani', ph:8.87, type:'염기성', col:'#3B82F6',
+          eq:'CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻   (Kb = 5.6×10⁻¹⁰)' },
+        { name:'NH₄Cl', cat:'NH₄⁺', ani:'Cl⁻', hyd:'cat', ph:5.13, type:'산성', col:'#F97316',
+          eq:'NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺   (Ka = 5.6×10⁻¹⁰)' },
+        { name:'NaF', cat:'Na⁺', ani:'F⁻', hyd:'ani', ph:8.08, type:'약염기성', col:'#0EA5E9',
+          eq:'F⁻ + H₂O ⇌ HF + OH⁻   (Kb = 1.5×10⁻¹¹)' },
+        { name:'KCN', cat:'K⁺', ani:'CN⁻', hyd:'ani', ph:11.10, type:'강한 염기성', col:'#6366F1',
+          eq:'CN⁻ + H₂O ⇌ HCN + OH⁻   (Kb = 1.6×10⁻⁵)' }
+      ];
+      let sIdx = 1;
+
+      function render() {
+        const s = SALTS[sIdx];
+        document.getElementById('ro14pH').textContent = s.ph.toFixed(2);
+        document.getElementById('ro14Type').textContent = s.type;
+        document.getElementById('ro14Eq').textContent = s.eq;
+
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = '#FAF8F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+
+        // Beaker
+        ctx.fillStyle = s.hyd==='cat' ? '#FFEDD5' : s.hyd==='ani' ? '#DBEAFE' : '#DCFCE7';
+        ctx.beginPath(); ctx.roundRect(60, 90, 390, 285, 20); ctx.fill();
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3.5; ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 20px Pretendard'; ctx.textAlign = 'center';
+        ctx.fillText(`0.1 M ${s.name} 수용액`, 255, 65);
+
+        // Draw cation & anion boxes
+        function ionBadge(x, y, label, active, role) {
+          ctx.fillStyle = active ? '#FEF08A' : '#FFFFFF';
+          ctx.strokeStyle = active ? '#DC2626' : '#64748B';
+          ctx.lineWidth = active ? 3.5 : 2;
+          ctx.beginPath(); ctx.roundRect(x - 68, y - 34, 136, 68, 16); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0F172A'; ctx.font = '900 20px Pretendard'; ctx.fillText(label, x, y + 4);
+          ctx.fillStyle = active ? '#DC2626' : '#64748B'; ctx.font = '800 13px Pretendard'; ctx.fillText(role, x, y + 24);
+        }
+        ionBadge(165, 175, s.cat, s.hyd==='cat', s.hyd==='cat'?'★ 가수 분해!':'구경꾼 이온');
+        ionBadge(345, 175, s.ani, s.hyd==='ani', s.hyd==='ani'?'★ 가수 분해!':'구경꾼 이온');
+
+        // Reaction arrow inside beaker
+        ctx.fillStyle = '#0F172A'; ctx.font = '800 16px Pretendard';
+        if (s.hyd === 'none') {
+          ctx.fillText('H₂O와 반응하는 이온 없음 → [H₃O⁺] = [OH⁻]', 255, 295);
+        } else if (s.hyd === 'ani') {
+          ctx.fillStyle = '#1D4ED8';
+          ctx.fillText(`${s.ani} + H₂O ⇌ 약산 + OH⁻ 생성!`, 255, 285);
+          ctx.fillText('→ [OH⁻] > [H₃O⁺] (염기성)', 255, 318);
+        } else {
+          ctx.fillStyle = '#DC2626';
+          ctx.fillText(`${s.cat} + H₂O ⇌ 약염기 + H₃O⁺ 생성!`, 255, 285);
+          ctx.fillText('→ [H₃O⁺] > [OH⁻] (산성)', 255, 318);
+        }
+
+        // Right: pH meter & universal paper
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(500, 95, 215, 275, 18); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = '800 16px Pretendard'; ctx.fillText('만능 지시약 & pH', 607, 130);
+        ctx.fillStyle = s.col;
+        ctx.beginPath(); ctx.roundRect(545, 154, 125, 90, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '900 32px Pretendard'; ctx.fillText(s.ph.toFixed(2), 607, 210);
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 22px Pretendard'; ctx.fillText(s.type, 607, 292);
+        ctx.fillStyle = '#475569'; ctx.font = '700 13px Pretendard'; ctx.fillText('25 ℃ · 0.1 M 기준', 607, 326);
+      }
+
+      document.querySelectorAll('#salt14Btns button').forEach(b => b.addEventListener('click', () => {
+        sIdx = Number(b.dataset.s);
+        document.querySelectorAll('#salt14Btns button').forEach(x => x.className = 'ed-btn ghost');
+        b.className = 'ed-btn primary'; render();
+      }));
+      render();
+    })();
+    
+  </script>
+</body>
+</html>

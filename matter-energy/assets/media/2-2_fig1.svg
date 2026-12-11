@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="몰랄 농도에 따른 끓는점 오름과 어는점 내림 상평형 그래프">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">몰랄 농도(1 m · 2 m)에 따른 끓는점 오름(ΔTb)과 어는점 내림(ΔTf)</text>
+  <line x1="90" y1="410" x2="775" y2="410" stroke="#141414" stroke-width="3.5"/>
+  <line x1="90" y1="410" x2="90" y2="78" stroke="#141414" stroke-width="3.5"/>
+  <text x="770" y="452" text-anchor="end" font-size="17" font-weight="900">온도 (℃)</text>
+  <text x="48" y="245" text-anchor="middle" font-size="17" font-weight="900" transform="rotate(-90 48 245)">압력 (atm)</text>
+
+  <!-- 1 atm reference line -->
+  <line x1="90" y1="186" x2="765" y2="186" stroke="#141414" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <text x="104" y="176" font-size="15" font-weight="900" fill="#141414">1 atm</text>
+
+  <!-- Pure water (blue) -->
+  <path d="M 110 385 Q 230 350 320 278" fill="none" stroke="#1D4ED8" stroke-width="4"/>
+  <path d="M 320 278 L 288 100" fill="none" stroke="#1D4ED8" stroke-width="4.5"/>
+  <path d="M 320 278 Q 465 245 555 110" fill="none" stroke="#1D4ED8" stroke-width="4.5"/>
+  <text x="550" y="98" text-anchor="middle" font-size="15" font-weight="900" fill="#1D4ED8">순수한 물</text>
+
+  <!-- 1 m solution (teal) -->
+  <path d="M 276 306 L 244 100" fill="none" stroke="#0F766E" stroke-width="4" stroke-dasharray="8 4"/>
+  <path d="M 276 306 Q 480 268 615 114" fill="none" stroke="#0F766E" stroke-width="4" stroke-dasharray="8 4"/>
+  <text x="642" y="106" text-anchor="middle" font-size="15" font-weight="900" fill="#0F766E">1 m 수용액</text>
+
+  <!-- 2 m solution (orange) -->
+  <path d="M 232 332 L 200 100" fill="none" stroke="#EA580C" stroke-width="4"/>
+  <path d="M 232 332 Q 500 294 675 120" fill="none" stroke="#EA580C" stroke-width="4.5"/>
+  <text x="738" y="132" text-anchor="middle" font-size="15" font-weight="900" fill="#EA580C">2 m 수용액</text>
+
+  <!-- Vertical drop lines at 1 atm intersections -->
+  <!-- Tf: pure=304, 1m=260, 2m=216 -->
+  <line x1="304" y1="186" x2="304" y2="410" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="216" y1="186" x2="216" y2="410" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="216" y1="362" x2="304" y2="362" stroke="#EA580C" stroke-width="4"/>
+  <text x="260" y="352" text-anchor="middle" font-size="16" font-weight="900" fill="#EA580C">← ΔTf</text>
+  <text x="304" y="432" text-anchor="middle" font-size="14" font-weight="900" fill="#1D4ED8">0℃</text>
+
+  <!-- Tb: pure=492, 1m=552, 2m=612 -->
+  <line x1="492" y1="186" x2="492" y2="410" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="612" y1="186" x2="612" y2="410" stroke="#EA580C" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="492" y1="362" x2="612" y2="362" stroke="#EA580C" stroke-width="4"/>
+  <text x="552" y="352" text-anchor="middle" font-size="16" font-weight="900" fill="#EA580C">ΔTb →</text>
+  <text x="492" y="432" text-anchor="middle" font-size="14" font-weight="900" fill="#1D4ED8">100℃</text>
+
+  <rect x="86" y="468" width="668" height="38" rx="10" fill="#141414"/>
+  <text x="420" y="493" text-anchor="middle" font-size="17" font-weight="900" fill="#D9FF00">ΔTb = Kb · m   |   ΔTf = Kf · m   (비휘발성 용질 농도 ↑ → 액체 영역 확장)</text>
+
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="브뢴스테드 라우리 산 염기 양성자 이동">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">브뢴스테드·라우리 산·염기: 양성자(H⁺)의 이동</text>
+  <!-- Top: Aqueous HCl + H2O -->
+  <rect x="30" y="62" width="780" height="202" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="48" y="78" width="218" height="34" rx="10" fill="#1D4ED8"/>
+  <text x="157" y="101" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">① 수용액 반응: HCl + H₂O</text>
+  <text x="145" y="190" text-anchor="middle" font-size="32" font-weight="900" fill="#DC2626">HCl</text>
+  <text x="145" y="222" text-anchor="middle" font-size="16" font-weight="900" fill="#B91C1C">산 (H⁺ 주개)</text>
+  <text x="235" y="190" text-anchor="middle" font-size="28" font-weight="900">+</text>
+  <text x="325" y="190" text-anchor="middle" font-size="32" font-weight="900" fill="#2563EB">H₂O</text>
+  <text x="325" y="222" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">염기 (H⁺ 받개)</text>
+  <!-- Curved H+ transfer arrow -->
+  <path d="M 150 148 Q 235 96 318 148" fill="none" stroke="#DC2626" stroke-width="4.5" stroke-dasharray="8 5"/>
+  <polygon points="325,154 310,149 320,137" fill="#DC2626"/>
+  <rect x="200" y="104" width="70" height="28" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="235" y="124" text-anchor="middle" font-size="15" font-weight="900" fill="#DC2626">H⁺ 이동</text>
+  <text x="430" y="192" text-anchor="middle" font-size="34" font-weight="900">→</text>
+  <text x="550" y="190" text-anchor="middle" font-size="30" font-weight="900" fill="#DC2626">H₃O⁺</text>
+  <text x="550" y="222" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">(짝산)</text>
+  <text x="640" y="190" text-anchor="middle" font-size="28" font-weight="900">+</text>
+  <text x="724" y="190" text-anchor="middle" font-size="30" font-weight="900" fill="#2563EB">Cl⁻</text>
+  <text x="724" y="222" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">(짝염기)</text>
+
+  <!-- Bottom: Gas phase HCl(g) + NH3(g) -> NH4Cl(s) -->
+  <rect x="30" y="284" width="780" height="210" rx="18" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <rect x="48" y="300" width="276" height="34" rx="10" fill="#EA580C"/>
+  <text x="186" y="323" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">② 기체 반응 (물 없음!): HCl + NH₃</text>
+  <text x="145" y="416" text-anchor="middle" font-size="32" font-weight="900" fill="#DC2626">HCl(g)</text>
+  <text x="145" y="448" text-anchor="middle" font-size="16" font-weight="900" fill="#B91C1C">산 (H⁺ 주개)</text>
+  <text x="235" y="416" text-anchor="middle" font-size="28" font-weight="900">+</text>
+  <text x="330" y="416" text-anchor="middle" font-size="32" font-weight="900" fill="#2563EB">NH₃(g)</text>
+  <text x="330" y="448" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">염기 (H⁺ 받개)</text>
+  <path d="M 150 374 Q 238 322 322 374" fill="none" stroke="#DC2626" stroke-width="4.5" stroke-dasharray="8 5"/>
+  <polygon points="328,380 314,375 324,363" fill="#DC2626"/>
+  <rect x="202" y="330" width="70" height="28" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="237" y="350" text-anchor="middle" font-size="15" font-weight="900" fill="#DC2626">H⁺ 이동</text>
+  <text x="444" y="418" text-anchor="middle" font-size="34" font-weight="900">→</text>
+  <rect x="498" y="366" width="280" height="84" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+  <text x="638" y="404" text-anchor="middle" font-size="26" font-weight="900" fill="#141414">NH₄Cl(s) 흰 연기</text>
+  <text x="638" y="434" text-anchor="middle" font-size="15" font-weight="800" fill="#0F766E">수용액이 아니어도 산-염기 설명 가능!</text>
+
+</svg>

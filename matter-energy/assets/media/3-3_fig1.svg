@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="동전 4개 던지기 미시 상태 확률 분포">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">동전 4개 던지기: 섞인 상태(경우의 수 W 최대)가 가장 자발적!</text>
+  <!-- Bars for H=4,3,2,1,0: heights 1, 4, 6, 4, 1 (scale 38px per unit, base y=375) -->
+  <line x1="90" y1="375" x2="760" y2="375" stroke="#141414" stroke-width="3.5"/>
+  <line x1="90" y1="375" x2="90" y2="95" stroke="#141414" stroke-width="3.5"/>
+  <text x="52" y="235" text-anchor="middle" font-size="17" font-weight="900" transform="rotate(-90 52 235)">미시 상태 수 (W)</text>
+
+  <!-- Bar 1: 4H (W=1) -->
+  <rect x="132" y="337" width="90" height="38" rx="8" fill="#CBD5E1" stroke="#141414" stroke-width="3"/>
+  <text x="177" y="325" text-anchor="middle" font-size="19" font-weight="900">1가지</text>
+  <text x="177" y="405" text-anchor="middle" font-size="16" font-weight="900">앞 4 · 뒤 0</text>
+  <text x="177" y="429" text-anchor="middle" font-size="14" font-weight="800" fill="#64748B">(6.25%)</text>
+
+  <!-- Bar 2: 3H 1T (W=4) -->
+  <rect x="256" y="223" width="90" height="152" rx="8" fill="#93C5FD" stroke="#141414" stroke-width="3"/>
+  <text x="301" y="211" text-anchor="middle" font-size="19" font-weight="900">4가지</text>
+  <text x="301" y="405" text-anchor="middle" font-size="16" font-weight="900">앞 3 · 뒤 1</text>
+  <text x="301" y="429" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">(25%)</text>
+
+  <!-- Bar 3: 2H 2T (W=6, HIGHLIGHT!) -->
+  <rect x="380" y="147" width="90" height="228" rx="8" fill="#FF5A1F" stroke="#141414" stroke-width="4"/>
+  <text x="425" y="133" text-anchor="middle" font-size="22" font-weight="900" fill="#EA580C">6가지 (최대!)</text>
+  <text x="425" y="405" text-anchor="middle" font-size="17" font-weight="900" fill="#EA580C">앞 2 · 뒤 2</text>
+  <text x="425" y="429" text-anchor="middle" font-size="15" font-weight="900" fill="#EA580C">(37.5%)</text>
+
+  <!-- Bar 4: 1H 3T (W=4) -->
+  <rect x="504" y="223" width="90" height="152" rx="8" fill="#93C5FD" stroke="#141414" stroke-width="3"/>
+  <text x="549" y="211" text-anchor="middle" font-size="19" font-weight="900">4가지</text>
+  <text x="549" y="405" text-anchor="middle" font-size="16" font-weight="900">앞 1 · 뒤 3</text>
+  <text x="549" y="429" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">(25%)</text>
+
+  <!-- Bar 5: 4T (W=1) -->
+  <rect x="628" y="337" width="90" height="38" rx="8" fill="#CBD5E1" stroke="#141414" stroke-width="3"/>
+  <text x="673" y="325" text-anchor="middle" font-size="19" font-weight="900">1가지</text>
+  <text x="673" y="405" text-anchor="middle" font-size="16" font-weight="900">앞 0 · 뒤 4</text>
+  <text x="673" y="429" text-anchor="middle" font-size="14" font-weight="800" fill="#64748B">(6.25%)</text>
+
+  <rect x="90" y="452" width="668" height="46" rx="12" fill="#141414"/>
+  <text x="424" y="481" text-anchor="middle" font-size="17.5" font-weight="900" fill="#D9FF00">자연은 경우의 수(W)가 가장 큰 무질서한 상태(엔트로피 S ↑)로 자발적 진행</text>
+
+</svg>

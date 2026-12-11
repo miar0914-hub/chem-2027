@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅲ-1-2 반응 경로와 반응 엔탈피 · 2022 개정 물질과 에너지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="3-2">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅲ-1-2 반응 경로와 반응 엔탈피">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅲ. 화학 변화의 자발성 · 미래엔 p.76~79</div>
+          <h1 class="cover-title">3-2 <span class="ac">반응 경로와 반응 엔탈피</span></h1>
+          <p class="cover-desc">반응 경로와 관계없이 반응 엔탈피 총합이 일정한 헤스 법칙을 이해하고, 간이 열량계로 반응열을 측정·계산합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>헤스 법칙(총열량 불변 법칙)을 이용해 직접 측정하기 어려운 반응 엔탈피를 구할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>간이 열량계에서 측정한 온도 변화(Q = cmΔt)로 반응 엔탈피를 계산할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12물에03-02]</span>
+            <span class="cover-tag">학습지 III-1-2 연동</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>등산 경로가 달라도 <span class="ac">정상의 높이 차</span>는 왜 같을까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="산 정상에 오르는 여러 등산 경로와 일정한 고도 차이">
+            <div class="media-img-wrap">
+              <img src="../assets/media/3-2_motive.webp" alt="산 정상에 오르는 여러 등산 경로와 일정한 고도 차이" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">산 정상에 오르는 여러 등산 경로와 일정한 고도 차이</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>완만한 둘레길로 올라가든 가파른 직선 코스로 올라가든 출발점과 정상의 고도 차가 같듯, 화학 반응의 열 출입도 경로와 무관할까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 엔탈피(H)는 처음과 끝 상태에만 의존하므로, 반응 경로가 달라도 총 반응 엔탈피는 <span class="blank-pill" data-blank>항상 일정</span>하다.</p>
+              <p>• 이 원리가 바로 <span class="blank-pill" data-blank>헤스 법칙(총열량 불변의 법칙)</span>이다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: <strong>헤스 법칙</strong>으로 직접 측정이 어려운 ΔH를 구하고 <strong>간이 열량계(Q=cmΔt)</strong>로 검증합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 헤스 법칙 -->
+      <section class="slide" data-title="헤스 법칙 (총열량 불변 법칙)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 헤스 법칙</div>
+            <h2>등산 경로가 달라도 정상 높이가 같듯, <span class="ac">반응 엔탈피</span>도 같다</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>헤스 법칙의 정의</small>
+            <h3><span class="blank-pill" data-blank>반응 경로</span>와 관계없이 반응 엔탈피 총합 일정</h3>
+            <p>처음 상태(반응물의 종류·상태)와 나중 상태(생성물의 종류·상태)만 같다면, 몇 단계를 거쳐 반응하든 전체 ΔH는 항상 같다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>예시 · NaOH(s)와 HCl(aq)의 반응</small>
+            <ul>
+              <li>[경로 1-①] NaOH(s) → NaOH(aq) &nbsp; ΔH<sub>1</sub> = -44.5 kJ</li>
+              <li>[경로 1-②] NaOH(aq) + HCl(aq) → NaCl + H<sub>2</sub>O &nbsp; ΔH<sub>2</sub> = -55.8 kJ</li>
+              <li>[경로 2] NaOH(s) + HCl(aq) → NaCl + H<sub>2</sub>O &nbsp; ΔH<sub>3</sub> = <span class="blank-pill" data-blank>-100.3 kJ</span></li>
+            </ul>
+            <p style="color:var(--unit-ac);font-weight:900">⇒ ΔH<sub>1</sub> + ΔH<sub>2</sub> = ΔH<sub>3</sub></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: INTERACTIVE LAB - HESS LAW PATHWAY BUILDER -->
+      <section class="slide" data-title="가상 실험실 · 헤스 법칙 경로 조합기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">INTERACTIVE LAB · 헤스 법칙</div>
+            <h2><span class="ac">헤스 법칙</span> 열화학 반응식 조합 &amp; 중간체 소거기</h2>
+          </div>
+          <div class="btn-row">
+            <button class="seg-btn on" id="hsCaseCO">사례 1 · 흑연 불완전 연소 (CO)</button>
+            <button class="seg-btn" id="hsCaseH2O2">사례 2 · 과산화 수소(H₂O₂) 분해</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="ed-card lab-canvas-card">
+            <div class="lab-hd">
+              <b id="hsGoalTitle">목표식: C(s) + ½O₂(g) → CO(g)   ΔH = ?</b>
+              <span class="lab-pill" id="hsStatusPill">조합을 맞춰보세요</span>
+            </div>
+            <canvas id="hsCanvas" class="lab-canvas" width="900" height="500"></canvas>
+          </div>
+          <div class="ed-card lab-ctrl-card">
+            <div class="ed-card info-card sand" style="padding:16px 18px;box-shadow:none">
+              <small>주어진 식 (가)</small>
+              <p id="hsEq1" style="font-size:18px;font-weight:900">C(s) + O₂(g) → CO₂(g)  (ΔH₁ = -393.5 kJ)</p>
+              <div class="btn-row" style="margin-top:6px">
+                <button class="seg-btn on" id="hs1Pos">+1배 (그대로)</button>
+                <button class="seg-btn" id="hs1Neg">-1배 (역반응)</button>
+              </div>
+            </div>
+            <div class="ed-card info-card sand" style="padding:16px 18px;box-shadow:none">
+              <small>주어진 식 (나)</small>
+              <p id="hsEq2" style="font-size:18px;font-weight:900">CO(g) + ½O₂(g) → CO₂(g)  (ΔH₂ = -283.0 kJ)</p>
+              <div class="btn-row" style="margin-top:6px">
+                <button class="seg-btn on" id="hs2Pos">+1배 (그대로)</button>
+                <button class="seg-btn" id="hs2Neg">-1배 (역반응)</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>합산된 ΔH</small><strong id="hsSumDh">-676.5 kJ</strong></div>
+              <div class="readout-box"><small>목표식 일치 여부</small><strong id="hsMatch">불일치</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 간이 열량계와 Q = cmΔt -->
+      <section class="slide" data-title="간이 열량계와 열량 측정">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 열량 측정</div>
+            <h2>간이 열량계로 <span class="ac">반응열(Q)과 반응 엔탈피(ΔH)</span> 구하기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="info-stack">
+            <div class="formula-bar dark">
+              <span>Q = <span class="blank-pill" data-blank>c · m · Δt</span></span>
+            </div>
+            <div class="ed-card info-card soft">
+              <small>간이 열량계의 가정</small>
+              <p>스타이로폼 용기 외부와 열 출입이 없다면, 화학 반응에서 발생한 열량은 모두 <strong>수용액의 온도 변화</strong>에 사용된다.</p>
+              <p style="font-size:19px;color:var(--ink-muted)">c: 용액 비열(4.2 J/g·℃), m: 용액 질량(g), Δt: 온도 변화(℃)</p>
+            </div>
+          </div>
+          <div class="ed-card info-card">
+            <small>학습지 Q4 계산 연습</small>
+            <h3>증류수 100 g에 NaOH(s) 4.0 g(몰질량 40)을 녹여 10.0 ℃ 상승했을 때</h3>
+            <p>① 반응한 NaOH의 양 n = 4.0 / 40 = <span class="blank-pill" data-blank>0.1 mol</span></p>
+            <p>② 발생 열량(100 g 근사) Q = 4.2 × 100 × 10 = <span class="blank-pill" data-blank>4.2 kJ</span></p>
+            <p>③ 1 mol당 용해 엔탈피 ΔH = -Q / n = <span class="blank-pill" data-blank>-42 kJ/mol</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 학습지 연동 헤스 법칙 풀이 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 경로 도표 &amp; 간이 열량계</div>
+            <h2>NaOH 중화 반응의 <span class="ac">헤스 법칙</span> 경로와 간이 열량계</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="경로 1(용해+중화: ΔH₁+ΔH₂) = 경로 2(직접 중화: ΔH₃)의 에너지 일치">
+            <div class="media-img-wrap">
+              <img src="../assets/media/3-2_fig1.svg" alt="경로 1(용해+중화: ΔH₁+ΔH₂) = 경로 2(직접 중화: ΔH₃)의 에너지 일치" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">경로 1(용해+중화: ΔH₁+ΔH₂) = 경로 2(직접 중화: ΔH₃)의 에너지 일치</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="스타이로폼 간이 열량계를 이용한 NaOH 용해·중화 반응 엔탈피 측정 실험">
+            <div class="media-img-wrap">
+              <img src="../assets/media/3-2_fig2.svg" alt="스타이로폼 간이 열량계를 이용한 NaOH 용해·중화 반응 엔탈피 측정 실험" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">스타이로폼 간이 열량계를 이용한 NaOH 용해·중화 반응 엔탈피 측정 실험</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="헤스 법칙 실전 풀이 (학습지 Q2~Q3)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">문제 풀이 · 학습지 Q2~Q3</div>
+            <h2>열화학 반응식을 더해 <span class="ac">미지 반응 엔탈피</span> 구하기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 공개 / 숨기기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card">
+            <small>Q2 · 과산화 수소 분해 (미래엔 p.77)</small>
+            <p>(가) H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O<sub>2</sub>(l) &nbsp; ΔH<sub>1</sub> = -187.6 kJ</p>
+            <p>(나) H<sub>2</sub> + ½O<sub>2</sub> → H<sub>2</sub>O(l) &nbsp; ΔH<sub>2</sub> = -285.8 kJ</p>
+            <p>목표: H<sub>2</sub>O<sub>2</sub>(l) → H<sub>2</sub>O(l) + ½O<sub>2</sub> = <span class="blank-pill" data-blank>(나) - (가)</span></p>
+            <p>⇒ ΔH = -285.8 - (-187.6) = <span class="blank-pill" data-blank>-98.2 kJ</span></p>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>Q3 · 이산화 황(SO<sub>2</sub>) 생성 엔탈피</small>
+            <p>① 2S + 3O<sub>2</sub> → 2SO<sub>3</sub> &nbsp; ΔH<sub>1</sub> = -790.4 kJ</p>
+            <p>② 2SO<sub>2</sub> + O<sub>2</sub> → 2SO<sub>3</sub> &nbsp; ΔH<sub>2</sub> = -196.6 kJ</p>
+            <p>목표: S + O<sub>2</sub> → SO<sub>2</sub> = <span class="blank-pill" data-blank>(① - ②) ÷ 2</span></p>
+            <p>⇒ ΔH = (-790.4 + 196.6) / 2 = <span class="blank-pill" data-blank>-296.9 kJ</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: QUIZ -->
+      <section class="slide" data-title="대표 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 확인 퀴즈</div>
+            <h2>헤스 법칙과 <span class="ac">반응 경로</span> 이해 점검</h2>
+          </div>
+        </div>
+        <div class="ed-card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px" data-quiz>
+          <h3 style="font-size:28px;font-weight:900;line-height:1.45">
+            A → B (ΔH = -40 kJ), &nbsp; B → C (ΔH = +15 kJ)일 때, C → A 반응의 반응 엔탈피(ΔH)는 얼마인가?
+          </h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false" data-explain="-25 kJ은 A → C의 반응 엔탈피입니다. 문제에서 묻는 것은 역반응 C → A입니다.">① -25 kJ</button>
+            <button class="quiz-opt" data-correct="true" data-explain="A → C는 (-40) + (+15) = -25 kJ이므로, 그 역반응인 C → A는 부호가 반대인 +25 kJ입니다.">② +25 kJ</button>
+            <button class="quiz-opt" data-correct="false" data-explain="부호와 덧셈을 정확히 적용하면 A→C는 -25 kJ, C→A는 +25 kJ입니다.">③ +55 kJ</button>
+            <button class="quiz-opt" data-correct="false" data-explain="-55 kJ이 아닙니다.">④ -55 kJ</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CLOSING + OX -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>간이 열량계 측정값으로 중화 엔탈피 계산하기</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">0.5 M HCl 100 mL + 0.5 M NaOH 100 mL 혼합 시 온도 Δt = +3.2 ℃ 상승. (용액 200 g, c = 4.2 J/g·℃)</p>
+            <div class="step-box"><strong>STEP 1</strong> : 발생 열량 Q = c·m·Δt = 4.2 × 200 × 3.2 = <span class="blank-pill" data-blank>2,688 J (2.69 kJ)</span></div>
+              <div class="step-box"><strong>STEP 2</strong> : 생성된 물의 양 = 0.5 mol/L × 0.1 L = <span class="blank-pill" data-blank>0.05 mol</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : 물 1 mol당 중화 엔탈피 ΔH = −2.69 / 0.05 ≈ <span class="blank-pill" data-blank>−53.8 kJ/mol</span></div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="1">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">(가) C(s)+O₂(g)→CO₂(g) ΔH=−393.5 kJ, (나) CO(g)+½O₂(g)→CO₂(g) ΔH=−283.0 kJ 일 때 C(s)+½O₂(g)→CO(g)의 ΔH는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① −676.5 kJ</button>
+              <button class="q-opt" data-opt="1">② −110.5 kJ</button>
+              <button class="q-opt" data-opt="2">③ +110.5 kJ</button>
+              <button class="q-opt" data-opt="3">④ +676.5 kJ</button>
+            </div>
+            <div class="q-feedback">정답 ②! (가) − (나) 식을 계산하면 (−393.5) − (−283.0) = −110.5 kJ 입니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">마무리 · 학습지 확인 문제</div>
+            <h2>Ⅲ-1-2 <span class="ac">헤스 법칙</span> 핵심 정리</h2>
+          </div>
+        </div>
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <div class="summary-item"><small>핵심 1 · 헤스 법칙</small>처음과 나중 상태만 같으면 경로와 무관하게 ΔH 총합 일정</div>
+            <div class="summary-item"><small>핵심 2 · 계산 전략</small>열화학 반응식을 뒤집고·곱해 더하면서 중간 물질을 소거</div>
+            <div class="summary-item"><small>핵심 3 · 간이 열량계</small>Q = c·m·Δt,  ΔH = -Q / n (발열 시 음수)</div>
+            <div class="next-banner">다음 차시 → Ⅲ-1-3 화학 변화의 자발성 (엔트로피)</div>
+          </div>
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="O" data-ok="정답 · 헤스 법칙(총열량 불변 법칙)의 핵심입니다." data-no="오답 · 엔탈피는 상태 함수이므로 경로와 무관합니다.">
+              <p>1. 반응물과 생성물의 종류와 상태가 같다면 반응 단계가 몇 단계이든 반응 엔탈피의 총합은 같다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 흑연 불완전 연소처럼 직접 측정하기 어려운 반응의 ΔH를 구할 때 헤스 법칙이 유용합니다." data-no="오답 · 헤스 법칙의 가장 큰 실용적 가치가 바로 간접 계산입니다.">
+              <p>2. 헤스 법칙을 이용하면 실험으로 직접 측정하기 어려운 흑연의 불완전 연소 엔탈피를 구할 수 있다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="X" data-ok="정답 · 간이 열량계에서 수용액 온도가 올라갔다면 화학 반응이 열을 방출한 발열 반응(ΔH < 0)입니다." data-no="오답 · 반응이 열을 내놓아 주위(물)의 온도를 높인 것이므로 발열 반응(ΔH < 0)입니다.">
+              <p>3. 간이 열량계에서 반응이 일어났을 때 수용액의 온도가 올라갔다면 이 반응은 흡열 반응(ΔH &gt; 0)이다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const cv = document.getElementById('hsCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const goalTitle = document.getElementById('hsGoalTitle');
+      const statusPill = document.getElementById('hsStatusPill');
+      const eq1El = document.getElementById('hsEq1');
+      const eq2El = document.getElementById('hsEq2');
+      const sumEl = document.getElementById('hsSumDh');
+      const matchEl = document.getElementById('hsMatch');
+
+      const cases = {
+        co: {
+          goal: '목표식: C(s) + ½O₂(g) → CO(g)',
+          e1: 'C(s) + O₂(g) → CO₂(g)  (ΔH₁ = -393.5 kJ)',
+          e2: 'CO(g) + ½O₂(g) → CO₂(g)  (ΔH₂ = -283.0 kJ)',
+          d1: -393.5, d2: -283.0, wantS1: 1, wantS2: -1,
+          topLabel: 'C(s) + O₂(g)', midLabel: 'CO(g) + ½O₂(g)', botLabel: 'CO₂(g)'
+        },
+        h2o2: {
+          goal: '목표식: H₂O₂(l) → H₂O(l) + ½O₂(g)',
+          e1: 'H₂(g) + O₂(g) → H₂O₂(l)  (ΔH₁ = -187.6 kJ)',
+          e2: 'H₂(g) + ½O₂(g) → H₂O(l)  (ΔH₂ = -285.8 kJ)',
+          d1: -187.6, d2: -285.8, wantS1: -1, wantS2: 1,
+          topLabel: 'H₂(g) + O₂(g)', midLabel: 'H₂O₂(l)', botLabel: 'H₂O(l) + ½O₂(g)'
+        }
+      };
+
+      let cur = 'co', s1 = 1, s2 = 1;
+
+      function syncBtns() {
+        document.getElementById('hs1Pos').classList.toggle('on', s1 === 1);
+        document.getElementById('hs1Neg').classList.toggle('on', s1 === -1);
+        document.getElementById('hs2Pos').classList.toggle('on', s2 === 1);
+        document.getElementById('hs2Neg').classList.toggle('on', s2 === -1);
+      }
+
+      function draw() {
+        const c = cases[cur];
+        goalTitle.textContent = c.goal;
+        eq1El.textContent = c.e1;
+        eq2El.textContent = c.e2;
+        const total = s1 * c.d1 + s2 * c.d2;
+        const ok = (s1 === c.wantS1 && s2 === c.wantS2);
+        sumEl.textContent = (total > 0 ? '+' : '') + total.toFixed(1) + ' kJ';
+        matchEl.textContent = ok ? '일치! (중간체 소거)' : '방향 조정 필요';
+        matchEl.style.color = ok ? '#059669' : '#E11D48';
+        statusPill.textContent = ok ? '정답 조합 완성! ΔH = ' + total.toFixed(1) + ' kJ' : '식 (가), (나)의 부호(+/-)를 선택하세요';
+        syncBtns();
+
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+
+        // Draw 3 enthalpy energy levels
+        const yTop = 95, yMid = 225, yBot = 405;
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(110, yTop); ctx.lineTo(790, yTop); ctx.stroke();
+        ctx.strokeStyle = '#FF5A1F';
+        ctx.beginPath(); ctx.moveTo(460, yMid); ctx.lineTo(790, yMid); ctx.stroke();
+        ctx.strokeStyle = '#1D4ED8';
+        ctx.beginPath(); ctx.moveTo(110, yBot); ctx.lineTo(790, yBot); ctx.stroke();
+
+        ctx.fillStyle = '#141414'; ctx.font = '900 20px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(c.topLabel, 450, yTop - 16);
+        ctx.fillStyle = '#FF5A1F'; ctx.fillText(c.midLabel, 630, yMid - 14);
+        ctx.fillStyle = '#1D4ED8'; ctx.fillText(c.botLabel, 450, yBot + 34);
+
+        function arrow(x, ya, yb, col, lbl) {
+          ctx.strokeStyle = col; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(x, ya); ctx.lineTo(x, yb); ctx.stroke();
+          const dir = yb > ya ? 1 : -1;
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.moveTo(x, yb); ctx.lineTo(x - 10, yb - 16 * dir); ctx.lineTo(x + 10, yb - 16 * dir); ctx.closePath(); ctx.fill();
+          ctx.font = '900 18px Pretendard, sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(lbl, x + 16, (ya + yb) / 2 + 6);
+        }
+
+        if (cur === 'co') {
+          arrow(230, s1 > 0 ? yTop + 6 : yBot - 6, s1 > 0 ? yBot - 6 : yTop + 6, '#1D4ED8', '(가) ' + (s1 > 0 ? '' : '역: ') + (s1 * c.d1).toFixed(1) + ' kJ');
+          arrow(560, s2 > 0 ? yMid + 6 : yBot - 6, s2 > 0 ? yBot - 6 : yMid + 6, '#DC2626', '(나) ' + (s2 > 0 ? '' : '역: ') + (s2 * c.d2).toFixed(1) + ' kJ');
+          if (ok) arrow(560, yTop + 6, yMid - 6, '#059669', '목표 ΔH = ' + total.toFixed(1) + ' kJ');
+        } else {
+          arrow(560, s1 > 0 ? yTop + 6 : yMid - 6, s1 > 0 ? yMid - 6 : yTop + 6, '#DC2626', '(가) ' + (s1 > 0 ? '' : '역: ') + (s1 * c.d1).toFixed(1) + ' kJ');
+          arrow(230, s2 > 0 ? yTop + 6 : yBot - 6, s2 > 0 ? yBot - 6 : yTop + 6, '#1D4ED8', '(나) ' + (s2 > 0 ? '' : '역: ') + (s2 * c.d2).toFixed(1) + ' kJ');
+          if (ok) arrow(560, yMid + 6, yBot - 6, '#059669', '목표 ΔH = ' + total.toFixed(1) + ' kJ');
+        }
+      }
+
+      document.getElementById('hsCaseCO').addEventListener('click', function () {
+        cur = 'co'; s1 = 1; s2 = 1;
+        this.classList.add('on'); document.getElementById('hsCaseH2O2').classList.remove('on'); draw();
+      });
+      document.getElementById('hsCaseH2O2').addEventListener('click', function () {
+        cur = 'h2o2'; s1 = 1; s2 = 1;
+        this.classList.add('on'); document.getElementById('hsCaseCO').classList.remove('on'); draw();
+      });
+      document.getElementById('hs1Pos').addEventListener('click', function () { s1 = 1; draw(); });
+      document.getElementById('hs1Neg').addEventListener('click', function () { s1 = -1; draw(); });
+      document.getElementById('hs2Pos').addEventListener('click', function () { s2 = 1; draw(); });
+      document.getElementById('hs2Neg').addEventListener('click', function () { s2 = -1; draw(); });
+      draw();
+    });
+
+  </script>
+</body>
+</html>

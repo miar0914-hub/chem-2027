@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="강산과 약산의 이온화 정도 입자 모형 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">같은 0.1 M 농도 비교: 강산 HA (완전 이온화) vs 약산 HB (일부 이온화)</text>
+  <!-- Left: Strong Acid HA -->
+  <rect x="28" y="64" width="378" height="428" rx="20" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+  <rect x="52" y="84" width="230" height="36" rx="10" fill="#DC2626"/>
+  <text x="167" y="108" text-anchor="middle" font-size="17.5" font-weight="900" fill="#FFFFFF">강산 HA (예: HCl · α ≈ 1)</text>
+  <!-- Beaker -->
+  <path d="M 88 144 L 100 356 L 334 356 L 346 144" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+  <!-- 5 H3O+ (red) and 5 A- (blue) -> ZERO intact HA -->
+  <g stroke="#141414" stroke-width="2.5" font-size="14" font-weight="900" text-anchor="middle">
+    <circle cx="144" cy="194" r="20" fill="#EF4444"/><text x="144" y="199" fill="#fff">H⁺</text>
+    <circle cx="230" cy="184" r="20" fill="#EF4444"/><text x="230" y="189" fill="#fff">H⁺</text>
+    <circle cx="294" cy="214" r="20" fill="#EF4444"/><text x="294" y="219" fill="#fff">H⁺</text>
+    <circle cx="164" cy="296" r="20" fill="#EF4444"/><text x="164" y="301" fill="#fff">H⁺</text>
+    <circle cx="268" cy="312" r="20" fill="#EF4444"/><text x="268" y="317" fill="#fff">H⁺</text>
+
+    <circle cx="192" cy="240" r="20" fill="#93C5FD"/><text x="192" y="245" fill="#141414">A⁻</text>
+    <circle cx="288" cy="264" r="20" fill="#93C5FD"/><text x="288" y="269" fill="#141414">A⁻</text>
+    <circle cx="132" cy="252" r="20" fill="#93C5FD"/><text x="132" y="257" fill="#141414">A⁻</text>
+    <circle cx="220" cy="322" r="20" fill="#93C5FD"/><text x="220" y="327" fill="#141414">A⁻</text>
+    <circle cx="304" cy="168" r="20" fill="#93C5FD"/><text x="304" y="173" fill="#141414">A⁻</text>
+  </g>
+  <rect x="48" y="378" width="338" height="96" rx="14" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="217" y="408" text-anchor="middle" font-size="18" font-weight="900" fill="#DC2626">거의 100% 이온화 (pH = 1.0)</text>
+  <text x="217" y="438" text-anchor="middle" font-size="15.5" font-weight="800" fill="#334155">[H₃O⁺] = 초기 농도 C · 전구 밝게 켜짐</text>
+  <text x="217" y="462" text-anchor="middle" font-size="15" font-weight="800" fill="#64748B">분자 HA 거의 남지 않음</text>
+
+  <!-- Right: Weak Acid HB -->
+  <rect x="434" y="64" width="378" height="428" rx="20" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <rect x="458" y="84" width="256" height="36" rx="10" fill="#EA580C"/>
+  <text x="586" y="108" text-anchor="middle" font-size="17.5" font-weight="900" fill="#FFFFFF">약산 HB (예: CH₃COOH · α ≪ 1)</text>
+  <path d="M 494 144 L 506 356 L 740 356 L 752 144" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+  <!-- 4 intact HB pairs + only 1 ionized H+ and B- -->
+  <g stroke="#141414" stroke-width="2.5" font-size="14" font-weight="900" text-anchor="middle">
+    <!-- Ionized pair -->
+    <circle cx="556" cy="190" r="20" fill="#EF4444"/><text x="556" y="195" fill="#fff">H⁺</text>
+    <circle cx="688" cy="196" r="20" fill="#FDE68A"/><text x="688" y="201" fill="#141414">B⁻</text>
+    <!-- 4 Intact HB molecules -->
+    <g transform="translate(566, 260)"><rect x="-32" y="-18" width="64" height="36" rx="18" fill="#FEF3C7"/><text x="0" y="6">HB</text></g>
+    <g transform="translate(672, 260)"><rect x="-32" y="-18" width="64" height="36" rx="18" fill="#FEF3C7"/><text x="0" y="6">HB</text></g>
+    <g transform="translate(576, 320)"><rect x="-32" y="-18" width="64" height="36" rx="18" fill="#FEF3C7"/><text x="0" y="6">HB</text></g>
+    <g transform="translate(684, 320)"><rect x="-32" y="-18" width="64" height="36" rx="18" fill="#FEF3C7"/><text x="0" y="6">HB</text></g>
+  </g>
+  <rect x="454" y="378" width="338" height="96" rx="14" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.5"/>
+  <text x="623" y="408" text-anchor="middle" font-size="18" font-weight="900" fill="#EA580C">극소수만 이온화 (pH ≈ 2.9)</text>
+  <text x="623" y="438" text-anchor="middle" font-size="15.5" font-weight="800" fill="#334155">[H₃O⁺] = Cα ≪ C · 전구 희미하게 켜짐</text>
+  <text x="623" y="462" text-anchor="middle" font-size="15" font-weight="800" fill="#64748B">대부분 이온화되지 않은 HB 분자로 존재</text>
+
+</svg>

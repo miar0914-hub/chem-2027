@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="분자 결정과 공유 결정의 구조 비교">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">분자 결정(얼음 · I₂) vs 공유 결정(다이아몬드 · 흑연)</text>
+  <!-- Left: Molecular crystal -->
+  <rect x="28" y="62" width="378" height="432" rx="20" fill="#F0FDF4" stroke="#141414" stroke-width="3"/>
+  <rect x="52" y="82" width="236" height="36" rx="10" fill="#0F766E"/>
+  <text x="170" y="106" text-anchor="middle" font-size="17.5" font-weight="900" fill="#FFFFFF">분자 결정 (I₂ · 드라이아이스)</text>
+  <!-- Diatomic I2 pairs connected by dashed weak IMF -->
+  <g stroke="#0F766E" stroke-width="2.5" stroke-dasharray="6 5">
+    <line x1="145" y1="195" x2="275" y2="195"/><line x1="145" y1="295" x2="275" y2="295"/>
+    <line x1="145" y1="195" x2="145" y2="295"/><line x1="275" y1="195" x2="275" y2="295"/>
+  </g>
+  <g stroke="#141414" stroke-width="3">
+    <circle cx="128" cy="186" r="18" fill="#A855F7"/><circle cx="158" cy="202" r="18" fill="#A855F7"/>
+    <circle cx="262" cy="186" r="18" fill="#A855F7"/><circle cx="292" cy="202" r="18" fill="#A855F7"/>
+    <circle cx="128" cy="286" r="18" fill="#A855F7"/><circle cx="158" cy="302" r="18" fill="#A855F7"/>
+    <circle cx="262" cy="286" r="18" fill="#A855F7"/><circle cx="292" cy="302" r="18" fill="#A855F7"/>
+  </g>
+  <text x="217" y="250" text-anchor="middle" font-size="15" font-weight="900" fill="#0F766E">약한 분자 간 인력</text>
+  <rect x="48" y="348" width="338" height="126" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="217" y="380" text-anchor="middle" font-size="18" font-weight="900" fill="#0F766E">녹는점·끓는점 매우 낮음 (승화성)</text>
+  <text x="217" y="412" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">• 분자끼리 약한 인력으로 결합</text>
+  <text x="217" y="442" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">• 고체·액체 모두 전기 전도성 없음</text>
+
+  <!-- Right: Covalent network crystal (Diamond & Graphite) -->
+  <rect x="434" y="62" width="378" height="432" rx="20" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <rect x="458" y="82" width="256" height="36" rx="10" fill="#1D4ED8"/>
+  <text x="586" y="106" text-anchor="middle" font-size="17.5" font-weight="900" fill="#FFFFFF">공유 결정 (다이아몬드 · 흑연)</text>
+  <!-- Left mini: Diamond tetrahedral -->
+  <g transform="translate(528, 222)" stroke="#141414" stroke-width="4">
+    <line x1="0" y1="0" x2="0" y2="-58"/><line x1="0" y1="0" x2="-52" y2="34"/>
+    <line x1="0" y1="0" x2="52" y2="34"/><line x1="0" y1="0" x2="18" y2="54"/>
+    <circle cx="0" cy="0" r="14" fill="#1D4ED8"/><circle cx="0" cy="-58" r="12" fill="#60A5FA"/>
+    <circle cx="-52" cy="34" r="12" fill="#60A5FA"/><circle cx="52" cy="34" r="12" fill="#60A5FA"/>
+    <circle cx="18" cy="54" r="12" fill="#60A5FA"/>
+    <text x="0" y="92" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8" stroke="none">다이아몬드 (3D 그물)</text>
+  </g>
+  <!-- Right mini: Graphite 2D layers -->
+  <g transform="translate(708, 200)" stroke="#141414" stroke-width="2.5">
+    <polygon points="-45,-28 -15,-40 15,-28 15,-4 -15,8 -45,-4" fill="#DBEAFE"/>
+    <polygon points="15,-28 45,-40 75,-28 75,-4 45,8 15,-4" fill="#DBEAFE"/>
+    <line x1="-15" y1="12" x2="-15" y2="42" stroke="#64748B" stroke-dasharray="4 4"/>
+    <line x1="45" y1="12" x2="45" y2="42" stroke="#64748B" stroke-dasharray="4 4"/>
+    <polygon points="-45,42 -15,30 15,42 15,66 -15,78 -45,66" fill="#CBD5E1"/>
+    <polygon points="15,42 45,30 75,42 75,66 45,78 15,66" fill="#CBD5E1"/>
+    <text x="15" y="114" text-anchor="middle" font-size="16" font-weight="900" fill="#334155" stroke="none">흑연 (층상 · 전도성 O)</text>
+  </g>
+  <rect x="454" y="348" width="338" height="126" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="623" y="380" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">모든 원자가 강한 공유 결합으로 연결</text>
+  <text x="623" y="412" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">• 녹는점이 매우 높고 단단함 (예외: 흑연)</text>
+  <text x="623" y="442" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">• 흑연만 자유 전자 이동으로 전기 전도성 O</text>
+
+</svg>

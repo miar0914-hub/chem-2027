@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅱ-1-4 전기 분해 · 2022 개정 화학반응의 세계</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="2-4">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅱ-1-4 전기 분해">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅱ. 산화·환원 반응 · 미래엔 p.58~63</div>
+          <h1 class="cover-title">2-4 <span class="ac">전기 분해</span></h1>
+          <p class="cover-desc">전기에너지를 가해 비자발적 산화·환원 반응을 일으키는 전기 분해의 원리를 이해하고, NaCl 용융액·수용액, 은도금, 구리 전해 정련을 탐구합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>용융액과 수용액의 전기 분해에서 (+)극·(-)극 생성물을 예측할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>도금과 구리 전해 정련 등 산업 현장의 전기 분해 원리를 설명할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12화반02-04]</span>
+            <span class="cover-tag">학습지 II-1-4 연동</span>
+            <span class="cover-tag">전기 분해 4종 가상 실험실</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>평범한 구리·철 표면에 <span class="ac">금·은·크로뮴</span>을 얇게 입히는 비결은?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="전기 도금으로 아름답고 녹슬지 않게 완성된 트로피, 수도꼭지, 동전, 보석">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-4_motive.webp" alt="전기 도금으로 아름답고 녹슬지 않게 완성된 트로피, 수도꼭지, 동전, 보석" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">전기 도금으로 아름답고 녹슬지 않게 완성된 트로피, 수도꼭지, 동전, 보석</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>스스로 일어나지 않는 화학 반응을 억지로 일으켜 반짝이는 은도금을 하거나 불순한 구리를 99.99% 순수 구리로 정제하는 원리는?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 외부에서 <span class="blank-pill" data-blank>전기 에너지</span>를 공급해 비자발적 산화·환원 반응을 일으키는 것이 <span class="blank-pill" data-blank>전기 분해</span>이다!</p>
+              <p>• 화학 전지와 반대로 전기 분해에서는 <strong>(+)극에서 산화, (-)극에서 환원</strong>이 일어난다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: <strong>NaCl 용융액 vs 수용액</strong> 전기 분해와 <strong>은도금·구리 전해 정련</strong>을 정복합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 화학 전지 vs 전기 분해 -->
+      <section class="slide" data-title="화학 전지 vs 전기 분해 전극 비교">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 절대 헷갈리지 말자!</div>
+            <h2>전기 분해에서는 <span class="ac">(+)극이 산화, (-)극이 환원</span>!</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <table class="ed-table">
+          <thead>
+            <tr><th>비교 항목</th><th>화학 전지 (갈바니 전지)</th><th>전기 분해 (전해 전지)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>에너지 전환</strong></td><td>화학 에너지 → 전기 에너지</td><td><span class="blank-pill" data-blank>전기 에너지 → 화학 에너지</span></td></tr>
+            <tr><td><strong>반응의 자발성</strong></td><td>자발적 산화·환원</td><td><span class="blank-pill" data-blank>비자발적</span> 산화·환원 (외부 전원 필요)</td></tr>
+            <tr><td><strong>산화 반응 전극</strong></td><td>(-)극</td><td><span class="blank-pill" data-blank>(+)극</span></td></tr>
+            <tr><td><strong>환원 반응 전극</strong></td><td>(+)극</td><td><span class="blank-pill" data-blank>(-)극</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 3: NaCl 용융액 vs 수용액 -->
+      <section class="slide" data-title="NaCl 용융액 vs 진한 수용액 전기 분해">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 물(H₂O)의 경쟁</div>
+            <h2>왜 <span class="ac">NaCl 수용액</span>에서는 나트륨이 나오지 않을까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>① NaCl(l) 용융액 (물 없음)</small>
+            <p>• <strong>(+)극 (산화)</strong> : 2Cl⁻ → <span class="blank-pill" data-blank>Cl₂(g)</span> + 2e⁻</p>
+            <p>• <strong>(-)극 (환원)</strong> : 2Na⁺ + 2e⁻ → <span class="blank-pill" data-blank>2Na(l)</span></p>
+            <p>물이 없으므로 Na⁺이 직접 환원되어 금속 나트륨이 생성된다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>② 진한 NaCl(aq) 수용액 (물 존재)</small>
+            <p>• <strong>(+)극 (산화)</strong> : 2Cl⁻ → Cl₂(g) + 2e⁻</p>
+            <p>• <strong>(-)극 (환원)</strong> : Na⁺보다 <strong>물(H₂O)</strong>의 환원 전위가 훨씬 커서 물이 환원!</p>
+            <p>  → 2H₂O + 2e⁻ → <span class="blank-pill" data-blank>H₂(g) + 2OH⁻</span> (주변이 <strong>염기성</strong> → 페놀프탈레인 붉어짐!)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 도금과 전해 정련 -->
+      <section class="slide" data-title="산업 응용 · 은도금과 구리 전해 정련">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 3 · 전기 분해의 산업적 이용</div>
+            <h2><span class="ac">은도금</span>과 <span class="ac">구리 전해 정련</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>구리 펜던트에 은(Ag) 도금</small>
+            <p>• <strong>(+)극</strong> : <span class="blank-pill" data-blank>은판(Ag)</span> → Ag가 Ag⁺으로 산화되어 녹아 나옴</p>
+            <p>• <strong>(-)극</strong> : <span class="blank-pill" data-blank>구리 펜던트</span> → Ag⁺이 환원되어 표면에 은이 입혀짐</p>
+            <p>• 전해질 수용액 속 Ag⁺ 농도는 <strong>일정하게 유지</strong>된다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>조동(불순한 구리)의 전해 정련</small>
+            <p>• <strong>(+)극</strong> : 불순한 구리(조동) — Cu와 이온화 경향이 큰 Zn·Fe는 녹고, Ag·Au은 바닥에 <span class="blank-pill" data-blank>양극 찌꺼기</span>로 가라앉음</p>
+            <p>• <strong>(-)극</strong> : 순수한 구리판 — 환원 전위가 큰 <span class="blank-pill" data-blank>Cu²⁺</span>만 선택적 환원 (순도 99.99%!)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: INTERACTIVE ELECTROLYSIS LAB -->
+      <section class="slide" data-title="실습 · 전기 분해 4종 가상 실험실">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">인터랙티브 가상 실험 · 전기 분해</div>
+            <h2>4가지 <span class="ac">전기 분해 장치</span>의 전극 반응 관찰하기</h2>
+          </div>
+        </div>
+        <div class="sim-layout">
+          <div class="ed-card sim-controls">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>전기 분해 장치 선택</span></div>
+              <div class="preset-row" id="el24Btns">
+                <button class="ed-btn ghost" data-e="0">① NaCl 용융액</button>
+                <button class="ed-btn primary" data-e="1">② 진한 NaCl 수용액</button>
+                <button class="ed-btn ghost" data-e="2">③ 구리 펜던트 은도금</button>
+                <button class="ed-btn ghost" data-e="3">④ 구리 전해 정련</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>(+)극 · 산화</small><strong id="ro24Pos">Cl₂(g) 발생</strong></div>
+              <div class="readout-box"><small>(-)극 · 환원</small><strong id="ro24Neg">H₂(g) + OH⁻</strong></div>
+            </div>
+            <div class="ed-card" style="padding:14px;background:#F0FDFA;font-size:16px;line-height:1.55" id="ro24Note">
+              진한 NaCl 수용액: (-)극에서 Na⁺ 대신 물이 환원되어 H₂ 기체와 OH⁻이 생성되므로 페놀프탈레인이 붉게 변합니다.
+            </div>
+          </div>
+          <div class="ed-card sim-canvas-wrap">
+            <canvas id="cv24" width="760" height="430"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 함석 vs 양철 (부식 방지) -->
+      <section class="slide" data-title="생활 속 응용 · 금속의 부식 방지">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생활 속 화학 · 교과서 p.63</div>
+            <h2>철의 부식을 막는 <span class="ac">함석(Zn 도금)</span>의 비밀</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>함석 (Zn 도금 · 이온화 경향 Zn &gt; Fe)</small>
+            <h3>흠집이 나도 <span class="blank-pill" data-blank>아연(Zn)</span>이 대신 산화!</h3>
+            <p>• 아연이 전자를 먼저 내놓아 철을 보호한다 (<strong>음극화 보호</strong>).</p>
+            <p>• 활용: 긁힘이 잦은 지붕재·가드레일·선박 선체(아연·마그네슘 블록 부착).</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>양철 (Sn 도금 · 이온화 경향 Fe &gt; Sn)</small>
+            <h3>흠집이 나면 <span class="blank-pill" data-blank>철(Fe)</span>이 오히려 더 빨리 부식!</h3>
+            <p>• 흠집이 없을 때는 주석이 공기를 차단하지만, 벗겨지면 철이 (-)극이 되어 녹이 급속히 슨다.</p>
+            <p>• 활용: 충격이 적고 인체에 무해해야 하는 통조림 캔 내부.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 퀴즈 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 모형 &amp; 산업적 응용</div>
+            <h2><span class="ac">NaCl(aq) 전기 분해</span>와 구리 전해 정련·수소 제조</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="진한 NaCl(aq) 전기 분해: (+)극 Cl₂ 발생, (-)극 Na⁺ 대신 물(H₂O)이 환원되어 H₂ + OH⁻ 생성!">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-4_fig1.svg" alt="진한 NaCl(aq) 전기 분해: (+)극 Cl₂ 발생, (-)극 Na⁺ 대신 물(H₂O)이 환원되어 H₂ + OH⁻ 생성!" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">진한 NaCl(aq) 전기 분해: (+)극 Cl₂ 발생, (-)극 Na⁺ 대신 물(H₂O)이 환원되어 H₂ + OH⁻ 생성!</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="불순한 구리(조동)의 전해 정련 원리와 전기 분해의 친환경 산업(폐수 정화·수소 제조) 활용">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-4_fig2.svg" alt="불순한 구리(조동)의 전해 정련 원리와 전기 분해의 친환경 산업(폐수 정화·수소 제조) 활용" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">불순한 구리(조동)의 전해 정련 원리와 전기 분해의 친환경 산업(폐수 정화·수소 제조) 활용</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="개념 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">형성 평가</div>
+            <h2>Ⅱ-1-4 <span class="ac">개념 확인 퀴즈</span></h2>
+          </div>
+        </div>
+        <div class="split-50">
+          <div class="ed-card quiz-card" data-quiz data-answer="1">
+            <div class="q-badge">Q1</div>
+            <p class="q-stem">진한 NaCl 수용액에 페놀프탈레인을 몇 방울 떨어뜨리고 전기 분해할 때, 붉은색으로 변하는 전극과 발생하는 기체는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① (+)극 · Cl₂</button>
+              <button class="q-opt" data-opt="1">② (-)극 · H₂</button>
+              <button class="q-opt" data-opt="2">③ (-)극 · O₂</button>
+              <button class="q-opt" data-opt="3">④ (+)극 · H₂</button>
+            </div>
+            <div class="q-feedback">정답 ②! (-)극에서 물이 환원되며 H₂ 기체와 OH⁻(염기성)이 함께 생성되어 붉게 변합니다.</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="0">
+            <div class="q-badge">Q2</div>
+            <p class="q-stem">구리 펜던트에 은(Ag)을 전기 도금할 때 (+)극과 (-)극에 연결해야 하는 물체로 옳은 것은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① (+)극: 은판, (-)극: 구리 펜던트</button>
+              <button class="q-opt" data-opt="1">② (+)극: 구리 펜던트, (-)극: 은판</button>
+              <button class="q-opt" data-opt="2">③ (+)극: 탄소 막대, (-)극: 은판</button>
+              <button class="q-opt" data-opt="3">④ (+)극: 구리판, (-)극: 탄소 막대</button>
+            </div>
+            <div class="q-feedback">정답 ①! 도금 재료(은판)는 산화되는 (+)극에, 도금할 물체(구리 펜던트)는 Ag⁺이 환원·석출되는 (-)극에 연결합니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: 정리 -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>구리 전해 정련에서 불순물 금속 X, Y의 E° 비교 (교과서 p.72 Q10)</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">불순물 X, Y가 포함된 구리(+)를 전해 정련했더니 X는 X²⁺으로 녹고, Y는 녹지 않고 바닥에 가라앉았다.</p>
+            <div class="step-box"><strong>X 추론</strong> : Cu보다 먼저 산화되고 (-)극에서 환원 안 됨 → E°(X) <span class="blank-pill" data-blank>&lt; +0.34 V</span> (예: Zn, Fe)</div>
+              <div class="step-box"><strong>Y 추론</strong> : Cu보다 산화되기 어려워 금속 찌꺼기로 남음 → E°(Y) <span class="blank-pill" data-blank>&gt; +0.34 V</span> (예: Ag, Au)</div>
+              <div class="step-box"><strong>결론</strong> : 표준 환원 전위 크기 순서 = <span class="blank-pill" data-blank>X &lt; Cu &lt; Y</span>, (-)극 구리판 질량 <span class="blank-pill" data-blank>증가</span>!</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">CuCl₂(aq)와 NaCl(aq)을 각각 탄소 전극으로 전기 분해할 때 (-)극에서 얻어지는 물질은? (E°: Cu²⁺ > H₂O > Na⁺)</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① Cu(s) · Na(s)</button>
+              <button class="q-opt" data-opt="1">② H₂(g) · H₂(g)</button>
+              <button class="q-opt" data-opt="2">③ Cu(s) · H₂(g)</button>
+              <button class="q-opt" data-opt="3">④ Cl₂(g) · Cu(s)</button>
+            </div>
+            <div class="q-feedback">정답 ③! CuCl₂(aq)는 환원 전위가 큰 Cu²⁺이 환원되어 Cu(s)가 석출되고, NaCl(aq)는 물이 환원되어 H₂(g)가 발생합니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 다음 차시">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">차시 마무리</div>
+            <h2>오늘 배운 내용 <span class="ac">3줄 요약</span></h2>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="ed-card summary-item"><div class="s-num">01</div><h3>전극 부호</h3><p>전기 분해에서는 (+)극 = 산화, (-)극 = 환원 (화학 전지와 정반대).</p></div>
+          <div class="ed-card summary-item"><div class="s-num">02</div><h3>NaCl 수용액</h3><p>(-)극에서 Na⁺ 대신 물이 환원되어 H₂(g)와 OH⁻이 생성된다.</p></div>
+          <div class="ed-card summary-item"><div class="s-num">03</div><h3>은도금·전해 정련</h3><p>도금·정련 재료는 (+)극(산화), 얻고자 하는 물체·순수 금속은 (-)극(환원).</p></div>
+        </div>
+        <div class="ed-card next-banner">
+          <span>다음 차시 예고</span>
+          <strong>Ⅱ-1-5 우리 생활 속 산화·환원 반응 (광합성·호흡·연료 전지·항산화제)</strong>
+          <a class="ed-btn primary" href="2-5-redox-in-life.html">다음 차시로 →</a>
+        </div>
+      </section>
+    
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    (function(){
+      const cv = document.getElementById('cv24');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const MODES = [
+        { title:'NaCl(l) 용융액 전기 분해', sol:'#FEF3C7', posLabel:'(+)극: 탄소', negLabel:'(-)극: 탄소',
+          posOut:'Cl₂(g) 발생', negOut:'Na(l) 석출', posEq:'2Cl⁻ → Cl₂ + 2e⁻', negEq:'2Na⁺ + 2e⁻ → 2Na',
+          note:'물이 없으므로 (+)극에서 염소 기체(Cl₂), (-)극에서 액체 금속 나트륨(Na)이 얻어집니다.', bubbleL:true, bubbleR:false, pinkR:false, ionTxt:'Na⁺ →' },
+        { title:'진한 NaCl(aq) 수용액 전기 분해', sol:'#E0F2FE', posLabel:'(+)극: 탄소', negLabel:'(-)극: 탄소',
+          posOut:'Cl₂(g) 발생', negOut:'H₂(g) + OH⁻', posEq:'2Cl⁻ → Cl₂ + 2e⁻', negEq:'2H₂O + 2e⁻ → H₂ + 2OH⁻',
+          note:'진한 NaCl 수용액: (-)극에서 Na⁺ 대신 물이 환원되어 H₂ 기체와 OH⁻(염기성, 붉은색)이 생성됩니다.', bubbleL:true, bubbleR:true, pinkR:true, ionTxt:'H₂O 환원!' },
+        { title:'구리 펜던트 은(Ag) 도금', sol:'#F0FDFA', posLabel:'(+)극: 은판(Ag)', negLabel:'(-)극: 구리 펜던트',
+          posOut:'Ag → Ag⁺ + e⁻', negOut:'Ag⁺ + e⁻ → Ag 석출', posEq:'은판 질량 감소', negEq:'표면에 은 도금!',
+          note:'(+)극 은판에서 녹아 나온 Ag⁺이 (-)극 구리 펜던트 표면에서 환원되어 균일한 은 막을 형성합니다.', bubbleL:false, bubbleR:false, pinkR:false, ionTxt:'Ag⁺ 이동 →' },
+        { title:'구리(Cu)의 전해 정련', sol:'#DBEAFE', posLabel:'(+)극: 조동(불순)', negLabel:'(-)극: 순수 구리판',
+          posOut:'Cu,Zn,Fe 산화', negOut:'Cu²⁺만 선택 환원', posEq:'바닥: Ag·Au 찌꺼기', negEq:'99.99% 순수 구리!',
+          note:'(+)극에서 Cu·Zn·Fe가 녹고 Ag·Au은 양극 찌꺼기로 남으며, (-)극에서는 Cu²⁺만 선택 환원됩니다.', bubbleL:false, bubbleR:false, pinkR:false, ionTxt:'Cu²⁺ 이동 →' }
+      ];
+      let idx = 1, f = 0;
+
+      function draw() {
+        const m = MODES[idx];
+        document.getElementById('ro24Pos').textContent = m.posOut;
+        document.getElementById('ro24Neg').textContent = m.negOut;
+        document.getElementById('ro24Note').textContent = m.note;
+
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = '#FAF8F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 20px Pretendard'; ctx.textAlign = 'center';
+        ctx.fillText(m.title, 380, 36);
+
+        // Tank
+        ctx.fillStyle = m.sol; ctx.fillRect(105, 165, 550, 225);
+        if (m.pinkR) {
+          const g = ctx.createRadialGradient(540, 280, 12, 540, 280, 110);
+          g.addColorStop(0, 'rgba(244,114,182,0.75)'); g.addColorStop(1, 'rgba(244,114,182,0)');
+          ctx.fillStyle = g; ctx.fillRect(420, 165, 235, 225);
+        }
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3.5; ctx.strokeRect(105, 165, 550, 225);
+
+        // Power supply
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(220, 145); ctx.lineTo(220, 74); ctx.lineTo(315, 74); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(445, 74); ctx.lineTo(540, 74); ctx.lineTo(540, 145); ctx.stroke();
+        ctx.fillStyle = '#FEF08A'; ctx.beginPath(); ctx.roundRect(315, 50, 130, 48, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = '900 16px Pretendard'; ctx.fillText('(+)  전원  (-)', 380, 80);
+
+        // Electrodes
+        ctx.fillStyle = idx===2 ? '#CBD5E1' : idx===3 ? '#B45309' : '#475569';
+        ctx.fillRect(198, 145, 44, 185); ctx.strokeRect(198, 145, 44, 185);
+        ctx.fillStyle = idx===2 ? '#F59E0B' : idx===3 ? '#D97706' : '#475569';
+        if (idx === 2) {
+          ctx.beginPath(); ctx.arc(540, 265, 36, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 7; ctx.stroke();
+          ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2; ctx.stroke();
+        } else {
+          ctx.fillRect(518, 145, 44, 185); ctx.strokeRect(518, 145, 44, 185);
+        }
+
+        // Anode slime for copper refining
+        if (idx === 3) {
+          ctx.fillStyle = '#78716C';
+          for (let i = 0; i < 9; i++) {
+            ctx.beginPath(); ctx.arc(178 + i*10, 380 - (i%2)*5, 5, 0, Math.PI*2); ctx.fill();
+          }
+        }
+
+        // Animated bubbles
+        for (let i = 0; i < 6; i++) {
+          const by = 320 - ((f * 1.6 + i * 28) % 150);
+          if (m.bubbleL) {
+            ctx.fillStyle = '#84CC16'; ctx.beginPath(); ctx.arc(220 + Math.sin(i*2)*28, by, 6, 0, Math.PI*2); ctx.fill();
+          }
+          if (m.bubbleR) {
+            ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(540 + Math.cos(i*2)*28, by, 6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          }
+        }
+
+        // Ion flow text
+        ctx.fillStyle = '#0F766E'; ctx.font = '900 18px Pretendard';
+        ctx.fillText(m.ionTxt, 380, 265);
+        ctx.fillStyle = '#DC2626'; ctx.font = '800 15px Pretendard'; ctx.fillText(m.posLabel, 220, 128);
+        ctx.fillStyle = '#1D4ED8'; ctx.fillText(m.negLabel, 540, 128);
+        ctx.fillStyle = '#0F172A'; ctx.font = '800 15px Pretendard';
+        ctx.fillText(m.posEq, 220, 412); ctx.fillText(m.negEq, 540, 412);
+
+        f++;
+        requestAnimationFrame(draw);
+      }
+
+      document.querySelectorAll('#el24Btns button').forEach(b => b.addEventListener('click', () => {
+        idx = Number(b.dataset.e);
+        document.querySelectorAll('#el24Btns button').forEach(x => x.className = 'ed-btn ghost');
+        b.className = 'ed-btn primary';
+      }));
+      draw();
+    })();
+    
+  </script>
+</body>
+</html>

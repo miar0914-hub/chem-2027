@@ -1,0 +1,106 @@
+/* ==========================================================================
+   2022 개정 화학 인터랙티브 웹 — 공통 디자인 토큰 (Draft C: Editorial Studio)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces & Ink */
+  --bg-ivory: #FFFDF7;
+  --bg-subtle: #F6F2E8;
+  --bg-card: #FFFFFF;
+  --bg-dark: #141414;
+  --ink: #141414;
+  --ink-2: #3F3F46;
+  --ink-muted: #6B7280;
+  --border-soft: #E5DFD3;
+
+  /* Signature Editorial Accents */
+  --lime: #D9FF00;
+  --kakao-bg: #BACEE0;
+  --kakao-yellow: #FEE500;
+
+  /* Unit Accent Palette (default = Unit I Cobalt) */
+  --unit-ac: #1D4ED8;
+  --unit-soft: #E6ECFF;
+  --unit-warm: #FF5A1F;
+  --unit-warm-soft: #FFE7DC;
+
+  /* Unit-specific Tokens */
+  --u1-ac: #1D4ED8; --u1-soft: #E6ECFF;
+  --u2-ac: #0F766E; --u2-soft: #D6F5F0;
+  --u3-ac: #FF5A1F; --u3-soft: #FFE7DC;
+  --u4-ac: #6D28D9; --u4-soft: #EDE9FE;
+  --up-ac: #141414; --up-soft: #D9FF00;
+
+  /* Semantic Status */
+  --ok: #059669;
+  --ok-soft: #D1FAE5;
+  --err: #E11D48;
+  --err-soft: #FFE4E6;
+
+  /* Geometry & Tactile Hard Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --border-w: 2.5px;
+  --shadow-sm: 4px 4px 0 #141414;
+  --shadow-md: 7px 7px 0 #141414;
+  --shadow-lg: 10px 10px 0 #141414;
+
+  /* Typography */
+  --font-sans: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+}
+
+/* Unit theme overrides on <body data-unit="u1|u2|u3|u4|up"> */
+body[data-unit="u1"] { --unit-ac: var(--u1-ac); --unit-soft: var(--u1-soft); }
+body[data-unit="u2"] { --unit-ac: var(--u2-ac); --unit-soft: var(--u2-soft); }
+body[data-unit="u3"] { --unit-ac: var(--u3-ac); --unit-soft: var(--u3-soft); }
+body[data-unit="u4"] { --unit-ac: var(--u4-ac); --unit-soft: var(--u4-soft); }
+body[data-unit="up"] { --unit-ac: var(--u1-ac); --unit-soft: var(--u1-soft); }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Editorial dot grid background utility */
+.dot-pattern {
+  background-color: var(--bg-ivory);
+  background-image: radial-gradient(#D6CFC2 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+
+/* Chemistry formula helpers */
+.chem-eq {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 16px 26px;
+  font-weight: 900;
+  box-shadow: var(--shadow-md);
+}
+.chem-eq sub, .chem-eq sup {
+  font-size: 0.68em;
+  line-height: 0;
+}
+.chem-state {
+  font-size: 0.72em;
+  font-weight: 700;
+  color: var(--ink-muted);
+}

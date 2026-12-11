@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="천연 지시약의 산성 중성 염기성 색 변화">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">천연 지시약(제비꽃 · 붉은 양배추 안토사이아닌)의 액성별 색 변화</text>
+  <!-- 5 test tubes across spectrum -->
+  <g transform="translate(88, 95)">
+    <!-- Strong Acid (Red) -->
+    <rect x="16" y="36" width="84" height="236" rx="42" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+    <path d="M 20 120 L 96 120 L 96 230 A 38 38 0 0 1 20 230 Z" fill="#EF4444"/>
+    <text x="58" y="308" text-anchor="middle" font-size="19" font-weight="900" fill="#DC2626">강산 (pH 2)</text>
+    <text x="58" y="334" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">붉은색</text>
+
+    <!-- Weak Acid (Pink-Magenta) -->
+    <rect x="148" y="36" width="84" height="236" rx="42" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+    <path d="M 152 120 L 228 120 L 228 230 A 38 38 0 0 1 152 230 Z" fill="#EC4899"/>
+    <text x="190" y="308" text-anchor="middle" font-size="19" font-weight="900" fill="#BE185D">약산 (pH 4)</text>
+    <text x="190" y="334" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">자주·분홍</text>
+
+    <!-- Neutral (Violet) -->
+    <rect x="280" y="36" width="84" height="236" rx="42" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+    <path d="M 284 120 L 360 120 L 360 230 A 38 38 0 0 1 284 230 Z" fill="#7C3AED"/>
+    <text x="322" y="308" text-anchor="middle" font-size="19" font-weight="900" fill="#6D28D9">중성 (pH 7)</text>
+    <text x="322" y="334" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">보라색</text>
+
+    <!-- Weak Base (Blue-Green) -->
+    <rect x="412" y="36" width="84" height="236" rx="42" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+    <path d="M 416 120 L 492 120 L 492 230 A 38 38 0 0 1 416 230 Z" fill="#10B981"/>
+    <text x="454" y="308" text-anchor="middle" font-size="19" font-weight="900" fill="#059669">약염기 (pH 9)</text>
+    <text x="454" y="334" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">청록·초록</text>
+
+    <!-- Strong Base (Yellow) -->
+    <rect x="544" y="36" width="84" height="236" rx="42" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+    <path d="M 548 120 L 624 120 L 624 230 A 38 38 0 0 1 548 230 Z" fill="#EAB308"/>
+    <text x="586" y="308" text-anchor="middle" font-size="19" font-weight="900" fill="#CA8A04">강염기 (pH 12)</text>
+    <text x="586" y="334" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">노란색</text>
+  </g>
+  <rect x="74" y="454" width="692" height="44" rx="12" fill="#141414"/>
+  <text x="420" y="482" text-anchor="middle" font-size="17" font-weight="900" fill="#D9FF00">지시약(HIn) 자체가 약산/약염기 → H⁺ 농도에 따라 분자 구조와 색이 가역적으로 변화!</text>
+
+</svg>

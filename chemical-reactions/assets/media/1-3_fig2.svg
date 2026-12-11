@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="중화 적정 실험 장치도">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="38" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">중화 적정 실험 장치 — 뷰렛과 삼각 플라스크의 종말점 관찰</text>
+  <!-- Stand & Burette -->
+  <g transform="translate(80, 56)">
+    <rect x="44" y="386" width="260" height="18" rx="6" fill="#475569" stroke="#141414" stroke-width="3"/>
+    <rect x="74" y="20" width="14" height="366" fill="#94A3B8" stroke="#141414" stroke-width="3"/>
+    <!-- Clamp -->
+    <rect x="88" y="128" width="102" height="14" fill="#64748B" stroke="#141414" stroke-width="2.5"/>
+    <!-- Burette body -->
+    <rect x="184" y="26" width="24" height="210" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+    <rect x="187" y="76" width="18" height="156" fill="#DBEAFE"/>
+    <!-- Graduation ticks -->
+    <g stroke="#141414" stroke-width="2">
+      <line x1="184" y1="60" x2="194" y2="60"/><line x1="184" y1="90" x2="196" y2="90"/>
+      <line x1="184" y1="120" x2="194" y2="120"/><line x1="184" y1="150" x2="196" y2="150"/>
+      <line x1="184" y1="180" x2="194" y2="180"/>
+    </g>
+    <!-- Stopcock -->
+    <rect x="172" y="220" width="48" height="14" rx="5" fill="#1D4ED8" stroke="#141414" stroke-width="2.5"/>
+    <polygon points="190,236 202,236 196,264" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+    <!-- Droplet -->
+    <circle cx="196" cy="278" r="5" fill="#2563EB"/>
+    <!-- Erlenmeyer Flask -->
+    <path d="M 176 286 L 176 312 L 136 376 C 132 382 136 386 144 386 L 248 386 C 256 386 260 382 256 376 L 216 312 L 216 286 Z" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+    <path d="M 152 350 L 140 378 C 138 382 141 384 146 384 L 246 384 C 251 384 254 382 252 378 L 240 350 Z" fill="#FCE7F3"/>
+    <!-- Labels -->
+    <text x="234" y="94" font-size="18" font-weight="900" fill="#1D4ED8">뷰렛 (표준 용액)</text>
+    <text x="234" y="118" font-size="15" font-weight="800" fill="#475569">예: 0.1 M NaOH(aq)</text>
+    <text x="234" y="232" font-size="16" font-weight="900" fill="#141414">코크 조절 (한 방울씩!)</text>
+    <text x="266" y="356" font-size="16.5" font-weight="900" fill="#BE185D">삼각 플라스크</text>
+    <text x="266" y="378" font-size="14" font-weight="800" fill="#475569">식초 + 페놀프탈레인</text>
+  </g>
+  <!-- Right key points -->
+  <rect x="478" y="88" width="328" height="122" rx="16" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+  <text x="642" y="122" text-anchor="middle" font-size="19" font-weight="900" fill="#BE185D">종말점 판정 기준</text>
+  <text x="642" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#141414">플라스크를 흔들며 적하하다가</text>
+  <text x="642" y="186" text-anchor="middle" font-size="16.5" font-weight="900" fill="#DC2626">엷은 붉은색이 30초 이상 유지!</text>
+
+  <rect x="478" y="230" width="328" height="122" rx="16" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <text x="642" y="264" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">중화 적정 양적 관계</text>
+  <text x="642" y="308" text-anchor="middle" font-size="26" font-weight="900" fill="#141414">n M V = n' M' V'</text>
+  <text x="642" y="338" text-anchor="middle" font-size="14.5" font-weight="800" fill="#475569">(산의 H⁺ 몰수 = 염기의 OH⁻ 몰수)</text>
+
+  <rect x="478" y="372" width="328" height="92" rx="16" fill="#141414"/>
+  <text x="642" y="408" text-anchor="middle" font-size="17" font-weight="900" fill="#D9FF00">주의: 뷰렛 눈금은 메니스커스 아래쪽!</text>
+  <text x="642" y="438" text-anchor="middle" font-size="15" font-weight="700" fill="#CBD5E1">사용 전 넣을 표준 용액으로 미리 헹굼</text>
+
+</svg>

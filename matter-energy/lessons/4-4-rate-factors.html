@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅳ-1-4 농도, 온도, 촉매에 따른 반응 속도의 변화 · 2022 개정 물질과 에너지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="4-4">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅳ-1-4 농도, 온도, 촉매에 따른 반응 속도의 변화">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅳ. 반응 속도 · 미래엔 p.108~119</div>
+          <h1 class="cover-title">4-4 <span class="ac">농도, 온도, 촉매에 따른 반응 속도의 변화</span></h1>
+          <p class="cover-desc">농도·압력·표면적, 온도(볼츠만 분포), 촉매(정촉매·부촉매·광촉매·효소)가 반응 속도를 조절하는 원리와 일상·산업 사례를 통합 학습합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>농도·압력·표면적, 온도, 촉매에 따라 반응 속도가 변하는 까닭을 충돌 이론과 활성화 에너지로 설명할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>자동차 촉매 변환기, 광촉매, 효소 등 일상과 생명 현상에서 촉매가 활용되는 사례를 설명할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12물에04-04]</span>
+            <span class="cover-tag">학습지 IV-1-4 연동</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>숯불 부채질 · 냉장고 · <span class="ac">촉매</span> — 반응 속도를 조종하는 법!</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="숯불을 부채질하면 산소 공급이 늘어 불꽃이 거세지는 현상">
+            <div class="media-img-wrap">
+              <img src="../assets/media/4-4_motive.webp" alt="숯불을 부채질하면 산소 공급이 늘어 불꽃이 거세지는 현상" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">숯불을 부채질하면 산소 공급이 늘어 불꽃이 거세지는 현상</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>음식은 냉장고에 넣어 천천히 상하게 하고, 자동차 배기가스는 촉매 변환기로 순식간에 정화하는 과학적 원리는 무엇일까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• <strong>농도·압력·표면적↑</strong> → 단위 시간당 충돌 횟수 증가 / <strong>온도↑</strong> → 활성화 에너지 이상 입자 수 급증!</p>
+              <p>• <span class="blank-pill" data-blank>정촉매</span>는 반응 엔탈피(ΔH)는 바꾸지 않고 <span class="blank-pill" data-blank>활성화 에너지(Ea)</span>만 낮춰 속도를 높인다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: <strong>볼츠만 에너지 분포 곡선</strong>과 <strong>정촉매·부촉매·효소</strong>의 작용 원리를 정리합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 농도·압력·표면적 -->
+      <section class="slide" data-title="농도·압력·표면적이 반응 속도에 미치는 영향">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 충돌 횟수 증가</div>
+            <h2>농도 · 압력 · 표면적을 키우면 <span class="ac">충돌 횟수</span>가 는다</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="grid-3">
+          <div class="ed-card info-card soft">
+            <small>1 · 농도 (수용액·기체)</small>
+            <h3>단위 부피당 입자 수↑</h3>
+            <p>단위 시간당 <span class="blank-pill" data-blank>유효 충돌 횟수</span>가 증가해 속도가 빨라짐 (예: 숯불 부채질, 아이오딘 시계 반응).</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>2 · 압력 (기체 반응)</small>
+            <h3>부피 감소 → <span class="blank-pill" data-blank>농도 증가</span></h3>
+            <p>기체 압력을 높이면 단위 부피당 분자 수가 늘어나 속도가 빨라짐 (예: 고압 산소실).</p>
+          </div>
+          <div class="ed-card info-card sand">
+            <small>3 · 표면적 (고체 반응)</small>
+            <h3>접촉 면적 증가 → 충돌↑</h3>
+            <p>고체를 잘게 쪼갤수록 반응이 빠름 (예: <span class="blank-pill" data-blank>가루약</span>, 장작 쪼개기, 탄광·밀가루 분진 폭발).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 온도와 촉매의 원리 비교 -->
+      <section class="slide" data-title="온도와 촉매의 작용 원리 비교">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 온도 vs 촉매 핵심 비교</div>
+            <h2>온도 상승과 정촉매: <span class="ac">공통점과 결정적 차이</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card">
+            <small>온도 상승 (T₁ → T₂)</small>
+            <h3><span class="blank-pill" data-blank>E<sub>a</sub> 불변</span> · 분자 운동 에너지↑</h3>
+            <ul>
+              <li>활성화 에너지 이상의 에너지를 가진 분자 수가 급증!</li>
+              <li>10 ℃ 상승 시 충돌 횟수는 약 2%↑, 반응 속도는 약 <strong>2배↑</strong></li>
+              <li>사례: 냉장고(속도↓), 비닐하우스(속도↑), 귀뚜라미 울음 간격</li>
+            </ul>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>촉매 (정촉매 / 부촉매)</small>
+            <h3><span class="blank-pill" data-blank>새로운 반응 경로</span>로 E<sub>a</sub> 변화</h3>
+            <ul>
+              <li>정촉매: E<sub>a</sub> <span class="blank-pill" data-blank>낮춤</span> (속도↑, 예: H<sub>2</sub>O<sub>2</sub> + KI)</li>
+              <li>부촉매: E<sub>a</sub> <span class="blank-pill" data-blank>높임</span> (속도↓, 예: H<sub>2</sub>O<sub>2</sub> + H<sub>3</sub>PO<sub>4</sub>)</li>
+              <li><strong style="color:var(--err)">시험 단골: 반응 엔탈피(ΔH)는 절대 <span class="blank-pill" data-blank>변하지 않는다</span>!</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE LAB - MAXWELL-BOLTZMANN & CATALYST SIMULATOR -->
+      <section class="slide" data-title="가상 실험실 · 온도·촉매 볼츠만 에너지 분포 시뮬레이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">INTERACTIVE LAB · 온도 &amp; 촉매 통합</div>
+            <h2><span class="ac">볼츠만 운동 에너지 분포</span> (온도 T &amp; 촉매 E<sub>a</sub> 조절기)</h2>
+          </div>
+          <span class="lab-pill" id="mbRatePill">반응 가능 분자 비율: 16.5%</span>
+        </div>
+        <div class="lab-grid">
+          <div class="ed-card lab-canvas-card">
+            <div class="lab-hd">
+              <b>색칠된 면적 = E ≥ E<sub>a</sub> (유효 충돌 가능 분자 수)</b>
+              <span class="lab-pill" id="mbCatTag">무촉매 (E<sub>a</sub> = 5.5)</span>
+            </div>
+            <canvas id="mbCanvas" class="lab-canvas" width="900" height="500"></canvas>
+          </div>
+          <div class="ed-card lab-ctrl-card">
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>온도 T (K)</span><span class="ctrl-val" id="mbTVal">300 K</span></div>
+              <input id="mbT" class="ctrl-range" type="range" min="220" max="520" step="10" value="300" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>촉매 선택 (활성화 에너지 E<sub>a</sub> 이동)</span></div>
+              <div class="btn-row">
+                <button class="seg-btn" id="mbPosBtn">정촉매 (E<sub>a</sub>↓)</button>
+                <button class="seg-btn on" id="mbNoneBtn">촉매 없음</button>
+                <button class="seg-btn" id="mbNegBtn">부촉매 (E<sub>a</sub>↑)</button>
+              </div>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>반응 가능 비율 (E≥E<sub>a</sub>)</small><strong id="mbOutFrac">16.5%</strong></div>
+              <div class="readout-box"><small>반응 엔탈피 ΔH</small><strong style="color:#059669">항상 불변!</strong></div>
+            </div>
+            <div class="ed-card info-card sand" style="padding:14px 16px;box-shadow:none">
+              <p style="font-size:18px">온도를 올리면 <strong>곡선이 오른쪽으로 퍼지고</strong>, 정촉매를 쓰면 <strong>세로선(E<sub>a</sub>)이 왼쪽으로 이동</strong>하여 색칠된 면적이 모두 커집니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 촉매의 활용 (산업·환경·생명) -->
+      <section class="slide" data-title="고체 촉매·광촉매·효소의 활용">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 3 · 미래엔 p.118~119</div>
+            <h2>산업 · 환경 · 생명을 움직이는 <span class="ac">세 가지 촉매</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="grid-3">
+          <div class="ed-card info-card">
+            <small>1 · 고체 촉매 (산업·환경)</small>
+            <h3>자동차 <span class="blank-pill" data-blank>촉매 변환기</span></h3>
+            <p>배기가스의 유해 물질(NO<sub>x</sub>, CO, 탄화수소)을 무해한 N<sub>2</sub>, CO<sub>2</sub>, H<sub>2</sub>O로 전환. 암모니아 합성 철 촉매.</p>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>2 · 광촉매 (빛에너지)</small>
+            <h3><span class="blank-pill" data-blank>빛</span>을 받아 촉매 작용</h3>
+            <p>물의 광분해로 친환경 수소(H<sub>2</sub>)를 생산하고, 공기 정화·항균·탈취에 활용된다.</p>
+          </div>
+          <div class="ed-card info-card sand">
+            <small>3 · 효소 (생체 촉매)</small>
+            <h3><span class="blank-pill" data-blank>활성 자리</span> 기질 특이성</h3>
+            <p>단백질 촉매로 입체 구조가 맞는 특정 <span class="blank-pill" data-blank>기질</span>과만 결합해 체온에서도 빠르게 반응 (발효식품·세제·의약품).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: QUIZ -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 그래프 &amp; 첨단 촉매 사례</div>
+            <h2><span class="ac">볼츠만 에너지 분포</span> &amp; 수소 생산 촉매</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="온도(T₁ &lt; T₂)에 따른 기체 분자의 운동 에너지 분포: 고온일수록 Ea 이상 분자 면적 급증!">
+            <div class="media-img-wrap">
+              <img src="../assets/media/4-4_fig1.svg" alt="온도(T₁ &lt; T₂)에 따른 기체 분자의 운동 에너지 분포: 고온일수록 Ea 이상 분자 면적 급증!" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">온도(T₁ &lt; T₂)에 따른 기체 분자의 운동 에너지 분포: 고온일수록 Ea 이상 분자 면적 급증!</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="친환경 수소 생산(물 전기 분해)에서 에너지 장벽을 낮추는 촉매의 역할">
+            <div class="media-img-wrap">
+              <img src="../assets/media/4-4_fig2.svg" alt="친환경 수소 생산(물 전기 분해)에서 에너지 장벽을 낮추는 촉매의 역할" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">친환경 수소 생산(물 전기 분해)에서 에너지 장벽을 낮추는 촉매의 역할</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="대표 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 확인 퀴즈</div>
+            <h2>정촉매 사용 시 <span class="ac">변하는 것 vs 변하지 않는 것</span></h2>
+          </div>
+        </div>
+        <div class="ed-card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px" data-quiz>
+          <h3 style="font-size:28px;font-weight:900;line-height:1.45">
+            일정한 온도에서 어떤 화학 반응에 정촉매를 첨가했을 때 달라지는 물리량만을 옳게 짝지은 것은?
+          </h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false" data-explain="반응 엔탈피(ΔH)는 반응물과 생성물의 고유 엔탈피 차이이므로 촉매를 써도 변하지 않습니다.">① 활성화 에너지(E<sub>a</sub>), &nbsp; 반응 엔탈피(ΔH)</button>
+            <button class="quiz-opt" data-correct="true" data-explain="정촉매는 새로운 반응 경로를 제공해 정반응·역반응 활성화 에너지(Ea, Ea')를 모두 같은 크기만큼 낮추어 반응 속도를 높입니다.">② 정반응 활성화 에너지(E<sub>a</sub>), &nbsp; 역반응 활성화 에너지(E<sub>a</sub>'), &nbsp; 반응 속도</button>
+            <button class="quiz-opt" data-correct="false" data-explain="분자의 평균 운동 에너지는 온도에 의해서만 결정되므로 촉매로 변하지 않습니다.">③ 반응 속도, &nbsp; 분자의 평균 운동 에너지</button>
+            <button class="quiz-opt" data-correct="false" data-explain="반응 엔탈피와 평균 운동 에너지 모두 촉매 사용으로 변하지 않습니다.">④ 반응 엔탈피(ΔH), &nbsp; 분자의 평균 운동 에너지</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CLOSING + OX -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>온도 상승 vs 정촉매 첨가의 속도 증가 메커니즘 구분</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">온도를 높였을 때와 정촉매를 넣었을 때 활성화 에너지(Ea), 반응 엔탈피(ΔH), 속도 상수(k)의 변화를 비교하시오.</p>
+            <div class="step-box"><strong>온도↑</strong> : Ea <span class="blank-pill" data-blank>불변</span> · ΔH 불변 · k 증가 (Ea 이상 고에너지 분자 비율 급증!)</div>
+              <div class="step-box"><strong>정촉매</strong> : Ea <span class="blank-pill" data-blank>감소</span> · ΔH <span class="blank-pill" data-blank>불변</span> · k 증가 (새로운 반응 경로 제공!)</div>
+              <div class="step-box"><strong>핵심</strong> : 정촉매는 정반응과 역반응의 활성화 에너지를 <span class="blank-pill" data-blank>같은 크기만큼</span> 낮춘다!</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="1">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">화학 반응에 정촉매를 첨가했을 때 값이 변하는 물리량만을 모두 고른 것은?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① ΔH, 정반응 속도</button>
+              <button class="q-opt" data-opt="1">② 정반응 Ea, 역반응 Ea', 반응 속도</button>
+              <button class="q-opt" data-opt="2">③ ΔH, Ea, 역반응 속도</button>
+              <button class="q-opt" data-opt="3">④ 반응물의 에너지, 생성물의 에너지</button>
+            </div>
+            <div class="q-feedback">정답 ②! 정촉매는 반응 엔탈피(ΔH)는 전혀 바꾸지 않고 정·역반응의 활성화 에너지(Ea, Ea')를 동일하게 낮춰 반응 속도를 높입니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">마무리 · Ⅳ단원 완강</div>
+            <h2>Ⅳ-1-4 <span class="ac">반응 속도 조절 요인</span> 핵심 정리</h2>
+          </div>
+        </div>
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <div class="summary-item"><small>핵심 1 · 농도·압력·표면적</small>단위 시간당 유효 충돌 횟수 증가 → 반응 속도 증가</div>
+            <div class="summary-item"><small>핵심 2 · 온도 상승</small>E<sub>a</sub> 불변, E ≥ E<sub>a</sub>인 분자 수 급증 → 반응 속도 증가</div>
+            <div class="summary-item"><small>핵심 3 · 촉매 (정·부·광·효소)</small>ΔH 불변, E<sub>a</sub> 변화로 속도 조절 · 반응 후 소모되지 않음</div>
+            <div class="next-banner">🎉 2022 개정 「물질과 에너지」 전 단원(Ⅰ~Ⅳ) 완강!</div>
+          </div>
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="X" data-ok="정답 · 온도를 높여도 활성화 에너지(Ea) 자체는 변하지 않으며, Ea 이상 에너지를 가진 분자 수가 늘어납니다." data-no="오답 · Ea를 낮추는 것은 '정촉매'이고, 온도 상승은 분자의 운동 에너지를 높입니다.">
+              <p>1. 온도를 높이면 활성화 에너지(E<sub>a</sub>)가 낮아져서 화학 반응 속도가 빨라진다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 정촉매는 반응 경로만 바꾸므로 반응물과 생성물의 엔탈피 차이(ΔH)는 변하지 않습니다." data-no="오답 · Ea와 Ea'가 같은 크기만큼 줄어들어 ΔH = Ea - Ea'는 일정하게 유지됩니다.">
+              <p>2. 정촉매를 사용해도 화학 반응의 반응 엔탈피(ΔH)는 변하지 않는다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 밀가루나 석탄 가루는 고체 표면적이 매우 넓어져 산소와의 충돌 횟수가 폭증합니다." data-no="오답 · 미세 분진은 표면적이 극도로 커서 작은 불씨로도 폭발적인 연소 반응이 일어납니다.">
+              <p>3. 밀가루 공장이나 탄광에서 작은 불씨로도 폭발이 일어나기 쉬운 것은 고체의 표면적이 매우 넓기 때문이다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const cv = document.getElementById('mbCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const tEl = document.getElementById('mbT');
+      const tVal = document.getElementById('mbTVal');
+      const ratePill = document.getElementById('mbRatePill');
+      const catTag = document.getElementById('mbCatTag');
+      const outFrac = document.getElementById('mbOutFrac');
+      const posBtn = document.getElementById('mbPosBtn');
+      const noneBtn = document.getElementById('mbNoneBtn');
+      const negBtn = document.getElementById('mbNegBtn');
+
+      let cat = 'none'; // pos | none | neg
+      const eaMap = { pos: 3.6, none: 5.5, neg: 7.4 };
+      const labelMap = { pos: '정촉매 (Ea = 3.6)', none: '무촉매 (Ea = 5.5)', neg: '부촉매 (Ea = 7.4)' };
+
+      function draw() {
+        const T = parseFloat(tEl.value);
+        const kT = (T / 300) * 1.85;
+        const Ea = eaMap[cat];
+        tVal.textContent = T + ' K';
+        catTag.textContent = labelMap[cat];
+
+        // Analytical fraction for Gamma(2, kT) distribution f(E) = (E/kT^2) exp(-E/kT):
+        // P(E >= Ea) = (1 + Ea/kT) * exp(-Ea/kT)
+        const frac = (1 + Ea / kT) * Math.exp(-Ea / kT);
+        const pct = (frac * 100).toFixed(1) + '%';
+        ratePill.textContent = '반응 가능 분자 비율: ' + pct;
+        outFrac.textContent = pct;
+
+        const W = cv.width, H = cv.height;
+        const x0 = 76, x1 = 850, y0 = 435, y1 = 48;
+        const ex = function (E) { return x0 + (E / 12.5) * (x1 - x0); };
+        const fy = function (f) { return y0 - (f / 0.28) * (y0 - y1); };
+        function pdf(E, scale) { return (E / (scale * scale)) * Math.exp(-E / scale); }
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+
+        // Reference curve at 300 K (light gray dashed)
+        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 3; ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        for (let E = 0; E <= 12.5; E += 0.1) {
+          const val = pdf(E, 1.85);
+          if (E === 0) ctx.moveTo(ex(E), fy(val));
+          else ctx.lineTo(ex(E), fy(val));
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Shaded area for E >= Ea
+        ctx.fillStyle = cat === 'pos' ? 'rgba(16,185,129,0.42)' : (cat === 'neg' ? 'rgba(225,29,72,0.35)' : 'rgba(109,40,217,0.35)');
+        ctx.beginPath();
+        ctx.moveTo(ex(Ea), y0);
+        for (let E = Ea; E <= 12.5; E += 0.1) {
+          ctx.lineTo(ex(E), fy(pdf(E, kT)));
+        }
+        ctx.lineTo(ex(12.5), y0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Active temperature curve
+        ctx.strokeStyle = '#6D28D9'; ctx.lineWidth = 5;
+        ctx.beginPath();
+        for (let E = 0; E <= 12.5; E += 0.1) {
+          const val = pdf(E, kT);
+          if (E === 0) ctx.moveTo(ex(E), fy(val));
+          else ctx.lineTo(ex(E), fy(val));
+        }
+        ctx.stroke();
+
+        // Ea vertical line
+        const eaCol = cat === 'pos' ? '#059669' : (cat === 'neg' ? '#DC2626' : '#141414');
+        ctx.strokeStyle = eaCol; ctx.lineWidth = 4; ctx.setLineDash([9, 6]);
+        ctx.beginPath(); ctx.moveTo(ex(Ea), y1); ctx.lineTo(ex(Ea), y0); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = eaCol; ctx.font = '900 20px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(labelMap[cat], ex(Ea), y1 + 26);
+
+        // Axes
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+        ctx.fillStyle = '#141414'; ctx.font = '900 17px Pretendard, sans-serif';
+        ctx.fillText('분자의 운동 에너지 →', x1 - 95, y0 + 34);
+        ctx.fillText('분자 수', 40, y1 + 14);
+      }
+
+      tEl.addEventListener('input', draw);
+      [posBtn, noneBtn, negBtn].forEach(function (b) {
+        b.addEventListener('click', function () {
+          [posBtn, noneBtn, negBtn].forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          cat = b === posBtn ? 'pos' : (b === negBtn ? 'neg' : 'none');
+          draw();
+        });
+      });
+      draw();
+    });
+
+  </script>
+</body>
+</html>

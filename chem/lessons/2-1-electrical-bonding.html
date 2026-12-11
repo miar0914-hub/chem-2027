@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅱ-1-1 화학 결합의 전기적 성질</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ==================== 2-1 LESSON-SPECIFIC STYLES ==================== */
+    #coverCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.48;
+    }
+    .cover-front {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Visual Diagram Frame (SVG & Schematic Stage) */
+    .diagram-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      max-height: 700px;
+      border-radius: 26px;
+      border: 4px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .diagram-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .diagram-tag {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 15px;
+      font-weight: 900;
+      z-index: 2;
+    }
+
+    /* Split layout for schematic + conceptual prompt */
+    .split-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 44px;
+      align-items: center;
+      min-height: 0;
+    }
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+    .side-card {
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .side-card h3 {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .side-card p {
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.56;
+      color: var(--ink-2);
+    }
+
+    /* Polarity Pill Badges */
+    .pole-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 14px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 900;
+      border: 2.5px solid var(--ink);
+    }
+    .pole-badge.cathode {
+      background: #DBEAFE;
+      color: #1D4ED8;
+    }
+    .pole-badge.anode {
+      background: #FFE4E6;
+      color: #BE123C;
+    }
+
+    /* Custom Large Icon Box for 2-item Hook */
+    .icon-duo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 68px;
+    }
+    .icon-duo .icon-box {
+      width: 420px;
+      height: 360px;
+      padding: 28px;
+    }
+    .icon-duo .icon-box svg {
+      width: 190px;
+      height: 190px;
+    }
+    .icon-duo .icon-box b {
+      font-size: 30px;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .icon-duo .icon-box small {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--unit-ac);
+      margin-top: 4px;
+    }
+    .icon-duo .icon-box.mystery.open b {
+      max-height: 92px;
+    }
+
+    /* Simulator Extensions */
+    .sim-side {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+    .sim-note {
+      padding: 20px 24px;
+      border-radius: 18px;
+      border: 3px solid var(--ink);
+      background: #FFFFFF;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+    .sim-note.ok {
+      background: var(--ok-soft);
+    }
+    .sim-note.warn {
+      background: #FEF3C7;
+    }
+    .test-group {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .test-group h4 {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .test-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .test-btn {
+      height: 54px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 900;
+      transition: all 0.14s ease;
+    }
+    .test-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .test-btn.cathode-btn {
+      background: #EFF6FF;
+    }
+    .test-btn.anode-btn {
+      background: #FFF1F2;
+    }
+    .test-btn.active {
+      background: var(--lime);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* Legend strip for standard atom/ion colors */
+    .atom-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .leg-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      display: inline-block;
+    }
+
+    /* Worked Exam Problem Layout */
+    .exam-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 34px;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .problem-card {
+      padding: 30px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: #FFFFFF;
+    }
+    .problem-num {
+      display: inline-flex;
+      width: fit-content;
+      padding: 6px 16px;
+      border-radius: 10px;
+      background: var(--unit-ac);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .problem-stem {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.56;
+      color: var(--ink);
+    }
+    .problem-box {
+      padding: 22px 26px;
+      border-radius: 16px;
+      background: var(--bg-subtle);
+      border: 2.5px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+    .bogi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: center;
+    }
+    .bogi-item {
+      padding: 22px 26px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bogi-q {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .bogi-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 19px;
+      font-weight: 900;
+      margin-right: 10px;
+    }
+    .tip-strip {
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: var(--unit-soft);
+      border: 3px solid var(--ink);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Comparison table enhancements */
+    .chem-table td.row-label {
+      background: var(--bg-subtle);
+      font-weight: 900;
+      color: var(--ink);
+      width: 22%;
+    }
+    .chem-table td {
+      line-height: 1.48;
+      padding: 15px 18px;
+      font-size: 22px;
+    }
+
+    /* Step Flow Strip */
+    .logic-flow {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr 48px 1fr;
+      align-items: stretch;
+      gap: 8px;
+      width: 100%;
+    }
+    .logic-node {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .logic-node.hi {
+      background: var(--unit-soft);
+    }
+    .logic-node small {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--unit-ac);
+    }
+    .logic-node b {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .logic-node p {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .logic-arr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--unit-ac);
+    }
+
+    /* Summary Bridge Footer */
+    .next-bridge {
+      margin-top: 22px;
+      padding: 22px 30px;
+      border-radius: 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 7px 7px 0 var(--unit-ac);
+    }
+    .next-bridge small {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--lime);
+      margin-bottom: 4px;
+    }
+    .next-bridge b {
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .next-bridge span {
+      font-size: 20px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+
+    /* Study Mode (Mobile) */
+    body.study-mode #coverCanvas { display: none; }
+    body.study-mode .split-stage,
+    body.study-mode .exam-grid,
+    body.study-mode .logic-flow,
+    body.study-mode .test-btn-row {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    body.study-mode .logic-arr {
+      transform: rotate(90deg);
+    }
+    body.study-mode .icon-duo {
+      flex-direction: column;
+      gap: 18px;
+    }
+    body.study-mode .icon-duo .icon-box {
+      width: 100%;
+      height: auto;
+      min-height: 180px;
+    }
+    body.study-mode .diagram-frame {
+      min-height: 260px;
+      max-height: 380px;
+    }
+    body.study-mode .next-bridge {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  </style>
+</head>
+<body data-lesson-id="2-1">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ================================================================
+           SLIDE 1 (idx 0): 표지 · 화학 결합의 전기적 성질
+           ================================================================ -->
+      <section class="slide active" data-title="표지 · 화학 결합의 전기적 성질">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <div class="kicker-pill unit">Ⅱ-1-1 · 화학 결합의 전기적 성질</div>
+          <h1 class="h-title" style="font-size:74px;margin-top:0">
+            전기를 흘려주면 물질이 분해된다?<br />
+            <span class="ac">화학 결합의 전기적 성질</span>
+          </h1>
+          <p class="h-sub" style="margin-top:0;max-width:1180px;font-weight:700">
+            물과 염화 나트륨의 전기 분해 실험을 통해 원자를 묶어 두는 힘의 본질을 탐구한다.
+          </p>
+          <div class="cover-goals">
+            <div class="goal-pill">
+              <i>1</i>
+              <span>물의 전기 분해 실험 결과를 바탕으로 공유 결합의 전기적 성질을 설명할 수 있다.</span>
+            </div>
+            <div class="goal-pill">
+              <i>2</i>
+              <span>염화 나트륨 용융액의 전기 분해로 이온 결합에 전자가 관여함을 추론할 수 있다.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 2 (idx 1): 도입 · 화학 결합의 본질을 밝히는 두 실험
+           ================================================================ -->
+      <section class="slide" data-title="도입 · 결합의 본질을 밝히는 두 실험">
+        <div class="center-stage">
+          <div class="kicker-pill unit">도입 발문 · 두 가지 결정적 실험</div>
+          <div class="prompt-q">
+            전기를 흘려주면 서로 결합해 있던 원자들이 분리된다.<br />
+            <span class="ac">어떤 두 물질의 전기 분해</span>로 화학 결합의 본질을 증명할 수 있을까?
+          </div>
+          <div class="icon-duo">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 180 180" aria-label="물의 전기 분해 모식">
+                <rect x="34" y="28" width="38" height="118" rx="14" fill="#EFF6FF" stroke="#141414" stroke-width="4" />
+                <rect x="108" y="28" width="38" height="118" rx="14" fill="#FFF1F2" stroke="#141414" stroke-width="4" />
+                <rect x="38" y="96" width="30" height="46" rx="8" fill="#93C5FD" stroke="none" />
+                <rect x="112" y="66" width="30" height="76" rx="8" fill="#93C5FD" stroke="none" />
+                <line x1="72" y1="120" x2="108" y2="120" stroke="#141414" stroke-width="6" />
+                <circle cx="53" cy="64" r="7" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                <circle cx="53" cy="82" r="5" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                <circle cx="127" cy="50" r="6" fill="#EF4444" stroke="#141414" stroke-width="2.5" />
+                <text x="53" y="166" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">(-)극</text>
+                <text x="127" y="166" text-anchor="middle" font-size="18" font-weight="900" fill="#BE123C">(+)극</text>
+              </svg>
+              <b>물의 전기 분해<small>공유 결합 물질 · H₂O(l)</small></b>
+            </div>
+
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 180 180" aria-label="염화 나트륨 용융액 전기 분해 모식">
+                <path d="M26 56 L154 56 L142 138 C140 146 132 150 124 150 L56 150 C48 150 40 146 38 138 Z" fill="#F8FAFC" stroke="#141414" stroke-width="4" />
+                <path d="M34 86 L146 86 L138 138 C136 144 130 146 124 146 L56 146 C50 146 44 144 42 138 Z" fill="#FEF3C7" stroke="none" />
+                <rect x="52" y="34" width="12" height="82" rx="4" fill="#2563EB" stroke="#141414" stroke-width="3" />
+                <rect x="116" y="34" width="12" height="82" rx="4" fill="#E11D48" stroke="#141414" stroke-width="3" />
+                <circle cx="76" cy="112" r="11" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                <circle cx="104" cy="126" r="13" fill="#14B8A6" stroke="#141414" stroke-width="2.5" />
+                <circle cx="96" cy="100" r="11" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                <text x="58" y="24" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">(-)</text>
+                <text x="122" y="24" text-anchor="middle" font-size="18" font-weight="900" fill="#BE123C">(+)</text>
+                <text x="90" y="172" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">약 801°C 가열</text>
+              </svg>
+              <b>염화 나트륨 용융액 전기 분해<small>이온 결합 물질 · NaCl(l)</small></b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 3 (idx 2): 역사적 배경 · 라부아지에의 물 분해 실험
+           ================================================================ -->
+      <section class="slide" data-title="역사적 배경 · 라부아지에의 물 분해">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">과학사 연결 · 1783년</div>
+            <h2>물은 원소일까, 화합물일까?</h2>
+          </div>
+          <div class="ed-chip">아리스토텔레스의 4원소설 타파</div>
+        </div>
+        <div class="split-stage">
+          <div class="diagram-frame">
+            <span class="diagram-tag">라부아지에의 주철관 실험 (1783)</span>
+            <svg viewBox="0 0 720 440" aria-label="라부아지에 주철관 실험 모식도">
+              <!-- Water funnel -->
+              <path d="M56 76 L134 76 L104 140 L104 176 L86 176 L86 140 Z" fill="#DBEAFE" stroke="#141414" stroke-width="3.5" />
+              <text x="95" y="60" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">물(H₂O) 투입</text>
+              <!-- Furnace box -->
+              <rect x="176" y="130" width="240" height="190" rx="18" fill="#FEF2F2" stroke="#141414" stroke-width="4" />
+              <text x="296" y="160" text-anchor="middle" font-size="18" font-weight="900" fill="#BE123C">석탄 화로 (고온 가열)</text>
+              <!-- Flames -->
+              <path d="M225 304 Q238 258 252 304 Q266 250 282 304 Q298 258 312 304 Q328 248 344 304 Q358 262 372 304 Z" fill="#FB923C" stroke="#EA580C" stroke-width="3" />
+              <!-- Iron gun barrel tube -->
+              <rect x="112" y="196" width="380" height="36" rx="8" fill="#94A3B8" stroke="#141414" stroke-width="4" />
+              <rect x="190" y="200" width="212" height="28" fill="#F87171" opacity="0.6" />
+              <text x="296" y="220" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">달궈진 주철관 (철 + 산소 결합)</text>
+              <!-- Connector tube -->
+              <path d="M492 214 L548 214 L548 292 L584 292" fill="none" stroke="#141414" stroke-width="5" />
+              <!-- Water trough & gas collection -->
+              <rect x="536" y="256" width="154" height="114" rx="12" fill="#E0F2FE" stroke="#141414" stroke-width="3.5" />
+              <rect x="572" y="114" width="84" height="192" rx="16" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <rect x="576" y="246" width="76" height="56" fill="#BAE6FD" />
+              <circle cx="602" cy="180" r="9" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+              <circle cx="624" cy="154" r="9" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+              <circle cx="614" cy="212" r="7" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+              <text x="614" y="96" text-anchor="middle" font-size="19" font-weight="900" fill="#0F766E">수소(H₂) 포집</text>
+              <!-- Flow arrows -->
+              <path d="M126 214 L164 214" stroke="#2563EB" stroke-width="5" marker-end="url(#arrBlue)" />
+              <defs>
+                <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 Z" fill="#2563EB" />
+                </marker>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="side-stack">
+            <div class="ed-card side-card">
+              <h3>뜨거운 주철관에 물을 통과시키면?</h3>
+              <p>
+                주철관 내부의 철은 <span class="blank-pill" data-blank>산소</span>와 결합해 녹이 슬어 질량이 증가했고,
+                관 끝에서는 가벼운 <span class="blank-pill" data-blank>수소</span> 기체가 포집되었다.
+              </p>
+            </div>
+
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                물은 더 이상 쪼개지지 않는 원소가 아니라, <b>수소와 산소로 이루어진 화합물</b>이다.
+                이후 전기 에너지를 이용해 물을 더욱 정밀하게 분해할 수 있게 되었다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 4 (idx 3): 물의 전기 분해 실험 설계 · 전해질의 역할
+           ================================================================ -->
+      <section class="slide" data-title="물의 전기 분해 · 왜 전해질을 넣을까?">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">물의 전기 분해 · 실험 설계</div>
+            <h2>순수한 물(증류수)에 전원을 연결하면?</h2>
+          </div>
+          <div class="ed-chip">핵심 조건: 전해질 소량 첨가</div>
+        </div>
+
+        <div class="split-stage">
+          <div class="diagram-frame">
+            <span class="diagram-tag">증류수 단독 vs 전해질 첨가</span>
+            <svg viewBox="0 0 720 440" aria-label="증류수에 전해질을 넣기 전과 후 비교">
+              <!-- Left Beaker: Distilled Water -->
+              <g transform="translate(26, 20)">
+                <rect x="20" y="130" width="260" height="230" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="4" />
+                <rect x="24" y="176" width="252" height="180" rx="12" fill="#DBEAFE" />
+                <rect x="74" y="102" width="16" height="170" rx="5" fill="#3B82F6" stroke="#141414" stroke-width="3" />
+                <rect x="210" y="102" width="16" height="170" rx="5" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <!-- Circuit + Off Bulb -->
+                <path d="M82 102 L82 48 L126 48 M174 48 L218 48 L218 102" fill="none" stroke="#141414" stroke-width="4" />
+                <circle cx="150" cy="48" r="24" fill="#E5E7EB" stroke="#141414" stroke-width="3.5" />
+                <text x="150" y="54" text-anchor="middle" font-size="14" font-weight="900" fill="#6B7280">OFF</text>
+                <!-- H2O molecules only -->
+                <circle cx="136" cy="240" r="10" fill="#EF4444" stroke="#141414" stroke-width="2" />
+                <circle cx="124" cy="252" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="2" />
+                <circle cx="148" cy="252" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="2" />
+                <circle cx="174" cy="296" r="10" fill="#EF4444" stroke="#141414" stroke-width="2" />
+                <circle cx="162" cy="308" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="2" />
+                <circle cx="186" cy="308" r="6" fill="#FFFFFF" stroke="#141414" stroke-width="2" />
+                <text x="150" y="394" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">순수한 물 (증류수)</text>
+              </g>
+
+              <!-- Arrow -->
+              <text x="360" y="250" text-anchor="middle" font-size="44" font-weight="900" fill="#0F766E">→</text>
+
+              <!-- Right Beaker: With Na2SO4 -->
+              <g transform="translate(394, 20)">
+                <rect x="20" y="130" width="260" height="230" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="4" />
+                <rect x="24" y="176" width="252" height="180" rx="12" fill="#D6F5F0" />
+                <rect x="74" y="102" width="16" height="170" rx="5" fill="#3B82F6" stroke="#141414" stroke-width="3" />
+                <rect x="210" y="102" width="16" height="170" rx="5" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <!-- Circuit + On Bulb -->
+                <path d="M82 102 L82 48 L126 48 M174 48 L218 48 L218 102" fill="none" stroke="#141414" stroke-width="4" />
+                <circle cx="150" cy="48" r="24" fill="#D9FF00" stroke="#141414" stroke-width="3.5" />
+                <text x="150" y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#141414">ON</text>
+                <!-- Moving ions -->
+                <circle cx="128" cy="226" r="14" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                <text x="128" y="231" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">Na⁺</text>
+                <path d="M110 226 L94 226" stroke="#1D4ED8" stroke-width="3" />
+                <circle cx="176" cy="276" r="16" fill="#F59E0B" stroke="#141414" stroke-width="2.5" />
+                <text x="176" y="281" text-anchor="middle" font-size="10" font-weight="900" fill="#141414">SO₄²⁻</text>
+                <path d="M194 276 L208 276" stroke="#BE123C" stroke-width="3" />
+                <circle cx="132" cy="316" r="14" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                <text x="132" y="321" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">Na⁺</text>
+                <text x="150" y="394" text-anchor="middle" font-size="20" font-weight="900" fill="#0F766E">증류수 + 소량의 Na₂SO₄</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="side-stack">
+            <div class="ed-card side-card">
+              <h3>탐구 발문</h3>
+              <p>
+                순수한 물(증류수)은 전하를 운반할 이온이 거의 없어 전류가
+                <span class="blank-pill" data-blank>거의 흐르지 않는다</span>.
+              </p>
+              <p>
+                전기 분해를 원활하게 진행하려면 증류수에 무엇을 소량 녹여 주어야 할까?
+              </p>
+            </div>
+
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                <b>황산 나트륨(Na₂SO₄)</b> 같은 전해질을 소량 녹여 주면,
+                수용액 속 <b>Na⁺과 SO₄²⁻ 이온이 전하를 운반</b>하여 전류가 잘 흐르게 된다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 5 (idx 4): 물의 전기 분해 · 전해질 선택 기준 (오개념 단속)
+           ================================================================ -->
+      <section class="slide" data-title="전해질 선택 · 왜 NaCl 대신 Na₂SO₄를 쓸까?">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">오개념 사전 단속</div>
+            <h2>전해질이라면 아무 물질이나 넣어도 될까?</h2>
+          </div>
+          <div class="ed-chip">Na₂SO₄ vs NaCl 수용액</div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#D6F5F0">
+              <span class="tri-origin">적합한 전해질</span>
+              <svg viewBox="0 0 320 180" style="width:280px;height:165px">
+                <rect x="40" y="28" width="240" height="128" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="160" y="74" text-anchor="middle" font-size="30" font-weight="900" fill="#0F766E">Na₂SO₄</text>
+                <text x="160" y="108" text-anchor="middle" font-size="18" font-weight="800" fill="#3F3F46">황산 나트륨 (또는 NaOH)</text>
+                <rect x="76" y="122" width="168" height="24" rx="8" fill="#D1FAE5" />
+                <text x="160" y="139" text-anchor="middle" font-size="14" font-weight="900" fill="#065F46">물보다 전기 분해되기 어려움</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>황산 나트륨 (Na₂SO₄)</h3>
+              <p>
+                Na⁺과 SO₄²⁻은 물보다 전기 분해되기 어려워, 전극에서 직접 반응하지 않고
+                오직 <span class="blank-pill" data-blank>전류 흐름</span>만 돕는다.
+              </p>
+              <div class="tri-eq">
+                (-)극: 수소(H₂) · (+)극: 산소(O₂)
+              </div>
+            </div>
+            <div class="tri-foot">순수하게 물(H₂O)만 전기 분해됨</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFE4E6">
+              <span class="tri-origin">부적합한 전해질</span>
+              <svg viewBox="0 0 320 180" style="width:280px;height:165px">
+                <rect x="40" y="28" width="240" height="128" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="160" y="74" text-anchor="middle" font-size="30" font-weight="900" fill="#BE123C">NaCl</text>
+                <text x="160" y="108" text-anchor="middle" font-size="18" font-weight="800" fill="#3F3F46">염화 나트륨 (소금)</text>
+                <rect x="66" y="122" width="188" height="24" rx="8" fill="#FFE4E6" />
+                <text x="160" y="139" text-anchor="middle" font-size="14" font-weight="900" fill="#BE123C">(+)극에서 Cl⁻이 반응에 참여</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>염화 나트륨 (NaCl)</h3>
+              <p>
+                물에 녹인 Cl⁻ 이온이 (+)극에서 반응하여 산소 대신
+                <span class="blank-pill" data-blank>염소(Cl₂)</span> 기체가 발생할 수 있다.
+              </p>
+              <div class="tri-eq">
+                물의 순수한 전기 분해 결과(2 : 1)가 왜곡됨
+              </div>
+            </div>
+            <div class="tri-foot soft">전해질은 자신은 분해되지 않는 물질을 선택해야 함</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 6 (idx 5): 가상 실험 · 물의 전기 분해 시뮬레이터 (Canvas)
+           ================================================================ -->
+      <section class="slide" data-title="가상 실험 · 물의 전기 분해 시뮬레이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">가상 탐구 · 물의 전기 분해</div>
+            <h2>전해질 투입 · 전원 ON · 기체 확인 실험</h2>
+          </div>
+          <div class="ed-chip">2H₂O(l) → 2H₂(g) + O₂(g)</div>
+        </div>
+
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <canvas id="waterCanvas" class="sim-canvas" width="880" height="520"></canvas>
+            <div class="ctrl-row">
+              <button type="button" class="pill-btn" id="btnWaterElec">전해질(Na₂SO₄): OFF</button>
+              <button type="button" class="pill-btn" id="btnWaterPower">전원: OFF</button>
+              <button type="button" class="pill-btn" id="btnWaterReset">초기화</button>
+            </div>
+          </div>
+
+          <div class="sim-side">
+            <div class="stat-row">
+              <div class="stat-box">
+                <small>(-)극 기체 부피</small>
+                <b id="statVolH2">0.0 mL</b>
+              </div>
+              <div class="stat-box">
+                <small>(+)극 기체 부피</small>
+                <b id="statVolO2">0.0 mL</b>
+              </div>
+              <div class="stat-box">
+                <small>부피비 (- : +)</small>
+                <b id="statWaterRatio">—</b>
+              </div>
+            </div>
+
+            <div class="ed-card test-group">
+              <h4>기체 확인 실험</h4>
+              <div class="test-btn-row">
+                <button type="button" class="test-btn cathode-btn" id="btnTestH2">(-)극 · 성냥불 대보기</button>
+                <button type="button" class="test-btn anode-btn" id="btnTestO2">(+)극 · 꺼져가는 향불</button>
+              </div>
+            </div>
+
+            <div class="sim-note" id="waterNote">
+              먼저 <b>전원</b>만 켜서 순수한 물(증류수)의 변화를 관찰한 뒤, <b>전해질(Na₂SO₄)</b>을 투입해 보세요.
+            </div>
+
+            <div class="atom-legend">
+              <span class="leg-item"><i class="leg-dot" style="background:#FFFFFF"></i>수소(H)</span>
+              <span class="leg-item"><i class="leg-dot" style="background:#EF4444"></i>산소(O)</span>
+              <span class="leg-item"><i class="leg-dot" style="background:#6366F1"></i>Na⁺</span>
+              <span class="leg-item"><i class="leg-dot" style="background:#F59E0B"></i>SO₄²⁻</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 7 (idx 6): 관찰 분석 · 두 전극의 기체 확인과 부피비
+           ================================================================ -->
+      <section class="slide" data-title="관찰 분석 · 전극별 생성 기체와 부피비">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">물의 전기 분해 · 결과 해석</div>
+            <h2>각 전극에서 발생한 기체와 부피비는?</h2>
+          </div>
+          <div class="ed-chip">부피비 (-)극 : (+)극 = 2 : 1</div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#EFF6FF">
+              <span class="tri-origin">(-)극 · 부피 2V</span>
+              <svg viewBox="0 0 340 190" style="width:320px;height:180px">
+                <rect x="40" y="24" width="84" height="146" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <rect x="44" y="124" width="76" height="42" rx="8" fill="#BFDBFE" />
+                <circle cx="72" cy="70" r="8" fill="#FFFFFF" stroke="#141414" stroke-width="2.2" />
+                <circle cx="88" cy="70" r="8" fill="#FFFFFF" stroke="#141414" stroke-width="2.2" />
+                <circle cx="74" cy="100" r="8" fill="#FFFFFF" stroke="#141414" stroke-width="2.2" />
+                <circle cx="90" cy="100" r="8" fill="#FFFFFF" stroke="#141414" stroke-width="2.2" />
+                <!-- Matchstick & Pop burst -->
+                <line x1="286" y1="92" x2="188" y2="92" stroke="#92400E" stroke-width="8" stroke-linecap="round" />
+                <polygon points="168,52 178,76 204,70 186,90 206,110 180,104 170,130 160,104 134,110 152,90 134,70 160,76" fill="#FDE047" stroke="#EA580C" stroke-width="3" />
+                <text x="170" y="98" text-anchor="middle" font-size="22" font-weight="900" fill="#B91C1C">펑!</text>
+                <text x="236" y="136" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">성냥불 · 가연성</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3><span class="pole-badge cathode">(-)극</span> &nbsp;생성 기체</h3>
+              <p>
+                성냥불을 대면 <b>‘펑’</b> 소리를 내며 스스로 타는
+                <span class="blank-pill" data-blank>수소(H₂)</span> 기체가 발생한다.
+              </p>
+              <div class="tri-eq">
+                포집 부피: (+)극의 <span class="blank-pill" data-blank>2배</span> (2V)
+              </div>
+            </div>
+            <div class="tri-foot">(-)극에서 수소 기체(H₂) 생성</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFF1F2">
+              <span class="tri-origin">(+)극 · 부피 1V</span>
+              <svg viewBox="0 0 340 190" style="width:320px;height:180px">
+                <rect x="40" y="24" width="84" height="146" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <rect x="44" y="84" width="76" height="82" rx="8" fill="#BFDBFE" />
+                <circle cx="72" cy="56" r="10" fill="#EF4444" stroke="#141414" stroke-width="2.2" />
+                <circle cx="92" cy="56" r="10" fill="#EF4444" stroke="#141414" stroke-width="2.2" />
+                <!-- Incense stick & bright flame -->
+                <line x1="292" y1="98" x2="196" y2="98" stroke="#78350F" stroke-width="7" stroke-linecap="round" />
+                <path d="M188 98 C168 62 156 84 152 98 C156 112 168 134 188 98 Z" fill="#F97316" stroke="#B91C1C" stroke-width="2.5" />
+                <path d="M188 98 C176 76 168 88 166 98 C168 108 176 120 188 98 Z" fill="#FDE047" />
+                <text x="234" y="64" text-anchor="middle" font-size="22" font-weight="900" fill="#EA580C">활활!</text>
+                <text x="234" y="136" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">꺼져가는 향불 · 조연성</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3><span class="pole-badge anode">(+)극</span> &nbsp;생성 기체</h3>
+              <p>
+                꺼져가는 향불을 대면 불씨가 다시 타오르는
+                <span class="blank-pill" data-blank>산소(O₂)</span> 기체가 발생한다.
+              </p>
+              <div class="tri-eq">
+                포집 부피: (-)극의 <span class="blank-pill" data-blank>1/2배</span> (1V)
+              </div>
+            </div>
+            <div class="tri-foot">(+)극에서 산소 기체(O₂) 생성</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 8 (idx 7): 화학 반응식 · 물의 전기 분해와 계수비
+           ================================================================ -->
+      <section class="slide" data-title="화학 반응식 · 물의 전기 분해">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">정량 해석 · 화학 반응식</div>
+            <h2>부피비 2 : 1을 화학 반응식으로 나타내면?</h2>
+          </div>
+          <div class="ed-chip">원자 보존 · 계수비 = 부피비</div>
+        </div>
+
+        <div class="split-stage">
+          <div class="diagram-frame">
+            <span class="diagram-tag">입자 모형과 원자 수 보존</span>
+            <svg viewBox="0 0 700 430" aria-label="물 분자 2개가 수소 분자 2개와 산소 분자 1개로 분해되는 모형">
+              <!-- Left: 2 H2O -->
+              <rect x="24" y="72" width="220" height="270" rx="22" fill="#F8FAFC" stroke="#141414" stroke-width="3.5" />
+              <text x="134" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">반응물: 2H₂O(l)</text>
+              <!-- Molecule 1 -->
+              <g transform="translate(134, 174)">
+                <circle cx="-30" cy="24" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="30" cy="24" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="0" cy="0" r="26" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <text x="0" y="7" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">O</text>
+                <text x="-30" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#141414">H</text>
+                <text x="30" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#141414">H</text>
+              </g>
+              <!-- Molecule 2 -->
+              <g transform="translate(134, 274)">
+                <circle cx="-30" cy="24" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="30" cy="24" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="0" cy="0" r="26" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <text x="0" y="7" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">O</text>
+                <text x="-30" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#141414">H</text>
+                <text x="30" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#141414">H</text>
+              </g>
+
+              <!-- Arrow with Electric Energy -->
+              <text x="302" y="182" text-anchor="middle" font-size="16" font-weight="900" fill="#0F766E">전기 에너지</text>
+              <line x1="258" y1="208" x2="334" y2="208" stroke="#0F766E" stroke-width="6" />
+              <polygon points="330,196 350,208 330,220" fill="#0F766E" />
+
+              <!-- Right: 2 H2 + O2 -->
+              <rect x="364" y="72" width="312" height="270" rx="22" fill="#F8FAFC" stroke="#141414" stroke-width="3.5" />
+              <text x="520" y="108" text-anchor="middle" font-size="22" font-weight="900" fill="#0F766E">생성물: 2H₂(g) + O₂(g)</text>
+
+              <!-- 2 H2 -->
+              <g transform="translate(438, 174)">
+                <circle cx="-17" cy="0" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="17" cy="0" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="-17" y="6" text-anchor="middle" font-size="14" font-weight="900">H</text>
+                <text x="17" y="6" text-anchor="middle" font-size="14" font-weight="900">H</text>
+              </g>
+              <g transform="translate(438, 254)">
+                <circle cx="-17" cy="0" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="17" cy="0" r="17" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="-17" y="6" text-anchor="middle" font-size="14" font-weight="900">H</text>
+                <text x="17" y="6" text-anchor="middle" font-size="14" font-weight="900">H</text>
+              </g>
+              <text x="438" y="314" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">(-)극 · 2분자 (2V)</text>
+
+              <text x="518" y="220" text-anchor="middle" font-size="30" font-weight="900" fill="#141414">+</text>
+
+              <!-- 1 O2 -->
+              <g transform="translate(604, 214)">
+                <circle cx="-24" cy="0" r="26" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <circle cx="24" cy="0" r="26" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <text x="-24" y="7" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">O</text>
+                <text x="24" y="7" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">O</text>
+              </g>
+              <text x="604" y="314" text-anchor="middle" font-size="18" font-weight="900" fill="#BE123C">(+)극 · 1분자 (1V)</text>
+
+              <!-- Atom count check -->
+              <rect x="130" y="366" width="440" height="44" rx="12" fill="#D9FF00" stroke="#141414" stroke-width="2.5" />
+              <text x="350" y="395" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">반응 전·후 원자 수 보존: H 원자 4개, O 원자 2개</text>
+            </svg>
+          </div>
+
+          <div class="side-stack">
+            <div class="eq-banner unit" style="width:100%;font-size:32px;padding:24px 20px">
+              <span class="blank-pill" data-blank>2H₂O(l)</span>
+              <span>→</span>
+              <span class="blank-pill" data-blank>2H₂(g)</span>
+              <span>+</span>
+              <span class="blank-pill" data-blank>O₂(g)</span>
+            </div>
+
+            <div class="ed-card side-card">
+              <h3>계수비와 기체 부피비의 관계</h3>
+              <p>
+                같은 온도와 압력에서 기체의 부피는 분자 수(몰)에 비례하므로,
+                반응식의 계수비 <b>H₂ : O₂ = 2 : 1</b>은 실험에서 측정된
+                생성 기체의 <span class="blank-pill" data-blank>부피비 2 : 1</span>과 정확히 일치한다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 9 (idx 8): 원리 추론 · 공유 결합과 전자의 역할
+           ================================================================ -->
+      <section class="slide" data-title="원리 추론 · 공유 결합의 전기적 성질">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">물의 전기 분해 · 핵심 추론</div>
+            <h2>물이 전기로 분해된다는 사실이 뜻하는 바는?</h2>
+          </div>
+          <div class="ed-chip">비금속 원소 사이의 결합</div>
+        </div>
+
+        <div class="center-stage" style="gap:28px">
+          <div class="diagram-frame" style="max-height:300px;min-height:260px">
+            <span class="diagram-tag">H₂O 공유 결합과 전기 에너지</span>
+            <svg viewBox="0 0 920 230" aria-label="물 분자 공유 전자쌍이 전기 에너지로 분리되는 모식">
+              <!-- H2O with electron pairs -->
+              <g transform="translate(210, 118)">
+                <circle cx="0" cy="0" r="64" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="8 6" />
+                <circle cx="0" cy="0" r="28" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <text x="0" y="8" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">O</text>
+
+                <circle cx="-78" cy="28" r="32" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6 5" />
+                <circle cx="-78" cy="28" r="16" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="-78" y="34" text-anchor="middle" font-size="16" font-weight="900">H</text>
+
+                <circle cx="78" cy="28" r="32" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6 5" />
+                <circle cx="78" cy="28" r="16" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="78" y="34" text-anchor="middle" font-size="16" font-weight="900">H</text>
+
+                <!-- Shared electron pairs -->
+                <circle cx="-48" cy="12" r="7" fill="#2563EB" stroke="#141414" stroke-width="2" />
+                <circle cx="-44" cy="26" r="7" fill="#2563EB" stroke="#141414" stroke-width="2" />
+                <circle cx="48" cy="12" r="7" fill="#2563EB" stroke="#141414" stroke-width="2" />
+                <circle cx="44" cy="26" r="7" fill="#2563EB" stroke="#141414" stroke-width="2" />
+                <text x="0" y="-76" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">공유 전자쌍 (e⁻)</text>
+              </g>
+
+              <!-- Electric energy arrow -->
+              <rect x="378" y="86" width="166" height="58" rx="14" fill="#D9FF00" stroke="#141414" stroke-width="3" />
+              <text x="461" y="122" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">전류 공급</text>
+              <line x1="330" y1="115" x2="372" y2="115" stroke="#141414" stroke-width="4" />
+              <line x1="546" y1="115" x2="594" y2="115" stroke="#141414" stroke-width="4" />
+              <polygon points="590,104 610,115 590,126" fill="#141414" />
+
+              <!-- Separated H2 and O2 -->
+              <g transform="translate(752, 118)">
+                <rect x="-120" y="-78" width="248" height="156" rx="18" fill="#D6F5F0" stroke="#141414" stroke-width="3" />
+                <circle cx="-62" cy="-22" r="15" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                <circle cx="-32" cy="-22" r="15" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+                <text x="-47" y="18" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">H₂(g)</text>
+                <text x="2" y="-14" text-anchor="middle" font-size="24" font-weight="900">+</text>
+                <circle cx="48" cy="-22" r="20" fill="#EF4444" stroke="#141414" stroke-width="2.5" />
+                <circle cx="84" cy="-22" r="20" fill="#EF4444" stroke="#141414" stroke-width="2.5" />
+                <text x="66" y="18" text-anchor="middle" font-size="18" font-weight="900" fill="#BE123C">O₂(g)</text>
+                <text x="4" y="56" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">원자 사이 결합 분해 → 새 물질</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="logic-flow">
+            <div class="logic-node">
+              <small>STEP 01 · 물질의 분류</small>
+              <b>물(H₂O)</b>
+              <p>비금속 원소인 H와 O가 이룬 <span class="blank-pill" data-blank>공유 결합</span> 물질</p>
+            </div>
+            <div class="logic-arr">→</div>
+            <div class="logic-node">
+              <small>STEP 02 · 실험적 사실</small>
+              <b>전류에 의한 분해</b>
+              <p>전기 에너지로 원자 사이 결합이 끊어져 <span class="blank-pill" data-blank>H₂와 O₂</span> 생성</p>
+            </div>
+            <div class="logic-arr">→</div>
+            <div class="logic-node hi">
+              <small>STEP 03 · 본질 추론</small>
+              <b>결합의 전기적 성질</b>
+              <p>공유 결합의 형성과 파괴에 <span class="blank-pill" data-blank>전자</span>가 관여함</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 10 (idx 9): 염화 나트륨 · 고체 vs 용융액 전기 전도성
+           ================================================================ -->
+      <section class="slide" data-title="염화 나트륨 · 고체 vs 용융액">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">이온 결합 물질 · 상태별 성질</div>
+            <h2>고체 NaCl은 왜 전류가 흐르지 않을까?</h2>
+          </div>
+          <div class="ed-chip">NaCl 녹는점: 약 801°C</div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#F8FAFC">
+              <span class="tri-origin">고체 상태 · NaCl(s)</span>
+              <svg viewBox="0 0 360 200" style="width:330px;height:185px">
+                <!-- 4x3 fixed crystal lattice -->
+                <g transform="translate(86, 44)">
+                  <!-- row 1 -->
+                  <circle cx="0" cy="0" r="15" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="38" cy="0" r="20" fill="#14B8A6" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="76" cy="0" r="15" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="114" cy="0" r="20" fill="#14B8A6" stroke="#141414" stroke-width="2.5" />
+                  <!-- row 2 -->
+                  <circle cx="0" cy="38" r="20" fill="#14B8A6" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="38" cy="38" r="15" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="76" cy="38" r="20" fill="#14B8A6" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="114" cy="38" r="15" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                  <!-- row 3 -->
+                  <circle cx="0" cy="76" r="15" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="38" cy="76" r="20" fill="#14B8A6" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="76" cy="76" r="15" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                  <circle cx="114" cy="76" r="20" fill="#14B8A6" stroke="#141414" stroke-width="2.5" />
+                </g>
+                <rect x="242" y="64" width="94" height="58" rx="14" fill="#E5E7EB" stroke="#141414" stroke-width="3" />
+                <text x="289" y="99" text-anchor="middle" font-size="20" font-weight="900" fill="#6B7280">전구 OFF</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>고체 염화 나트륨 NaCl(s)</h3>
+              <p>
+                Na⁺과 Cl⁻ 이온이 존재하지만, 강한 정전기적 인력으로 격자에
+                단단히 고정되어 자유롭게 <span class="blank-pill" data-blank>이동할 수 없다</span>.
+              </p>
+              <div class="tri-eq">
+                전류 흐름: <span class="blank-pill" data-blank>흐르지 않는다</span>
+              </div>
+            </div>
+            <div class="tri-foot soft">이온은 존재하지만 이동성이 없음</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FEF3C7">
+              <span class="tri-origin">용융 상태 · NaCl(l)</span>
+              <svg viewBox="0 0 360 200" style="width:330px;height:185px">
+                <!-- Free moving ions -->
+                <circle cx="62" cy="58" r="15" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                <text x="62" y="63" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">Na⁺</text>
+                <circle cx="122" cy="112" r="20" fill="#14B8A6" stroke="#141414" stroke-width="2.5" />
+                <text x="122" y="117" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF">Cl⁻</text>
+                <circle cx="182" cy="54" r="20" fill="#14B8A6" stroke="#141414" stroke-width="2.5" />
+                <text x="182" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF">Cl⁻</text>
+                <circle cx="72" cy="136" r="15" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                <text x="72" y="141" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">Na⁺</text>
+                <circle cx="196" cy="132" r="15" fill="#6366F1" stroke="#141414" stroke-width="2.5" />
+                <text x="196" y="137" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">Na⁺</text>
+                <!-- Heat wave -->
+                <path d="M52 178 Q88 164 124 178 Q160 164 196 178" fill="none" stroke="#EA580C" stroke-width="4" />
+                <rect x="242" y="64" width="94" height="58" rx="14" fill="#D9FF00" stroke="#141414" stroke-width="3" />
+                <text x="289" y="99" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">전구 ON</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>액체(용융) 염화 나트륨 NaCl(l)</h3>
+              <p>
+                약 801°C 이상으로 가열해 녹이면 격자가 무너져 이온들이
+                <span class="blank-pill" data-blank>자유롭게 이동</span>할 수 있다.
+              </p>
+              <div class="tri-eq">
+                전류 흐름: <span class="blank-pill" data-blank>흐른다</span> (전하 운반)
+              </div>
+            </div>
+            <div class="tri-foot">Na⁺과 Cl⁻의 자유 이동으로 전기 분해 가능</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 11 (idx 10): 실험 설계 · 왜 수용액이 아닌 용융액을 쓸까?
+           ================================================================ -->
+      <!-- ==================== 실험 영상 ①: 용융 염화 나트륨 전기 전도성 ==================== -->
+      <section class="slide" data-title="실험 영상 ① · 용융 염화 나트륨(NaCl)의 전기 전도성">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실제 실험 영상</div>
+            <h2>고체 소금을 <span class="ac">녹여 용융액으로 만들면</span> 전구에 불이 들어올까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-shell">
+            <video controls preload="none" playsinline poster="../assets/videos/2-1_nacl_conduct_poster.webp">
+              <source src="../assets/videos/2-1_nacl_conduct.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-side">
+            <div class="ed-card video-note" style="background:var(--unit-soft)">
+              <small>관찰 포인트</small>
+              <h3>고체 NaCl(s) → 용융액 NaCl(l)</h3>
+              <p>고체 상태에서는 전구가 켜지지 않다가, 가열하여 액체로 녹는 순간 전구에 밝게 불이 들어온다.</p>
+            </div>
+            <div class="ed-card video-note">
+              <small>원리 추론</small>
+              <p>액체 상태가 되면 <span class="blank-pill" data-blank>Na⁺과 Cl⁻ 이온</span>이 자유롭게 이동하여 전류를 흐르게 한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="실험 설계 · 왜 수용액이 아니라 용융액일까?">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">심화 발문 · 조건 비교</div>
+            <h2>물에 녹여도 전류가 흐르는데, 왜 굳이 녹여서(801°C) 실험할까?</h2>
+          </div>
+          <div class="ed-chip">NaCl(aq) vs NaCl(l)</div>
+        </div>
+
+        <div class="split-stage">
+          <div class="diagram-frame">
+            <span class="diagram-tag">수용액 vs 용융액의 (-)극 비교</span>
+            <svg viewBox="0 0 700 430" aria-label="NaCl 수용액과 용융액의 전기 분해 생성물 비교">
+              <!-- Left: NaCl(aq) -->
+              <rect x="28" y="68" width="298" height="320" rx="22" fill="#FFF1F2" stroke="#141414" stroke-width="3.5" />
+              <text x="177" y="108" text-anchor="middle" font-size="23" font-weight="900" fill="#BE123C">NaCl 수용액 · NaCl(aq)</text>
+              <text x="177" y="142" text-anchor="middle" font-size="18" font-weight="800" fill="#3F3F46">속에 존재하는 입자: Na⁺, Cl⁻, H₂O</text>
+              <rect x="54" y="168" width="246" height="90" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+              <text x="177" y="204" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">(-)극에서 H₂O가 대신 반응</text>
+              <text x="177" y="236" text-anchor="middle" font-size="20" font-weight="900" fill="#BE123C">→ 수소(H₂) 기체 발생</text>
+              <text x="177" y="340" text-anchor="middle" font-size="20" font-weight="900" fill="#BE123C">금속 나트륨(Na)을 얻을 수 없음</text>
+
+              <!-- Right: NaCl(l) -->
+              <rect x="374" y="68" width="298" height="320" rx="22" fill="#D6F5F0" stroke="#141414" stroke-width="3.5" />
+              <text x="523" y="108" text-anchor="middle" font-size="23" font-weight="900" fill="#0F766E">NaCl 용융액 · NaCl(l)</text>
+              <text x="523" y="142" text-anchor="middle" font-size="18" font-weight="800" fill="#3F3F46">속에 존재하는 입자: 오직 Na⁺, Cl⁻</text>
+              <rect x="400" y="168" width="246" height="90" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="2.5" />
+              <text x="523" y="204" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">(-)극에서 Na⁺이 직접 반응</text>
+              <text x="523" y="236" text-anchor="middle" font-size="20" font-weight="900" fill="#0F766E">→ 액체 나트륨(Na) 석출</text>
+              <text x="523" y="340" text-anchor="middle" font-size="20" font-weight="900" fill="#0F766E">NaCl 자체만 순수하게 분해됨</text>
+            </svg>
+          </div>
+
+          <div class="side-stack">
+            <div class="ed-card side-card">
+              <h3>핵심 이유</h3>
+              <p>
+                소금물(NaCl 수용액)에는 물 분자(H₂O)가 함께 존재한다.
+                (-)극에서 Na⁺보다 <span class="blank-pill" data-blank>물(H₂O)</span>이 먼저 전자를 얻어
+                수소 기체가 발생해 버린다.
+              </p>
+            </div>
+
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                염화 나트륨 성분 원소인 <b>나트륨(Na)</b>과 <b>염소(Cl₂)</b>를 순수하게 얻으려면,
+                물이 전혀 없는 <b>용융액 NaCl(l)</b> 상태로 전기 분해해야 한다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 12 (idx 11): 가상 실험 · NaCl 용융액 전기 분해 시뮬레이터
+           ================================================================ -->
+      <section class="slide" data-title="가상 실험 · NaCl 용융액 전기 분해">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">가상 탐구 · 염화 나트륨 용융액</div>
+            <h2>고체 vs 용융액 전원 OFF vs 용융액 전원 ON</h2>
+          </div>
+          <div class="ed-chip">2NaCl(l) → 2Na(l) + Cl₂(g)</div>
+        </div>
+
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <canvas id="naclCanvas" class="sim-canvas" width="880" height="520"></canvas>
+            <div class="ctrl-row" id="naclModes">
+              <button type="button" class="pill-btn on" data-nacl-mode="solid">고체 NaCl(s)</button>
+              <button type="button" class="pill-btn" data-nacl-mode="moltenOff">용융액 NaCl(l) · 전원 OFF</button>
+              <button type="button" class="pill-btn" data-nacl-mode="moltenOn">용융액 NaCl(l) · 전원 ON</button>
+            </div>
+          </div>
+
+          <div class="sim-side">
+            <div class="stat-row">
+              <div class="stat-box">
+                <small>전류 흐름</small>
+                <b id="statNaclCurrent" style="font-size:21px">흐르지 않음</b>
+              </div>
+              <div class="stat-box">
+                <small>(-)극 생성물</small>
+                <b id="statNaclCathode" style="font-size:21px">변화 없음</b>
+              </div>
+              <div class="stat-box">
+                <small>(+)극 생성물</small>
+                <b id="statNaclAnode" style="font-size:21px">변화 없음</b>
+              </div>
+            </div>
+
+            <div class="sim-note" id="naclNote">
+              <b>고체 NaCl(s)</b>: Na⁺과 Cl⁻ 이온이 정전기적 인력으로 단단히 고정되어 있어 전류가 흐르지 않습니다.
+            </div>
+
+            <div class="ed-card side-card" style="padding:20px 24px;gap:10px">
+              <h3 style="font-size:24px">관찰 포인트</h3>
+              <p style="font-size:19px">
+                1. 용융액에 전원을 켜면 <b>Na⁺</b>은 <span class="blank-pill" data-blank>(-)극</span>으로, <b>Cl⁻</b>은 <span class="blank-pill" data-blank>(+)극</span>으로 이동한다.<br />
+                2. (-)극 표면에 은백색 액체 <b>Na</b>가 석출되고, (+)극에서 황록색 <b>Cl₂</b> 기포가 올라온다.
+              </p>
+            </div>
+
+            <div class="atom-legend">
+              <span class="leg-item"><i class="leg-dot" style="background:#6366F1"></i>Na⁺ (양이온)</span>
+              <span class="leg-item"><i class="leg-dot" style="background:#14B8A6"></i>Cl⁻ (음이온)</span>
+              <span class="leg-item"><i class="leg-dot" style="background:#CBD5E1"></i>액체 Na(l)</span>
+              <span class="leg-item"><i class="leg-dot" style="background:#A3E635"></i>염소 기체 Cl₂(g)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 13 (idx 12): 전극 반응 · NaCl 용융액의 전자 이동
+           ================================================================ -->
+      <!-- ==================== 실험 영상 ②: 전기분해로 금속 나트륨(Na) 생성 ==================== -->
+      <section class="slide" data-title="실험 영상 ② · NaCl 용융액 전기 분해와 나트륨(Na) 생성">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실제 실험 영상</div>
+            <h2>염화 나트륨 용융액을 전기 분해하면 <span class="ac">어떤 물질이 생길까?</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-shell">
+            <video controls preload="none" playsinline poster="../assets/videos/2-1_na_electrolysis_poster.webp">
+              <source src="../assets/videos/2-1_na_electrolysis.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-side">
+            <div class="ed-card video-note" style="background:var(--unit-soft)">
+              <small>전극별 생성물 관찰</small>
+              <h3>(−)극과 (+)극에서 일어나는 변화</h3>
+              <p>용융된 염화 나트륨에 직류 전류를 흘려주면 은백색 금속 <b>나트륨(Na)</b>과 황록색 <b>염소 기체(Cl<sub>2</sub>)</b>가 생성된다.</p>
+            </div>
+            <div class="ed-card video-note">
+              <small>결합의 본질</small>
+              <p>전자의 이동으로 물질이 분해된다 → 이온 결합 형성에도 <span class="blank-pill" data-blank>전자</span>가 관여한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="전극 반응 · NaCl 용융액의 전자 이동">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">전극별 변화 분석</div>
+            <h2>두 전극에서 전자는 어떻게 이동할까?</h2>
+          </div>
+          <div class="ed-chip">Na⁺ → (-)극 · Cl⁻ → (+)극</div>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#EFF6FF">
+              <span class="tri-origin">(-)극 · 전자 공급</span>
+              <svg viewBox="0 0 340 190" style="width:320px;height:180px">
+                <rect x="44" y="24" width="38" height="146" rx="8" fill="#2563EB" stroke="#141414" stroke-width="3.5" />
+                <text x="63" y="102" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">(-)</text>
+                <!-- Silver Na layer -->
+                <rect x="82" y="54" width="16" height="96" rx="6" fill="#CBD5E1" stroke="#141414" stroke-width="2.5" />
+                <!-- Na+ moving left -->
+                <circle cx="242" cy="96" r="24" fill="#6366F1" stroke="#141414" stroke-width="3" />
+                <text x="242" y="103" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">Na⁺</text>
+                <line x1="208" y1="96" x2="128" y2="96" stroke="#1D4ED8" stroke-width="5" />
+                <polygon points="132,86 112,96 132,106" fill="#1D4ED8" />
+                <text x="166" y="78" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">+ e⁻ (전자 얻음)</text>
+                <text x="190" y="156" text-anchor="middle" font-size="17" font-weight="900" fill="#3F3F46">은백색 액체 나트륨(Na) 석출</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3><span class="pole-badge cathode">(-)극</span> &nbsp;나트륨 생성</h3>
+              <p>
+                용융액 속 Na⁺ 이온이 (-)극으로 이동하여 전자를
+                <span class="blank-pill" data-blank>얻어</span> 중성 나트륨 원자가 된다.
+              </p>
+              <div class="tri-eq">
+                생성물: 은백색 액체 <span class="blank-pill" data-blank>나트륨(Na)</span>
+              </div>
+            </div>
+            <div class="tri-foot">Na⁺ + e⁻ → Na(l) (환원)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="background:#FFF1F2">
+              <span class="tri-origin">(+)극 · 전자 회수</span>
+              <svg viewBox="0 0 340 190" style="width:320px;height:180px">
+                <rect x="258" y="24" width="38" height="146" rx="8" fill="#E11D48" stroke="#141414" stroke-width="3.5" />
+                <text x="277" y="102" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">(+)</text>
+                <!-- Cl2 bubbles rising -->
+                <circle cx="228" cy="48" r="12" fill="#A3E635" stroke="#141414" stroke-width="2.2" />
+                <circle cx="246" cy="48" r="12" fill="#A3E635" stroke="#141414" stroke-width="2.2" />
+                <!-- Cl- moving right -->
+                <circle cx="96" cy="108" r="26" fill="#14B8A6" stroke="#141414" stroke-width="3" />
+                <text x="96" y="115" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">Cl⁻</text>
+                <line x1="130" y1="108" x2="218" y2="108" stroke="#BE123C" stroke-width="5" />
+                <polygon points="214,98 234,108 214,118" fill="#BE123C" />
+                <text x="176" y="90" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">- e⁻ (전자 잃음)</text>
+                <text x="150" y="158" text-anchor="middle" font-size="17" font-weight="900" fill="#3F3F46">황록색 염소 기체(Cl₂) 발생</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3><span class="pole-badge anode">(+)극</span> &nbsp;염소 기체 생성</h3>
+              <p>
+                용융액 속 Cl⁻ 이온이 (+)극으로 이동하여 전자를
+                <span class="blank-pill" data-blank>잃고</span> 두 원자가 결합한다.
+              </p>
+              <div class="tri-eq">
+                생성물: 황록색 <span class="blank-pill" data-blank>염소(Cl₂)</span> 기체
+              </div>
+            </div>
+            <div class="tri-foot">2Cl⁻ → Cl₂(g) + 2e⁻ (산화)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 14 (idx 13): 화학 반응식 · 이온 결합의 전기적 성질 정리
+           ================================================================ -->
+      <section class="slide" data-title="화학 반응식 · 이온 결합의 전기적 성질">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">이온 결합 · 반응식과 원리</div>
+            <h2>염화 나트륨 용융액 전기 분해의 화학 반응식</h2>
+          </div>
+          <div class="ed-chip">전자 이동 수 보존</div>
+        </div>
+
+        <div class="split-stage">
+          <div class="diagram-frame">
+            <span class="diagram-tag">2NaCl(l) → 2Na(l) + Cl₂(g)</span>
+            <svg viewBox="0 0 700 420" aria-label="염화 나트륨 용융액 전기 분해 입자 모형">
+              <!-- Left: 2 Na+ and 2 Cl- -->
+              <rect x="24" y="68" width="234" height="270" rx="22" fill="#FEF3C7" stroke="#141414" stroke-width="3.5" />
+              <text x="141" y="106" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">용융액: 2Na⁺ + 2Cl⁻</text>
+              <circle cx="96" cy="176" r="22" fill="#6366F1" stroke="#141414" stroke-width="3" />
+              <text x="96" y="183" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">Na⁺</text>
+              <circle cx="184" cy="176" r="27" fill="#14B8A6" stroke="#141414" stroke-width="3" />
+              <text x="184" y="183" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">Cl⁻</text>
+              <circle cx="96" cy="264" r="22" fill="#6366F1" stroke="#141414" stroke-width="3" />
+              <text x="96" y="271" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">Na⁺</text>
+              <circle cx="184" cy="264" r="27" fill="#14B8A6" stroke="#141414" stroke-width="3" />
+              <text x="184" y="271" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">Cl⁻</text>
+
+              <!-- Arrow -->
+              <text x="312" y="182" text-anchor="middle" font-size="16" font-weight="900" fill="#0F766E">2e⁻ 이동</text>
+              <line x1="270" y1="204" x2="342" y2="204" stroke="#0F766E" stroke-width="6" />
+              <polygon points="338,192 358,204 338,216" fill="#0F766E" />
+
+              <!-- Right: 2 Na(l) + Cl2(g) -->
+              <rect x="370" y="68" width="306" height="270" rx="22" fill="#F8FAFC" stroke="#141414" stroke-width="3.5" />
+              <text x="523" y="106" text-anchor="middle" font-size="22" font-weight="900" fill="#0F766E">생성물: 2Na(l) + Cl₂(g)</text>
+              <!-- 2 Na -->
+              <circle cx="442" cy="174" r="24" fill="#CBD5E1" stroke="#141414" stroke-width="3" />
+              <text x="442" y="181" text-anchor="middle" font-size="16" font-weight="900">Na</text>
+              <circle cx="442" cy="248" r="24" fill="#CBD5E1" stroke="#141414" stroke-width="3" />
+              <text x="442" y="255" text-anchor="middle" font-size="16" font-weight="900">Na</text>
+              <text x="442" y="308" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">(-)극 · 2몰</text>
+
+              <text x="512" y="216" text-anchor="middle" font-size="28" font-weight="900">+</text>
+
+              <!-- Cl2 -->
+              <circle cx="576" cy="212" r="24" fill="#A3E635" stroke="#141414" stroke-width="3" />
+              <circle cx="622" cy="212" r="24" fill="#A3E635" stroke="#141414" stroke-width="3" />
+              <text x="576" y="218" text-anchor="middle" font-size="16" font-weight="900">Cl</text>
+              <text x="622" y="218" text-anchor="middle" font-size="16" font-weight="900">Cl</text>
+              <text x="599" y="308" text-anchor="middle" font-size="17" font-weight="900" fill="#BE123C">(+)극 · 1몰</text>
+
+              <rect x="116" y="360" width="468" height="44" rx="12" fill="#D9FF00" stroke="#141414" stroke-width="2.5" />
+              <text x="350" y="388" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">Cl₂ 1분자 생성 시 전자 2개 방출 → Na⁺ 2개가 받아 2Na 생성</text>
+            </svg>
+          </div>
+
+          <div class="side-stack">
+            <div class="eq-banner unit" style="width:100%;font-size:32px;padding:24px 20px">
+              <span>2NaCl(l)</span>
+              <span>→</span>
+              <span class="blank-pill" data-blank>2Na(l)</span>
+              <span>+</span>
+              <span class="blank-pill" data-blank>Cl₂(g)</span>
+            </div>
+
+            <div class="ed-card side-card">
+              <h3>이온 결합의 전기적 성질</h3>
+              <p>
+                이온 결합 물질인 NaCl이 전기에 의해 Na과 Cl₂로 분해되는 현상은,
+                이온 결합이 형성되거나 끊어질 때 <span class="blank-pill" data-blank>전자</span>와
+                이온 사이의 <span class="blank-pill" data-blank>정전기적 인력</span>이 관여함을 증명한다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 15 (idx 14): 핵심 비교표 · 물 vs 염화 나트륨 전기 분해
+           ================================================================ -->
+      <section class="slide" data-title="핵심 비교 · 물 vs 염화 나트륨 전기 분해">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">통합 비교 · 핵심 정리</div>
+            <h2>물 vs 염화 나트륨 전기 분해 한눈에 비교</h2>
+          </div>
+          <div class="ed-chip">결합의 종류와 무관한 공통 원리</div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>물(H₂O)의 전기 분해</th>
+                <th>염화 나트륨(NaCl) 용융액 전기 분해</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label">결합의 종류</td>
+                <td><span class="blank-pill" data-blank>공유 결합</span> (비금속 + 비금속)</td>
+                <td><span class="blank-pill" data-blank>이온 결합</span> (금속 + 비금속)</td>
+              </tr>
+              <tr>
+                <td class="row-label">통전 조건</td>
+                <td>소량의 전해질(<span class="blank-pill" data-blank>Na₂SO₄</span>) 첨가</td>
+                <td>고체를 약 801°C로 가열한 <span class="blank-pill" data-blank>용융액</span></td>
+              </tr>
+              <tr>
+                <td class="row-label">(-)극 생성물</td>
+                <td><span class="blank-pill" data-blank>수소 기체 H₂(g)</span> · 부피비 2</td>
+                <td><span class="blank-pill" data-blank>은백색 액체 Na(l)</span> · 몰비 2</td>
+              </tr>
+              <tr>
+                <td class="row-label">(+)극 생성물</td>
+                <td><span class="blank-pill" data-blank>산소 기체 O₂(g)</span> · 부피비 1</td>
+                <td><span class="blank-pill" data-blank>황록색 염소 기체 Cl₂(g)</span> · 몰비 1</td>
+              </tr>
+              <tr>
+                <td class="row-label">화학 반응식</td>
+                <td>2H₂O(l) → 2H₂(g) + O₂(g)</td>
+                <td>2NaCl(l) → 2Na(l) + Cl₂(g)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="eq-banner lime" style="width:100%;font-size:28px;padding:20px 28px">
+            <span>공통 결론:</span>
+            <span>화학 결합은 <span class="blank-pill" data-blank>전자와 전하의 전기적 인력</span>으로 형성된다.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 16 (idx 15): 실전 탐구 1 · 물의 전기 분해 자료 해석
+           ================================================================ -->
+      <section class="slide" data-title="실전 탐구 1 · 물의 전기 분해 문제">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">실전 개념 탐구 · 01</div>
+            <h2>물의 전기 분해 실험 자료 해석</h2>
+          </div>
+          <div class="ed-chip">부피비 2 : 1 판별 알고리즘</div>
+        </div>
+
+        <div class="exam-grid">
+          <div class="ed-card problem-card">
+            <span class="problem-num">문제 01</span>
+            <p class="problem-stem">
+              다음은 물(H₂O)의 전기 분해 실험 과정과 결과이다.
+            </p>
+            <div class="problem-box">
+              <div>(가) 비커의 순수한 증류수에 <b>( ㉠ )</b>을 소량 녹여 수용액을 만든다.</div>
+              <div>(나) 전기 분해 장치에 전류를 흘려주었더니 두 시험관 A와 B에 모인 기체의 부피비는 <b>A : B = 2 : 1</b>이었다.</div>
+            </div>
+            <div class="tip-strip">
+              <b>해석 단서</b>: 생성 기체 부피비 <b>수소(H₂) : 산소(O₂) = 2 : 1</b>에서 부피가 2배인 쪽이 <b>(-)극</b>, 1배인 쪽이 <b>(+)극</b>이다.
+            </div>
+          </div>
+
+          <div class="bogi-stack">
+            <div class="bogi-item">
+              <div class="bogi-q"><span class="bogi-tag">ㄱ</span>황산 나트륨(Na₂SO₄)은 ㉠으로 적절한 물질이다.</div>
+              <div class="reveal-box" data-flip-card style="padding:16px 22px">
+                <div class="rv-body" style="font-size:21px"><b>참 (O)</b> — 순수한 물은 전류가 거의 흐르지 않으므로 전해질 Na₂SO₄를 소량 녹여 전류가 흐르게 한다.</div>
+              </div>
+            </div>
+
+            <div class="bogi-item">
+              <div class="bogi-q"><span class="bogi-tag">ㄴ</span>시험관 A에 모인 기체는 산소(O₂), B에 모인 기체는 수소(H₂)이다.</div>
+              <div class="reveal-box" data-flip-card style="padding:16px 22px">
+                <div class="rv-body" style="font-size:21px"><b>거짓 (X)</b> — 부피가 2배 많은 A가 <b>수소(H₂)</b>, 1배인 B가 <b>산소(O₂)</b>이다.</div>
+              </div>
+            </div>
+
+            <div class="bogi-item">
+              <div class="bogi-q"><span class="bogi-tag">ㄷ</span>이 실험으로 물의 공유 결합에 전자가 관여함을 유추할 수 있다.</div>
+              <div class="reveal-box" data-flip-card style="padding:16px 22px">
+                <div class="rv-body" style="font-size:21px"><b>참 (O)</b> — 전기 에너지로 공유 결합이 분해되므로 결합에 전자가 관여함을 알 수 있다. <b>[정답: ㄱ, ㄷ]</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 17 (idx 16): 실전 탐구 2 · NaCl 용융액 전기 분해 자료 해석
+           ================================================================ -->
+      <section class="slide" data-title="실전 탐구 2 · NaCl 용융액 문제">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">실전 개념 탐구 · 02</div>
+            <h2>염화 나트륨 용융액 전기 분해 자료 해석</h2>
+          </div>
+          <div class="ed-chip">생성물 성질 → 전극 판별</div>
+        </div>
+
+        <div class="exam-grid">
+          <div class="ed-card problem-card">
+            <span class="problem-num">문제 02</span>
+            <p class="problem-stem">
+              고체 염화 나트륨(NaCl)을 충분히 가열하여 녹인 용융액에 두 전극 X, Y를 꽂고 전류를 흘려주었다.
+            </p>
+            <div class="problem-box">
+              <div>· 전극 <b>X</b> 주변에서는 황록색 기체가 발생하였다.</div>
+              <div>· 전극 <b>Y</b> 주변에서는 은백색 액체 금속이 석출되었다.</div>
+            </div>
+            <div class="tip-strip">
+              <b>해석 단서</b>: 황록색 기체는 <b>염소(Cl₂)</b>이므로 X는 <b>(+)극</b>, 은백색 금속은 <b>나트륨(Na)</b>이므로 Y는 <b>(-)극</b>이다.
+            </div>
+          </div>
+
+          <div class="bogi-stack">
+            <div class="bogi-item">
+              <div class="bogi-q"><span class="bogi-tag">ㄱ</span>전극 X는 전원 장치의 (+)극에 연결되어 있다.</div>
+              <div class="reveal-box" data-flip-card style="padding:16px 22px">
+                <div class="rv-body" style="font-size:21px"><b>참 (O)</b> — Cl⁻이 전자를 잃어 황록색 Cl₂ 기체가 발생하는 전극 X는 <b>(+)극</b>이다.</div>
+              </div>
+            </div>
+
+            <div class="bogi-item">
+              <div class="bogi-q"><span class="bogi-tag">ㄴ</span>용융액 속 Na⁺ 이온은 전극 X 쪽으로 이동한다.</div>
+              <div class="reveal-box" data-flip-card style="padding:16px 22px">
+                <div class="rv-body" style="font-size:21px"><b>거짓 (X)</b> — 양이온인 Na⁺은 (-)극인 <b>전극 Y 쪽</b>으로 이동해 전자를 얻는다.</div>
+              </div>
+            </div>
+
+            <div class="bogi-item">
+              <div class="bogi-q"><span class="bogi-tag">ㄷ</span>가열하지 않은 고체 NaCl에 전원을 연결하면 두 전극 모두 변화가 없다.</div>
+              <div class="reveal-box" data-flip-card style="padding:16px 22px">
+                <div class="rv-body" style="font-size:21px"><b>참 (O)</b> — 고체 상태에서는 이온이 이동할 수 없어 전류가 흐르지 않는다. <b>[정답: ㄱ, ㄷ]</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 20 (idx 19): 학습지 실전 문제 묶음 · 결합 유형 판별 & 전자쌍 분석
+           ================================================================ -->
+      <!-- ================================================================
+           SLIDE 21 (idx 20): 개념 확인 · O/X 퀴즈
+           ================================================================ -->
+      <section class="slide" data-title="개념 확인 · O/X 퀴즈">
+        <div class="slide-head" style="margin-bottom:22px">
+          <div>
+            <div class="kicker-pill unit">형성 평가 · O/X 체크</div>
+            <h2>오늘 배운 핵심 개념, 정확히 판별해 보자</h2>
+          </div>
+          <div class="ed-chip">4문항 즉석 확인</div>
+        </div>
+
+        <div class="ox-list">
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X) — 순수한 물은 비전해질이므로 전류가 거의 흐르지 않아 Na₂SO₄ 같은 전해질을 소량 넣어야 합니다."
+               data-no="오답 — 순수한 물(증류수)은 이온이 거의 없어 전해질 없이는 전기 분해가 일어나지 않습니다.">
+            <p>1. 순수한 물(증류수)에 전원만 연결해도 전해질 없이 수소와 산소 기체가 활발하게 발생한다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O) — 2H₂O(l) → 2H₂(g) + O₂(g)에 따라 (-)극 수소 기체 부피는 (+)극 산소 기체의 2배입니다."
+               data-no="오답 — 계수비 H₂ : O₂ = 2 : 1이므로 (-)극(수소) 부피가 (+)극(산소)의 2배입니다.">
+            <p>2. 물의 전기 분해에서 (-)극에 모이는 기체의 부피는 (+)극에 모이는 기체 부피의 2배이다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X) — 고체 NaCl에도 Na⁺과 Cl⁻ 이온은 존재합니다. 다만 단단히 고정되어 이동할 수 없을 뿐입니다."
+               data-no="오답 — 함정 문항입니다! 고체 NaCl에는 이온이 존재하지만 자유롭게 이동하지 못해 전류가 흐르지 않습니다.">
+            <p>3. 고체 염화 나트륨(NaCl)은 이온이 존재하지 않기 때문에 전류가 흐르지 않는다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O) — 공유 결합(물)과 이온 결합(NaCl) 모두 전기 에너지로 분해되므로 화학 결합에는 전자가 관여합니다."
+               data-no="오답 — 두 실험 모두 이온 결합과 공유 결합의 형성 및 파괴에 전자가 관여함을 증명합니다.">
+            <p>4. 물과 염화 나트륨 용융액의 전기 분해는 화학 결합에 전자가 관여함을 보여 주는 실험이다.</p>
+            <div class="ox-row">
+              <button type="button" class="ox-btn" data-pick="O">O</button>
+              <button type="button" class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 19 (idx 18): 정리 및 다음 차시 예고
+           ================================================================ -->
+      <section class="slide" data-title="정리 · 핵심 요약과 다음 차시">
+        <div class="slide-head" style="margin-bottom:22px">
+          <div>
+            <div class="kicker-pill unit">Ⅱ-1-1 핵심 정리</div>
+            <h2>화학 결합의 전기적 성질 3줄 요약</h2>
+          </div>
+          <div class="ed-chip">성취기준 [12화학02-01]</div>
+        </div>
+
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:210px;background:#EFF6FF">
+              <span class="tri-origin">01 · 물의 전기 분해</span>
+              <svg viewBox="0 0 240 120" style="width:210px;height:110px">
+                <circle cx="52" cy="64" r="14" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="80" cy="64" r="14" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <text x="66" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">2H₂ (2V)</text>
+                <text x="120" y="70" text-anchor="middle" font-size="24" font-weight="900">:</text>
+                <circle cx="164" cy="64" r="18" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <circle cx="198" cy="64" r="18" fill="#EF4444" stroke="#141414" stroke-width="3" />
+                <text x="181" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">O₂ (1V)</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:32px">공유 결합의 분해</h3>
+              <p style="font-size:21px">전해질(Na₂SO₄)을 소량 녹여 전류를 흘리면 (-)극에서 수소, (+)극에서 산소가 <b>2 : 1</b>로 생성된다.</p>
+            </div>
+            <div class="tri-foot">2H₂O(l) → 2H₂(g) + O₂(g)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:210px;background:#FEF3C7">
+              <span class="tri-origin">02 · NaCl 용융액</span>
+              <svg viewBox="0 0 240 120" style="width:210px;height:110px">
+                <circle cx="64" cy="60" r="20" fill="#6366F1" stroke="#141414" stroke-width="3" />
+                <text x="64" y="66" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">Na⁺</text>
+                <text x="64" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">(-)극 → Na</text>
+                <circle cx="176" cy="60" r="22" fill="#14B8A6" stroke="#141414" stroke-width="3" />
+                <text x="176" y="66" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">Cl⁻</text>
+                <text x="176" y="102" text-anchor="middle" font-size="16" font-weight="900" fill="#BE123C">(+)극 → Cl₂</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:32px">이온 결합의 분해</h3>
+              <p style="font-size:21px">용융액에서 자유롭게 이동한 이온이 전극에서 전자를 주고받아 액체 Na과 Cl₂ 기체로 분해된다.</p>
+            </div>
+            <div class="tri-foot">2NaCl(l) → 2Na(l) + Cl₂(g)</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:210px;background:#D6F5F0">
+              <span class="tri-origin">03 · 통합 결론</span>
+              <svg viewBox="0 0 240 120" style="width:210px;height:110px">
+                <circle cx="72" cy="60" r="24" fill="#0F766E" stroke="#141414" stroke-width="3" />
+                <text x="72" y="67" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">+</text>
+                <line x1="100" y1="60" x2="140" y2="60" stroke="#141414" stroke-width="4" stroke-dasharray="6 4" />
+                <circle cx="168" cy="60" r="24" fill="#D9FF00" stroke="#141414" stroke-width="3" />
+                <text x="168" y="67" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">e⁻</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:32px">결합의 본질</h3>
+              <p style="font-size:21px">이온 결합과 공유 결합 모두 <b>전자의 이동·공유</b>와 전하 사이의 <b>전기적 인력</b>으로 이루어진다.</p>
+            </div>
+            <div class="tri-foot">화학 결합 = 전기적 성질</div>
+          </div>
+        </div>
+
+        <div class="next-bridge">
+          <div>
+            <small>NEXT LESSON · Ⅱ-1-2</small>
+            <b>전기음성도와 결합의 극성</b>
+          </div>
+          <span>서로 다른 두 원자가 전자쌍을 공유할 때, 전자는 항상 한가운데 머물까?</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Shared Engine & Widgets -->
+  <script src="../data/curriculum.js" defer></script>
+  <script src="../shared/widgets.js" defer></script>
+  <script src="../shared/deck-engine.js" defer></script>
+
+  <!-- Lesson 2-1 Interactive Simulations -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* ==================================================================
+         SLIDE 1 (index 0): AMBIENT ELECTRODE-ION PARTICLE CANVAS
+         ================================================================== */
+      const cCanvas = document.getElementById('coverCanvas');
+      if (cCanvas) {
+        const ctx = cCanvas.getContext('2d');
+        const particles = [];
+        for (let i = 0; i < 10; i++) {
+          particles.push({
+            kind: 'Na',
+            x: 240 + Math.random() * 1440,
+            y: 120 + Math.random() * 840,
+            vx: -0.45 - Math.random() * 0.45,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: 18 + Math.random() * 6
+          });
+          particles.push({
+            kind: 'Cl',
+            x: 240 + Math.random() * 1440,
+            y: 120 + Math.random() * 840,
+            vx: 0.45 + Math.random() * 0.45,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: 22 + Math.random() * 6
+          });
+        }
+        for (let i = 0; i < 8; i++) {
+          particles.push({
+            kind: 'H2O',
+            x: 260 + Math.random() * 1400,
+            y: 100 + Math.random() * 880,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: -0.25 - Math.random() * 0.35,
+            a: Math.random() * Math.PI * 2,
+            va: (Math.random() - 0.5) * 0.008
+          });
+        }
+
+        const coverIdx = Array.from(document.querySelectorAll('.slide')).indexOf(cCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(coverIdx >= 0 ? coverIdx : 0, function (frame) {
+          ctx.clearRect(0, 0, 1920, 1080);
+
+          // Subtle edge electrodes
+          ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
+          ctx.fillRect(0, 0, 26, 1080);
+          ctx.fillStyle = 'rgba(225, 29, 72, 0.14)';
+          ctx.fillRect(1894, 0, 26, 1080);
+
+          // Subtle field arcs
+          ctx.strokeStyle = 'rgba(15, 118, 110, 0.08)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([12, 16]);
+          for (let y = 180; y <= 900; y += 180) {
+            ctx.beginPath();
+            ctx.moveTo(40, y);
+            ctx.lineTo(1880, y);
+            ctx.stroke();
+          }
+          ctx.setLineDash([]);
+
+          particles.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.kind === 'Na') {
+              if (p.x < 60) p.x = 1840;
+              if (p.y < 60 || p.y > 1020) p.vy *= -1;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(99, 102, 241, 0.22)';
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(99, 102, 241, 0.45)';
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+              ctx.fillStyle = 'rgba(79, 70, 229, 0.72)';
+              ctx.font = '900 14px Pretendard, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('Na⁺', p.x, p.y);
+            } else if (p.kind === 'Cl') {
+              if (p.x > 1860) p.x = 80;
+              if (p.y < 60 || p.y > 1020) p.vy *= -1;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(20, 184, 166, 0.20)';
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(15, 118, 110, 0.45)';
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+              ctx.fillStyle = 'rgba(15, 118, 110, 0.75)';
+              ctx.font = '900 15px Pretendard, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('Cl⁻', p.x, p.y);
+            } else {
+              p.a += p.va;
+              if (p.y < -50) p.y = 1130;
+              if (p.x < 80 || p.x > 1840) p.vx *= -1;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.a);
+              // H atoms (white)
+              [[-18, 14], [18, 14]].forEach(function (pos) {
+                ctx.beginPath();
+                ctx.arc(pos[0], pos[1], 10, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(20, 20, 20, 0.28)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+              });
+              // O atom (red)
+              ctx.beginPath();
+              ctx.arc(0, 0, 16, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(239, 68, 68, 0.26)';
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(225, 29, 72, 0.45)';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        });
+      }
+
+      /* ==================================================================
+         SLIDE 6 (index 5): INTERACTIVE WATER ELECTROLYSIS SIMULATOR
+         ================================================================== */
+      const wCanvas = document.getElementById('waterCanvas');
+      if (wCanvas) {
+        const wCtx = wCanvas.getContext('2d');
+        const btnElec = document.getElementById('btnWaterElec');
+        const btnPow = document.getElementById('btnWaterPower');
+        const btnReset = document.getElementById('btnWaterReset');
+        const btnTestH2 = document.getElementById('btnTestH2');
+        const btnTestO2 = document.getElementById('btnTestO2');
+        const statH2 = document.getElementById('statVolH2');
+        const statO2 = document.getElementById('statVolO2');
+        const statRatio = document.getElementById('statWaterRatio');
+        const wNote = document.getElementById('waterNote');
+
+        let wElec = false;
+        let wPower = false;
+        let volH2 = 0; // 0 .. 40 mL
+        let volO2 = 0; // 0 .. 20 mL
+        let activeTest = null; // null | 'H2' | 'O2'
+        let testTimer = 0;
+
+        const wBubbles = [];
+        const wIons = [];
+        for (let i = 0; i < 12; i++) {
+          wIons.push({
+            type: i % 2 === 0 ? 'Na' : 'SO4',
+            x: 245 + Math.random() * 390,
+            y: 356 + Math.random() * 58,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: (Math.random() - 0.5) * 0.4
+          });
+        }
+
+        function syncWaterUI() {
+          btnElec.classList.toggle('on', wElec);
+          btnElec.textContent = '전해질(Na₂SO₄): ' + (wElec ? '투입됨' : 'OFF');
+          btnPow.classList.toggle('on', wPower);
+          btnPow.textContent = '전원: ' + (wPower ? 'ON' : 'OFF');
+          btnTestH2.classList.toggle('active', activeTest === 'H2');
+          btnTestO2.classList.toggle('active', activeTest === 'O2');
+
+          statH2.textContent = volH2.toFixed(1) + ' mL';
+          statO2.textContent = volO2.toFixed(1) + ' mL';
+          statRatio.textContent = volO2 >= 0.4 ? '2 : 1' : '—';
+
+          wNote.classList.remove('ok', 'warn');
+          if (activeTest === 'H2') {
+            wNote.classList.add('ok');
+            wNote.innerHTML = '<b>(-)극 성냥불 실험 → 펑!</b> 스스로 불꽃을 내며 타는 가연성 기체 <b>수소(H₂)</b>입니다.';
+          } else if (activeTest === 'O2') {
+            wNote.classList.add('ok');
+            wNote.innerHTML = '<b>(+)극 꺼져가는 향불 → 활활!</b> 다른 물질의 연소를 돕는 조연성 기체 <b>산소(O₂)</b>입니다.';
+          } else if (wPower && !wElec) {
+            wNote.classList.add('warn');
+            wNote.innerHTML = '<b>전류 거의 0 A</b> — 순수한 물(증류수)은 비전해질이라 전기 분해가 일어나지 않습니다. <b>전해질(Na₂SO₄)</b>을 투입해 보세요.';
+          } else if (wPower && wElec) {
+            wNote.classList.add('ok');
+            wNote.innerHTML = '<b>전기 분해 진행 중</b> — Na⁺·SO₄²⁻ 이온이 전류를 흘려주며 (-)극에 수소(2V), (+)극에 산소(1V)가 2 : 1로 모입니다.';
+          } else if (!wPower && wElec) {
+            wNote.innerHTML = '전해질(Na₂SO₄)이 녹아 이온들이 분산되었습니다. 이제 <b>전원 ON</b>으로 전기 분해를 시작해 보세요.';
+          } else {
+            wNote.innerHTML = '먼저 <b>전원</b>만 켜서 순수한 물(증류수)의 변화를 관찰한 뒤, <b>전해질(Na₂SO₄)</b>을 투입해 보세요.';
+          }
+        }
+
+        btnElec.addEventListener('click', function () {
+          wElec = !wElec;
+          activeTest = null;
+          syncWaterUI();
+        });
+        btnPow.addEventListener('click', function () {
+          wPower = !wPower;
+          activeTest = null;
+          syncWaterUI();
+        });
+        btnReset.addEventListener('click', function () {
+          wElec = false;
+          wPower = false;
+          volH2 = 0;
+          volO2 = 0;
+          wBubbles.length = 0;
+          activeTest = null;
+          testTimer = 0;
+          syncWaterUI();
+        });
+        btnTestH2.addEventListener('click', function () {
+          if (volH2 < 4) {
+            wNote.classList.remove('ok');
+            wNote.classList.add('warn');
+            wNote.innerHTML = '기체가 아직 충분하지 않습니다. <b>전해질 투입 + 전원 ON</b>으로 기체를 먼저 모아 주세요.';
+            return;
+          }
+          activeTest = 'H2';
+          testTimer = 150;
+          syncWaterUI();
+        });
+        btnTestO2.addEventListener('click', function () {
+          if (volO2 < 2) {
+            wNote.classList.remove('ok');
+            wNote.classList.add('warn');
+            wNote.innerHTML = '기체가 아직 충분하지 않습니다. <b>전해질 투입 + 전원 ON</b>으로 기체를 먼저 모아 주세요.';
+            return;
+          }
+          activeTest = 'O2';
+          testTimer = 150;
+          syncWaterUI();
+        });
+
+        function drawWaterSim(frame) {
+          const W = wCanvas.width, H = wCanvas.height;
+          wCtx.clearRect(0, 0, W, H);
+
+          const running = wPower && wElec;
+          if (running && volH2 < 40) {
+            volH2 = Math.min(40, volH2 + 0.12);
+            volO2 = volH2 / 2;
+            if (frame % 4 === 0) {
+              statH2.textContent = volH2.toFixed(1) + ' mL';
+              statO2.textContent = volO2.toFixed(1) + ' mL';
+              statRatio.textContent = volO2 >= 0.4 ? '2 : 1' : '—';
+            }
+          }
+
+          if (testTimer > 0) {
+            testTimer--;
+            if (testTimer === 0) {
+              activeTest = null;
+              syncWaterUI();
+            }
+          }
+
+          // Top status ribbon
+          wCtx.fillStyle = running ? '#D6F5F0' : (wPower && !wElec ? '#FEF3C7' : '#F1F5F9');
+          wCtx.fillRect(0, 0, W, 44);
+          wCtx.strokeStyle = '#141414';
+          wCtx.lineWidth = 2;
+          wCtx.beginPath(); wCtx.moveTo(0, 44); wCtx.lineTo(W, 44); wCtx.stroke();
+          wCtx.fillStyle = '#141414';
+          wCtx.font = '800 17px Pretendard, sans-serif';
+          wCtx.textAlign = 'left';
+          wCtx.textBaseline = 'middle';
+          const bannerTxt = running
+            ? '전류 흐름 ON (1.2 A) — (-)극 수소 기포 2배 속도 발생, (+)극 산소 기포 1배 속도 발생'
+            : (wPower && !wElec
+                ? '전류계 0.0 A — 순수한 물(증류수)은 전류가 거의 흐르지 않아 기체가 발생하지 않음'
+                : '호프만형 물의 전기 분해 장치 — 전해질(Na₂SO₄)과 전원을 제어해 보세요');
+          wCtx.fillText(bannerTxt, 20, 22);
+
+          // Tube geometry
+          const tubeTop = 104;
+          const tubeBot = 432;
+          const tubeH = tubeBot - tubeTop; // 328px
+          const leftX = 210, rightX = 574, tubeW = 96;
+          const gasPxH2 = (volH2 / 40) * 184; // max 184px
+          const gasPxO2 = (volO2 / 40) * 184; // max 92px (exact half!)
+
+          // Bottom connecting bridge (H-tube)
+          wCtx.fillStyle = wElec ? '#BAE6FD' : '#DBEAFE';
+          wCtx.fillRect(leftX + tubeW - 4, 348, rightX - (leftX + tubeW) + 8, 70);
+          wCtx.strokeStyle = '#141414';
+          wCtx.lineWidth = 3.5;
+          wCtx.beginPath();
+          wCtx.moveTo(leftX + tubeW, 348); wCtx.lineTo(rightX, 348);
+          wCtx.moveTo(leftX + tubeW, 418); wCtx.lineTo(rightX, 418);
+          wCtx.stroke();
+
+          // Draw Left & Right Glass Tubes
+          [
+            { x: leftX, gasPx: gasPxH2, gasFill: '#EFF6FF', pole: '(-)', color: '#2563EB', label: '(-)극 · 수소(H₂)' },
+            { x: rightX, gasPx: gasPxO2, gasFill: '#FFF1F2', pole: '(+)', color: '#E11D48', label: '(+)극 · 산소(O₂)' }
+          ].forEach(function (t) {
+            // Tube interior (gas region)
+            wCtx.fillStyle = t.gasFill;
+            wCtx.fillRect(t.x, tubeTop, tubeW, tubeH);
+
+            // Water region
+            const waterY = tubeTop + t.gasPx;
+            wCtx.fillStyle = wElec ? '#BAE6FD' : '#DBEAFE';
+            wCtx.fillRect(t.x, waterY, tubeW, tubeBot - waterY);
+
+            // Water surface meniscus line
+            wCtx.strokeStyle = '#0284C7';
+            wCtx.lineWidth = 2.5;
+            wCtx.beginPath();
+            wCtx.moveTo(t.x, waterY);
+            wCtx.lineTo(t.x + tubeW, waterY);
+            wCtx.stroke();
+
+            // Outer glass wall
+            wCtx.strokeStyle = '#141414';
+            wCtx.lineWidth = 3.5;
+            wCtx.strokeRect(t.x, tubeTop, tubeW, tubeH);
+
+            // Top stopcock valve
+            wCtx.fillStyle = '#334155';
+            wCtx.fillRect(t.x + tubeW / 2 - 14, tubeTop - 22, 28, 22);
+            wCtx.strokeRect(t.x + tubeW / 2 - 14, tubeTop - 22, 28, 22);
+
+            // Volume ticks (0 to 40 mL)
+            wCtx.strokeStyle = '#475569';
+            wCtx.lineWidth = 1.6;
+            wCtx.font = '800 12px Pretendard, sans-serif';
+            wCtx.fillStyle = '#475569';
+            wCtx.textAlign = 'right';
+            for (let m = 0; m <= 40; m += 10) {
+              const ty = tubeTop + (m / 40) * 184;
+              wCtx.beginPath();
+              wCtx.moveTo(t.x + tubeW - 14, ty);
+              wCtx.lineTo(t.x + tubeW, ty);
+              wCtx.stroke();
+              if (m > 0) wCtx.fillText(m + 'mL', t.x - 8, ty);
+            }
+
+            // Platinum electrode inside bottom
+            wCtx.fillStyle = t.color;
+            wCtx.fillRect(t.x + tubeW / 2 - 9, tubeBot - 78, 18, 78);
+            wCtx.strokeStyle = '#141414';
+            wCtx.lineWidth = 2.5;
+            wCtx.strokeRect(t.x + tubeW / 2 - 9, tubeBot - 78, 18, 78);
+
+            // Label below tube
+            wCtx.fillStyle = t.color;
+            wCtx.font = '900 19px Pretendard, sans-serif';
+            wCtx.textAlign = 'center';
+            wCtx.fillText(t.label, t.x + tubeW / 2, tubeBot + 56);
+          });
+
+          // Draw dissolved electrolyte ions inside bridge
+          if (wElec) {
+            wIons.forEach(function (ion) {
+              if (running) {
+                ion.x += (ion.type === 'Na' ? -0.45 : 0.45);
+                if (ion.x < leftX + 20) ion.x = rightX + tubeW - 24;
+                if (ion.x > rightX + tubeW - 20) ion.x = leftX + 24;
+              } else {
+                ion.x += ion.vx;
+                ion.y += ion.vy;
+                if (ion.x < leftX + 24 || ion.x > rightX + tubeW - 24) ion.vx *= -1;
+                if (ion.y < 358 || ion.y > 408) ion.vy *= -1;
+              }
+              wCtx.beginPath();
+              wCtx.arc(ion.x, ion.y, ion.type === 'Na' ? 11 : 13, 0, Math.PI * 2);
+              wCtx.fillStyle = ion.type === 'Na' ? '#6366F1' : '#F59E0B';
+              wCtx.fill();
+              wCtx.strokeStyle = '#141414';
+              wCtx.lineWidth = 1.8;
+              wCtx.stroke();
+              wCtx.fillStyle = ion.type === 'Na' ? '#FFFFFF' : '#141414';
+              wCtx.font = '900 9px Pretendard, sans-serif';
+              wCtx.textAlign = 'center';
+              wCtx.textBaseline = 'middle';
+              wCtx.fillText(ion.type === 'Na' ? 'Na⁺' : 'SO₄²⁻', ion.x, ion.y);
+            });
+          }
+
+          // Spawn rising gas bubbles (2:1 rate)
+          if (running && volH2 < 40) {
+            if (frame % 3 === 0) {
+              wBubbles.push({
+                side: 'L',
+                x: leftX + tubeW / 2 + (Math.random() - 0.5) * 30,
+                y: tubeBot - 76,
+                r: 4 + Math.random() * 3.5,
+                vy: 2.2 + Math.random() * 1.1
+              });
+            }
+            if (frame % 6 === 0) {
+              wBubbles.push({
+                side: 'R',
+                x: rightX + tubeW / 2 + (Math.random() - 0.5) * 30,
+                y: tubeBot - 76,
+                r: 4.5 + Math.random() * 3.5,
+                vy: 1.9 + Math.random() * 1.0
+              });
+            }
+          }
+
+          // Update & draw bubbles
+          for (let i = wBubbles.length - 1; i >= 0; i--) {
+            const b = wBubbles[i];
+            b.y -= b.vy;
+            b.x += Math.sin(frame * 0.15 + i) * 0.4;
+            const limitY = tubeTop + (b.side === 'L' ? gasPxH2 : gasPxO2) + 6;
+            if (b.y <= limitY) {
+              wBubbles.splice(i, 1);
+              continue;
+            }
+            wCtx.beginPath();
+            wCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            wCtx.fillStyle = b.side === 'L' ? '#FFFFFF' : '#FECDD3';
+            wCtx.fill();
+            wCtx.strokeStyle = b.side === 'L' ? '#1D4ED8' : '#E11D48';
+            wCtx.lineWidth = 1.6;
+            wCtx.stroke();
+          }
+
+          // Draw representative collected gas molecules in headspaces
+          if (volH2 >= 4) {
+            const countH2 = Math.min(6, Math.floor(volH2 / 6));
+            for (let k = 0; k < countH2; k++) {
+              const mx = leftX + 28 + (k % 2) * 38;
+              const my = tubeTop + 24 + Math.floor(k / 2) * 48 + Math.sin(frame * 0.06 + k) * 3;
+              if (my < tubeTop + gasPxH2 - 12) {
+                wCtx.beginPath(); wCtx.arc(mx - 6, my, 6, 0, Math.PI * 2);
+                wCtx.fillStyle = '#FFFFFF'; wCtx.fill(); wCtx.strokeStyle = '#141414'; wCtx.lineWidth = 1.6; wCtx.stroke();
+                wCtx.beginPath(); wCtx.arc(mx + 6, my, 6, 0, Math.PI * 2);
+                wCtx.fillStyle = '#FFFFFF'; wCtx.fill(); wCtx.stroke();
+              }
+            }
+          }
+          if (volO2 >= 2) {
+            const countO2 = Math.min(3, Math.floor(volO2 / 6));
+            for (let k = 0; k < countO2; k++) {
+              const mx = rightX + 48;
+              const my = tubeTop + 22 + k * 28 + Math.sin(frame * 0.05 + k) * 2.5;
+              if (my < tubeTop + gasPxO2 - 10) {
+                wCtx.beginPath(); wCtx.arc(mx - 8, my, 8, 0, Math.PI * 2);
+                wCtx.fillStyle = '#EF4444'; wCtx.fill(); wCtx.strokeStyle = '#141414'; wCtx.lineWidth = 1.6; wCtx.stroke();
+                wCtx.beginPath(); wCtx.arc(mx + 8, my, 8, 0, Math.PI * 2);
+                wCtx.fillStyle = '#EF4444'; wCtx.fill(); wCtx.stroke();
+              }
+            }
+          }
+
+          // Central DC Power Supply + Ammeter
+          const cx = 440;
+          // Wires from electrodes to DC box
+          wCtx.strokeStyle = '#2563EB';
+          wCtx.lineWidth = 4;
+          wCtx.beginPath();
+          wCtx.moveTo(leftX + tubeW / 2, tubeBot);
+          wCtx.lineTo(leftX + tubeW / 2, 464);
+          wCtx.lineTo(cx - 72, 464);
+          wCtx.lineTo(cx - 72, 278);
+          wCtx.stroke();
+
+          wCtx.strokeStyle = '#E11D48';
+          wCtx.beginPath();
+          wCtx.moveTo(rightX + tubeW / 2, tubeBot);
+          wCtx.lineTo(rightX + tubeW / 2, 464);
+          wCtx.lineTo(cx + 72, 464);
+          wCtx.lineTo(cx + 72, 278);
+          wCtx.stroke();
+
+          // DC Box
+          wCtx.fillStyle = wPower ? '#141414' : '#334155';
+          wCtx.fillRect(cx - 88, 224, 176, 66);
+          wCtx.strokeStyle = '#141414';
+          wCtx.lineWidth = 3;
+          wCtx.strokeRect(cx - 88, 224, 176, 66);
+          wCtx.fillStyle = wPower ? '#D9FF00' : '#CBD5E1';
+          wCtx.font = '900 18px Pretendard, sans-serif';
+          wCtx.textAlign = 'center';
+          wCtx.fillText('DC 전원 · ' + (wPower ? 'ON' : 'OFF'), cx, 258);
+
+          // Ammeter Dial above DC box
+          wCtx.beginPath();
+          wCtx.arc(cx, 154, 42, 0, Math.PI * 2);
+          wCtx.fillStyle = '#FFFFFF';
+          wCtx.fill();
+          wCtx.strokeStyle = '#141414';
+          wCtx.lineWidth = 3;
+          wCtx.stroke();
+          wCtx.fillStyle = '#141414';
+          wCtx.font = '900 14px Pretendard, sans-serif';
+          wCtx.fillText('전류계 (A)', cx, 176);
+          const needleAng = running ? -0.55 + Math.sin(frame * 0.2) * 0.03 : -2.35;
+          wCtx.strokeStyle = running ? '#059669' : '#94A3B8';
+          wCtx.lineWidth = 4;
+          wCtx.beginPath();
+          wCtx.moveTo(cx, 156);
+          wCtx.lineTo(cx + Math.cos(needleAng) * 28, 156 + Math.sin(needleAng) * 28);
+          wCtx.stroke();
+
+          // Gas Identification Test Overlay
+          if (activeTest === 'H2') {
+            const pulse = 1 + Math.sin(frame * 0.35) * 0.1;
+            const px = leftX + tubeW / 2;
+            const py = tubeTop - 26;
+            wCtx.save();
+            wCtx.translate(px, py);
+            wCtx.scale(pulse, pulse);
+            wCtx.fillStyle = '#FDE047';
+            wCtx.strokeStyle = '#EA580C';
+            wCtx.lineWidth = 3;
+            wCtx.beginPath();
+            for (let s = 0; s < 12; s++) {
+              const rad = s % 2 === 0 ? 46 : 24;
+              const ang = (s / 12) * Math.PI * 2;
+              if (s === 0) wCtx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+              else wCtx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+            }
+            wCtx.closePath();
+            wCtx.fill();
+            wCtx.stroke();
+            wCtx.fillStyle = '#B91C1C';
+            wCtx.font = '900 24px Pretendard, sans-serif';
+            wCtx.textAlign = 'center';
+            wCtx.textBaseline = 'middle';
+            wCtx.fillText('펑! H₂', 0, 2);
+            wCtx.restore();
+          } else if (activeTest === 'O2') {
+            const px = rightX + tubeW / 2;
+            const py = tubeTop - 22;
+            const flicker = Math.sin(frame * 0.4) * 5;
+            // Incense stick
+            wCtx.strokeStyle = '#78350F';
+            wCtx.lineWidth = 6;
+            wCtx.beginPath();
+            wCtx.moveTo(px + 96, py + 12);
+            wCtx.lineTo(px + 14, py);
+            wCtx.stroke();
+            // Bright flaring flame
+            wCtx.fillStyle = '#F97316';
+            wCtx.beginPath();
+            wCtx.ellipse(px, py - 6, 22 + flicker * 0.4, 34 + flicker, 0, 0, Math.PI * 2);
+            wCtx.fill();
+            wCtx.fillStyle = '#FEF08A';
+            wCtx.beginPath();
+            wCtx.ellipse(px, py - 2, 12, 20, 0, 0, Math.PI * 2);
+            wCtx.fill();
+            wCtx.fillStyle = '#B91C1C';
+            wCtx.font = '900 20px Pretendard, sans-serif';
+            wCtx.textAlign = 'center';
+            wCtx.fillText('활활! O₂', px + 80, py - 24);
+          }
+        }
+
+        syncWaterUI();
+        const waterIdx = Array.from(document.querySelectorAll('.slide')).indexOf(wCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(waterIdx >= 0 ? waterIdx : 5, drawWaterSim);
+      }
+
+      /* ==================================================================
+         SLIDE 12 (index 11): INTERACTIVE NaCl MOLTEN ELECTROLYSIS SIM
+         ================================================================== */
+      const nCanvas = document.getElementById('naclCanvas');
+      if (nCanvas) {
+        const nCtx = nCanvas.getContext('2d');
+        const modeBtns = document.querySelectorAll('#naclModes .pill-btn');
+        const statCur = document.getElementById('statNaclCurrent');
+        const statCat = document.getElementById('statNaclCathode');
+        const statAno = document.getElementById('statNaclAnode');
+        const nNote = document.getElementById('naclNote');
+
+        let naclMode = 'solid'; // 'solid' | 'moltenOff' | 'moltenOn'
+        let naDeposit = 0; // 0 .. 18px metallic layer thickness
+
+        // Vessel bounds
+        const vL = 170, vR = 710, vT = 200, vB = 430;
+        const catX = 248, anoX = 632;
+
+        // 24 ions in 6x4 lattice
+        const nIons = [];
+        const cols = 6, rows = 4;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const isNa = (r + c) % 2 === 0;
+            const hx = 300 + c * 56;
+            const hy = 258 + r * 44;
+            nIons.push({
+              kind: isNa ? 'Na' : 'Cl',
+              hx: hx,
+              hy: hy,
+              x: hx,
+              y: hy,
+              vx: (Math.random() - 0.5) * 2.2,
+              vy: (Math.random() - 0.5) * 2.2
+            });
+          }
+        }
+
+        const cl2Bubbles = [];
+        const flashes = [];
+
+        function setNaclMode(m) {
+          naclMode = m;
+          modeBtns.forEach(function (b) { b.classList.toggle('on', b.dataset.naclMode === m); });
+          nNote.classList.remove('ok', 'warn');
+
+          if (m === 'solid') {
+            naDeposit = 0;
+            cl2Bubbles.length = 0;
+            statCur.textContent = '흐르지 않음';
+            statCat.textContent = '변화 없음';
+            statAno.textContent = '변화 없음';
+            nNote.innerHTML = '<b>고체 NaCl(s)</b>: Na⁺과 Cl⁻ 이온이 정전기적 인력으로 단단히 고정되어 있어 전류가 흐르지 않습니다.';
+          } else if (m === 'moltenOff') {
+            naDeposit = 0;
+            cl2Bubbles.length = 0;
+            statCur.textContent = '전원 대기';
+            statCat.textContent = '변화 없음';
+            statAno.textContent = '변화 없음';
+            nNote.classList.add('warn');
+            nNote.innerHTML = '<b>용융액 NaCl(l) · 전원 OFF</b>: 약 801°C 가열로 격자가 무너져 이온이 자유롭게 열운동하지만, 전원이 꺼져 한 방향으로 이동하지 않습니다.';
+          } else {
+            statCur.textContent = '전류 흐름 ON';
+            statCat.textContent = '액체 Na 석출';
+            statAno.textContent = 'Cl₂ 기체 발생';
+            nNote.classList.add('ok');
+            nNote.innerHTML = '<b>용융액 + 전원 ON</b>: Na⁺은 (-)극으로 이동해 전자를 얻어 <b>은백색 액체 Na</b>로 석출되고, Cl⁻은 (+)극으로 이동해 전자를 잃어 <b>황록색 Cl₂ 기체</b>가 발생합니다.';
+          }
+        }
+
+        modeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setNaclMode(btn.dataset.naclMode);
+          });
+        });
+
+        function drawNaclSim(frame) {
+          const W = nCanvas.width, H = nCanvas.height;
+          nCtx.clearRect(0, 0, W, H);
+
+          const isMolten = naclMode !== 'solid';
+          const isOn = naclMode === 'moltenOn';
+
+          // Top status banner
+          nCtx.fillStyle = isOn ? '#D6F5F0' : (isMolten ? '#FEF3C7' : '#F1F5F9');
+          nCtx.fillRect(0, 0, W, 44);
+          nCtx.strokeStyle = '#141414';
+          nCtx.lineWidth = 2;
+          nCtx.beginPath(); nCtx.moveTo(0, 44); nCtx.lineTo(W, 44); nCtx.stroke();
+          nCtx.fillStyle = '#141414';
+          nCtx.font = '800 17px Pretendard, sans-serif';
+          nCtx.textAlign = 'left';
+          nCtx.textBaseline = 'middle';
+          const topText = isOn
+            ? '용융액 + 전원 ON: Na⁺ → (-)극 (은백색 액체 Na 석출), Cl⁻ → (+)극 (황록색 Cl₂ 기체 발생)'
+            : (isMolten
+                ? '용융액 NaCl(l) (~801°C): 이온들이 격자에서 벗어나 자유롭게 열운동 중'
+                : '고체 NaCl(s): 이온들이 결정 격자에 고정되어 제자리 진동만 함 (전류 X)');
+          nCtx.fillText(topText, 20, 22);
+
+          // Top circuit wires
+          nCtx.strokeStyle = '#141414';
+          nCtx.lineWidth = 4;
+          nCtx.beginPath();
+          nCtx.moveTo(catX, 168);
+          nCtx.lineTo(catX, 94);
+          nCtx.lineTo(396, 94);
+          nCtx.moveTo(484, 94);
+          nCtx.lineTo(anoX, 94);
+          nCtx.lineTo(anoX, 168);
+          nCtx.stroke();
+
+          // Electron flow dots along top wire when ON
+          if (isOn) {
+            for (let k = 0; k < 7; k++) {
+              const t = ((frame * 0.012 + k / 7) % 1);
+              const ex = anoX - t * (anoX - catX);
+              if (ex < 392 || ex > 488) {
+                nCtx.beginPath();
+                nCtx.arc(ex, 94, 5.5, 0, Math.PI * 2);
+                nCtx.fillStyle = '#D9FF00';
+                nCtx.fill();
+                nCtx.strokeStyle = '#141414';
+                nCtx.lineWidth = 1.5;
+                nCtx.stroke();
+              }
+            }
+            nCtx.fillStyle = '#0F766E';
+            nCtx.font = '900 14px Pretendard, sans-serif';
+            nCtx.textAlign = 'center';
+            nCtx.fillText('← 전자(e⁻) 이동 방향 ←', 440, 68);
+          }
+
+          // Bulb / Power indicator at center top
+          nCtx.beginPath();
+          nCtx.arc(440, 98, 28, 0, Math.PI * 2);
+          nCtx.fillStyle = isOn ? '#D9FF00' : '#E5E7EB';
+          nCtx.fill();
+          nCtx.strokeStyle = '#141414';
+          nCtx.lineWidth = 3.5;
+          nCtx.stroke();
+          nCtx.fillStyle = isOn ? '#141414' : '#64748B';
+          nCtx.font = '900 15px Pretendard, sans-serif';
+          nCtx.textAlign = 'center';
+          nCtx.textBaseline = 'middle';
+          nCtx.fillText(isOn ? 'ON' : 'OFF', 440, 99);
+
+          // Crucible vessel
+          nCtx.fillStyle = isMolten ? '#FFFBEB' : '#F8FAFC';
+          nCtx.fillRect(vL, vT, vR - vL, vB - vT);
+          if (isMolten) {
+            // Molten liquid bath
+            const grad = nCtx.createLinearGradient(0, vT + 26, 0, vB);
+            grad.addColorStop(0, '#FEF3C7');
+            grad.addColorStop(1, '#FDE68A');
+            nCtx.fillStyle = grad;
+            nCtx.fillRect(vL + 4, vT + 26, vR - vL - 8, vB - vT - 30);
+          }
+          nCtx.strokeStyle = '#141414';
+          nCtx.lineWidth = 4;
+          nCtx.strokeRect(vL, vT, vR - vL, vB - vT);
+
+          // Heating burner flames when molten
+          if (isMolten) {
+            for (let fx = 240; fx <= 640; fx += 80) {
+              const fh = 24 + Math.sin(frame * 0.25 + fx) * 5;
+              nCtx.fillStyle = '#F97316';
+              nCtx.beginPath();
+              nCtx.moveTo(fx - 16, 474);
+              nCtx.quadraticCurveTo(fx, 474 - fh * 1.5, fx + 16, 474);
+              nCtx.closePath();
+              nCtx.fill();
+              nCtx.fillStyle = '#FDE047';
+              nCtx.beginPath();
+              nCtx.moveTo(fx - 8, 474);
+              nCtx.quadraticCurveTo(fx, 474 - fh, fx + 8, 474);
+              nCtx.closePath();
+              nCtx.fill();
+            }
+            nCtx.fillStyle = '#B91C1C';
+            nCtx.font = '900 16px Pretendard, sans-serif';
+            nCtx.textAlign = 'center';
+            nCtx.fillText('고온 가열 (약 801°C 이상 · 용융 상태 유지)', 440, 496);
+          } else {
+            nCtx.fillStyle = '#64748B';
+            nCtx.font = '800 16px Pretendard, sans-serif';
+            nCtx.textAlign = 'center';
+            nCtx.fillText('상온 고체 결정 격자 (가열 전)', 440, 470);
+          }
+
+          // Electrodes
+          // (-) Cathode
+          nCtx.fillStyle = '#2563EB';
+          nCtx.fillRect(catX - 14, 168, 28, 224);
+          nCtx.strokeStyle = '#141414';
+          nCtx.lineWidth = 3;
+          nCtx.strokeRect(catX - 14, 168, 28, 224);
+          nCtx.fillStyle = '#FFFFFF';
+          nCtx.font = '900 18px Pretendard, sans-serif';
+          nCtx.textAlign = 'center';
+          nCtx.fillText('(-)', catX, 188);
+
+          // Deposited silvery-white liquid Na layer on (-) cathode
+          if (isOn) {
+            naDeposit = Math.min(18, naDeposit + 0.04);
+          }
+          if (naDeposit > 0.5) {
+            const naGrad = nCtx.createLinearGradient(catX + 14, 240, catX + 14 + naDeposit, 240);
+            naGrad.addColorStop(0, '#E2E8F0');
+            naGrad.addColorStop(0.5, '#FFFFFF');
+            naGrad.addColorStop(1, '#94A3B8');
+            nCtx.fillStyle = naGrad;
+            nCtx.fillRect(catX + 14, 248, naDeposit, 134);
+            nCtx.strokeStyle = '#475569';
+            nCtx.lineWidth = 2;
+            nCtx.strokeRect(catX + 14, 248, naDeposit, 134);
+            nCtx.fillStyle = '#1E293B';
+            nCtx.font = '900 14px Pretendard, sans-serif';
+            nCtx.textAlign = 'left';
+            nCtx.fillText('액체 Na(l)', catX - 66, 224);
+          }
+
+          // (+) Anode
+          nCtx.fillStyle = '#E11D48';
+          nCtx.fillRect(anoX - 14, 168, 28, 224);
+          nCtx.strokeStyle = '#141414';
+          nCtx.lineWidth = 3;
+          nCtx.strokeRect(anoX - 14, 168, 28, 224);
+          nCtx.fillStyle = '#FFFFFF';
+          nCtx.font = '900 18px Pretendard, sans-serif';
+          nCtx.textAlign = 'center';
+          nCtx.fillText('(+)', anoX, 188);
+
+          // Update & draw ions
+          nIons.forEach(function (ion, idx) {
+            if (naclMode === 'solid') {
+              ion.x += (ion.hx - ion.x) * 0.2 + Math.sin(frame * 0.35 + idx) * 0.5;
+              ion.y += (ion.hy - ion.y) * 0.2 + Math.cos(frame * 0.35 + idx) * 0.5;
+            } else if (naclMode === 'moltenOff') {
+              ion.x += ion.vx;
+              ion.y += ion.vy;
+              if (ion.x < catX + 42) { ion.x = catX + 42; ion.vx = Math.abs(ion.vx); }
+              if (ion.x > anoX - 42) { ion.x = anoX - 42; ion.vx = -Math.abs(ion.vx); }
+              if (ion.y < vT + 50) { ion.y = vT + 50; ion.vy = Math.abs(ion.vy); }
+              if (ion.y > vB - 28) { ion.y = vB - 28; ion.vy = -Math.abs(ion.vy); }
+            } else {
+              // Molten ON: directed migration
+              if (ion.kind === 'Na') {
+                ion.x -= 1.65;
+                ion.y += Math.sin(frame * 0.08 + idx) * 0.55;
+                if (ion.x <= catX + 26 + naDeposit) {
+                  flashes.push({ x: catX + 18 + naDeposit, y: ion.y, life: 16, col: '#93C5FD' });
+                  ion.x = anoX - 55 - Math.random() * 140;
+                  ion.y = vT + 58 + Math.random() * 140;
+                }
+              } else {
+                ion.x += 1.65;
+                ion.y += Math.cos(frame * 0.08 + idx) * 0.55;
+                if (ion.x >= anoX - 28) {
+                  flashes.push({ x: anoX - 20, y: ion.y, life: 16, col: '#BEF264' });
+                  if (cl2Bubbles.length < 18) {
+                    cl2Bubbles.push({
+                      x: anoX - 28 + (Math.random() - 0.5) * 16,
+                      y: ion.y,
+                      vy: 1.9 + Math.random() * 0.9
+                    });
+                  }
+                  ion.x = catX + 60 + Math.random() * 140;
+                  ion.y = vT + 58 + Math.random() * 140;
+                }
+              }
+              if (ion.y < vT + 52) ion.y = vT + 52;
+              if (ion.y > vB - 28) ion.y = vB - 28;
+            }
+
+            // Migration hint arrow when ON
+            if (isOn) {
+              nCtx.strokeStyle = ion.kind === 'Na' ? 'rgba(99, 102, 241, 0.5)' : 'rgba(15, 118, 110, 0.5)';
+              nCtx.lineWidth = 2;
+              nCtx.beginPath();
+              if (ion.kind === 'Na') {
+                nCtx.moveTo(ion.x + 18, ion.y);
+                nCtx.lineTo(ion.x + 30, ion.y);
+              } else {
+                nCtx.moveTo(ion.x - 22, ion.y);
+                nCtx.lineTo(ion.x - 34, ion.y);
+              }
+              nCtx.stroke();
+            }
+
+            // Draw ion sphere
+            const rad = ion.kind === 'Na' ? 15 : 19;
+            nCtx.beginPath();
+            nCtx.arc(ion.x, ion.y, rad, 0, Math.PI * 2);
+            nCtx.fillStyle = ion.kind === 'Na' ? '#6366F1' : '#14B8A6';
+            nCtx.fill();
+            nCtx.strokeStyle = '#141414';
+            nCtx.lineWidth = 2.2;
+            nCtx.stroke();
+
+            nCtx.fillStyle = '#FFFFFF';
+            nCtx.font = '900 12px Pretendard, sans-serif';
+            nCtx.textAlign = 'center';
+            nCtx.textBaseline = 'middle';
+            nCtx.fillText(ion.kind === 'Na' ? 'Na⁺' : 'Cl⁻', ion.x, ion.y + 0.5);
+          });
+
+          // Draw electron-transfer reaction flashes
+          for (let i = flashes.length - 1; i >= 0; i--) {
+            const f = flashes[i];
+            f.life--;
+            if (f.life <= 0) { flashes.splice(i, 1); continue; }
+            nCtx.beginPath();
+            nCtx.arc(f.x, f.y, (18 - f.life) * 1.4, 0, Math.PI * 2);
+            nCtx.strokeStyle = f.col;
+            nCtx.lineWidth = 3;
+            nCtx.stroke();
+          }
+
+          // Draw rising yellow-green Cl2 diatomic gas bubbles
+          for (let i = cl2Bubbles.length - 1; i >= 0; i--) {
+            const b = cl2Bubbles[i];
+            b.y -= b.vy;
+            b.x += Math.sin(frame * 0.14 + i) * 0.5;
+            if (b.y < 126) { cl2Bubbles.splice(i, 1); continue; }
+            // Soft yellow-green gas halo
+            nCtx.beginPath();
+            nCtx.arc(b.x, b.y, 17, 0, Math.PI * 2);
+            nCtx.fillStyle = 'rgba(163, 230, 53, 0.32)';
+            nCtx.fill();
+            // Diatomic Cl2 pair
+            nCtx.beginPath(); nCtx.arc(b.x - 6, b.y, 7, 0, Math.PI * 2);
+            nCtx.fillStyle = '#A3E635'; nCtx.fill(); nCtx.strokeStyle = '#141414'; nCtx.lineWidth = 1.6; nCtx.stroke();
+            nCtx.beginPath(); nCtx.arc(b.x + 6, b.y, 7, 0, Math.PI * 2);
+            nCtx.fillStyle = '#A3E635'; nCtx.fill(); nCtx.stroke();
+          }
+
+          if (isOn) {
+            nCtx.fillStyle = '#3F6212';
+            nCtx.font = '900 15px Pretendard, sans-serif';
+            nCtx.textAlign = 'left';
+            nCtx.fillText('Cl₂(g) 기체', anoX + 22, 160);
+          }
+        }
+
+        setNaclMode('solid');
+        const naclIdx = Array.from(document.querySelectorAll('.slide')).indexOf(nCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(naclIdx >= 0 ? naclIdx : 11, drawNaclSim);
+      }
+    });
+  </script>
+</body>
+</html>

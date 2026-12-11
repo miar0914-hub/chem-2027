@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅱ-2-2 전자쌍 반발 이론과 분자 구조 · 2022 개정 화학</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ==================== LESSON 2-4 CUSTOM STYLES ==================== */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.72;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Shared Split & Stage Helpers */
+    .split-50-50 {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; min-height: 0; align-items: stretch;
+    }
+    .split-46-54 {
+      flex: 1; display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 36px; min-height: 0; align-items: stretch;
+    }
+    .split-54-46 {
+      flex: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 36px; min-height: 0; align-items: stretch;
+    }
+    .visual-stage {
+      padding: 26px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      background: #FFFFFF; position: relative;
+    }
+    .visual-stage.tinted { background: #F8FAFC; }
+    .visual-stage.dark-stage { background: #0F172A; color: #F8FAFC; }
+    .stage-badge {
+      position: absolute; top: 18px; left: 20px;
+      padding: 6px 14px; border-radius: 999px; background: var(--ink); color: var(--lime);
+      font-size: 15px; font-weight: 900; letter-spacing: 0.02em;
+    }
+    .stage-badge.soft { background: var(--unit-soft); color: var(--unit-ac); border: 2px solid var(--ink); }
+    .stage-badge.warn { background: #FFE4E6; color: #BE123C; border: 2px solid var(--ink); }
+
+    .info-stack { display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+    .info-card {
+      padding: 24px 28px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .info-card.highlight { background: var(--unit-soft); }
+    .info-card.warn { background: #FFF7ED; }
+    .info-card.lime-soft { background: #F4FBE0; }
+    .info-card small {
+      font-size: 16px; font-weight: 900; color: var(--unit-ac); letter-spacing: 0.03em;
+    }
+    .info-card.warn small { color: #C2410C; }
+    .info-card h3 { font-size: 31px; font-weight: 900; line-height: 1.26; letter-spacing: -0.02em; }
+    .info-card p { font-size: 23px; font-weight: 700; line-height: 1.56; color: var(--ink-2); }
+
+    /* Subscripts & Chemical Formula Neatness */
+    sub, sup { font-size: 0.68em; line-height: 0; }
+    .chem-f { font-weight: 900; letter-spacing: -0.01em; }
+
+    /* Hook Allotrope 4-Card Comparison (Slide 2) */
+    .allotrope-quad {
+      flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; min-height: 0; align-items: stretch;
+    }
+    .allo-card {
+      padding: 0; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .allo-vis {
+      height: 215px; border-bottom: 3px solid var(--ink); background: #F8FAFC;
+      display: flex; align-items: center; justify-content: center; position: relative; padding: 10px;
+    }
+    .allo-vis.diamond { background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%); }
+    .allo-vis.graphite { background: linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 100%); }
+    .allo-vis.graphene { background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%); }
+    .allo-vis.fullerene { background: linear-gradient(180deg, #FEFCE8 0%, #FFFFFF 100%); }
+    .allo-vis .stage-badge { top: 12px; left: 12px; padding: 5px 12px; font-size: 13.5px; }
+    .allo-body {
+      flex: 1; padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .allo-body h3 {
+      font-size: 27px; font-weight: 900; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      letter-spacing: -0.02em;
+    }
+    .allo-dim {
+      font-size: 13.5px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: var(--unit-soft); color: var(--unit-ac); border: 2px solid var(--ink);
+      white-space: nowrap;
+    }
+    .allo-desc {
+      font-size: 16.5px; font-weight: 700; line-height: 1.44; color: var(--ink-2);
+    }
+    .allo-specs {
+      display: flex; flex-direction: column; gap: 8px; margin-top: auto;
+    }
+    .allo-spec-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 12px; background: var(--bg-subtle); border: 2px solid var(--ink);
+      font-size: 16px; font-weight: 900; color: var(--ink);
+    }
+    .allo-spec-row small { font-size: 14px; font-weight: 800; color: var(--ink-muted); }
+    .allo-spec-row .blank-pill {
+      min-width: 92px; padding: 3px 12px; font-size: 15.5px; margin: 0;
+    }
+    .allo-spec-row .blank-pill::after { font-size: 16px; }
+    .allo-foot-chip {
+      padding: 7px 12px; border-radius: 10px; background: #FFFFFF; border: 2px solid var(--border-soft);
+      font-size: 15px; font-weight: 800; color: var(--ink-2); text-align: center;
+    }
+
+    /* Comparison Trend Strip (Slide 14) */
+    .trend-bar {
+      margin-top: 22px; padding: 20px 30px; border-radius: 20px;
+      background: var(--ink); color: #FFFFFF; border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--unit-ac);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      font-size: 24px; font-weight: 900;
+    }
+    .trend-bar .lime-hl { color: var(--lime); }
+
+    /* Repulsion Order Banner (Slide 10) */
+    .rep-order {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 18px; width: 100%;
+    }
+    .rep-box {
+      padding: 22px 24px; border-radius: 20px; border: 3px solid var(--ink); background: #FFFFFF;
+      box-shadow: 6px 6px 0 var(--ink); text-align: center; display: flex; flex-direction: column; gap: 8px;
+    }
+    .rep-box.strongest { background: #FFE4E6; }
+    .rep-box.mid { background: #FEF3C7; }
+    .rep-box.weak { background: var(--unit-soft); }
+    .rep-box small { font-size: 16px; font-weight: 900; color: var(--ink-2); }
+    .rep-box b { font-size: 28px; font-weight: 900; color: var(--ink); }
+    .rep-gt { font-size: 46px; font-weight: 900; color: var(--unit-ac); text-align: center; }
+
+    /* Structured Inquiry Sheet (Slides 12, 13, 16) */
+    .sheet-card {
+      padding: 26px 30px; display: flex; flex-direction: column; gap: 16px; justify-content: center;
+    }
+    .sheet-row {
+      display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 16px;
+      padding: 16px 20px; border-radius: 15px; background: var(--bg-subtle); border: 2.5px solid var(--ink);
+    }
+    .sheet-row.accent { background: var(--unit-soft); }
+    .sheet-row .s-k { font-size: 20px; font-weight: 900; color: var(--ink-2); }
+    .sheet-row .s-v { font-size: 25px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* 3D VSEPR Interactive Simulator (Slide 15) */
+    .vsepr-layout {
+      flex: 1; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 30px; min-height: 0; align-items: stretch;
+    }
+    .vsepr-stage {
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .mol-tabs {
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px;
+    }
+    .mol-btn {
+      height: 50px; border-radius: 12px; border: 2.5px solid var(--ink); background: #FFFFFF;
+      color: var(--ink); font-size: 19px; font-weight: 900; transition: all 0.14s;
+    }
+    .mol-btn:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
+    .mol-btn.on { background: var(--ink); color: var(--lime); box-shadow: 4px 4px 0 var(--unit-ac); }
+    #vseprCanvas {
+      width: 100%; flex: 1; min-height: 410px; border-radius: 18px;
+      border: 3px solid var(--ink); background: radial-gradient(circle at 50% 44%, #FFFFFF 0%, #EEF4F8 100%);
+      display: block; cursor: grab; touch-action: none;
+    }
+    #vseprCanvas:active { cursor: grabbing; }
+    .vsepr-ctrls {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .vsepr-readout {
+      padding: 24px 26px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .vsepr-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 14px; border-bottom: 3px solid var(--ink);
+    }
+    .vsepr-head h3 { font-size: 40px; font-weight: 900; letter-spacing: -0.02em; }
+    .vsepr-tag {
+      padding: 7px 16px; border-radius: 999px; border: 2.5px solid var(--ink);
+      background: var(--lime); color: var(--ink); font-size: 18px; font-weight: 900;
+    }
+    .vsepr-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .vstat {
+      padding: 14px 16px; border-radius: 14px; border: 2.5px solid var(--ink); background: var(--bg-subtle);
+      text-align: center;
+    }
+    .vstat small { display: block; font-size: 14px; font-weight: 800; color: var(--ink-muted); }
+    .vstat b { display: block; font-size: 26px; font-weight: 900; color: var(--unit-ac); margin-top: 3px; }
+    .vsepr-note {
+      padding: 18px 20px; border-radius: 16px; background: var(--unit-soft); border: 2.5px solid var(--ink);
+      font-size: 20px; font-weight: 800; line-height: 1.54; color: var(--ink);
+    }
+    .atom-legend {
+      margin-top: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 14px; background: #FFFFFF; border: 2px solid var(--border-soft);
+      font-size: 15px; font-weight: 800; color: var(--ink-2);
+    }
+    .leg-dot {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .leg-dot i {
+      width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--ink); display: inline-block;
+    }
+
+    /* Algorithm Pipeline & Decision Tree (Slide 17) */
+    .algo-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 22px;
+    }
+    .algo-step {
+      padding: 18px 20px; border-radius: 18px; border: 3px solid var(--ink); background: #FFFFFF;
+      box-shadow: 5px 5px 0 var(--ink); display: flex; flex-direction: column; gap: 6px;
+    }
+    .algo-step.ac { background: var(--unit-soft); }
+    .algo-num {
+      display: inline-flex; width: fit-content; padding: 4px 12px; border-radius: 999px;
+      background: var(--ink); color: var(--lime); font-size: 14px; font-weight: 900;
+    }
+    .algo-step b { font-size: 22px; font-weight: 900; margin-top: 4px; }
+    .algo-step p { font-size: 17px; font-weight: 700; color: var(--ink-2); line-height: 1.42; }
+
+    .tree-branches {
+      flex: 1; display: grid; grid-template-columns: 1.38fr 0.92fr; gap: 26px; min-height: 0;
+    }
+    .branch-box {
+      padding: 22px 26px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .branch-box.no-lp { background: #F0FDFA; }
+    .branch-box.has-lp { background: #EFF6FF; }
+    .branch-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; border-bottom: 3px solid var(--ink);
+    }
+    .branch-hd h3 { font-size: 28px; font-weight: 900; }
+    .branch-hd span {
+      padding: 5px 14px; border-radius: 999px; background: var(--ink); color: var(--lime);
+      font-size: 15px; font-weight: 900;
+    }
+    .branch-list { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: center; }
+    .branch-item {
+      padding: 15px 20px; border-radius: 14px; background: #FFFFFF; border: 2.5px solid var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 21px; font-weight: 900;
+    }
+    .branch-item small { font-size: 18px; font-weight: 800; color: var(--ink-muted); }
+
+    /* Worked Practice Table Compact (Slide 19) */
+    .chem-table.compact th, .chem-table.compact td {
+      padding: 13px 16px; font-size: 21px;
+    }
+    .chem-table.compact .blank-pill {
+      min-width: 118px; padding: 3px 14px; font-size: 20px;
+    }
+
+    /* Mystery 4-Card Row (Slide 20) */
+    .mystery-quad {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; width: 100%;
+    }
+    .mystery-quad .icon-box {
+      width: 100%; height: 310px; padding: 18px;
+    }
+    .mystery-quad .icon-box svg { width: 144px; height: 144px; }
+    .mystery-quad .icon-box .m-formula {
+      font-size: 32px; font-weight: 900; color: var(--ink); margin-top: 2px;
+    }
+    .mystery-quad .icon-box.mystery b {
+      font-size: 24px; color: var(--ink);
+    }
+
+    .classify-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%;
+    }
+    .class-box {
+      padding: 20px 26px; border-radius: 20px; border: 3px solid var(--ink); background: #FFFFFF;
+      box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; gap: 10px;
+    }
+    .class-box.planar { background: var(--unit-soft); }
+    .class-box.spatial { background: #FEF3C7; }
+    .class-box h3 { font-size: 26px; font-weight: 900; }
+    .class-box p { font-size: 22px; font-weight: 800; line-height: 1.5; color: var(--ink); }
+
+    /* Mobile Study Mode Overrides */
+    body.study-mode .split-50-50,
+    body.study-mode .split-46-54,
+    body.study-mode .split-54-46,
+    body.study-mode .allotrope-quad,
+    body.study-mode .vsepr-layout,
+    body.study-mode .algo-steps,
+    body.study-mode .tree-branches,
+    body.study-mode .mystery-quad,
+    body.study-mode .classify-strip,
+    body.study-mode .rep-order {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    body.study-mode .mol-tabs { grid-template-columns: repeat(4, 1fr); }
+    body.study-mode .sheet-row { grid-template-columns: 1fr; gap: 6px; }
+    body.study-mode .trend-bar { flex-direction: column; text-align: center; font-size: 18px; }
+    body.study-mode .mystery-quad .icon-box { height: 220px; }
+    body.study-mode .rep-gt { transform: rotate(90deg); font-size: 28px; }
+  </style>
+</head>
+<body data-lesson-id="2-4" data-unit="u2">
+  <div id="viewport">
+    <main id="stage">
+
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide active" data-title="표지 · 전자쌍 반발 이론과 분자 구조">
+        <canvas id="coverCanvas" width="1920" height="1080" aria-hidden="true"></canvas>
+        <div class="center-stage cover-front" style="align-items:flex-start;text-align:left;gap:24px">
+          <span class="kicker-pill unit">Ⅱ. 물질의 구조와 성질 · 2. 분자의 구조와 성질 · Ⅱ-2-2</span>
+          <h1 class="h-title" style="font-size:78px;margin-top:6px">
+            전자쌍 반발 이론과<br />
+            <span class="ac">3차원 분자 구조</span>
+          </h1>
+          <p class="h-sub" style="max-width:980px;font-size:27px;font-weight:700;margin-top:4px">
+            평면 위의 루이스 전자점식을 넘어, 전자쌍 사이의 반발력이 빚어내는<br />
+            선형 · 평면 삼각형 · 정사면체 · 삼각뿔형 · 굽은형 구조와 결합각의 원리
+          </p>
+          <div class="cover-goals" style="margin-top:26px">
+            <div class="goal-pill">
+              <i>1</i>
+              <span>전자쌍 반발 이론(VSEPR)을 바탕으로 다양한 분자의 입체 구조와 결합각을 논리적으로 예측할 수 있다.</span>
+            </div>
+            <div class="goal-pill">
+              <i>2</i>
+              <span>중심 원자의 비공유 전자쌍과 다중 결합이 분자 모양과 결합각에 미치는 영향을 모형으로 설명할 수 있다.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: HOOK - 4 CARBON ALLOTROPES ==================== -->
+      <section class="slide" data-title="도입 · 탄소 동소체 4종 비교">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill">생각 열기 · 탄소 동소체 4종</span>
+            <h2>구성 원소는 100% 탄소(C)인데, 왜 성질이 180° 뒤바뀔까?</h2>
+          </div>
+        </div>
+        <div class="allotrope-quad" style="margin-bottom:18px">
+          <!-- 1. Diamond -->
+          <div class="ed-card allo-card">
+            <div class="allo-vis diamond">
+              <span class="stage-badge">3D 입체 그물망</span>
+              <svg viewBox="0 0 360 210" width="100%" height="100%" aria-label="다이아몬드 3차원 정사면체 그물망 구조">
+                <g stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round">
+                  <line x1="180" y1="42" x2="180" y2="104" />
+                  <line x1="180" y1="104" x2="108" y2="152" />
+                  <line x1="180" y1="104" x2="252" y2="152" />
+                  <line x1="180" y1="104" x2="202" y2="178" />
+                  <line x1="108" y1="152" x2="58" y2="122" opacity="0.55" />
+                  <line x1="252" y1="152" x2="302" y2="122" opacity="0.55" />
+                </g>
+                <polygon points="180,42 108,152 252,152" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 4" opacity="0.55" />
+                <path d="M 180 76 A 28 28 0 0 1 204 119" fill="none" stroke="#FF5A1F" stroke-width="3.5" />
+                <circle cx="58" cy="122" r="11" fill="#64748B" stroke="#141414" stroke-width="2" opacity="0.6" />
+                <circle cx="302" cy="122" r="11" fill="#64748B" stroke="#141414" stroke-width="2" opacity="0.6" />
+                <circle cx="180" cy="42" r="16" fill="#475569" stroke="#141414" stroke-width="2.5" />
+                <circle cx="108" cy="152" r="16" fill="#475569" stroke="#141414" stroke-width="2.5" />
+                <circle cx="252" cy="152" r="16" fill="#475569" stroke="#141414" stroke-width="2.5" />
+                <circle cx="180" cy="104" r="20" fill="#0F766E" stroke="#141414" stroke-width="3" />
+                <text x="180" y="111" text-anchor="middle" font-size="18" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="202" cy="178" r="17" fill="#334155" stroke="#141414" stroke-width="2.5" />
+              </svg>
+            </div>
+            <div class="allo-body">
+              <h3>다이아몬드 <span class="allo-dim">3D 그물망</span></h3>
+              <p class="allo-desc">탄소 1개가 주변 탄소 <b>4개</b>와 사방으로 강하게 공유 결합한 정사면체 입체 구조</p>
+              <div class="allo-specs">
+                <div class="allo-spec-row">
+                  <small>결합각</small>
+                  <span class="blank-pill" data-blank>109.5°</span>
+                </div>
+                <div class="allo-spec-row">
+                  <small>전기 전도성</small>
+                  <span class="blank-pill" data-blank>절연체</span>
+                </div>
+                <div class="allo-foot-chip">매우 단단함 · 투명 · 빛 굴절</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Graphite -->
+          <div class="ed-card allo-card">
+            <div class="allo-vis graphite">
+              <span class="stage-badge soft">2D 층상 구조</span>
+              <svg viewBox="0 0 360 210" width="100%" height="100%" aria-label="흑연 2차원 육각형 층상 구조">
+                <!-- Upper sheet -->
+                <g stroke="#475569" stroke-width="3.5" fill="none">
+                  <polygon points="88,64 134,46 180,64 180,98 134,116 88,98" />
+                  <polygon points="180,64 226,46 272,64 272,98 226,116 180,98" />
+                </g>
+                <!-- Weak interlayer dashed lines -->
+                <g stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="5 5">
+                  <line x1="88" y1="98" x2="88" y2="162" />
+                  <line x1="180" y1="98" x2="180" y2="162" />
+                  <line x1="272" y1="98" x2="272" y2="162" />
+                </g>
+                <!-- Lower sheet -->
+                <g stroke="#64748B" stroke-width="3" fill="none" opacity="0.82">
+                  <polygon points="88,144 134,126 180,144 180,178 134,196 88,178" />
+                  <polygon points="180,144 226,126 272,144 272,178 226,196 180,178" />
+                </g>
+                <!-- Upper carbon nodes -->
+                <g fill="#475569" stroke="#141414" stroke-width="2">
+                  <circle cx="88" cy="64" r="8" /><circle cx="134" cy="46" r="8" /><circle cx="180" cy="64" r="10" fill="#0F766E" />
+                  <circle cx="226" cy="46" r="8" /><circle cx="272" cy="64" r="8" />
+                  <circle cx="88" cy="98" r="8" /><circle cx="134" cy="116" r="8" /><circle cx="180" cy="98" r="8" />
+                  <circle cx="226" cy="116" r="8" /><circle cx="272" cy="98" r="8" />
+                </g>
+                <!-- Lower carbon nodes -->
+                <g fill="#64748B" stroke="#141414" stroke-width="1.8" opacity="0.82">
+                  <circle cx="88" cy="144" r="7" /><circle cx="134" cy="126" r="7" /><circle cx="180" cy="144" r="7" />
+                  <circle cx="226" cy="126" r="7" /><circle cx="272" cy="144" r="7" />
+                  <circle cx="88" cy="178" r="7" /><circle cx="134" cy="196" r="7" /><circle cx="180" cy="178" r="7" />
+                  <circle cx="226" cy="196" r="7" /><circle cx="272" cy="178" r="7" />
+                </g>
+              </svg>
+            </div>
+            <div class="allo-body">
+              <h3>흑연 <span class="allo-dim">2D 층상</span></h3>
+              <p class="allo-desc">탄소 1개가 평면에서 <b>3개</b>와 결합한 육각형 판이 층층이 쌓여 층간 결합이 약함</p>
+              <div class="allo-specs">
+                <div class="allo-spec-row">
+                  <small>결합각</small>
+                  <span class="blank-pill" data-blank>120°</span>
+                </div>
+                <div class="allo-spec-row">
+                  <small>전기 전도성</small>
+                  <span class="blank-pill" data-blank>도체</span>
+                </div>
+                <div class="allo-foot-chip">부드럽고 잘 미끄러짐 · 검은색</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Graphene -->
+          <div class="ed-card allo-card">
+            <div class="allo-vis graphene">
+              <span class="stage-badge" style="background:#2563EB;color:#FFFFFF">2D 단일 원자막</span>
+              <svg viewBox="0 0 360 210" width="100%" height="100%" aria-label="그래핀 2차원 단일 원자 육각형 벌집막">
+                <!-- Single tilted honeycomb monolayer -->
+                <g stroke="#2563EB" stroke-width="3.2" fill="rgba(59,130,246,0.08)">
+                  <polygon points="74,98 112,80 150,98 150,130 112,148 74,130" />
+                  <polygon points="150,98 188,80 226,98 226,130 188,148 150,130" />
+                  <polygon points="226,98 264,80 302,98 302,130 264,148 226,130" />
+                  <polygon points="112,148 150,130 188,148 188,180 150,196 112,180" />
+                  <polygon points="188,148 226,130 264,148 264,180 226,196 188,180" />
+                </g>
+                <!-- Fast electron flow arrows above monolayer -->
+                <g stroke="#FF5A1F" stroke-width="3.2" stroke-linecap="round" fill="none">
+                  <line x1="78" y1="62" x2="282" y2="62" stroke-dasharray="7 5" />
+                  <polyline points="270,54 284,62 270,70" />
+                </g>
+                <text x="180" y="52" text-anchor="middle" font-size="14" font-weight="900" fill="#C2410C">원자 1층 두께 · 빠른 전자 이동</text>
+                <!-- Carbon nodes -->
+                <g fill="#1D4ED8" stroke="#141414" stroke-width="2">
+                  <circle cx="74" cy="98" r="7" /><circle cx="112" cy="80" r="7" /><circle cx="150" cy="98" r="8" fill="#0F766E" />
+                  <circle cx="188" cy="80" r="7" /><circle cx="226" cy="98" r="8" fill="#0F766E" /><circle cx="264" cy="80" r="7" /><circle cx="302" cy="98" r="7" />
+                  <circle cx="74" cy="130" r="7" /><circle cx="112" cy="148" r="7" /><circle cx="150" cy="130" r="7" />
+                  <circle cx="188" cy="148" r="7" /><circle cx="226" cy="130" r="7" /><circle cx="264" cy="148" r="7" /><circle cx="302" cy="130" r="7" />
+                  <circle cx="112" cy="180" r="7" /><circle cx="150" cy="196" r="7" /><circle cx="188" cy="180" r="7" /><circle cx="226" cy="196" r="7" /><circle cx="264" cy="180" r="7" />
+                </g>
+              </svg>
+            </div>
+            <div class="allo-body">
+              <h3>그래핀 <span class="allo-dim">2D 단일막</span></h3>
+              <p class="allo-desc">흑연에서 한 층만 떼어 낸 벌집 모양의 초박막으로, 투명하고 유연하며 매우 강함</p>
+              <div class="allo-specs">
+                <div class="allo-spec-row">
+                  <small>결합각</small>
+                  <span class="blank-pill" data-blank>120°</span>
+                </div>
+                <div class="allo-spec-row">
+                  <small>전도성</small>
+                  <span class="blank-pill" data-blank>전기·열전도 우수</span>
+                </div>
+                <div class="allo-foot-chip">휘어지는 디스플레이 · 차세대 소자</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Fullerene (C60) -->
+          <div class="ed-card allo-card">
+            <div class="allo-vis fullerene">
+              <span class="stage-badge" style="background:#EA580C;color:#FFFFFF">3D 나노캡슐</span>
+              <svg viewBox="0 0 360 210" width="100%" height="100%" aria-label="풀러렌 C60 닫힌 구형 축구공 구조">
+                <!-- Outer sphere silhouette -->
+                <circle cx="180" cy="112" r="76" fill="#FFFBEB" stroke="#141414" stroke-width="3.5" />
+                <!-- Back faint geodesic arcs -->
+                <g stroke="#CBD5E1" stroke-width="1.8" stroke-dasharray="4 4" fill="none">
+                  <ellipse cx="180" cy="112" rx="74" ry="26" />
+                  <ellipse cx="180" cy="112" rx="34" ry="74" />
+                </g>
+                <!-- Central front pentagon -->
+                <polygon points="180,82 208,102 197,134 163,134 152,102" fill="#FDE68A" stroke="#141414" stroke-width="3" stroke-linejoin="round" />
+                <!-- Surrounding hexagon struts radiating to sphere edge -->
+                <g stroke="#141414" stroke-width="2.6" stroke-linecap="round" fill="none">
+                  <line x1="180" y1="82" x2="180" y2="54" />
+                  <line x1="180" y1="54" x2="142" y2="62" />
+                  <line x1="180" y1="54" x2="218" y2="62" />
+                  <line x1="208" y1="102" x2="236" y2="92" />
+                  <line x1="236" y1="92" x2="218" y2="62" />
+                  <line x1="236" y1="92" x2="244" y2="128" />
+                  <line x1="197" y1="134" x2="220" y2="156" />
+                  <line x1="220" y1="156" x2="244" y2="128" />
+                  <line x1="163" y1="134" x2="140" y2="156" />
+                  <line x1="140" y1="156" x2="180" y2="176" />
+                  <line x1="220" y1="156" x2="180" y2="176" />
+                  <line x1="152" y1="102" x2="124" y2="92" />
+                  <line x1="124" y1="92" x2="142" y2="62" />
+                  <line x1="124" y1="92" x2="116" y2="128" />
+                  <line x1="116" y1="128" x2="140" y2="156" />
+                </g>
+                <!-- Key vertices -->
+                <g fill="#EA580C" stroke="#141414" stroke-width="2">
+                  <circle cx="180" cy="82" r="5.5" /><circle cx="208" cy="102" r="5.5" /><circle cx="197" cy="134" r="5.5" />
+                  <circle cx="163" cy="134" r="5.5" /><circle cx="152" cy="102" r="5.5" />
+                </g>
+                <g fill="#475569" stroke="#141414" stroke-width="1.8">
+                  <circle cx="180" cy="54" r="4.5" /><circle cx="236" cy="92" r="4.5" /><circle cx="220" cy="156" r="4.5" />
+                  <circle cx="140" cy="156" r="4.5" /><circle cx="124" cy="92" r="4.5" />
+                </g>
+                <text x="180" y="117" text-anchor="middle" font-size="14" font-weight="900" fill="#141414">C₆₀</text>
+              </svg>
+            </div>
+            <div class="allo-body">
+              <h3>풀러렌 <span class="allo-dim">3D 구형</span></h3>
+              <p class="allo-desc">탄소 60개가 오각형과 육각형으로 닫힌 축구공 모양의 빈 나노캡슐을 형성</p>
+              <div class="allo-specs">
+                <div class="allo-spec-row">
+                  <small>입체 형태</small>
+                  <span style="font-size:15.5px;font-weight:900;color:var(--unit-ac)">닫힌 구형 (C<sub>60</sub>)</span>
+                </div>
+                <div class="allo-spec-row">
+                  <small>전기 전도성</small>
+                  <span class="blank-pill" data-blank>절연</span>
+                </div>
+                <div class="allo-foot-chip">속이 빈 나노캡슐 · 의약품 전달</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-box" data-flip-card>
+          <div class="rv-body">
+            구성 원소는 100% 탄소(C)로 똑같아도, 원자들의 <b>3차원 기하 구조와 결합각</b> 하나로 물질의 성질이 180° 뒤바뀐다!
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: BOND LENGTH & BOND ANGLE ==================== -->
+      <section class="slide" data-title="분자 구조의 척도 · 결합 길이와 결합각">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">기본 용어</span>
+            <h2>분자 구조를 나타내는 두 가지 기준</h2>
+          </div>
+        </div>
+        <div class="split-46-54">
+          <div class="ed-card visual-stage tinted">
+            <span class="stage-badge soft">물(H₂O) 분자 모형</span>
+            <svg viewBox="0 0 640 480" width="100%" height="100%" aria-label="결합 길이와 결합각 도식">
+              <!-- Bonds -->
+              <line x1="320" y1="150" x2="165" y2="338" stroke="#141414" stroke-width="10" stroke-linecap="round" />
+              <line x1="320" y1="150" x2="475" y2="338" stroke="#141414" stroke-width="10" stroke-linecap="round" />
+              <!-- Bond length dimension arrow -->
+              <g stroke="#0F766E" stroke-width="4" fill="none">
+                <line x1="274" y1="112" x2="122" y2="296" />
+                <polyline points="260,115 275,111 273,127" />
+                <polyline points="124,280 121,297 137,293" />
+              </g>
+              <rect x="44" y="156" width="166" height="44" rx="12" fill="#D6F5F0" stroke="#141414" stroke-width="2.5" />
+              <text x="127" y="185" text-anchor="middle" font-size="22" font-weight="900" fill="#0F766E">결합 길이</text>
+              <!-- Bond angle arc -->
+              <path d="M 248 238 A 112 112 0 0 0 392 238" fill="rgba(255, 90, 31, 0.14)" stroke="#FF5A1F" stroke-width="5" />
+              <rect x="256" y="274" width="128" height="46" rx="12" fill="#FFE7DC" stroke="#141414" stroke-width="2.5" />
+              <text x="320" y="305" text-anchor="middle" font-size="23" font-weight="900" fill="#C2410C">결합각</text>
+              <!-- Atoms -->
+              <circle cx="320" cy="150" r="54" fill="#EF4444" stroke="#141414" stroke-width="4" />
+              <text x="320" y="164" text-anchor="middle" font-size="38" font-weight="900" fill="#FFFFFF">O</text>
+              <circle cx="165" cy="338" r="38" fill="#FFFFFF" stroke="#141414" stroke-width="4" />
+              <text x="165" y="350" text-anchor="middle" font-size="30" font-weight="900" fill="#141414">H</text>
+              <circle cx="475" cy="338" r="38" fill="#FFFFFF" stroke="#141414" stroke-width="4" />
+              <text x="475" y="350" text-anchor="middle" font-size="30" font-weight="900" fill="#141414">H</text>
+              <!-- Center nucleus dots -->
+              <circle cx="320" cy="150" r="4" fill="#141414" opacity="0.25" />
+              <text x="320" y="438" text-anchor="middle" font-size="21" font-weight="800" fill="#3F3F46">세 원자핵이 이루는 기하학적 위치로 분자 구조를 정의</text>
+            </svg>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>척도 1 · Bond Length</small>
+              <h3><span class="blank-pill" data-blank>결합 길이</span></h3>
+              <p>공유 결합을 이룬 <b>두 원자핵 중심 사이의 거리</b>로, 결합의 세기와 원자 반지름에 따라 달라진다.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>척도 2 · Bond Angle</small>
+              <h3><span class="blank-pill" data-blank>결합각</span></h3>
+              <p>원자가 3개 이상 결합한 분자에서, <span class="blank-pill" data-blank>중심 원자</span>와 이에 결합한 두 원자의 원자핵을 연결한 선이 이루는 각이다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>오늘의 핵심 질문</small>
+              <h3>분자마다 고유한 결합각은 무엇이 결정할까?</h3>
+              <p>중심 원자 주위에 놓인 <b>전자쌍들의 공간 배치</b>가 분자의 3차원 모양과 결합각을 결정한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: DOTS TO BALLOON MODEL ==================== -->
+      <section class="slide" data-title="점 표기의 한계와 전자 구름 풍선">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill">2D → 3D 관점 전환</span>
+            <h2>루이스 식의 점(•)을 입체 공간의 풍선으로</h2>
+          </div>
+        </div>
+        <div class="split-50-50">
+          <div class="ed-card visual-stage">
+            <span class="stage-badge soft">평면 점(Dot) vs 입체 전자 구름</span>
+            <svg viewBox="0 0 680 460" width="100%" height="100%" aria-label="루이스 전자점에서 3D 풍선 전자 구름으로의 전환">
+              <!-- Top: Static dots -->
+              <rect x="44" y="54" width="592" height="118" rx="20" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="8 6" />
+              <text x="72" y="92" font-size="20" font-weight="900" fill="#64748B">평면 루이스 전자점식</text>
+              <circle cx="340" cy="116" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="340" y="124" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">A</text>
+              <circle cx="292" cy="108" r="6" fill="#0F766E" /><circle cx="292" cy="124" r="6" fill="#0F766E" />
+              <circle cx="388" cy="108" r="6" fill="#0F766E" /><circle cx="388" cy="124" r="6" fill="#0F766E" />
+
+              <!-- Down arrow -->
+              <path d="M 340 184 L 340 226 M 326 212 L 340 228 L 354 212" stroke="#0F766E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Bottom: 3D taut balloons -->
+              <defs>
+                <radialGradient id="balTeal" cx="38%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#99F6E4" />
+                  <stop offset="55%" stop-color="#14B8A6" />
+                  <stop offset="100%" stop-color="#0F766E" />
+                </radialGradient>
+              </defs>
+              <rect x="44" y="242" width="592" height="190" rx="22" fill="#F0FDFA" stroke="#141414" stroke-width="3" />
+              <text x="72" y="280" font-size="20" font-weight="900" fill="#0F766E">실제 3D 공간의 전자쌍 영역 (풍선 모형)</text>
+              <!-- Left balloon -->
+              <ellipse cx="222" cy="346" rx="108" ry="56" fill="url(#balTeal)" stroke="#141414" stroke-width="3.5" opacity="0.92" />
+              <ellipse cx="192" cy="326" rx="34" ry="12" fill="#FFFFFF" opacity="0.45" />
+              <!-- Right balloon -->
+              <ellipse cx="458" cy="346" rx="108" ry="56" fill="url(#balTeal)" stroke="#141414" stroke-width="3.5" opacity="0.92" />
+              <ellipse cx="428" cy="326" rx="34" ry="12" fill="#FFFFFF" opacity="0.45" />
+              <!-- Central knot -->
+              <circle cx="340" cy="346" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="4" />
+              <text x="340" y="354" text-anchor="middle" font-size="21" font-weight="900" fill="#141414">A</text>
+            </svg>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card">
+              <small>루이스 점 표기의 한계</small>
+              <h3>전자는 멈춰 있는 점이 아니다</h3>
+              <p>실제 전자는 원자핵 주위에서 매우 빠르게 운동하며 일정한 부피를 차지하는 <span class="blank-pill" data-blank>전자 구름</span>을 형성한다.</p>
+            </div>
+            <div class="ed-card info-card highlight">
+              <small>풍선 모형 비유</small>
+              <h3>전자쌍이 차지하는 공간 = 팽팽한 풍선</h3>
+              <p>한 매듭에 묶인 팽팽한 풍선들이 서로 겹치지 않고 밀어내며 자리를 잡듯, 전자쌍 영역도 <span class="blank-pill" data-blank>서로의 공간을 밀어내며</span> 배치된다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: VSEPR PRINCIPLE ==================== -->
+      <section class="slide" data-title="핵심 개념 1 · 전자쌍 반발 이론 (VSEPR)">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 1</span>
+            <h2>전자쌍 반발 이론 (VSEPR Theory)</h2>
+          </div>
+        </div>
+        <div class="center-stage" style="gap:28px">
+          <div class="ed-card" style="width:100%;padding:34px 44px;display:grid;grid-template-columns:0.95fr 1.05fr;gap:40px;align-items:center">
+            <svg viewBox="0 0 560 320" width="100%" height="310" aria-label="음전하를 띤 전자쌍의 정전기적 반발 도식">
+              <!-- Repulsion field arcs -->
+              <path d="M 244 102 Q 280 160 244 218" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-dasharray="7 6" />
+              <path d="M 316 102 Q 280 160 316 218" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-dasharray="7 6" />
+              <!-- Left electron pair cloud -->
+              <ellipse cx="152" cy="160" rx="88" ry="62" fill="#D6F5F0" stroke="#0F766E" stroke-width="4" />
+              <circle cx="132" cy="160" r="17" fill="#0F766E" stroke="#141414" stroke-width="3" />
+              <text x="132" y="167" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">−</text>
+              <circle cx="172" cy="160" r="17" fill="#0F766E" stroke="#141414" stroke-width="3" />
+              <text x="172" y="167" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">−</text>
+              <!-- Right electron pair cloud -->
+              <ellipse cx="408" cy="160" rx="88" ry="62" fill="#D6F5F0" stroke="#0F766E" stroke-width="4" />
+              <circle cx="388" cy="160" r="17" fill="#0F766E" stroke="#141414" stroke-width="3" />
+              <text x="388" y="167" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">−</text>
+              <circle cx="428" cy="160" r="17" fill="#0F766E" stroke="#141414" stroke-width="3" />
+              <text x="428" y="167" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">−</text>
+              <!-- Outward repulsion arrows -->
+              <g stroke="#E11D48" stroke-width="6" stroke-linecap="round" fill="none">
+                <line x1="110" y1="262" x2="40" y2="262" />
+                <polyline points="56,248 38,262 56,276" />
+                <line x1="450" y1="262" x2="520" y2="262" />
+                <polyline points="504,248 522,262 504,276" />
+              </g>
+              <text x="280" y="270" text-anchor="middle" font-size="22" font-weight="900" fill="#E11D48">정전기적 반발력 (척력)</text>
+              <text x="280" y="42" text-anchor="middle" font-size="20" font-weight="800" fill="#3F3F46">Valence Shell Electron Pair Repulsion</text>
+            </svg>
+            <div style="text-align:left;display:flex;flex-direction:column;gap:22px">
+              <div style="font-size:32px;font-weight:900;line-height:1.48;color:var(--ink)">
+                중심 원자 주위의 전자쌍들은 모두 <span class="blank-pill" data-blank>음(−)전하</span>를 띠고 있어 서로 밀어내므로, 반발력을 최소화하기 위해 <span class="blank-pill" data-blank>가능한 한 가장 멀리</span> 떨어져 배치된다.
+              </div>
+              <div style="padding:18px 22px;border-radius:16px;background:var(--bg-subtle);border:2.5px solid var(--ink);font-size:22px;font-weight:800;color:var(--ink-2);line-height:1.5">
+                이 반발력의 평형 배치가 곧 분자의 <b>3차원 입체 구조</b>와 <b>결합각</b>을 결정한다.
+              </div>
+            </div>
+          </div>
+          <div class="eq-banner unit" style="width:100%;font-size:30px">
+            전자쌍 수(전자 영역 수) 확인 → 반발력 최소화 배치 → 분자 구조 · 결합각 결정
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: BALLOON 2 & 3 ==================== -->
+      <section class="slide" data-title="풍선 모형 ① · 전자 영역 2개와 3개">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">풍선 모형 탐구 ①</span>
+            <h2>풍선 2개와 3개를 한 점에 묶으면 어떤 모양일까?</h2>
+          </div>
+        </div>
+        <div class="two-grid">
+          <!-- 2 Balloons -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:320px;background:#F8FAFC">
+              <span class="tri-origin">전자 영역 2개</span>
+              <svg viewBox="0 0 600 280" width="100%" height="100%" aria-label="풍선 2개 선형 180도 배치">
+                <defs>
+                  <radialGradient id="b2g" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FEF08A" />
+                    <stop offset="60%" stop-color="#FACC15" />
+                    <stop offset="100%" stop-color="#CA8A04" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="176" cy="162" rx="112" ry="54" fill="url(#b2g)" stroke="#141414" stroke-width="3.5" />
+                <ellipse cx="424" cy="162" rx="112" ry="54" fill="url(#b2g)" stroke="#141414" stroke-width="3.5" />
+                <circle cx="300" cy="162" r="18" fill="#E11D48" stroke="#141414" stroke-width="3.5" />
+                <!-- 180 arc -->
+                <path d="M 222 104 A 78 78 0 0 1 378 104" fill="none" stroke="#0F766E" stroke-width="5" />
+                <text x="300" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#0F766E">360° ÷ 2 = 180°</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>구조: <span class="blank-pill" data-blank>선형</span></h3>
+              <p>중심에서 서로 정반대 방향으로 뻗어 일직선을 이룰 때 반발력이 가장 작아진다.</p>
+            </div>
+            <div class="tri-foot">
+              기준 결합각 · <span class="blank-pill" data-blank style="margin-left:8px">180°</span>
+            </div>
+          </div>
+
+          <!-- 3 Balloons -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:320px;background:#F8FAFC">
+              <span class="tri-origin">전자 영역 3개</span>
+              <svg viewBox="0 0 600 280" width="100%" height="100%" aria-label="풍선 3개 평면 삼각형 120도 배치">
+                <!-- 3 balloons at 90, 210, 330 deg -->
+                <ellipse cx="300" cy="76" rx="46" ry="66" fill="url(#b2g)" stroke="#141414" stroke-width="3.5" />
+                <ellipse cx="222" cy="198" rx="46" ry="66" transform="rotate(-120 222 198)" fill="url(#b2g)" stroke="#141414" stroke-width="3.5" />
+                <ellipse cx="378" cy="198" rx="46" ry="66" transform="rotate(120 378 198)" fill="url(#b2g)" stroke="#141414" stroke-width="3.5" />
+                <circle cx="300" cy="154" r="18" fill="#E11D48" stroke="#141414" stroke-width="3.5" />
+                <!-- 120 arc -->
+                <path d="M 358 122 A 64 64 0 0 1 360 184" fill="none" stroke="#0F766E" stroke-width="5" />
+                <text x="482" y="88" text-anchor="middle" font-size="25" font-weight="900" fill="#0F766E">360° ÷ 3</text>
+                <text x="482" y="122" text-anchor="middle" font-size="28" font-weight="900" fill="#0F766E">= 120°</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>구조: <span class="blank-pill" data-blank>평면 삼각형</span></h3>
+              <p>같은 평면 위에서 정삼각형의 세 꼭짓점 방향으로 균등하게 펼쳐진다.</p>
+            </div>
+            <div class="tri-foot">
+              기준 결합각 · <span class="blank-pill" data-blank style="margin-left:8px">120°</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: BALLOON 4 - 90° VS 109.5° ==================== -->
+      <section class="slide" data-title="풍선 모형 ② · 4개는 왜 90°가 아닐까?">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill unit">풍선 모형 탐구 ② · 인지 갈등</span>
+            <h2>전자 영역이 4개이면 결합각은 90°일까?</h2>
+          </div>
+        </div>
+        <div class="two-grid" style="margin-bottom:18px">
+          <!-- 2D Square (Wrong) -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:310px;background:#FFF1F2">
+              <span class="stage-badge warn">2차원 평면 제한 (불안정)</span>
+              <svg viewBox="0 0 560 280" width="100%" height="100%" aria-label="2D 평면에 갇힌 풍선 4개의 90도 압박">
+                <rect x="130" y="34" width="300" height="212" rx="18" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5" stroke-dasharray="8 6" />
+                <ellipse cx="280" cy="84" rx="40" ry="44" fill="#93C5FD" stroke="#141414" stroke-width="3" />
+                <ellipse cx="280" cy="196" rx="40" ry="44" fill="#93C5FD" stroke="#141414" stroke-width="3" />
+                <ellipse cx="212" cy="140" rx="52" ry="38" fill="#93C5FD" stroke="#141414" stroke-width="3" />
+                <ellipse cx="348" cy="140" rx="52" ry="38" fill="#93C5FD" stroke="#141414" stroke-width="3" />
+                <circle cx="280" cy="140" r="14" fill="#141414" />
+                <!-- 90 degree right angle mark -->
+                <polyline points="280,114 306,114 306,140" fill="none" stroke="#E11D48" stroke-width="4" />
+                <text x="478" y="146" text-anchor="middle" font-size="30" font-weight="900" fill="#E11D48">90°</text>
+              </svg>
+            </div>
+            <div class="tri-body" style="padding:20px 28px">
+              <h3 style="font-size:32px;color:#BE123C">평면 십자 배치 (90°)</h3>
+              <p style="font-size:21px">2차원 평면에 갇히면 360° ÷ 4 = <b>90°</b>로 좁아져 풍선끼리 강하게 부딪히고 반발력이 커진다.</p>
+            </div>
+          </div>
+
+          <!-- 3D Tetrahedral (Correct) -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:310px;background:#F0FDFA">
+              <span class="stage-badge">3차원 공간 도약 (최적 안정)</span>
+              <svg viewBox="0 0 560 280" width="100%" height="100%" aria-label="3D 정사면체 109.5도 배치">
+                <!-- Tetrahedron wireframe guide -->
+                <polygon points="280,36 168,216 392,216" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5" opacity="0.55" />
+                <line x1="280" y1="36" x2="292" y2="246" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5" opacity="0.55" />
+                <line x1="168" y1="216" x2="292" y2="246" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5" opacity="0.55" />
+                <line x1="392" y1="216" x2="292" y2="246" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5" opacity="0.55" />
+                <!-- 4 3D balloons -->
+                <ellipse cx="280" cy="86" rx="38" ry="52" fill="#38BDF8" stroke="#141414" stroke-width="3" opacity="0.88" />
+                <ellipse cx="212" cy="186" rx="36" ry="52" transform="rotate(-128 212 186)" fill="#0284C7" stroke="#141414" stroke-width="3" opacity="0.82" />
+                <ellipse cx="348" cy="186" rx="36" ry="52" transform="rotate(128 348 186)" fill="#0284C7" stroke="#141414" stroke-width="3" opacity="0.82" />
+                <circle cx="280" cy="148" r="15" fill="#141414" />
+                <ellipse cx="288" cy="198" rx="44" ry="46" fill="#7DD3FC" stroke="#141414" stroke-width="3.5" opacity="0.95" />
+                <!-- 109.5 label -->
+                <path d="M 326 112 A 54 54 0 0 1 334 176" fill="none" stroke="#FF5A1F" stroke-width="5" />
+                <rect x="404" y="114" width="114" height="46" rx="12" fill="#D9FF00" stroke="#141414" stroke-width="3" />
+                <text x="461" y="146" text-anchor="middle" font-size="26" font-weight="900" fill="#141414">109.5°</text>
+              </svg>
+            </div>
+            <div class="tri-body" style="padding:20px 28px">
+              <h3 style="font-size:32px;color:var(--unit-ac)">입체 <span class="blank-pill" data-blank>정사면체</span> (109.5°)</h3>
+              <p style="font-size:21px">3차원 공간의 네 꼭짓점으로 퍼지면 평면 90°보다 <b>19.5° 더 넓은</b> <span class="blank-pill" data-blank>109.5°</span>를 확보한다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-box" data-flip-card>
+          <div class="rv-body">
+            실제 분자는 2차원 종이 위가 아닌 <b>3차원 공간</b>에 존재하므로, 전자 영역 4개는 평면 90°가 아니라 <b>109.5° 정사면체</b>로 배치된다.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: NO LONE PAIRS (SINGLE BONDS) ==================== -->
+      <section class="slide" data-title="비공유 전자쌍이 없는 분자 (단일 결합)">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">기본 구조 ①</span>
+            <h2>중심 원자에 비공유 전자쌍이 없는 분자</h2>
+          </div>
+        </div>
+        <div class="tri-grid">
+          <!-- BeF2 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#FFFFFF">
+              <span class="tri-origin">공유 2 · 비공유 0</span>
+              <svg viewBox="0 0 440 240" width="100%" height="100%" aria-label="BeF2 선형 분자 구조">
+                <line x1="112" y1="130" x2="328" y2="130" stroke="#141414" stroke-width="8" />
+                <circle cx="220" cy="130" r="32" fill="#8B5CF6" stroke="#141414" stroke-width="3.5" />
+                <text x="220" y="139" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">Be</text>
+                <circle cx="104" cy="130" r="34" fill="#10B981" stroke="#141414" stroke-width="3.5" />
+                <text x="104" y="140" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">F</text>
+                <circle cx="336" cy="130" r="34" fill="#10B981" stroke="#141414" stroke-width="3.5" />
+                <text x="336" y="140" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">F</text>
+                <path d="M 164 88 A 60 60 0 0 1 276 88" fill="none" stroke="#FF5A1F" stroke-width="4" />
+                <text x="220" y="66" text-anchor="middle" font-size="23" font-weight="900" fill="#FF5A1F">180°</text>
+                <text x="220" y="214" text-anchor="middle" font-size="20" font-weight="800" fill="#64748B">F — Be — F</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>BeF<sub>2</sub></h3>
+              <p>중심 Be 주위에 전자 영역 <b>2개</b>가 양쪽으로 펼쳐진다.</p>
+              <div class="tri-eq">분자 구조: <span class="blank-pill" data-blank>선형</span></div>
+            </div>
+            <div class="tri-foot">결합각 · <span class="blank-pill" data-blank style="margin-left:8px">180°</span></div>
+          </div>
+
+          <!-- BF3 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#FFFFFF">
+              <span class="tri-origin">공유 3 · 비공유 0</span>
+              <svg viewBox="0 0 440 240" width="100%" height="100%" aria-label="BF3 평면 삼각형 분자 구조">
+                <line x1="220" y1="136" x2="220" y2="54" stroke="#141414" stroke-width="8" />
+                <line x1="220" y1="136" x2="136" y2="184" stroke="#141414" stroke-width="8" />
+                <line x1="220" y1="136" x2="304" y2="184" stroke="#141414" stroke-width="8" />
+                <path d="M 220 94 A 42 42 0 0 1 257 158" fill="none" stroke="#FF5A1F" stroke-width="4" />
+                <text x="284" y="106" text-anchor="middle" font-size="22" font-weight="900" fill="#FF5A1F">120°</text>
+                <circle cx="220" cy="136" r="30" fill="#F59E0B" stroke="#141414" stroke-width="3.5" />
+                <text x="220" y="145" text-anchor="middle" font-size="25" font-weight="900" fill="#141414">B</text>
+                <circle cx="220" cy="50" r="29" fill="#10B981" stroke="#141414" stroke-width="3.5" />
+                <text x="220" y="59" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">F</text>
+                <circle cx="132" cy="186" r="29" fill="#10B981" stroke="#141414" stroke-width="3.5" />
+                <text x="132" y="195" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">F</text>
+                <circle cx="308" cy="186" r="29" fill="#10B981" stroke="#141414" stroke-width="3.5" />
+                <text x="308" y="195" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">F</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>BF<sub>3</sub></h3>
+              <p>중심 B 주위에 전자 영역 <b>3개</b>가 평면 정삼각형을 이룬다.</p>
+              <div class="tri-eq">분자 구조: <span class="blank-pill" data-blank>평면 삼각형</span></div>
+            </div>
+            <div class="tri-foot">결합각 · <span class="blank-pill" data-blank style="margin-left:8px">120°</span></div>
+          </div>
+
+          <!-- CH4 / CCl4 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:290px;background:#FFFFFF">
+              <span class="tri-origin">공유 4 · 비공유 0</span>
+              <svg viewBox="0 0 440 240" width="100%" height="100%" aria-label="CH4 정사면체 분자 구조">
+                <!-- Tetrahedron dashed outline -->
+                <polygon points="220,40 124,188 316,188" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 4" opacity="0.55" />
+                <line x1="220" y1="130" x2="220" y2="46" stroke="#141414" stroke-width="8" />
+                <line x1="220" y1="130" x2="128" y2="186" stroke="#141414" stroke-width="7" />
+                <line x1="220" y1="130" x2="312" y2="186" stroke="#141414" stroke-width="7" />
+                <line x1="220" y1="130" x2="248" y2="206" stroke="#141414" stroke-width="9" />
+                <path d="M 220 88 A 42 42 0 0 1 258 152" fill="none" stroke="#FF5A1F" stroke-width="4" />
+                <text x="304" y="98" text-anchor="middle" font-size="21" font-weight="900" fill="#FF5A1F">109.5°</text>
+                <circle cx="220" cy="44" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="220" y="52" text-anchor="middle" font-size="21" font-weight="900">H</text>
+                <circle cx="126" cy="188" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="126" y="196" text-anchor="middle" font-size="21" font-weight="900">H</text>
+                <circle cx="314" cy="188" r="24" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="314" y="196" text-anchor="middle" font-size="21" font-weight="900">H</text>
+                <circle cx="220" cy="130" r="30" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="220" y="139" text-anchor="middle" font-size="25" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="248" cy="208" r="26" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="248" y="216" text-anchor="middle" font-size="22" font-weight="900">H</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>CH<sub>4</sub> · CCl<sub>4</sub></h3>
+              <p>중심 C 주위에 전자 영역 <b>4개</b>가 3차원 입체로 배치된다.</p>
+              <div class="tri-eq">분자 구조: <span class="blank-pill" data-blank>정사면체</span></div>
+            </div>
+            <div class="tri-foot">결합각 · <span class="blank-pill" data-blank style="margin-left:8px">109.5°</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: MULTIPLE BONDS AS 1 DOMAIN ==================== -->
+      <section class="slide" data-title="다중 결합과 전자 영역 규칙">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill unit">VSEPR 핵심 약속</span>
+            <h2>이중 결합 · 삼중 결합은 전자 영역 몇 개로 셀까?</h2>
+          </div>
+        </div>
+        <div class="eq-banner lime" style="width:100%;font-size:29px;margin-bottom:22px;padding:20px 30px">
+          이중 결합(=)과 삼중 결합(≡)은 같은 방향에 묶여 있으므로 <span class="blank-pill" data-blank>1개의 전자 영역</span>으로 취급한다
+        </div>
+        <div class="two-grid">
+          <!-- CO2 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:285px;background:#F8FAFC">
+              <span class="tri-origin">공유 4쌍 → 전자 영역 2개</span>
+              <svg viewBox="0 0 560 250" width="100%" height="100%" aria-label="CO2 이중 결합 영역과 선형 180도">
+                <!-- 2 electron domain clouds -->
+                <ellipse cx="195" cy="134" rx="84" ry="44" fill="#D6F5F0" stroke="#0F766E" stroke-width="3" stroke-dasharray="6 4" />
+                <ellipse cx="365" cy="134" rx="84" ry="44" fill="#D6F5F0" stroke="#0F766E" stroke-width="3" stroke-dasharray="6 4" />
+                <!-- Double bonds -->
+                <line x1="128" y1="124" x2="262" y2="124" stroke="#141414" stroke-width="7" />
+                <line x1="128" y1="144" x2="262" y2="144" stroke="#141414" stroke-width="7" />
+                <line x1="298" y1="124" x2="432" y2="124" stroke="#141414" stroke-width="7" />
+                <line x1="298" y1="144" x2="432" y2="144" stroke="#141414" stroke-width="7" />
+                <!-- Atoms -->
+                <circle cx="114" cy="134" r="36" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                <text x="114" y="145" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                <circle cx="280" cy="134" r="34" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="280" y="145" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="446" cy="134" r="36" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                <text x="446" y="145" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">O</text>
+                <text x="280" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="#FF5A1F">O = C = O (180°)</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>이산화 탄소 (CO<sub>2</sub>)</h3>
+              <p>공유 전자쌍은 총 4쌍이지만 결합 원자 방향이 <b>2곳</b>이므로 전자 영역 2개로 본다.</p>
+            </div>
+            <div class="tri-foot">
+              구조: <span class="blank-pill" data-blank>선형</span> · 결합각 <span class="blank-pill" data-blank>180°</span>
+            </div>
+          </div>
+
+          <!-- HCN -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:285px;background:#F8FAFC">
+              <span class="tri-origin">공유 4쌍 → 전자 영역 2개</span>
+              <svg viewBox="0 0 560 250" width="100%" height="100%" aria-label="HCN 삼중 결합 영역과 선형 180도">
+                <ellipse cx="195" cy="134" rx="74" ry="34" fill="#D6F5F0" stroke="#0F766E" stroke-width="3" stroke-dasharray="6 4" />
+                <ellipse cx="365" cy="134" rx="84" ry="48" fill="#D6F5F0" stroke="#0F766E" stroke-width="3" stroke-dasharray="6 4" />
+                <!-- Single bond -->
+                <line x1="138" y1="134" x2="262" y2="134" stroke="#141414" stroke-width="8" />
+                <!-- Triple bond -->
+                <line x1="298" y1="118" x2="432" y2="118" stroke="#141414" stroke-width="6" />
+                <line x1="298" y1="134" x2="432" y2="134" stroke="#141414" stroke-width="6" />
+                <line x1="298" y1="150" x2="432" y2="150" stroke="#141414" stroke-width="6" />
+                <!-- Atoms -->
+                <circle cx="122" cy="134" r="30" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="122" y="144" text-anchor="middle" font-size="25" font-weight="900" fill="#141414">H</text>
+                <circle cx="280" cy="134" r="34" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="280" y="145" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="446" cy="134" r="36" fill="#2563EB" stroke="#141414" stroke-width="3.5" />
+                <text x="446" y="145" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">N</text>
+                <text x="280" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="#FF5A1F">H — C ≡ N (180°)</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>사이안화 수소 (HCN)</h3>
+              <p>삼중 결합도 하나의 방향에 모인 전자 묶음이므로 중심 C의 전자 영역은 <b>2개</b>이다.</p>
+            </div>
+            <div class="tri-foot">
+              구조: <span class="blank-pill" data-blank>선형</span> · 결합각 <span class="blank-pill" data-blank>180°</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: LONE PAIR REPULSION STRENGTH ==================== -->
+      <section class="slide" data-title="비공유 전자쌍의 반발력 크기 비교">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">핵심 개념 2</span>
+            <h2>왜 비공유 전자쌍의 반발력이 더 클까?</h2>
+          </div>
+        </div>
+        <div class="two-grid" style="margin-bottom:22px">
+          <div class="ed-card visual-stage" style="gap:12px">
+            <span class="stage-badge soft">공유 전자쌍 (날씬한 영역)</span>
+            <svg viewBox="0 0 560 240" width="100%" height="230" aria-label="두 원자핵 사이에 좁게 묶인 공유 전자쌍">
+              <ellipse cx="280" cy="130" rx="140" ry="44" fill="#FEF08A" stroke="#CA8A04" stroke-width="3.5" />
+              <circle cx="136" cy="130" r="36" fill="#475569" stroke="#141414" stroke-width="3.5" />
+              <text x="136" y="139" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">핵 A</text>
+              <circle cx="424" cy="130" r="36" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="424" y="139" text-anchor="middle" font-size="22" font-weight="900" fill="#141414">핵 B</text>
+              <circle cx="264" cy="130" r="9" fill="#141414" /><circle cx="296" cy="130" r="9" fill="#141414" />
+              <text x="280" y="216" text-anchor="middle" font-size="21" font-weight="800" fill="#3F3F46">두 원자핵이 양쪽에서 당겨 좁고 길쭉한 공간 차지</text>
+            </svg>
+          </div>
+          <div class="ed-card visual-stage" style="gap:12px;background:#F0F9FF">
+            <span class="stage-badge warn">비공유 전자쌍 (넓고 뚱뚱한 영역)</span>
+            <svg viewBox="0 0 560 240" width="100%" height="230" aria-label="한 원자핵에만 끌려 넓게 퍼진 비공유 전자쌍">
+              <path d="M 164 130 C 190 42, 410 34, 424 130 C 410 226, 190 218, 164 130 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="4" />
+              <circle cx="152" cy="130" r="38" fill="#2563EB" stroke="#141414" stroke-width="3.5" />
+              <text x="152" y="139" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">중심핵</text>
+              <circle cx="318" cy="112" r="10" fill="#0369A1" /><circle cx="318" cy="148" r="10" fill="#0369A1" />
+              <text x="280" y="228" text-anchor="middle" font-size="21" font-weight="800" fill="#0369A1">중심 원자핵 하나에만 끌려 넓게 퍼져 강한 척력 작용</text>
+            </svg>
+          </div>
+        </div>
+        <div class="rep-order">
+          <div class="rep-box strongest">
+            <small>반발력 가장 큼</small>
+            <b><span class="blank-pill" data-blank>비공유 – 비공유</span></b>
+          </div>
+          <div class="rep-gt">&gt;</div>
+          <div class="rep-box mid">
+            <small>중간 반발력</small>
+            <b><span class="blank-pill" data-blank>비공유 – 공유</span></b>
+          </div>
+          <div class="rep-gt">&gt;</div>
+          <div class="rep-box weak">
+            <small>반발력 가장 작음</small>
+            <b><span class="blank-pill" data-blank>공유 – 공유</span></b>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: NAMING RULE (NUCLEI ONLY) ==================== -->
+      <section class="slide" data-title="분자 구조 명명 약속 · 실제 원자 배열">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">구조 판정 규칙</span>
+            <h2>비공유 전자쌍은 분자 구조 이름에 포함될까?</h2>
+          </div>
+        </div>
+        <div class="split-50-50">
+          <div class="ed-card visual-stage">
+            <span class="stage-badge soft">1. 전체 전자쌍 배치 (4영역 골격)</span>
+            <svg viewBox="0 0 540 380" width="100%" height="360" aria-label="암모니아의 전체 전자쌍 사면체 배치">
+              <!-- Lone pair lobe -->
+              <path d="M 270 180 C 206 116, 206 32, 270 32 C 334 32, 334 116, 270 180 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="4" />
+              <circle cx="254" cy="74" r="8" fill="#0369A1" /><circle cx="286" cy="74" r="8" fill="#0369A1" />
+              <!-- 3 N-H bonds -->
+              <line x1="270" y1="186" x2="152" y2="286" stroke="#141414" stroke-width="8" />
+              <line x1="270" y1="186" x2="388" y2="286" stroke="#141414" stroke-width="8" />
+              <line x1="270" y1="186" x2="270" y2="316" stroke="#141414" stroke-width="9" />
+              <!-- Atoms -->
+              <circle cx="270" cy="186" r="34" fill="#2563EB" stroke="#141414" stroke-width="3.5" />
+              <text x="270" y="196" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">N</text>
+              <circle cx="152" cy="286" r="26" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="152" y="295" text-anchor="middle" font-size="22" font-weight="900">H</text>
+              <circle cx="388" cy="286" r="26" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="388" y="295" text-anchor="middle" font-size="22" font-weight="900">H</text>
+              <circle cx="270" cy="316" r="28" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="270" y="325" text-anchor="middle" font-size="23" font-weight="900">H</text>
+            </svg>
+            <p style="font-size:21px;font-weight:800;color:var(--ink-2)">비공유 전자쌍이 위에서 강하게 밀어내어 기본 골격은 사면체형</p>
+          </div>
+
+          <div class="ed-card visual-stage" style="background:#F0FDFA">
+            <span class="stage-badge">2. 실제 원자핵 배열 (분자 구조 이름)</span>
+            <svg viewBox="0 0 540 380" width="100%" height="360" aria-label="비공유 전자쌍을 제외한 삼각뿔형 원자 배열">
+              <!-- Ghost lone pair -->
+              <path d="M 270 180 C 206 116, 206 32, 270 32 C 334 32, 334 116, 270 180 Z" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.6" />
+              <!-- Triangular pyramid base -->
+              <polygon points="152,286 388,286 270,316" fill="rgba(15, 118, 110, 0.16)" stroke="#0F766E" stroke-width="3" stroke-dasharray="7 5" />
+              <!-- 3 N-H bonds -->
+              <line x1="270" y1="186" x2="152" y2="286" stroke="#141414" stroke-width="8" />
+              <line x1="270" y1="186" x2="388" y2="286" stroke="#141414" stroke-width="8" />
+              <line x1="270" y1="186" x2="270" y2="316" stroke="#141414" stroke-width="9" />
+              <!-- Atoms -->
+              <circle cx="270" cy="186" r="34" fill="#2563EB" stroke="#141414" stroke-width="3.5" />
+              <text x="270" y="196" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF">N</text>
+              <circle cx="152" cy="286" r="26" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="152" y="295" text-anchor="middle" font-size="22" font-weight="900">H</text>
+              <circle cx="388" cy="286" r="26" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="388" y="295" text-anchor="middle" font-size="22" font-weight="900">H</text>
+              <circle cx="270" cy="316" r="28" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="270" y="325" text-anchor="middle" font-size="23" font-weight="900">H</text>
+            </svg>
+            <p style="font-size:21px;font-weight:800;color:var(--ink)">
+              구조 이름은 비공유 영역을 제외하고 <span class="blank-pill" data-blank>실제 원자핵의 배열</span>만으로 결정한다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: AMMONIA (NH3) ==================== -->
+      <section class="slide" data-title="비공유 1쌍 · 암모니아 (NH₃)">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">4영역 시리즈 ②</span>
+            <h2>암모니아 (NH<sub>3</sub>)의 구조와 결합각</h2>
+          </div>
+        </div>
+        <div class="split-46-54">
+          <div class="ed-card visual-stage tinted">
+            <span class="stage-badge soft">공유 3쌍 · 비공유 1쌍</span>
+            <svg viewBox="0 0 560 440" width="100%" height="100%" aria-label="암모니아 삼각뿔형 107도 모형">
+              <!-- Lone pair pushing down -->
+              <path d="M 280 202 C 204 128, 206 34, 280 34 C 354 34, 356 128, 280 202 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="4" />
+              <circle cx="262" cy="84" r="9" fill="#0369A1" /><circle cx="298" cy="84" r="9" fill="#0369A1" />
+              <!-- Repulsion arrows downward -->
+              <path d="M 192 146 Q 160 184 166 226" fill="none" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round" />
+              <polyline points="154,214 166,228 178,214" fill="none" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M 368 146 Q 400 184 394 226" fill="none" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round" />
+              <polyline points="382,214 394,228 406,214" fill="none" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round" />
+              <!-- Base triangle -->
+              <polygon points="146,326 414,326 280,368" fill="rgba(37, 99, 235, 0.1)" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 5" />
+              <!-- Bonds -->
+              <line x1="280" y1="208" x2="146" y2="326" stroke="#141414" stroke-width="9" />
+              <line x1="280" y1="208" x2="414" y2="326" stroke="#141414" stroke-width="9" />
+              <line x1="280" y1="208" x2="280" y2="368" stroke="#141414" stroke-width="10" />
+              <!-- Angle arc -->
+              <path d="M 218 264 A 82 82 0 0 0 342 264" fill="none" stroke="#FF5A1F" stroke-width="5" />
+              <rect x="336" y="236" width="84" height="38" rx="10" fill="#FFE7DC" stroke="#141414" stroke-width="2.5" />
+              <text x="378" y="262" text-anchor="middle" font-size="22" font-weight="900" fill="#C2410C">107°</text>
+              <!-- Atoms -->
+              <circle cx="280" cy="208" r="38" fill="#2563EB" stroke="#141414" stroke-width="4" />
+              <text x="280" y="220" text-anchor="middle" font-size="32" font-weight="900" fill="#FFFFFF">N</text>
+              <circle cx="146" cy="326" r="28" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="146" y="336" text-anchor="middle" font-size="24" font-weight="900">H</text>
+              <circle cx="414" cy="326" r="28" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="414" y="336" text-anchor="middle" font-size="24" font-weight="900">H</text>
+              <circle cx="280" cy="368" r="30" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="280" y="378" text-anchor="middle" font-size="25" font-weight="900">H</text>
+            </svg>
+          </div>
+          <div class="ed-card sheet-card">
+            <div class="sheet-row">
+              <span class="s-k">중심 원자 전자쌍</span>
+              <span class="s-v">공유 <span class="blank-pill" data-blank>3쌍</span> · 비공유 <span class="blank-pill" data-blank>1쌍</span> (총 4영역)</span>
+            </div>
+            <div class="sheet-row">
+              <span class="s-k">반발력 효과</span>
+              <span class="s-v" style="font-size:21px;line-height:1.45">비공유 전자쌍 1쌍이 아래쪽 N—H 공유 전자쌍 3쌍을 강하게 밀어냄</span>
+            </div>
+            <div class="sheet-row accent">
+              <span class="s-k">실제 결합각</span>
+              <span class="s-v">109.5°보다 감소한 <span class="blank-pill" data-blank>107°</span></span>
+            </div>
+            <div class="sheet-row accent">
+              <span class="s-k">분자 구조 이름</span>
+              <span class="s-v"><span class="blank-pill" data-blank>삼각뿔형</span> (입체 분자)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: WATER (H2O) ==================== -->
+      <section class="slide" data-title="비공유 2쌍 · 물 (H₂O)">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">4영역 시리즈 ③</span>
+            <h2>물 (H<sub>2</sub>O)의 구조와 결합각</h2>
+          </div>
+        </div>
+        <div class="split-46-54">
+          <div class="ed-card visual-stage tinted">
+            <span class="stage-badge soft">공유 2쌍 · 비공유 2쌍</span>
+            <svg viewBox="0 0 560 440" width="100%" height="100%" aria-label="물 분자 굽은형 104.5도 모형">
+              <!-- Two lone pair lobes -->
+              <g transform="rotate(-34 280 212)">
+                <path d="M 280 206 C 214 134, 218 46, 280 46 C 342 46, 346 134, 280 206 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="4" opacity="0.92" />
+                <circle cx="264" cy="96" r="8" fill="#0369A1" /><circle cx="296" cy="96" r="8" fill="#0369A1" />
+              </g>
+              <g transform="rotate(34 280 212)">
+                <path d="M 280 206 C 214 134, 218 46, 280 46 C 342 46, 346 134, 280 206 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="4" opacity="0.92" />
+                <circle cx="264" cy="96" r="8" fill="#0369A1" /><circle cx="296" cy="96" r="8" fill="#0369A1" />
+              </g>
+              <!-- Strong repulsion indicator between lone pairs -->
+              <path d="M 252 62 Q 280 42 308 62" fill="none" stroke="#E11D48" stroke-width="4" />
+              <!-- O-H bonds -->
+              <line x1="280" y1="212" x2="152" y2="352" stroke="#141414" stroke-width="10" stroke-linecap="round" />
+              <line x1="280" y1="212" x2="408" y2="352" stroke="#141414" stroke-width="10" stroke-linecap="round" />
+              <!-- Angle arc -->
+              <path d="M 222 276 A 84 84 0 0 0 338 276" fill="rgba(255, 90, 31, 0.14)" stroke="#FF5A1F" stroke-width="5" />
+              <rect x="226" y="316" width="108" height="40" rx="10" fill="#FFE7DC" stroke="#141414" stroke-width="2.5" />
+              <text x="280" y="344" text-anchor="middle" font-size="23" font-weight="900" fill="#C2410C">104.5°</text>
+              <!-- Atoms -->
+              <circle cx="280" cy="212" r="40" fill="#EF4444" stroke="#141414" stroke-width="4" />
+              <text x="280" y="224" text-anchor="middle" font-size="33" font-weight="900" fill="#FFFFFF">O</text>
+              <circle cx="152" cy="352" r="30" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="152" y="362" text-anchor="middle" font-size="25" font-weight="900">H</text>
+              <circle cx="408" cy="352" r="30" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="408" y="362" text-anchor="middle" font-size="25" font-weight="900">H</text>
+            </svg>
+          </div>
+          <div class="ed-card sheet-card">
+            <div class="sheet-row">
+              <span class="s-k">중심 원자 전자쌍</span>
+              <span class="s-v">공유 <span class="blank-pill" data-blank>2쌍</span> · 비공유 <span class="blank-pill" data-blank>2쌍</span> (총 4영역)</span>
+            </div>
+            <div class="sheet-row">
+              <span class="s-k">반발력 효과</span>
+              <span class="s-v" style="font-size:21px;line-height:1.45">비공유 전자쌍 2쌍이 서로 밀어내며 O—H 결합을 NH<sub>3</sub>보다 더 강하게 압축</span>
+            </div>
+            <div class="sheet-row accent">
+              <span class="s-k">실제 결합각</span>
+              <span class="s-v">107°보다 더 작아진 <span class="blank-pill" data-blank>104.5°</span></span>
+            </div>
+            <div class="sheet-row accent">
+              <span class="s-k">분자 구조 이름</span>
+              <span class="s-v"><span class="blank-pill" data-blank>굽은형</span> (원자 3개 → 평면 분자)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 14: 4-DOMAIN SERIES COMPARISON ==================== -->
+      <section class="slide" data-title="4영역 시리즈 비교 · CH₄ → NH₃ → H₂O">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill unit">핵심 비교 · 2주기 수소화물</span>
+            <h2>CH<sub>4</sub> · NH<sub>3</sub> · H<sub>2</sub>O 결합각이 줄어드는 규칙</h2>
+          </div>
+        </div>
+        <div class="tri-grid">
+          <!-- CH4 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:245px;background:#FFFFFF">
+              <span class="tri-origin">비공유 0쌍</span>
+              <svg viewBox="0 0 380 210" width="100%" height="100%" aria-label="CH4 정사면체 109.5도">
+                <line x1="190" y1="114" x2="190" y2="42" stroke="#141414" stroke-width="7" />
+                <line x1="190" y1="114" x2="112" y2="162" stroke="#141414" stroke-width="7" />
+                <line x1="190" y1="114" x2="268" y2="162" stroke="#141414" stroke-width="7" />
+                <line x1="190" y1="114" x2="212" y2="180" stroke="#141414" stroke-width="8" />
+                <circle cx="190" cy="40" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="110" cy="164" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="270" cy="164" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="190" cy="114" r="26" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="190" y="122" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="212" cy="182" r="22" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="tri-body" style="padding:20px 26px;gap:10px">
+              <h3 style="font-size:34px">CH<sub>4</sub> · 정사면체</h3>
+              <p style="font-size:21px">공유 4쌍 · 비공유 0쌍</p>
+              <div class="tri-eq" style="text-align:center;font-size:28px;color:var(--unit-ac)">109.5°</div>
+            </div>
+            <div class="tri-foot soft">완전한 입체 대칭</div>
+          </div>
+
+          <!-- NH3 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:245px;background:#FFFFFF">
+              <span class="tri-origin">비공유 1쌍</span>
+              <svg viewBox="0 0 380 210" width="100%" height="100%" aria-label="NH3 삼각뿔형 107도">
+                <path d="M 190 112 C 148 64, 152 20, 190 20 C 228 20, 232 64, 190 112 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="3" />
+                <circle cx="180" cy="48" r="5" fill="#0369A1" /><circle cx="200" cy="48" r="5" fill="#0369A1" />
+                <line x1="190" y1="118" x2="112" y2="170" stroke="#141414" stroke-width="7" />
+                <line x1="190" y1="118" x2="268" y2="170" stroke="#141414" stroke-width="7" />
+                <line x1="190" y1="118" x2="190" y2="184" stroke="#141414" stroke-width="8" />
+                <circle cx="190" cy="118" r="26" fill="#2563EB" stroke="#141414" stroke-width="3.5" />
+                <text x="190" y="126" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">N</text>
+                <circle cx="112" cy="170" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="268" cy="170" r="20" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="190" cy="184" r="21" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="tri-body" style="padding:20px 26px;gap:10px">
+              <h3 style="font-size:34px">NH<sub>3</sub> · 삼각뿔형</h3>
+              <p style="font-size:21px">공유 3쌍 · 비공유 1쌍</p>
+              <div class="tri-eq" style="text-align:center;font-size:28px;color:var(--unit-ac)">
+                <span class="blank-pill" data-blank>107°</span>
+              </div>
+            </div>
+            <div class="tri-foot soft">비공유 1쌍의 반발력 작용</div>
+          </div>
+
+          <!-- H2O -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:245px;background:#FFFFFF">
+              <span class="tri-origin">비공유 2쌍</span>
+              <svg viewBox="0 0 380 210" width="100%" height="100%" aria-label="H2O 굽은형 104.5도">
+                <g transform="rotate(-32 190 118)">
+                  <path d="M 190 112 C 152 68, 156 24, 190 24 C 224 24, 228 68, 190 112 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="3" />
+                  <circle cx="182" cy="52" r="5" fill="#0369A1" /><circle cx="198" cy="52" r="5" fill="#0369A1" />
+                </g>
+                <g transform="rotate(32 190 118)">
+                  <path d="M 190 112 C 152 68, 156 24, 190 24 C 224 24, 228 68, 190 112 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="3" />
+                  <circle cx="182" cy="52" r="5" fill="#0369A1" /><circle cx="198" cy="52" r="5" fill="#0369A1" />
+                </g>
+                <line x1="190" y1="118" x2="122" y2="180" stroke="#141414" stroke-width="8" />
+                <line x1="190" y1="118" x2="258" y2="180" stroke="#141414" stroke-width="8" />
+                <circle cx="190" cy="118" r="26" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                <text x="190" y="126" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">O</text>
+                <circle cx="122" cy="180" r="21" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+                <circle cx="258" cy="180" r="21" fill="#FFFFFF" stroke="#141414" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="tri-body" style="padding:20px 26px;gap:10px">
+              <h3 style="font-size:34px">H<sub>2</sub>O · 굽은형</h3>
+              <p style="font-size:21px">공유 2쌍 · 비공유 2쌍</p>
+              <div class="tri-eq" style="text-align:center;font-size:28px;color:var(--unit-ac)">
+                <span class="blank-pill" data-blank>104.5°</span>
+              </div>
+            </div>
+            <div class="tri-foot soft">비공유 2쌍의 강한 압축</div>
+          </div>
+        </div>
+        <div class="trend-bar">
+          <span>전자 영역은 모두 4개로 같지만, 중심 원자 비공유 전자쌍 수 <span class="lime-hl">0 → 1 → 2</span></span>
+          <span>결합각 <span class="blank-pill" data-blank>109.5° &gt; 107° &gt; 104.5°</span></span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: INTERACTIVE 3D VSEPR EXPLORER ==================== -->
+      <section class="slide" data-title="가상 실험 · 3D 분자 회전 및 결합각 탐구기">
+        <div class="slide-head" style="margin-bottom:16px">
+          <div>
+            <span class="kicker-pill unit">가상 실험 · 3D VSEPR</span>
+            <h2>3D 분자 회전 &amp; 결합각 탐구기</h2>
+          </div>
+          <div style="font-size:19px;font-weight:800;color:var(--ink-muted)">
+            화면 드래그로 3차원 회전 · 비공유 전자쌍 로브 표시 전환
+          </div>
+        </div>
+        <div class="vsepr-layout">
+          <div class="ed-card vsepr-stage">
+            <div class="mol-tabs" id="vseprTabs">
+              <button class="mol-btn" data-mol="BeF2">BeF<sub>2</sub></button>
+              <button class="mol-btn" data-mol="CO2">CO<sub>2</sub></button>
+              <button class="mol-btn" data-mol="BF3">BF<sub>3</sub></button>
+              <button class="mol-btn" data-mol="CH2O">CH<sub>2</sub>O</button>
+              <button class="mol-btn on" data-mol="CH4">CH<sub>4</sub></button>
+              <button class="mol-btn" data-mol="NH3">NH<sub>3</sub></button>
+              <button class="mol-btn" data-mol="H2O">H<sub>2</sub>O</button>
+              <button class="mol-btn" data-mol="HCN">HCN</button>
+            </div>
+            <canvas id="vseprCanvas" width="940" height="520"></canvas>
+            <div class="vsepr-ctrls">
+              <div class="ctrl-row">
+                <button class="pill-btn on" id="toggleLoneBtn">비공유 전자쌍 로브: 표시</button>
+                <button class="pill-btn on" id="toggleAutoBtn">자동 회전: 켜짐</button>
+              </div>
+              <button class="pill-btn" id="resetViewBtn">시점 초기화</button>
+            </div>
+          </div>
+
+          <div class="ed-card vsepr-readout">
+            <div class="vsepr-head">
+              <h3 id="vMolTitle">CH<sub>4</sub> · 메테인</h3>
+              <span class="vsepr-tag" id="vMolDim">입체 분자</span>
+            </div>
+            <div class="vsepr-stats">
+              <div class="vstat">
+                <small>중심 원자 전자 영역</small>
+                <b id="vDomains">4개</b>
+              </div>
+              <div class="vstat">
+                <small>중심 원자 비공유 전자쌍</small>
+                <b id="vLone">0쌍</b>
+              </div>
+              <div class="vstat">
+                <small>분자 구조 이름</small>
+                <b id="vShape" style="font-size:24px">정사면체</b>
+              </div>
+              <div class="vstat">
+                <small>결합각</small>
+                <b id="vAngle">109.5°</b>
+              </div>
+            </div>
+            <div class="vsepr-note" id="vNote">
+              중심 탄소 주위에 4개의 단일 결합 영역이 대칭으로 배치되어 3차원 정사면체(109.5°)를 이룹니다.
+            </div>
+            <div class="atom-legend">
+              <span class="leg-dot"><i style="background:#475569"></i>C</span>
+              <span class="leg-dot"><i style="background:#FFFFFF"></i>H</span>
+              <span class="leg-dot"><i style="background:#EF4444"></i>O</span>
+              <span class="leg-dot"><i style="background:#2563EB"></i>N</span>
+              <span class="leg-dot"><i style="background:#10B981"></i>F</span>
+              <span class="leg-dot"><i style="background:#F59E0B"></i>B</span>
+              <span class="leg-dot"><i style="background:#8B5CF6"></i>Be</span>
+              <span class="leg-dot"><i style="background:#7DD3FC;border-style:dashed"></i>비공유 로브</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: CH2O FINE BOND ANGLE COMPARISON ==================== -->
+      <!-- ==================== PhET 가상 실험: 3D 분자 모양 (VSEPR) ==================== -->
+      <section class="slide" data-title="PhET 가상 실험 · 3D 분자 모양과 결합각">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">PhET 한국어 시뮬레이션</div>
+            <h2>전자쌍을 직접 붙이며 돌려보는 <span class="ac">3D 분자 모양 (VSEPR)</span></h2>
+          </div>
+          <div class="phet-bar">
+            <button type="button" class="phet-btn dark" data-phet-fs>전체화면</button>
+            <button type="button" class="phet-btn" data-phet-reset>초기화</button>
+            <a class="phet-btn" href="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_ko.html" target="_blank" rel="noopener">새 탭 ↗</a>
+          </div>
+        </div>
+        <div class="phet-shell">
+          <iframe data-phet-src="https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_ko.html" title="PhET 분자 모양 3D" allowfullscreen></iframe>
+        </div>
+        <div class="phet-tip">
+          <span>수업 활용: <b>모형</b> 탭에서 결합각·비공유 전자쌍을 켜고 4영역(CH₄→NH₃→H₂O)을 만든 뒤, <b>실제 분자</b> 탭에서 실제 각도(109.5°→107°→104.5°)를 비교해 보세요.</span>
+          <span style="font-size:15px;color:var(--ink-2)">PhET Interactive Simulations · CC-BY 4.0</span>
+        </div>
+      </section>
+
+      <section class="slide" data-title="다중 결합과 결합각 미세 비교 · CH₂O">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">심화 탐구 · 폼알데하이드</span>
+            <h2>CH<sub>2</sub>O의 세 결합각은 모두 정확히 120°일까?</h2>
+          </div>
+        </div>
+        <div class="split-46-54">
+          <div class="ed-card visual-stage tinted">
+            <span class="stage-badge soft">이중 결합 영역 vs 단일 결합 영역</span>
+            <svg viewBox="0 0 580 440" width="100%" height="100%" aria-label="폼알데하이드 CH2O 이중 결합 반발력에 의한 결합각 미세 차이">
+              <!-- Thick C=O cloud -->
+              <ellipse cx="290" cy="144" rx="56" ry="72" fill="#FDE68A" stroke="#D97706" stroke-width="3.5" opacity="0.88" />
+              <!-- Thin C-H clouds -->
+              <ellipse cx="212" cy="296" rx="28" ry="62" transform="rotate(32 212 296)" fill="#D6F5F0" stroke="#0F766E" stroke-width="2.5" />
+              <ellipse cx="368" cy="296" rx="28" ry="62" transform="rotate(-32 368 296)" fill="#D6F5F0" stroke="#0F766E" stroke-width="2.5" />
+              <!-- Double bond C=O -->
+              <line x1="278" y1="106" x2="278" y2="216" stroke="#141414" stroke-width="7" />
+              <line x1="302" y1="106" x2="302" y2="216" stroke="#141414" stroke-width="7" />
+              <!-- Single bonds C-H -->
+              <line x1="290" y1="234" x2="174" y2="342" stroke="#141414" stroke-width="8" />
+              <line x1="290" y1="234" x2="406" y2="342" stroke="#141414" stroke-width="8" />
+              <!-- Angle arcs -->
+              <path d="M 358 176 A 88 88 0 0 1 364 294" fill="none" stroke="#E11D48" stroke-width="5" />
+              <rect x="378" y="182" width="146" height="44" rx="12" fill="#FFE4E6" stroke="#141414" stroke-width="2.5" />
+              <text x="451" y="212" text-anchor="middle" font-size="22" font-weight="900" fill="#BE123C">&gt; 120°</text>
+
+              <path d="M 232 288 A 76 76 0 0 0 348 288" fill="none" stroke="#0F766E" stroke-width="5" />
+              <rect x="220" y="346" width="140" height="44" rx="12" fill="#D6F5F0" stroke="#141414" stroke-width="2.5" />
+              <text x="290" y="376" text-anchor="middle" font-size="22" font-weight="900" fill="#0F766E">&lt; 120°</text>
+              <!-- Atoms -->
+              <circle cx="290" cy="84" r="38" fill="#EF4444" stroke="#141414" stroke-width="4" />
+              <text x="290" y="96" text-anchor="middle" font-size="31" font-weight="900" fill="#FFFFFF">O</text>
+              <circle cx="290" cy="234" r="34" fill="#475569" stroke="#141414" stroke-width="4" />
+              <text x="290" y="246" text-anchor="middle" font-size="29" font-weight="900" fill="#FFFFFF">C</text>
+              <circle cx="174" cy="342" r="28" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="174" y="352" text-anchor="middle" font-size="24" font-weight="900">H</text>
+              <circle cx="406" cy="342" r="28" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              <text x="406" y="352" text-anchor="middle" font-size="24" font-weight="900">H</text>
+            </svg>
+          </div>
+          <div class="ed-card sheet-card">
+            <div class="sheet-row">
+              <span class="s-k">기본 분자 구조</span>
+              <span class="s-v">전자 영역 3개 (비공유 0) → <span class="blank-pill" data-blank>평면 삼각형</span></span>
+            </div>
+            <div class="sheet-row">
+              <span class="s-k">반발력 비교</span>
+              <span class="s-v" style="font-size:21px;line-height:1.45"><b>C=O 이중 결합</b>은 공유 전자가 4개로 전자 밀도가 높아, <b>C—H 단일 결합</b>보다 반발력이 더 크다.</span>
+            </div>
+            <div class="sheet-row accent">
+              <span class="s-k">∠H—C—H 크기</span>
+              <span class="s-v"><span class="blank-pill" data-blank>120°보다 작다</span> (약 116°)</span>
+            </div>
+            <div class="sheet-row accent">
+              <span class="s-k">∠H—C=O 크기</span>
+              <span class="s-v"><span class="blank-pill" data-blank>120°보다 크다</span> (약 122°)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: 4-STEP DECISION ALGORITHM ==================== -->
+      <section class="slide" data-title="분자 구조 결정 4단계 알고리즘">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <span class="kicker-pill unit">체계적 풀이 전략</span>
+            <h2>분자 구조 결정 4단계 알고리즘</h2>
+          </div>
+        </div>
+        <div class="algo-steps">
+          <div class="algo-step">
+            <span class="algo-num">STEP 1</span>
+            <b>루이스 구조식 작성</b>
+            <p>중심 원자와 주변 원자의 공유 · 비공유 전자쌍 배치</p>
+          </div>
+          <div class="algo-step">
+            <span class="algo-num">STEP 2</span>
+            <b>전자 영역 수 세기</b>
+            <p>이중 · 삼중 결합은 1개의 전자 영역으로 취급</p>
+          </div>
+          <div class="algo-step ac">
+            <span class="algo-num">STEP 3</span>
+            <b>비공유 전자쌍 판정</b>
+            <p>중심 원자에 비공유 전자쌍이 있는지 확인</p>
+          </div>
+          <div class="algo-step ac">
+            <span class="algo-num">STEP 4</span>
+            <b>구조 · 결합각 확정</b>
+            <p>실제 원자핵 배열로 모양과 결합각 결정</p>
+          </div>
+        </div>
+        <div class="tree-branches">
+          <div class="ed-card branch-box no-lp">
+            <div class="branch-hd">
+              <h3>중심 원자 비공유 전자쌍 없음</h3>
+              <span>대칭 구조 3종</span>
+            </div>
+            <div class="branch-list">
+              <div class="branch-item">
+                <span>결합 원자 2개 (BeF<sub>2</sub>, CO<sub>2</sub>, HCN)</span>
+                <span><span class="blank-pill" data-blank>선형 · 180°</span></span>
+              </div>
+              <div class="branch-item">
+                <span>결합 원자 3개 (BF<sub>3</sub>, CH<sub>2</sub>O)</span>
+                <span><span class="blank-pill" data-blank>평면 삼각형 · 120°</span></span>
+              </div>
+              <div class="branch-item">
+                <span>결합 원자 4개 (CH<sub>4</sub>, CCl<sub>4</sub>)</span>
+                <span><span class="blank-pill" data-blank>정사면체 · 109.5°</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card branch-box has-lp">
+            <div class="branch-hd">
+              <h3>중심 원자 비공유 전자쌍 있음</h3>
+              <span>각도 수축 2종 (4영역)</span>
+            </div>
+            <div class="branch-list">
+              <div class="branch-item">
+                <span>공유 3 · 비공유 1 (NH<sub>3</sub>)</span>
+                <span><span class="blank-pill" data-blank>삼각뿔형 · 107°</span></span>
+              </div>
+              <div class="branch-item">
+                <span>공유 2 · 비공유 2 (H<sub>2</sub>O)</span>
+                <span><span class="blank-pill" data-blank>굽은형 · 104.5°</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 18: MULTI-CENTER MOLECULES (C2H2, C2H4) ==================== -->
+      <section class="slide" data-title="중심 원자가 2개인 분자 · C₂H₂와 C₂H₄">
+        <div class="slide-head">
+          <div>
+            <span class="kicker-pill unit">확장 적용</span>
+            <h2>중심 원자가 2개인 탄화수소 분자의 구조</h2>
+          </div>
+        </div>
+        <div class="two-grid">
+          <!-- C2H2 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:295px;background:#FFFFFF">
+              <span class="tri-origin">각 C: 전자 영역 2개</span>
+              <svg viewBox="0 0 580 240" width="100%" height="100%" aria-label="아세틸렌 C2H2 선형 분자 구조">
+                <line x1="94" y1="126" x2="210" y2="126" stroke="#141414" stroke-width="8" />
+                <line x1="230" y1="110" x2="350" y2="110" stroke="#141414" stroke-width="6" />
+                <line x1="230" y1="126" x2="350" y2="126" stroke="#141414" stroke-width="6" />
+                <line x1="230" y1="142" x2="350" y2="142" stroke="#141414" stroke-width="6" />
+                <line x1="370" y1="126" x2="486" y2="126" stroke="#141414" stroke-width="8" />
+                <circle cx="88" cy="126" r="28" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="88" y="135" text-anchor="middle" font-size="24" font-weight="900">H</text>
+                <circle cx="216" cy="126" r="32" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="216" y="136" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="364" cy="126" r="32" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="364" y="136" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="492" cy="126" r="28" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="492" y="135" text-anchor="middle" font-size="24" font-weight="900">H</text>
+                <path d="M 164 82 A 54 54 0 0 1 268 82" fill="none" stroke="#FF5A1F" stroke-width="4" />
+                <text x="216" y="62" text-anchor="middle" font-size="23" font-weight="900" fill="#FF5A1F">180°</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>C<sub>2</sub>H<sub>2</sub> (H—C≡C—H)</h3>
+              <p>두 탄소 원자 모두 전자 영역이 <b>2개</b>(단일 + 삼중)이므로 각각 <b>180° 선형</b>으로 이어진다.</p>
+            </div>
+            <div class="tri-foot">
+              전체 구조 · <span class="blank-pill" data-blank>선형 (평면 분자)</span>
+            </div>
+          </div>
+
+          <!-- C2H4 -->
+          <div class="ed-card tri-card">
+            <div class="tri-visual" style="height:295px;background:#FFFFFF">
+              <span class="tri-origin">각 C: 전자 영역 3개</span>
+              <svg viewBox="0 0 580 240" width="100%" height="100%" aria-label="에텐 C2H4 평면 구조">
+                <rect x="64" y="28" width="452" height="188" rx="18" fill="#F0FDFA" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5" />
+                <line x1="216" y1="112" x2="364" y2="112" stroke="#141414" stroke-width="7" />
+                <line x1="216" y1="132" x2="364" y2="132" stroke="#141414" stroke-width="7" />
+                <line x1="216" y1="122" x2="128" y2="62" stroke="#141414" stroke-width="8" />
+                <line x1="216" y1="122" x2="128" y2="182" stroke="#141414" stroke-width="8" />
+                <line x1="364" y1="122" x2="452" y2="62" stroke="#141414" stroke-width="8" />
+                <line x1="364" y1="122" x2="452" y2="182" stroke="#141414" stroke-width="8" />
+                <circle cx="216" cy="122" r="32" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="216" y="132" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="364" cy="122" r="32" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <text x="364" y="132" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF">C</text>
+                <circle cx="128" cy="62" r="25" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="128" y="71" text-anchor="middle" font-size="22" font-weight="900">H</text>
+                <circle cx="128" cy="182" r="25" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="128" y="191" text-anchor="middle" font-size="22" font-weight="900">H</text>
+                <circle cx="452" cy="62" r="25" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="452" y="71" text-anchor="middle" font-size="22" font-weight="900">H</text>
+                <circle cx="452" cy="182" r="25" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <text x="452" y="191" text-anchor="middle" font-size="22" font-weight="900">H</text>
+                <text x="290" y="70" text-anchor="middle" font-size="22" font-weight="900" fill="#FF5A1F">약 120°</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3>C<sub>2</sub>H<sub>4</sub> (H<sub>2</sub>C=CH<sub>2</sub>)</h3>
+              <p>각 탄소의 전자 영역이 <b>3개</b>(평면 삼각형)이며, 이중 결합이 비틀리지 않아 <b>원자 6개가 한 평면</b>에 놓인다.</p>
+            </div>
+            <div class="tri-foot">
+              전체 구조 · <span class="blank-pill" data-blank>평면 구조 (평면 분자)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 19: WORKED PRACTICE TABLE ==================== -->
+      <section class="slide" data-title="실전 연습 ① · 대표 분자 구조 예측표">
+        <div class="slide-head" style="margin-bottom:16px">
+          <div>
+            <span class="kicker-pill unit">실전 연습 ①</span>
+            <h2>알고리즘으로 대표 분자 구조 완성하기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">전체 정답 보기 / 가리기</button>
+        </div>
+        <div style="flex:1;display:flex;align-items:center">
+          <table class="chem-table compact">
+            <thead>
+              <tr>
+                <th>분자식</th>
+                <th>중심 원자 전자 영역</th>
+                <th>중심 원자 비공유</th>
+                <th>분자 구조</th>
+                <th>결합각</th>
+                <th>평면 / 입체</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="chem-f">CO<sub>2</sub></td>
+                <td>2개 (이중 2)</td>
+                <td>0쌍</td>
+                <td><span class="blank-pill" data-blank>선형</span></td>
+                <td><span class="blank-pill" data-blank>180°</span></td>
+                <td><span class="blank-pill" data-blank>평면</span></td>
+              </tr>
+              <tr>
+                <td class="chem-f">HCN</td>
+                <td>2개 (단일 1 + 삼중 1)</td>
+                <td>0쌍</td>
+                <td><span class="blank-pill" data-blank>선형</span></td>
+                <td><span class="blank-pill" data-blank>180°</span></td>
+                <td><span class="blank-pill" data-blank>평면</span></td>
+              </tr>
+              <tr>
+                <td class="chem-f">CH<sub>2</sub>O</td>
+                <td>3개 (단일 2 + 이중 1)</td>
+                <td>0쌍</td>
+                <td><span class="blank-pill" data-blank>평면 삼각형</span></td>
+                <td><span class="blank-pill" data-blank>약 120°</span></td>
+                <td><span class="blank-pill" data-blank>평면</span></td>
+              </tr>
+              <tr>
+                <td class="chem-f">NH<sub>3</sub></td>
+                <td>4개 (공유 3 + 비공유 1)</td>
+                <td>1쌍</td>
+                <td><span class="blank-pill" data-blank>삼각뿔형</span></td>
+                <td><span class="blank-pill" data-blank>107°</span></td>
+                <td><span class="blank-pill" data-blank>입체</span></td>
+              </tr>
+              <tr>
+                <td class="chem-f">H<sub>2</sub>O</td>
+                <td>4개 (공유 2 + 비공유 2)</td>
+                <td>2쌍</td>
+                <td><span class="blank-pill" data-blank>굽은형</span></td>
+                <td><span class="blank-pill" data-blank>104.5°</span></td>
+                <td><span class="blank-pill" data-blank>평면</span></td>
+              </tr>
+              <tr>
+                <td class="chem-f">C<sub>2</sub>H<sub>2</sub></td>
+                <td>각 C 2개</td>
+                <td>0쌍</td>
+                <td><span class="blank-pill" data-blank>선형</span></td>
+                <td><span class="blank-pill" data-blank>180°</span></td>
+                <td><span class="blank-pill" data-blank>평면</span></td>
+              </tr>
+              <tr>
+                <td class="chem-f">C<sub>2</sub>H<sub>4</sub></td>
+                <td>각 C 3개</td>
+                <td>0쌍</td>
+                <td><span class="blank-pill" data-blank>평면 구조</span></td>
+                <td><span class="blank-pill" data-blank>약 120°</span></td>
+                <td><span class="blank-pill" data-blank>평면</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 20: PLANAR VS 3D MYSTERY CHALLENGE ==================== -->
+      <section class="slide" data-title="실전 연습 ② · 평면 분자 vs 입체 분자">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">실전 연습 ② · 함정 주의</span>
+            <h2>평면 분자일까, 입체 분자일까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-flip-all>전체 카드 열기 / 닫기</button>
+        </div>
+        <div class="center-stage" style="gap:28px">
+          <div class="mystery-quad">
+            <!-- H2O -->
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 180 140" aria-label="물 분자 도형">
+                <line x1="90" y1="48" x2="40" y2="106" stroke="#141414" stroke-width="7" />
+                <line x1="90" y1="48" x2="140" y2="106" stroke="#141414" stroke-width="7" />
+                <circle cx="90" cy="48" r="22" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                <circle cx="40" cy="106" r="16" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <circle cx="140" cy="106" r="16" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              </svg>
+              <span class="m-formula">H<sub>2</sub>O</span>
+              <b>평면 · 굽은형</b>
+            </div>
+            <!-- NH3 -->
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 180 140" aria-label="암모니아 분자 도형">
+                <line x1="90" y1="44" x2="38" y2="104" stroke="#141414" stroke-width="7" />
+                <line x1="90" y1="44" x2="142" y2="104" stroke="#141414" stroke-width="7" />
+                <line x1="90" y1="44" x2="90" y2="118" stroke="#141414" stroke-width="8" />
+                <circle cx="90" cy="44" r="22" fill="#2563EB" stroke="#141414" stroke-width="3.5" />
+                <circle cx="38" cy="104" r="15" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <circle cx="142" cy="104" r="15" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <circle cx="90" cy="118" r="16" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              </svg>
+              <span class="m-formula">NH<sub>3</sub></span>
+              <b>입체 · 삼각뿔형</b>
+            </div>
+            <!-- CH2O -->
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 180 140" aria-label="폼알데하이드 분자 도형">
+                <line x1="84" y1="74" x2="84" y2="28" stroke="#141414" stroke-width="5.5" />
+                <line x1="96" y1="74" x2="96" y2="28" stroke="#141414" stroke-width="5.5" />
+                <line x1="90" y1="74" x2="42" y2="116" stroke="#141414" stroke-width="7" />
+                <line x1="90" y1="74" x2="138" y2="116" stroke="#141414" stroke-width="7" />
+                <circle cx="90" cy="26" r="19" fill="#EF4444" stroke="#141414" stroke-width="3.5" />
+                <circle cx="90" cy="74" r="20" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <circle cx="42" cy="116" r="15" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <circle cx="138" cy="116" r="15" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              </svg>
+              <span class="m-formula">CH<sub>2</sub>O</span>
+              <b>평면 · 평면 삼각형</b>
+            </div>
+            <!-- CH4 -->
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 180 140" aria-label="메테인 분자 도형">
+                <line x1="90" y1="74" x2="90" y2="24" stroke="#141414" stroke-width="6.5" />
+                <line x1="90" y1="74" x2="38" y2="110" stroke="#141414" stroke-width="6.5" />
+                <line x1="90" y1="74" x2="142" y2="110" stroke="#141414" stroke-width="6.5" />
+                <line x1="90" y1="74" x2="104" y2="122" stroke="#141414" stroke-width="7.5" />
+                <circle cx="90" cy="24" r="15" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <circle cx="38" cy="110" r="15" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <circle cx="142" cy="110" r="15" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+                <circle cx="90" cy="74" r="20" fill="#475569" stroke="#141414" stroke-width="3.5" />
+                <circle cx="104" cy="122" r="16" fill="#FFFFFF" stroke="#141414" stroke-width="3.5" />
+              </svg>
+              <span class="m-formula">CH<sub>4</sub></span>
+              <b>입체 · 정사면체</b>
+            </div>
+          </div>
+
+          <div class="classify-strip">
+            <div class="class-box planar">
+              <h3>평면 분자 (모든 원자가 한 평면 위)</h3>
+              <p>BeF<sub>2</sub> · CO<sub>2</sub> · HCN · BF<sub>3</sub> · CH<sub>2</sub>O · <b>H<sub>2</sub>O</b> · C<sub>2</sub>H<sub>2</sub> · C<sub>2</sub>H<sub>4</sub></p>
+            </div>
+            <div class="class-box spatial">
+              <h3>입체 분자 (3차원 공간에 걸쳐 분포)</h3>
+              <p>CH<sub>4</sub> · CCl<sub>4</sub> · <b>NH<sub>3</sub></b> (전자 영역 4개 중 결합 원자 3개 이상)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 21: CLOSING O/X CHECK ==================== -->
+      <section class="slide" data-title="마무리 확인 · O/X 개념 점검">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <span class="kicker-pill unit">형성 평가 · O / X</span>
+            <h2>전자쌍 반발 이론 핵심 개념 점검</h2>
+          </div>
+        </div>
+        <div class="ox-list">
+          <div class="ox-item" data-ox="X"
+               data-ok="정답 (X) · CO₂의 이중 결합은 1개의 전자 영역으로 취급하므로 전자 영역 2개, 선형(180°)이다."
+               data-no="다시 확인 · 다중 결합은 1개의 전자 영역으로 취급한다. CO₂는 선형(180°)이다.">
+            <p>1. CO<sub>2</sub>는 중심 탄소 주위에 공유 전자쌍이 4쌍 있으므로 정사면체 구조이다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답 (O) · 중심 원자 비공유 전자쌍 수가 0 → 1 → 2쌍으로 늘어날수록 반발력이 커져 109.5° → 107° → 104.5°로 감소한다."
+               data-no="다시 확인 · 비공유 전자쌍이 많을수록 공유 전자쌍을 더 강하게 밀어내 결합각이 작아진다.">
+            <p>2. CH<sub>4</sub>, NH<sub>3</sub>, H<sub>2</sub>O의 결합각 크기는 CH<sub>4</sub> &gt; NH<sub>3</sub> &gt; H<sub>2</sub>O 순이다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답 (X) · H₂O는 원자가 3개뿐이므로 세 원자가 항상 한 평면 위에 놓이는 평면 분자(굽은형)이다."
+               data-no="다시 확인 · 3개의 점(원자핵)은 공간에서 항상 하나의 평면을 결정한다. H₂O는 평면 분자이다.">
+            <p>3. H<sub>2</sub>O는 중심 산소에 비공유 전자쌍이 2쌍 있으므로 입체 분자이다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답 (O) · C=O 이중 결합의 반발력이 C—H 단일 결합보다 커서 ∠H—C=O &gt; 120° &gt; ∠H—C—H이다."
+               data-no="다시 확인 · 이중 결합 영역의 전자 밀도가 단일 결합보다 크므로 주변 결합을 더 강하게 밀어낸다.">
+            <p>4. 폼알데하이드(CH<sub>2</sub>O)에서 ∠H—C=O 결합각은 ∠H—C—H 결합각보다 크다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <span class="ox-fb"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* =====================================================================
+         SHARED 3D PROJECTION HELPERS
+         ===================================================================== */
+      function rotate3D(p, rx, ry) {
+        var cy = Math.cos(ry), sy = Math.sin(ry);
+        var x1 = p[0] * cy + p[2] * sy;
+        var z1 = -p[0] * sy + p[2] * cy;
+        var cx = Math.cos(rx), sx = Math.sin(rx);
+        var y2 = p[1] * cx - z1 * sx;
+        var z2 = p[1] * sx + z1 * cx;
+        return [x1, y2, z2];
+      }
+
+      function normalize3(v) {
+        var len = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1;
+        return [v[0] / len, v[1] / len, v[2] / len];
+      }
+
+      /* =====================================================================
+         SLIDE 1 (INDEX 0): AMBIENT ROTATING 3D TETRAHEDRON COVER CANVAS
+         ===================================================================== */
+      var coverCanvas = document.getElementById('coverCanvas');
+      if (coverCanvas && window.ChemWidgets) {
+        var cCtx = coverCanvas.getContext('2d');
+        var tetVerts = [
+          [0, 1.0, 0],
+          [0.9428, -0.3333, 0],
+          [-0.4714, -0.3333, 0.8165],
+          [-0.4714, -0.3333, -0.8165]
+        ];
+        var tetEdges = [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3], [3, 1]];
+        var triVerts = [
+          [0, 0.9, 0],
+          [-0.78, -0.45, 0],
+          [0.78, -0.45, 0]
+        ];
+
+        function drawCover(frame) {
+          var W = coverCanvas.width, H = coverCanvas.height;
+          cCtx.clearRect(0, 0, W, H);
+
+          // Main large rotating tetrahedron on right-center
+          var cx = 1480, cy = 430, rad = 260, fov = 5.4;
+          var ry = frame * 0.0085;
+          var rx = 0.28 + Math.sin(frame * 0.0045) * 0.16;
+
+          var proj = tetVerts.map(function (v) {
+            var r = rotate3D(v, rx, ry);
+            var s = fov / (fov - r[2]);
+            return { x: cx + r[0] * rad * s, y: cy - r[1] * rad * s, z: r[2], s: s };
+          });
+          var centerP = { x: cx, y: cy, z: 0, s: 1 };
+
+          // Subtle background halo
+          var halo = cCtx.createRadialGradient(cx, cy, 30, cx, cy, 340);
+          halo.addColorStop(0, 'rgba(15, 118, 110, 0.14)');
+          halo.addColorStop(1, 'rgba(15, 118, 110, 0)');
+          cCtx.fillStyle = halo;
+          cCtx.beginPath();
+          cCtx.arc(cx, cy, 340, 0, Math.PI * 2);
+          cCtx.fill();
+
+          // Wireframe tetrahedron edges
+          cCtx.save();
+          cCtx.strokeStyle = 'rgba(15, 118, 110, 0.34)';
+          cCtx.lineWidth = 2.6;
+          cCtx.setLineDash([10, 8]);
+          tetEdges.forEach(function (e) {
+            cCtx.beginPath();
+            cCtx.moveTo(proj[e[0]].x, proj[e[0]].y);
+            cCtx.lineTo(proj[e[1]].x, proj[e[1]].y);
+            cCtx.stroke();
+          });
+          cCtx.restore();
+
+          // Depth-sorted ball-and-stick items
+          var items = [];
+          proj.forEach(function (p, i) {
+            items.push({ type: 'bond', z: p.z * 0.5, p: p });
+            items.push({ type: 'outer', z: p.z, p: p, idx: i });
+          });
+          items.push({ type: 'center', z: 0, p: centerP });
+          items.sort(function (a, b) { return a.z - b.z; });
+
+          items.forEach(function (it) {
+            if (it.type === 'bond') {
+              cCtx.strokeStyle = 'rgba(20, 20, 20, 0.36)';
+              cCtx.lineWidth = 7 * it.p.s;
+              cCtx.lineCap = 'round';
+              cCtx.beginPath();
+              cCtx.moveTo(centerP.x, centerP.y);
+              cCtx.lineTo(it.p.x, it.p.y);
+              cCtx.stroke();
+            } else if (it.type === 'center') {
+              var gC = cCtx.createRadialGradient(cx - 12, cy - 12, 6, cx, cy, 42);
+              gC.addColorStop(0, '#64748B');
+              gC.addColorStop(1, '#1E293B');
+              cCtx.fillStyle = gC;
+              cCtx.strokeStyle = '#141414';
+              cCtx.lineWidth = 3.5;
+              cCtx.beginPath();
+              cCtx.arc(cx, cy, 40, 0, Math.PI * 2);
+              cCtx.fill();
+              cCtx.stroke();
+            } else {
+              var rA = 26 * it.p.s;
+              var gH = cCtx.createRadialGradient(it.p.x - rA * 0.3, it.p.y - rA * 0.3, 3, it.p.x, it.p.y, rA);
+              gH.addColorStop(0, '#FFFFFF');
+              gH.addColorStop(0.7, '#E2E8F0');
+              gH.addColorStop(1, '#94A3B8');
+              cCtx.fillStyle = gH;
+              cCtx.strokeStyle = '#0F766E';
+              cCtx.lineWidth = 3;
+              cCtx.beginPath();
+              cCtx.arc(it.p.x, it.p.y, rA, 0, Math.PI * 2);
+              cCtx.fill();
+              cCtx.stroke();
+            }
+          });
+
+          // Secondary subtle rotating trigonal planar ring (top-right corner accent)
+          var cx2 = 1690, cy2 = 840, rad2 = 96;
+          var ry2 = -frame * 0.011, rx2 = 0.55;
+          var proj2 = triVerts.map(function (v) {
+            var r = rotate3D(v, rx2, ry2);
+            var s = 4.6 / (4.6 - r[2]);
+            return { x: cx2 + r[0] * rad2 * s, y: cy2 - r[1] * rad2 * s };
+          });
+          cCtx.strokeStyle = 'rgba(15, 118, 110, 0.24)';
+          cCtx.lineWidth = 2.5;
+          cCtx.beginPath();
+          cCtx.moveTo(proj2[0].x, proj2[0].y);
+          cCtx.lineTo(proj2[1].x, proj2[1].y);
+          cCtx.lineTo(proj2[2].x, proj2[2].y);
+          cCtx.closePath();
+          cCtx.stroke();
+          proj2.forEach(function (pt) {
+            cCtx.fillStyle = 'rgba(15, 118, 110, 0.22)';
+            cCtx.beginPath();
+            cCtx.arc(pt.x, pt.y, 9, 0, Math.PI * 2);
+            cCtx.fill();
+          });
+        }
+
+        var coverSlideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(coverCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(coverSlideIdx >= 0 ? coverSlideIdx : 0, drawCover);
+      }
+
+      /* =====================================================================
+         SLIDE 15: INTERACTIVE 3D VSEPR MOLECULE ROTATOR & ANGLE EXPLORER
+         ===================================================================== */
+      var vCanvas = document.getElementById('vseprCanvas');
+      if (vCanvas && window.ChemWidgets) {
+        var vCtx = vCanvas.getContext('2d');
+        var ATOM_STYLE = {
+          C:  { fill: '#475569', hi: '#94A3B8', text: '#FFFFFF', r: 34 },
+          H:  { fill: '#FFFFFF', hi: '#FFFFFF', text: '#141414', r: 23 },
+          O:  { fill: '#EF4444', hi: '#FCA5A5', text: '#FFFFFF', r: 32 },
+          N:  { fill: '#2563EB', hi: '#93C5FD', text: '#FFFFFF', r: 33 },
+          F:  { fill: '#10B981', hi: '#6EE7B7', text: '#FFFFFF', r: 31 },
+          B:  { fill: '#F59E0B', hi: '#FDE68A', text: '#141414', r: 32 },
+          Be: { fill: '#8B5CF6', hi: '#C4B5FD', text: '#FFFFFF', r: 32 }
+        };
+
+        // Precompute exact 3D coordinates for NH3 (107 deg) and H2O (104.5 deg)
+        var nh3Cos = 0.37205, nh3Sin = 0.92821, nh3L = 1.32;
+        var h2oHalf = 52.25 * Math.PI / 180;
+        var ch2oHalf = 58 * Math.PI / 180;
+
+        var MOLECULES = {
+          BeF2: {
+            title: 'BeF<sub>2</sub> · 플루오린화 베릴륨',
+            dim: '평면 분자',
+            domains: '2개',
+            lone: '0쌍',
+            shape: '선형',
+            angle: '180°',
+            note: '중심 베릴륨(Be) 주위에 공유 전자쌍 2개만 존재하여 정반대 방향(180°)으로 일직선 배치됩니다.',
+            initRx: 0.14, initRy: 0.22,
+            atoms: [
+              { el: 'Be', p: [0, 0, 0] },
+              { el: 'F', p: [-1.42, 0, 0] },
+              { el: 'F', p: [1.42, 0, 0] }
+            ],
+            bonds: [
+              { a: 0, b: 1, order: 1 },
+              { a: 0, b: 2, order: 1 }
+            ],
+            lonePairs: [],
+            guides: [],
+            angleArc: { a: 1, b: 2, label: '180°', planeHint: [0, 1, 0] }
+          },
+          CO2: {
+            title: 'CO<sub>2</sub> · 이산화 탄소',
+            dim: '평면 분자',
+            domains: '2개 (이중 2)',
+            lone: '0쌍',
+            shape: '선형',
+            angle: '180°',
+            note: '탄소와 산소 사이의 이중 결합을 각각 1개의 전자 영역으로 취급하므로 전자 영역 2개, 선형(180°)을 이룹니다.',
+            initRx: 0.16, initRy: 0.25,
+            atoms: [
+              { el: 'C', p: [0, 0, 0] },
+              { el: 'O', p: [-1.38, 0, 0] },
+              { el: 'O', p: [1.38, 0, 0] }
+            ],
+            bonds: [
+              { a: 0, b: 1, order: 2 },
+              { a: 0, b: 2, order: 2 }
+            ],
+            lonePairs: [],
+            guides: [],
+            angleArc: { a: 1, b: 2, label: '180°', planeHint: [0, 1, 0] }
+          },
+          BF3: {
+            title: 'BF<sub>3</sub> · 삼플루오린화 붕소',
+            dim: '평면 분자',
+            domains: '3개',
+            lone: '0쌍',
+            shape: '평면 삼각형',
+            angle: '120°',
+            note: '중심 붕소(B) 주위에 3개의 전자 영역이 동일 평면 위 120° 간격으로 균등하게 펼쳐집니다.',
+            initRx: 0.32, initRy: 0.28,
+            atoms: [
+              { el: 'B', p: [0, 0, 0] },
+              { el: 'F', p: [0, 1.38, 0] },
+              { el: 'F', p: [-1.195, -0.69, 0] },
+              { el: 'F', p: [1.195, -0.69, 0] }
+            ],
+            bonds: [
+              { a: 0, b: 1, order: 1 },
+              { a: 0, b: 2, order: 1 },
+              { a: 0, b: 3, order: 1 }
+            ],
+            lonePairs: [],
+            guides: [[1, 2], [2, 3], [3, 1]],
+            angleArc: { a: 1, b: 3, label: '120°' }
+          },
+          CH2O: {
+            title: 'CH<sub>2</sub>O · 폼알데하이드',
+            dim: '평면 분자',
+            domains: '3개 (이중 1 + 단일 2)',
+            lone: '0쌍',
+            shape: '평면 삼각형',
+            angle: '< 120° / > 120°',
+            note: '전자 영역이 3개이므로 평면 삼각형이지만, C=O 이중 결합의 반발력이 커서 ∠H—C—H는 120°보다 작고(약 116°) ∠H—C=O는 120°보다 큽니다.',
+            initRx: 0.22, initRy: 0.30,
+            atoms: [
+              { el: 'C', p: [0, 0, 0] },
+              { el: 'O', p: [0, 1.34, 0] },
+              { el: 'H', p: [-Math.sin(ch2oHalf) * 1.24, -Math.cos(ch2oHalf) * 1.24, 0] },
+              { el: 'H', p: [Math.sin(ch2oHalf) * 1.24, -Math.cos(ch2oHalf) * 1.24, 0] }
+            ],
+            bonds: [
+              { a: 0, b: 1, order: 2 },
+              { a: 0, b: 2, order: 1 },
+              { a: 0, b: 3, order: 1 }
+            ],
+            lonePairs: [],
+            guides: [[1, 2], [2, 3], [3, 1]],
+            angleArc: { a: 2, b: 3, label: '< 120°' }
+          },
+          CH4: {
+            title: 'CH<sub>4</sub> · 메테인',
+            dim: '입체 분자',
+            domains: '4개',
+            lone: '0쌍',
+            shape: '정사면체',
+            angle: '109.5°',
+            note: '중심 탄소 주위에 4개의 단일 결합 영역이 3차원 정사면체 꼭짓점을 향해 대칭 배치되어 109.5°를 이룹니다.',
+            initRx: 0.26, initRy: 0.42,
+            atoms: [
+              { el: 'C', p: [0, 0, 0] },
+              { el: 'H', p: [0, 1.36, 0] },
+              { el: 'H', p: [1.282, -0.453, 0] },
+              { el: 'H', p: [-0.641, -0.453, 1.110] },
+              { el: 'H', p: [-0.641, -0.453, -1.110] }
+            ],
+            bonds: [
+              { a: 0, b: 1, order: 1 },
+              { a: 0, b: 2, order: 1 },
+              { a: 0, b: 3, order: 1 },
+              { a: 0, b: 4, order: 1 }
+            ],
+            lonePairs: [],
+            guides: [[1, 2], [1, 3], [1, 4], [2, 3], [3, 4], [4, 2]],
+            angleArc: { a: 1, b: 2, label: '109.5°' }
+          },
+          NH3: {
+            title: 'NH<sub>3</sub> · 암모니아',
+            dim: '입체 분자',
+            domains: '4개 (공유 3 + 비공유 1)',
+            lone: '1쌍',
+            shape: '삼각뿔형',
+            angle: '107°',
+            note: '위쪽 비공유 전자쌍 로브 1쌍이 아래쪽 3개의 N—H 결합을 강하게 밀어내어 결합각이 107°로 줄어든 삼각뿔형을 이룹니다.',
+            initRx: 0.24, initRy: 0.45,
+            atoms: [
+              { el: 'N', p: [0, 0, 0] },
+              { el: 'H', p: [nh3Sin * nh3L, -nh3Cos * nh3L, 0] },
+              { el: 'H', p: [-0.5 * nh3Sin * nh3L, -nh3Cos * nh3L, 0.866 * nh3Sin * nh3L] },
+              { el: 'H', p: [-0.5 * nh3Sin * nh3L, -nh3Cos * nh3L, -0.866 * nh3Sin * nh3L] }
+            ],
+            bonds: [
+              { a: 0, b: 1, order: 1 },
+              { a: 0, b: 2, order: 1 },
+              { a: 0, b: 3, order: 1 }
+            ],
+            lonePairs: [
+              [0, 1.18, 0]
+            ],
+            guides: [[1, 2], [2, 3], [3, 1]],
+            angleArc: { a: 1, b: 2, label: '107°' }
+          },
+          H2O: {
+            title: 'H<sub>2</sub>O · 물',
+            dim: '평면 분자',
+            domains: '4개 (공유 2 + 비공유 2)',
+            lone: '2쌍',
+            shape: '굽은형',
+            angle: '104.5°',
+            note: '2쌍의 비공유 전자쌍 로브가 O—H 결합을 더욱 강하게 압축해 결합각이 104.5°가 됩니다. 세 원자는 한 평면 위에 놓입니다.',
+            initRx: 0.26, initRy: 0.56,
+            atoms: [
+              { el: 'O', p: [0, 0, 0] },
+              { el: 'H', p: [-Math.sin(h2oHalf) * 1.28, -Math.cos(h2oHalf) * 1.28, 0] },
+              { el: 'H', p: [Math.sin(h2oHalf) * 1.28, -Math.cos(h2oHalf) * 1.28, 0] }
+            ],
+            bonds: [
+              { a: 0, b: 1, order: 1 },
+              { a: 0, b: 2, order: 1 }
+            ],
+            lonePairs: [
+              [0, Math.cos(56 * Math.PI / 180) * 1.14, Math.sin(56 * Math.PI / 180) * 1.14],
+              [0, Math.cos(56 * Math.PI / 180) * 1.14, -Math.sin(56 * Math.PI / 180) * 1.14]
+            ],
+            guides: [],
+            angleArc: { a: 1, b: 2, label: '104.5°' }
+          },
+          HCN: {
+            title: 'HCN · 사이안화 수소',
+            dim: '평면 분자',
+            domains: '2개 (단일 1 + 삼중 1)',
+            lone: '0쌍 (중심 C)',
+            shape: '선형',
+            angle: '180°',
+            note: '중심 탄소(C) 주위에 단일 결합과 삼중 결합이 각각 1개의 전자 영역을 이루어 180° 선형 구조가 됩니다.',
+            initRx: 0.16, initRy: 0.24,
+            atoms: [
+              { el: 'C', p: [0, 0, 0] },
+              { el: 'H', p: [-1.24, 0, 0] },
+              { el: 'N', p: [1.34, 0, 0] }
+            ],
+            bonds: [
+              { a: 0, b: 1, order: 1 },
+              { a: 0, b: 2, order: 3 }
+            ],
+            lonePairs: [],
+            guides: [],
+            angleArc: { a: 1, b: 2, label: '180°', planeHint: [0, 1, 0] }
+          }
+        };
+
+        var curMolKey = 'CH4';
+        var showLone = true;
+        var autoSpin = true;
+        var rotX = MOLECULES.CH4.initRx;
+        var rotY = MOLECULES.CH4.initRy;
+        var dragging = false;
+        var lastX = 0, lastY = 0;
+
+        function projectPoint(pt, cx, cy, scale) {
+          var r = rotate3D(pt, rotX, rotY);
+          var fov = 5.4;
+          var persp = fov / (fov - r[2]);
+          return {
+            x: cx + r[0] * scale * persp,
+            y: cy - r[1] * scale * persp,
+            z: r[2],
+            s: persp
+          };
+        }
+
+        function drawBondSegment(p1, p2, order) {
+          var dx = p2.x - p1.x, dy = p2.y - p1.y;
+          var len = Math.sqrt(dx * dx + dy * dy) || 1;
+          var nx = -dy / len, ny = dx / len;
+          var avgS = (p1.s + p2.s) * 0.5;
+          var offsets = order === 1 ? [0] : (order === 2 ? [-7.5 * avgS, 7.5 * avgS] : [-12 * avgS, 0, 12 * avgS]);
+          var width = order === 1 ? 11 * avgS : (order === 2 ? 7.5 * avgS : 5.8 * avgS);
+
+          offsets.forEach(function (off) {
+            vCtx.strokeStyle = '#141414';
+            vCtx.lineWidth = width + 3;
+            vCtx.lineCap = 'round';
+            vCtx.beginPath();
+            vCtx.moveTo(p1.x + nx * off, p1.y + ny * off);
+            vCtx.lineTo(p2.x + nx * off, p2.y + ny * off);
+            vCtx.stroke();
+
+            vCtx.strokeStyle = '#CBD5E1';
+            vCtx.lineWidth = Math.max(2.5, width - 1.5);
+            vCtx.beginPath();
+            vCtx.moveTo(p1.x + nx * off, p1.y + ny * off);
+            vCtx.lineTo(p2.x + nx * off, p2.y + ny * off);
+            vCtx.stroke();
+          });
+        }
+
+        function drawLoneLobe(centerProj, tipProj) {
+          var dx = tipProj.x - centerProj.x;
+          var dy = tipProj.y - centerProj.y;
+          var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          var angle = Math.atan2(dy, dx);
+          var bulbR = Math.max(28, 44 * tipProj.s);
+
+          vCtx.save();
+          vCtx.translate(centerProj.x, centerProj.y);
+          vCtx.rotate(angle);
+
+          var grad = vCtx.createRadialGradient(dist * 0.72, -bulbR * 0.25, 6, dist * 0.68, 0, bulbR * 1.45);
+          grad.addColorStop(0, 'rgba(224, 242, 254, 0.92)');
+          grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.52)');
+          grad.addColorStop(1, 'rgba(2, 132, 199, 0.26)');
+
+          vCtx.beginPath();
+          vCtx.moveTo(0, 0);
+          vCtx.bezierCurveTo(dist * 0.45, -bulbR * 1.18, dist + bulbR * 0.55, -bulbR * 1.05, dist + bulbR * 0.42, 0);
+          vCtx.bezierCurveTo(dist + bulbR * 0.55, bulbR * 1.05, dist * 0.45, bulbR * 1.18, 0, 0);
+          vCtx.closePath();
+          vCtx.fillStyle = grad;
+          vCtx.fill();
+          vCtx.strokeStyle = '#0284C7';
+          vCtx.lineWidth = 3;
+          vCtx.setLineDash([7, 5]);
+          vCtx.stroke();
+          vCtx.setLineDash([]);
+
+          // Two electron dots inside lobe
+          var dotX = dist * 0.78;
+          var dotGap = Math.max(10, 14 * tipProj.s);
+          vCtx.fillStyle = '#0369A1';
+          vCtx.beginPath();
+          vCtx.arc(dotX, -dotGap, 6.2 * tipProj.s, 0, Math.PI * 2);
+          vCtx.arc(dotX, dotGap, 6.2 * tipProj.s, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.restore();
+        }
+
+        function drawAtomSphere(p, el) {
+          var st = ATOM_STYLE[el] || ATOM_STYLE.C;
+          var r = st.r * p.s;
+          var grad = vCtx.createRadialGradient(p.x - r * 0.32, p.y - r * 0.34, r * 0.12, p.x, p.y, r);
+          grad.addColorStop(0, st.hi);
+          grad.addColorStop(0.65, st.fill);
+          grad.addColorStop(1, st.fill);
+
+          vCtx.save();
+          vCtx.shadowColor = 'rgba(15, 23, 42, 0.22)';
+          vCtx.shadowBlur = 12;
+          vCtx.shadowOffsetY = 5;
+          vCtx.fillStyle = grad;
+          vCtx.beginPath();
+          vCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.restore();
+
+          vCtx.strokeStyle = '#141414';
+          vCtx.lineWidth = 3.2;
+          vCtx.beginPath();
+          vCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          vCtx.stroke();
+
+          // Gloss highlight
+          vCtx.fillStyle = 'rgba(255, 255, 255, 0.38)';
+          vCtx.beginPath();
+          vCtx.ellipse(p.x - r * 0.3, p.y - r * 0.34, r * 0.28, r * 0.16, -0.5, 0, Math.PI * 2);
+          vCtx.fill();
+
+          vCtx.fillStyle = st.text;
+          vCtx.font = '900 ' + Math.round(r * 0.78) + 'px Pretendard, sans-serif';
+          vCtx.textAlign = 'center';
+          vCtx.textBaseline = 'middle';
+          vCtx.fillText(el, p.x, p.y + 1);
+        }
+
+        function drawAngleArc3D(mol, cx, cy, scale) {
+          if (!mol.angleArc) return;
+          var u = normalize3(mol.atoms[mol.angleArc.a].p);
+          var v = normalize3(mol.atoms[mol.angleArc.b].p);
+          var dot = u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+          var arcR = 0.62;
+          var steps = 20;
+          var pts = [];
+
+          if (dot < -0.995) {
+            // 180 deg arc using planeHint
+            var up = normalize3(mol.angleArc.planeHint || [0, 1, 0]);
+            for (var i = 0; i <= steps; i++) {
+              var th = (i / steps) * Math.PI;
+              var vec = [
+                u[0] * Math.cos(th) + up[0] * Math.sin(th),
+                u[1] * Math.cos(th) + up[1] * Math.sin(th),
+                u[2] * Math.cos(th) + up[2] * Math.sin(th)
+              ];
+              pts.push(projectPoint([vec[0] * arcR, vec[1] * arcR, vec[2] * arcR], cx, cy, scale));
+            }
+          } else {
+            for (var j = 0; j <= steps; j++) {
+              var t = j / steps;
+              var mix = normalize3([
+                u[0] * (1 - t) + v[0] * t,
+                u[1] * (1 - t) + v[1] * t,
+                u[2] * (1 - t) + v[2] * t
+              ]);
+              pts.push(projectPoint([mix[0] * arcR, mix[1] * arcR, mix[2] * arcR], cx, cy, scale));
+            }
+          }
+
+          vCtx.save();
+          vCtx.strokeStyle = '#FF5A1F';
+          vCtx.lineWidth = 4.2;
+          vCtx.beginPath();
+          pts.forEach(function (pt, idx) {
+            if (idx === 0) vCtx.moveTo(pt.x, pt.y);
+            else vCtx.lineTo(pt.x, pt.y);
+          });
+          vCtx.stroke();
+
+          var mid = pts[Math.floor(pts.length / 2)];
+          var label = mol.angleArc.label;
+          vCtx.font = '900 19px Pretendard, sans-serif';
+          var tw = vCtx.measureText(label).width + 22;
+          var bx = mid.x - tw / 2, by = mid.y - 16;
+          vCtx.fillStyle = '#D9FF00';
+          vCtx.strokeStyle = '#141414';
+          vCtx.lineWidth = 2.5;
+          vCtx.beginPath();
+          if (vCtx.roundRect) {
+            vCtx.roundRect(bx, by, tw, 32, 9);
+          } else {
+            vCtx.rect(bx, by, tw, 32);
+          }
+          vCtx.fill();
+          vCtx.stroke();
+          vCtx.fillStyle = '#141414';
+          vCtx.textAlign = 'center';
+          vCtx.textBaseline = 'middle';
+          vCtx.fillText(label, mid.x, mid.y);
+          vCtx.restore();
+        }
+
+        function updateReadout() {
+          var mol = MOLECULES[curMolKey];
+          document.getElementById('vMolTitle').innerHTML = mol.title;
+          document.getElementById('vMolDim').textContent = mol.dim;
+          document.getElementById('vDomains').textContent = mol.domains;
+          document.getElementById('vLone').textContent = mol.lone;
+          document.getElementById('vShape').textContent = mol.shape;
+          document.getElementById('vAngle').textContent = mol.angle;
+          document.getElementById('vNote').textContent = mol.note;
+        }
+
+        function renderVsepr() {
+          var W = vCanvas.width, H = vCanvas.height;
+          var cx = W * 0.5, cy = H * 0.52, scale = 148;
+          if (autoSpin && !dragging) {
+            rotY += 0.011;
+          }
+
+          vCtx.clearRect(0, 0, W, H);
+
+          // Subtle equatorial reference ring
+          vCtx.save();
+          vCtx.strokeStyle = 'rgba(15, 118, 110, 0.14)';
+          vCtx.lineWidth = 2;
+          vCtx.beginPath();
+          vCtx.ellipse(cx, cy + 168, 220, 34, 0, 0, Math.PI * 2);
+          vCtx.stroke();
+          vCtx.restore();
+
+          var mol = MOLECULES[curMolKey];
+          var projAtoms = mol.atoms.map(function (a) {
+            return projectPoint(a.p, cx, cy, scale);
+          });
+
+          // Subtle wireframe guides (tetrahedron / triangle base)
+          if (mol.guides && mol.guides.length) {
+            vCtx.save();
+            vCtx.strokeStyle = 'rgba(15, 118, 110, 0.28)';
+            vCtx.lineWidth = 2.2;
+            vCtx.setLineDash([7, 6]);
+            mol.guides.forEach(function (g) {
+              vCtx.beginPath();
+              vCtx.moveTo(projAtoms[g[0]].x, projAtoms[g[0]].y);
+              vCtx.lineTo(projAtoms[g[1]].x, projAtoms[g[1]].y);
+              vCtx.stroke();
+            });
+            vCtx.restore();
+          }
+
+          // Collect depth-sorted drawables
+          var drawables = [];
+          mol.bonds.forEach(function (b) {
+            var p1 = projAtoms[b.a], p2 = projAtoms[b.b];
+            drawables.push({
+              kind: 'bond',
+              z: (p1.z + p2.z) * 0.5 - 0.05,
+              p1: p1, p2: p2, order: b.order
+            });
+          });
+
+          if (showLone && mol.lonePairs && mol.lonePairs.length) {
+            mol.lonePairs.forEach(function (lp) {
+              var tip = projectPoint(lp, cx, cy, scale);
+              drawables.push({
+                kind: 'lobe',
+                z: tip.z * 0.65,
+                center: projAtoms[0],
+                tip: tip
+              });
+            });
+          }
+
+          mol.atoms.forEach(function (a, i) {
+            drawables.push({
+              kind: 'atom',
+              z: projAtoms[i].z,
+              p: projAtoms[i],
+              el: a.el
+            });
+          });
+
+          drawables.sort(function (a, b) { return a.z - b.z; });
+          drawables.forEach(function (d) {
+            if (d.kind === 'bond') drawBondSegment(d.p1, d.p2, d.order);
+            else if (d.kind === 'lobe') drawLoneLobe(d.center, d.tip);
+            else if (d.kind === 'atom') drawAtomSphere(d.p, d.el);
+          });
+
+          drawAngleArc3D(mol, cx, cy, scale);
+
+          // Status hint on canvas top-left
+          if (showLone && (!mol.lonePairs || mol.lonePairs.length === 0)) {
+            vCtx.save();
+            vCtx.fillStyle = 'rgba(20, 20, 20, 0.06)';
+            vCtx.beginPath();
+            if (vCtx.roundRect) vCtx.roundRect(18, 16, 260, 34, 10);
+            else vCtx.rect(18, 16, 260, 34);
+            vCtx.fill();
+            vCtx.fillStyle = '#475569';
+            vCtx.font = '800 15px Pretendard, sans-serif';
+            vCtx.textAlign = 'left';
+            vCtx.textBaseline = 'middle';
+            vCtx.fillText('중심 원자에 비공유 전자쌍 없음', 32, 33);
+            vCtx.restore();
+          }
+        }
+
+        // Pointer drag rotation
+        vCanvas.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (vCanvas.setPointerCapture) {
+            try { vCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+        });
+        vCanvas.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          var dx = e.clientX - lastX;
+          var dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          rotY += dx * 0.011;
+          rotX = Math.max(-1.35, Math.min(1.35, rotX + dy * 0.011));
+        });
+        function endDrag() { dragging = false; }
+        vCanvas.addEventListener('pointerup', endDrag);
+        vCanvas.addEventListener('pointercancel', endDrag);
+
+        // Molecule selector buttons
+        document.querySelectorAll('#vseprTabs .mol-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            curMolKey = btn.dataset.mol;
+            document.querySelectorAll('#vseprTabs .mol-btn').forEach(function (b) {
+              b.classList.toggle('on', b === btn);
+            });
+            rotX = MOLECULES[curMolKey].initRx;
+            rotY = MOLECULES[curMolKey].initRy;
+            updateReadout();
+          });
+        });
+
+        var loneBtn = document.getElementById('toggleLoneBtn');
+        loneBtn.addEventListener('click', function () {
+          showLone = !showLone;
+          loneBtn.classList.toggle('on', showLone);
+          loneBtn.textContent = showLone ? '비공유 전자쌍 로브: 표시' : '비공유 전자쌍 로브: 숨김';
+        });
+
+        var autoBtn = document.getElementById('toggleAutoBtn');
+        autoBtn.addEventListener('click', function () {
+          autoSpin = !autoSpin;
+          autoBtn.classList.toggle('on', autoSpin);
+          autoBtn.textContent = autoSpin ? '자동 회전: 켜짐' : '자동 회전: 멈춤';
+        });
+
+        document.getElementById('resetViewBtn').addEventListener('click', function () {
+          rotX = MOLECULES[curMolKey].initRx;
+          rotY = MOLECULES[curMolKey].initRy;
+        });
+
+        updateReadout();
+        var vseprSlideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(vCanvas.closest('.slide'));
+        window.ChemWidgets.createManagedLoop(vseprSlideIdx >= 0 ? vseprSlideIdx : 14, renderVsepr);
+      }
+    });
+  </script>
+</body>
+</html>

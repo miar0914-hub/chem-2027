@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅳ-1-1 몰 농도와 표준 용액 제조 · 2022 개정 화학</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ================= 4-1 LESSON-SPECIFIC VISUAL STYLES ================= */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.62;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Accent visual bands */
+    .tri-visual.soft-violet { background: var(--unit-soft); }
+    .tri-visual.soft-blue { background: #DBEAFE; }
+    .tri-visual.soft-mint { background: #D6F5F0; }
+    .tri-visual.soft-warm { background: #FFE7DC; }
+    .tri-visual.soft-sand { background: #F6EEDB; }
+    .tri-visual.soft-rose { background: #FFE4E6; }
+    .tri-visual svg { width: 184px; height: 184px; }
+
+    /* Product Label 2x2 Grid (Slide 2) */
+    .label-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; width: 100%;
+    }
+    .label-card {
+      padding: 22px 20px; display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 12px; background: #fff;
+    }
+    .label-icon {
+      width: 112px; height: 112px; border-radius: 22px; background: var(--unit-soft);
+      border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center;
+    }
+    .label-icon svg { width: 76px; height: 76px; }
+    .label-card h3 { font-size: 27px; font-weight: 900; color: var(--ink); }
+    .label-pct {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: var(--ink); color: var(--lime); font-size: 20px; font-weight: 900;
+    }
+    .label-card p { font-size: 19px; font-weight: 700; color: var(--ink-2); line-height: 1.4; }
+
+    /* Fraction Math Block */
+    .frac-box {
+      display: inline-flex; align-items: center; justify-content: center; gap: 18px;
+      padding: 20px 30px; border-radius: 20px;
+      background: var(--bg-subtle); border: 3px solid var(--ink);
+      font-size: 32px; font-weight: 900; color: var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .frac-box.unit { background: var(--unit-soft); }
+    .frac-box.dark { background: #141414; color: #F8FAFC; box-shadow: 7px 7px 0 var(--unit-ac); }
+    .frac-box.dark .frac-num { border-bottom-color: #F8FAFC; }
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; line-height: 1.25;
+    }
+    .frac-num { padding: 4px 18px 8px; border-bottom: 3.5px solid var(--ink); text-align: center; }
+    .frac-den { padding: 8px 18px 4px; text-align: center; }
+
+    /* Chalkboard Unit Cancellation (Slide 5) */
+    .calc-board {
+      border-radius: 20px; border: 3px solid var(--ink);
+      background: #141414; color: #F8FAFC; padding: 26px 32px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px;
+      box-shadow: 7px 7px 0 var(--unit-ac);
+    }
+    .calc-formula {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 16px;
+      font-size: 36px; font-weight: 900; font-variant-numeric: tabular-nums;
+    }
+    .calc-frac {
+      display: inline-flex; flex-direction: column; align-items: center; line-height: 1.18;
+    }
+    .calc-frac .cn { padding: 2px 14px 6px; border-bottom: 3px solid #F8FAFC; }
+    .calc-frac .cd { padding: 6px 14px 2px; }
+    .u-strike {
+      position: relative; display: inline-block; padding: 0 5px;
+      color: #FDA4AF; font-weight: 900;
+    }
+    .u-strike::after {
+      content: ''; position: absolute; left: -3px; right: -3px; top: 50%;
+      height: 4px; background: #FB7185; transform: rotate(-18deg); border-radius: 2px;
+    }
+    .u-strike-light {
+      position: relative; display: inline-block; padding: 0 5px;
+      color: var(--err); font-weight: 900;
+    }
+    .u-strike-light::after {
+      content: ''; position: absolute; left: -3px; right: -3px; top: 50%;
+      height: 3.5px; background: var(--err); transform: rotate(-18deg); border-radius: 2px;
+    }
+    .u-keep {
+      display: inline-block; padding: 2px 12px; border-radius: 10px;
+      background: var(--lime); color: var(--ink); border: 2px solid var(--ink);
+      font-weight: 900;
+    }
+
+    /* Volume Ruler Strip (Slide 6) */
+    .vol-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 18px;
+    }
+    .vol-pill {
+      padding: 18px 20px; border-radius: 18px; border: 3px solid var(--ink);
+      background: #fff; box-shadow: 5px 5px 0 var(--ink);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .vol-pill small { font-size: 16px; font-weight: 900; color: var(--ink-muted); }
+    .vol-pill b { font-size: 28px; font-weight: 900; color: var(--unit-ac); font-variant-numeric: tabular-nums; }
+    .vol-bar {
+      width: 100%; height: 12px; border-radius: 999px; background: var(--bg-subtle);
+      border: 2px solid var(--ink); overflow: hidden; margin-top: 4px;
+    }
+    .vol-bar i { display: block; height: 100%; background: var(--unit-ac); }
+
+    /* Step Cards (Slides 8-9) */
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px 16px; border-radius: 999px; background: var(--unit-ac); color: #fff;
+      font-size: 16px; font-weight: 900; width: fit-content;
+    }
+    .step-badge.dark { background: var(--ink); color: var(--lime); }
+    .step-badge.err { background: var(--err); color: #fff; }
+    .step-badge.ok { background: var(--ok); color: #fff; }
+
+    /* Simulator Controls (Slide 11) */
+    .range-row {
+      display: flex; align-items: center; gap: 16px; font-size: 20px; font-weight: 900;
+    }
+    .range-row input[type="range"] { flex: 1; height: 10px; accent-color: var(--unit-ac); }
+    .sim-mode-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .sim-eq-live {
+      padding: 16px 20px; border-radius: 16px; background: #141414; color: #F8FAFC;
+      border: 3px solid var(--ink); font-size: 22px; font-weight: 900; line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-eq-live b { color: var(--lime); }
+    .sim-note-box {
+      padding: 14px 18px; border-radius: 14px; background: var(--unit-soft);
+      border: 2.5px solid var(--ink); font-size: 18px; font-weight: 800; line-height: 1.48;
+      color: var(--ink);
+    }
+    .ctrl-group {
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 16px 18px; border-radius: 16px; background: var(--bg-subtle);
+      border: 2.5px solid var(--ink);
+    }
+    .ctrl-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 17px; font-weight: 900; color: var(--ink-2);
+    }
+    .ctrl-label strong { font-size: 22px; color: var(--unit-ac); font-variant-numeric: tabular-nums; }
+
+    /* Worked Problem Cards (Slides 15-17) */
+    .prob-card {
+      padding: 26px 30px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .prob-q {
+      padding: 18px 22px; border-radius: 16px; background: var(--unit-soft);
+      border: 2.5px solid var(--ink); font-size: 24px; font-weight: 900; line-height: 1.45;
+    }
+    .step-list { display: flex; flex-direction: column; gap: 13px; flex: 1; justify-content: center; }
+    .step-row {
+      padding: 16px 22px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #fff; display: flex; flex-direction: column; gap: 6px;
+    }
+    .step-row small { font-size: 16px; font-weight: 900; color: var(--unit-ac); }
+    .step-row .step-math { font-size: 24px; font-weight: 900; line-height: 1.5; color: var(--ink); }
+
+    /* Misconception Compare Banner (Slide 10 & 13) */
+    .vs-card { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .vs-head {
+      padding: 18px 28px; border-bottom: 3px solid var(--ink);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 28px; font-weight: 900;
+    }
+    .vs-head.bad { background: var(--err-soft); color: var(--err); }
+    .vs-head.good { background: var(--ok-soft); color: #065F46; }
+    .vs-head.unit { background: var(--unit-soft); color: var(--unit-ac); }
+    .vs-head.warm { background: var(--unit-warm-soft); color: #C2410C; }
+    .vs-body {
+      flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px;
+      justify-content: space-between;
+    }
+    .vs-svg-wrap {
+      height: 250px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #F8FAFC; display: flex; align-items: center; justify-content: center; padding: 10px;
+    }
+    .vs-svg-wrap svg { width: 100%; height: 100%; max-height: 230px; }
+
+    /* Closing Summary Cards (Slide 19) */
+    .recap-list { display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+    .recap-item {
+      padding: 18px 22px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #fff; box-shadow: 5px 5px 0 var(--ink);
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .recap-num {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--unit-ac); color: #fff;
+      font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .recap-item h4 { font-size: 22px; font-weight: 900; margin-bottom: 4px; color: var(--ink); }
+    .recap-item p { font-size: 19px; font-weight: 700; line-height: 1.45; color: var(--ink-2); }
+
+    /* Hook Slides (Restored S02-S05) */
+    .hook-balance-card {
+      padding: 18px 26px; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hook-balance-card svg { width: 100%; max-height: 290px; display: block; }
+    .hook-banner {
+      padding: 20px 30px; border-radius: 18px; background: var(--ink); color: #FFFFFF;
+      border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--unit-ac);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      font-size: 24px; font-weight: 900; line-height: 1.45;
+    }
+    .hook-banner .q-tag {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: var(--lime); color: var(--ink); font-size: 16px; font-weight: 900; margin-right: 10px;
+    }
+    .hook-split {
+      flex: 1; display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 32px; min-height: 0; align-items: stretch;
+    }
+    .hook-visual {
+      padding: 24px; background: #FFFFFF; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+    }
+    .hook-visual svg { width: 100%; height: auto; max-height: 540px; display: block; }
+    .hook-stack {
+      display: flex; flex-direction: column; gap: 18px; justify-content: center; min-height: 0;
+    }
+    .hook-info {
+      padding: 24px 28px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .hook-info.soft { background: var(--unit-soft); }
+    .hook-info small { font-size: 16px; font-weight: 900; color: var(--unit-ac); }
+    .hook-info h3 { font-size: 30px; font-weight: 900; line-height: 1.32; color: var(--ink); }
+    .hook-info p { font-size: 22px; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
+
+    /* Study Mode Overrides */
+    body.study-mode #coverCanvas { display: none; }
+    body.study-mode .label-grid,
+    body.study-mode .vol-strip,
+    body.study-mode .sim-mode-bar,
+    body.study-mode .hook-split { grid-template-columns: 1fr; gap: 14px; }
+    body.study-mode .hook-banner { font-size: 18px; padding: 16px 18px; }
+    body.study-mode .hook-info h3 { font-size: 22px; }
+    body.study-mode .hook-info p { font-size: 17px; }
+    body.study-mode .frac-box { font-size: 20px; padding: 14px 16px; flex-wrap: wrap; }
+    body.study-mode .calc-formula { font-size: 22px; }
+  </style>
+</head>
+<body data-lesson-id="4-1">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ==================== SLIDE 1: 표지 & 학습 목표 ==================== -->
+      <section class="slide active" data-title="표지 · 몰 농도와 표준 용액 제조">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <div class="kicker-pill unit">Ⅳ-1-1 · 몰 농도와 표준 용액 제조</div>
+          <h1 class="h-title" style="font-size:72px;margin-top:0">
+            화학 반응의 기준은 몰(mol),<br />
+            <span class="ac">용액의 농도는 어떻게 나타낼까?</span>
+          </h1>
+          <div class="cover-goals">
+            <div class="goal-pill"><i>1</i><span>몰 농도의 정의(M = n / V)를 이해하고, 용액의 부피와 용질의 양 사이의 관계를 설명할 수 있다.</span></div>
+            <div class="goal-pill"><i>2</i><span>원하는 몰 농도의 표준 용액을 제조하고, 용액의 희석과 혼합 후 몰 농도를 계산할 수 있다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 도입 1: 퍼센트 농도(%)가 같은 두 수용액의 함정 ==================== -->
+      <section class="slide" data-title="도입 1 · 퍼센트 농도(%)가 같은 두 수용액의 함정">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">도입 1 · 퍼센트 농도의 함정</div>
+            <h2>5% 포도당 vs 5% 설탕, <span class="ac">알갱이 개수도 같을까?</span></h2>
+          </div>
+          <div class="ed-chip">용액 100 g · 용질 질량 5 g 동일</div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:18px;min-height:0">
+          <div class="ed-card hook-balance-card">
+            <svg viewBox="0 0 1320 290" aria-label="5% 포도당 수용액 100g과 5% 설탕 수용액 100g 저울 평형 및 분자 수 비교">
+              <!-- Fulcrum & Balance Beam -->
+              <polygon points="660,196 618,274 702,274" fill="#141414"/>
+              <rect x="576" y="266" width="168" height="16" rx="8" fill="#141414"/>
+              <rect x="260" y="186" width="800" height="16" rx="8" fill="#141414"/>
+              <circle cx="660" cy="194" r="14" fill="#D9FF00" stroke="#141414" stroke-width="4"/>
+              <!-- Center equilibrium pill -->
+              <rect x="548" y="132" width="224" height="40" rx="20" fill="#D9FF00" stroke="#141414" stroke-width="3"/>
+              <text x="660" y="158" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">용질 5 g = 5 g (평형)</text>
+
+              <!-- Left Pan: 5% Glucose -->
+              <line x1="340" y1="186" x2="340" y2="162" stroke="#141414" stroke-width="5"/>
+              <rect x="200" y="156" width="280" height="12" rx="6" fill="#141414"/>
+              <!-- Glucose Beaker -->
+              <path d="M236 22v124a12 12 0 0 0 12 12h184a12 12 0 0 0 12-12V22" fill="#E0F2FE" stroke="#141414" stroke-width="4"/>
+              <path d="M228 22h224" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+              <path d="M238 56h204v88a10 10 0 0 1-10 10H248a10 10 0 0 1-10-10z" fill="#BAE6FD"/>
+              <line x1="238" y1="56" x2="442" y2="56" stroke="#0284C7" stroke-width="3"/>
+              <!-- Many light glucose molecules (15 small blue dots) -->
+              <g fill="#1D4ED8" stroke="#141414" stroke-width="2">
+                <circle cx="268" cy="80" r="9"/><circle cx="304" cy="76" r="9"/><circle cx="340" cy="82" r="9"/><circle cx="376" cy="76" r="9"/><circle cx="412" cy="80" r="9"/>
+                <circle cx="284" cy="108" r="9"/><circle cx="322" cy="106" r="9"/><circle cx="360" cy="110" r="9"/><circle cx="398" cy="106" r="9"/><circle cx="258" cy="134" r="9"/>
+                <circle cx="294" cy="136" r="9"/><circle cx="332" cy="134" r="9"/><circle cx="370" cy="136" r="9"/><circle cx="408" cy="134" r="9"/><circle cx="342" cy="112" r="9"/>
+              </g>
+              <text x="340" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">5% 포도당 수용액 100 g</text>
+              <text x="108" y="88" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">가벼운 입자</text>
+              <text x="108" y="116" text-anchor="middle" font-size="17" font-weight="800" fill="#3F3F46">분자량 180</text>
+
+              <!-- Right Pan: 5% Sucrose -->
+              <line x1="980" y1="186" x2="980" y2="162" stroke="#141414" stroke-width="5"/>
+              <rect x="840" y="156" width="280" height="12" rx="6" fill="#141414"/>
+              <!-- Sucrose Beaker -->
+              <path d="M876 22v124a12 12 0 0 0 12 12h184a12 12 0 0 0 12-12V22" fill="#FEF3C7" stroke="#141414" stroke-width="4"/>
+              <path d="M868 22h224" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+              <path d="M878 56h204v88a10 10 0 0 1-10 10H888a10 10 0 0 1-10-10z" fill="#FDE68A"/>
+              <line x1="878" y1="56" x2="1082" y2="56" stroke="#D97706" stroke-width="3"/>
+              <!-- Fewer heavy sucrose molecules (8 larger orange dots) -->
+              <g fill="#EA580C" stroke="#141414" stroke-width="2.4">
+                <circle cx="916" cy="86" r="14"/><circle cx="978" cy="84" r="14"/><circle cx="1042" cy="88" r="14"/>
+                <circle cx="944" cy="128" r="14"/><circle cx="1014" cy="130" r="14"/>
+                <circle cx="904" cy="134" r="14"/><circle cx="1056" cy="134" r="14"/><circle cx="980" cy="122" r="14"/>
+              </g>
+              <text x="980" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">5% 설탕 수용액 100 g</text>
+              <text x="1212" y="88" text-anchor="middle" font-size="19" font-weight="900" fill="#C2410C">무거운 입자</text>
+              <text x="1212" y="116" text-anchor="middle" font-size="17" font-weight="800" fill="#3F3F46">분자량 342</text>
+            </svg>
+          </div>
+
+          <div class="two-grid" style="flex:1">
+            <div class="ed-card hook-info soft">
+              <small>5% 포도당 수용액 (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) 100 g</small>
+              <h3>용질 5 g · 가벼운 입자</h3>
+              <p>입자 1개가 가벼워 5 g을 채우려면 더 많이 필요 → <span class="blank-pill" data-blank>입자 수 많음 (약 1.9배)</span></p>
+            </div>
+            <div class="ed-card hook-info" style="background:#FFF7ED">
+              <small style="color:#C2410C">5% 설탕 수용액 (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>) 100 g</small>
+              <h3>용질 5 g · 무거운 입자</h3>
+              <p>입자 1개가 약 1.9배 무거워 5 g 속에 들어가는 → <span class="blank-pill" data-blank>입자 수 적음</span></p>
+            </div>
+          </div>
+
+          <div class="hook-banner">
+            <div>
+              <span class="q-tag">발문</span>
+              녹아 있는 용질의 질량이 5 g으로 같으면, 알갱이(분자) 개수도 같을까?
+            </div>
+            <span class="blank-pill" data-blank style="min-width:290px">다르다! (질량 ≠ 입자 수)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 도입 2: 스마트 콘택트렌즈와 생체 액체의 농도 (mmol/L) ==================== -->
+      <section class="slide" data-title="도입 2 · 스마트 콘택트렌즈와 mmol/L">
+        <div class="slide-head" style="margin-bottom:22px">
+          <div>
+            <div class="kicker-pill unit">도입 2 · 생체 액체와 몰 농도</div>
+            <h2>스마트 콘택트렌즈는 왜 <span class="ac">mmol/L</span>을 쓸까?</h2>
+          </div>
+          <div class="ed-chip">눈물 속 포도당 실시간 바이오 센서</div>
+        </div>
+
+        <div class="hook-split">
+          <div class="ed-card hook-visual">
+            <svg viewBox="0 0 720 500" aria-label="눈물 속 포도당 농도를 mmol/L 단위로 실시간 측정하는 스마트 콘택트렌즈와 바이오 센서 화면">
+              <!-- Top-Left: Smart Contact Lens & Eye -->
+              <rect x="20" y="20" width="320" height="250" rx="22" fill="#F8FAFC" stroke="#141414" stroke-width="3.5"/>
+              <text x="180" y="54" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">스마트 콘택트렌즈</text>
+              <!-- Eye contour -->
+              <path d="M56 156 Q180 78 304 156 Q180 234 56 156 Z" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+              <!-- Iris & Lens ring -->
+              <circle cx="180" cy="156" r="52" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4"/>
+              <circle cx="180" cy="156" r="41" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="10 5"/>
+              <circle cx="180" cy="156" r="22" fill="#141414"/>
+              <circle cx="171" cy="147" r="6" fill="#FFFFFF"/>
+              <!-- Micro biosensor chip on rim -->
+              <rect x="214" y="146" width="16" height="16" rx="3" fill="#D9FF00" stroke="#141414" stroke-width="2.5"/>
+              <!-- Tear glucose droplet -->
+              <path d="M84 202 C84 190 96 180 96 180 C96 180 108 190 108 202 A12 12 0 1 1 84 202 Z" fill="#38BDF8" stroke="#141414" stroke-width="2.5"/>
+              <text x="180" y="250" text-anchor="middle" font-size="16" font-weight="800" fill="#0369A1">눈물 속 포도당 분자 실시간 감지</text>
+
+              <!-- Wireless Signal Arcs -->
+              <g stroke="#6D28D9" stroke-width="4" fill="none" stroke-linecap="round">
+                <path d="M356 132 A32 32 0 0 1 356 172"/>
+                <path d="M372 118 A52 52 0 0 1 372 186"/>
+                <path d="M388 104 A72 72 0 0 1 388 200"/>
+              </g>
+              <text x="372" y="232" text-anchor="middle" font-size="15" font-weight="900" fill="#6D28D9">무선 전송</text>
+
+              <!-- Right: Biosensor Monitor Display -->
+              <rect x="416" y="20" width="284" height="330" rx="24" fill="#141414" stroke="#141414" stroke-width="4"/>
+              <rect x="434" y="42" width="248" height="232" rx="16" fill="#0F172A" stroke="#6D28D9" stroke-width="3"/>
+              <text x="558" y="74" text-anchor="middle" font-size="15" font-weight="900" fill="#94A3B8">BIOSENSOR · GLUCOSE</text>
+              <text x="558" y="142" text-anchor="middle" font-size="60" font-weight="900" fill="#D9FF00">5.4</text>
+              <rect x="492" y="160" width="132" height="36" rx="10" fill="#6D28D9"/>
+              <text x="558" y="185" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">mmol/L</text>
+              <!-- Signal waveform -->
+              <polyline points="450,244 482,244 498,224 514,254 530,236 566,236 584,218 602,250 618,236 666,236" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="558" y="314" text-anchor="middle" font-size="17" font-weight="900" fill="#E2E8F0">정상 공복 범위 3.9 ~ 5.5 mmol/L</text>
+
+              <!-- Bottom: Unit Decode Strip -->
+              <rect x="20" y="374" width="680" height="106" rx="20" fill="#EDE9FE" stroke="#141414" stroke-width="3.5"/>
+              <text x="360" y="416" text-anchor="middle" font-size="25" font-weight="900" fill="#141414">mmol/L = 1 L 속 포도당 알갱이 수 (밀리몰)</text>
+              <text x="360" y="454" text-anchor="middle" font-size="19" font-weight="800" fill="#6D28D9">질량 기준(%)이 아니라 부피당 입자 수(몰 농도)로 정밀 진단!</text>
+            </svg>
+          </div>
+
+          <div class="hook-stack">
+            <div class="ed-card hook-info soft">
+              <small>탐구 발문</small>
+              <h3>정밀한 혈액 검사나 진단 장비에서는 왜 <span class="ac">%</span> 대신 부피당 알갱이 수를 나타내는 <span class="ac">mmol/L</span>을 쓸까?</h3>
+            </div>
+
+            <div class="ed-card hook-info">
+              <small>단위의 차이 비교</small>
+              <p>
+                <b>퍼센트 농도(%)</b> : 용액 100 g 속 용질의 <b>질량</b> 비율<br />
+                <b>몰 농도(mol/L, mmol/L)</b> : 용액 1 L 속 용질의 <b>입자 수</b>
+              </p>
+            </div>
+
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                생체 반응과 화학 반응은 무게가 아니라 <b>입자 1개 대 입자 1개의 만남</b>으로 일어나기 때문!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: 도입 · 일상 속 퍼센트 농도(%) ==================== -->
+      <section class="slide" data-title="도입 · 일상 속 퍼센트 농도(%)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">선행 개념 확인 · 퍼센트 농도</div>
+            <h2>일상에서 자주 보는 <span class="ac">% 기호</span>의 의미는?</h2>
+          </div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:0">
+          <div class="label-grid">
+            <div class="ed-card label-card">
+              <div class="label-icon">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="24" y="28" width="32" height="42" rx="8" fill="#DBEAFE"/>
+                  <path d="M33 28V20h14v8"/>
+                  <path d="M40 20V13h14l4 4"/>
+                  <line x1="30" y1="48" x2="50" y2="48"/>
+                  <line x1="40" y1="38" x2="40" y2="58"/>
+                </svg>
+              </div>
+              <h3>손소독제</h3>
+              <span class="label-pct">에탄올 62%</span>
+              <p>용액 100 g 중 에탄올 62 g</p>
+            </div>
+
+            <div class="ed-card label-card">
+              <div class="label-icon" style="background:#FEF3C7">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M32 14h16v12l10 14v28a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V40l10-14V14z" fill="#FDE68A"/>
+                  <line x1="22" y1="48" x2="58" y2="48"/>
+                </svg>
+              </div>
+              <h3>식초</h3>
+              <span class="label-pct">아세트산 6~7%</span>
+              <p>용액 100 g 중 아세트산 6~7 g</p>
+            </div>
+
+            <div class="ed-card label-card">
+              <div class="label-icon" style="background:#D6F5F0">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="22" y="16" width="36" height="48" rx="10" fill="#CCFBF1"/>
+                  <path d="M34 16v-4h12v4"/>
+                  <path d="M40 64v8"/>
+                  <line x1="28" y1="36" x2="52" y2="36"/>
+                  <line x1="28" y1="48" x2="44" y2="48"/>
+                </svg>
+              </div>
+              <h3>생리식염수</h3>
+              <span class="label-pct">NaCl 0.9%</span>
+              <p>용액 100 g 중 NaCl 0.9 g</p>
+            </div>
+
+            <div class="ed-card label-card">
+              <div class="label-icon" style="background:#FFE7DC">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="20" y="18" width="40" height="44" rx="10" fill="#FED7AA"/>
+                  <path d="M40 62v10"/>
+                  <circle cx="40" cy="40" r="10" fill="#fff"/>
+                  <path d="M36 40h8M40 36v8"/>
+                </svg>
+              </div>
+              <h3>포도당 수액</h3>
+              <span class="label-pct">포도당 5%</span>
+              <p>용액 100 g 중 포도당 5 g</p>
+            </div>
+          </div>
+
+          <div class="two-grid" style="flex:0 0 auto">
+            <div class="ed-card" style="padding:22px 28px;display:flex;align-items:center;justify-content:center;gap:20px">
+              <div class="frac-box unit" style="box-shadow:none;padding:14px 24px;font-size:25px">
+                <span>퍼센트 농도(%) =</span>
+                <span class="frac">
+                  <span class="frac-num">용질의 질량(g)</span>
+                  <span class="frac-den">용액의 질량(g)</span>
+                </span>
+                <span>× 100</span>
+              </div>
+            </div>
+            <div class="ed-card" style="padding:22px 28px;display:flex;flex-direction:column;justify-content:center;gap:10px">
+              <div style="font-size:22px;font-weight:900;color:var(--unit-ac)">확인 질문 · 분모는 용매가 아니라 용액 전체의 질량!</div>
+              <div style="font-size:25px;font-weight:900;line-height:1.5">
+                물 100 g + NaCl 25 g → 전체 질량 <span class="blank-pill" data-blank>125 g</span> → 농도 <span class="blank-pill" data-blank>20%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: 탐구 발문 · 퍼센트 농도의 한계 ==================== -->
+      <section class="slide" data-title="탐구 발문 · 퍼센트 농도(%)의 한계">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">생각 열기 · 왜 새로운 농도가 필요할까?</div>
+            <h2>같은 10% 소금물과 설탕물, <span class="ac">입자 수(몰)도 같을까?</span></h2>
+          </div>
+        </div>
+
+        <div class="two-grid" style="flex:1;margin-bottom:20px">
+          <div class="ed-card vs-card">
+            <div class="vs-head unit">
+              <span>10% 소금물 (NaCl) 100 g</span>
+              <span style="font-size:20px">몰질량 58.5 g/mol</span>
+            </div>
+            <div class="vs-body">
+              <div class="vs-svg-wrap" style="height:220px">
+                <svg viewBox="0 0 420 200">
+                  <path d="M125 26v144a14 14 0 0 0 14 14h142a14 14 0 0 0 14-14V26" fill="#E0F2FE" stroke="#141414" stroke-width="4"/>
+                  <path d="M118 26h184" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M127 64h166v104a12 12 0 0 1-12 12H139a12 12 0 0 1-12-12z" fill="#BAE6FD" opacity="0.85"/>
+                  <line x1="127" y1="64" x2="293" y2="64" stroke="#0284C7" stroke-width="3"/>
+                  <!-- Many smaller particles -->
+                  <g fill="#0F766E" stroke="#141414" stroke-width="1.8">
+                    <circle cx="152" cy="90" r="8"/><circle cx="182" cy="84" r="8"/><circle cx="212" cy="92" r="8"/><circle cx="242" cy="86" r="8"/><circle cx="268" cy="94" r="8"/>
+                    <circle cx="164" cy="118" r="8"/><circle cx="196" cy="114" r="8"/><circle cx="228" cy="120" r="8"/><circle cx="258" cy="116" r="8"/>
+                    <circle cx="148" cy="146" r="8"/><circle cx="178" cy="144" r="8"/><circle cx="208" cy="150" r="8"/><circle cx="238" cy="144" r="8"/><circle cx="268" cy="148" r="8"/>
+                    <circle cx="164" cy="168" r="8"/><circle cx="200" cy="169" r="8"/><circle cx="244" cy="168" r="8"/>
+                  </g>
+                  <text x="210" y="50" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">물 90 g + NaCl 10 g</text>
+                </svg>
+              </div>
+              <div style="font-size:24px;font-weight:900;line-height:1.5">
+                녹아 있는 NaCl의 몰수:<br />
+                10 g ÷ 58.5 g/mol ≈ <span class="blank-pill" data-blank>0.17 mol</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card vs-card">
+            <div class="vs-head warm">
+              <span>10% 설탕물 (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>) 100 g</span>
+              <span style="font-size:20px">몰질량 342 g/mol</span>
+            </div>
+            <div class="vs-body">
+              <div class="vs-svg-wrap" style="height:220px">
+                <svg viewBox="0 0 420 200">
+                  <path d="M125 26v144a14 14 0 0 0 14 14h142a14 14 0 0 0 14-14V26" fill="#FEF3C7" stroke="#141414" stroke-width="4"/>
+                  <path d="M118 26h184" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M127 64h166v104a12 12 0 0 1-12 12H139a12 12 0 0 1-12-12z" fill="#FDE68A" opacity="0.8"/>
+                  <line x1="127" y1="64" x2="293" y2="64" stroke="#D97706" stroke-width="3"/>
+                  <!-- Few large sucrose particles -->
+                  <g fill="#EA580C" stroke="#141414" stroke-width="2.2">
+                    <circle cx="172" cy="108" r="15"/>
+                    <circle cx="246" cy="116" r="15"/>
+                    <circle cx="208" cy="154" r="15"/>
+                  </g>
+                  <text x="210" y="50" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">물 90 g + 설탕 10 g</text>
+                </svg>
+              </div>
+              <div style="font-size:24px;font-weight:900;line-height:1.5">
+                녹아 있는 설탕의 몰수:<br />
+                10 g ÷ 342 g/mol ≈ <span class="blank-pill" data-blank>0.029 mol</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-box" data-flip-card>
+          <div class="rv-body">
+            같지 않다! (소금물이 약 6배 더 많은 입자를 포함) · 화학 반응은 <b>질량</b>이 아니라 <b>입자 수(몰)</b>로 일어나므로, 부피 속에 녹아 있는 <b>용질의 몰수</b>를 바로 나타내는 새로운 농도가 필요하다.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: 핵심 정의 · 몰 농도(M)의 뜻과 특징 ==================== -->
+      <section class="slide" data-title="핵심 정의 · 몰 농도(M)의 뜻과 단위">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 개념 1 · 몰 농도의 정의</div>
+            <h2>몰 농도(<span class="ac">M</span>): 용액 1 L 속 용질의 몰수</h2>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:24px;flex:1;min-height:0">
+          <div style="display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap">
+            <div class="frac-box dark" style="font-size:38px;padding:22px 42px">
+              <span style="color:var(--lime)">M</span>
+              <span>=</span>
+              <span class="frac">
+                <span class="frac-num">n (mol)</span>
+                <span class="frac-den">V (L)</span>
+              </span>
+              <span>=</span>
+              <span class="frac">
+                <span class="frac-num">용질의 몰수 (mol)</span>
+                <span class="frac-den" style="color:var(--lime)">용액의 부피 (L)</span>
+              </span>
+            </div>
+            <div class="ed-card" style="padding:22px 30px;display:flex;flex-direction:column;gap:8px;justify-content:center">
+              <div style="font-size:18px;font-weight:900;color:var(--unit-ac)">단위 및 1 M의 의미</div>
+              <div style="font-size:28px;font-weight:900">단위: <span class="blank-pill" data-blank>mol/L</span> 또는 <span class="blank-pill" data-blank>M</span></div>
+              <div style="font-size:22px;font-weight:800;color:var(--ink-2)">1 M = <span class="blank-pill" data-blank>용액 1 L</span> 속에 용질 <span class="blank-pill" data-blank>1 mol</span>이 녹아 있음</div>
+            </div>
+          </div>
+
+          <div class="two-grid" style="flex:1">
+            <div class="ed-card tri-card">
+              <div class="tri-visual soft-rose" style="height:170px">
+                <span class="tri-origin">주의 포인트 1</span>
+                <svg viewBox="0 0 360 120" style="width:320px;height:110px">
+                  <rect x="18" y="24" width="136" height="72" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="3"/>
+                  <text x="86" y="55" text-anchor="middle" font-size="20" font-weight="900" fill="#E11D48">용매의 부피</text>
+                  <text x="86" y="82" text-anchor="middle" font-size="18" font-weight="900" fill="#E11D48">X (사용 불가)</text>
+                  <text x="180" y="68" text-anchor="middle" font-size="28" font-weight="900" fill="#141414">≠</text>
+                  <rect x="204" y="24" width="142" height="72" rx="14" fill="#D1FAE5" stroke="#059669" stroke-width="3"/>
+                  <text x="275" y="55" text-anchor="middle" font-size="20" font-weight="900" fill="#065F46">용액 전체 부피</text>
+                  <text x="275" y="82" text-anchor="middle" font-size="18" font-weight="900" fill="#065F46">O (분모 V)</text>
+                </svg>
+              </div>
+              <div class="tri-body">
+                <h3 style="font-size:32px">분모는 반드시 용액 전체 부피(L)</h3>
+                <p style="font-size:22px">용매(물) 1 L가 아니라, 용질이 모두 녹아 완성된 <b>용액 전체의 부피 1 L</b>를 기준으로 한다.</p>
+              </div>
+              <div class="tri-foot">물 1 L + 용질 1 mol → 전체 부피 &gt; 1 L → 몰 농도 &lt; 1 M</div>
+            </div>
+
+            <div class="ed-card tri-card">
+              <div class="tri-visual soft-violet" style="height:170px">
+                <span class="tri-origin">주의 포인트 2</span>
+                <svg viewBox="0 0 360 120" style="width:320px;height:110px">
+                  <rect x="34" y="20" width="22" height="66" rx="11" fill="#fff" stroke="#141414" stroke-width="3"/>
+                  <circle cx="45" cy="86" r="16" fill="#E11D48" stroke="#141414" stroke-width="3"/>
+                  <rect x="41" y="34" width="8" height="44" rx="4" fill="#E11D48"/>
+                  <text x="86" y="48" font-size="22" font-weight="900" fill="#141414">온도 상승 ↑</text>
+                  <text x="86" y="82" font-size="20" font-weight="800" fill="#6D28D9">용액 부피(V) 팽창 ↑</text>
+                  <path d="M262 60h28" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M282 52l10 8-10 8" stroke="#141414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                  <text x="302" y="68" font-size="24" font-weight="900" fill="#E11D48">M ↓</text>
+                </svg>
+              </div>
+              <div class="tri-body">
+                <h3 style="font-size:32px">온도가 변하면 값이 달라질 수 있음</h3>
+                <p style="font-size:22px">퍼센트 농도는 질량 기준이라 온도와 무관하지만, 몰 농도는 <b>부피 기준</b>이므로 온도에 따라 용액 부피가 변하면 <span class="blank-pill" data-blank>몰 농도도 달라진다</span>.</p>
+              </div>
+              <div class="tri-foot soft">정밀한 표준 용액은 반드시 일정한 온도(예: 25 °C)에서 제조</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: 공식 변형 & 단위 약분 (n = M × V) ==================== -->
+      <section class="slide" data-title="공식 변형 · 용질의 몰수와 단위 약분">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 개념 2 · 단위 약분으로 외우지 않기</div>
+            <h2>단위만 약분하면 <span class="ac">n = M × V</span>와 질량이 바로 나온다</h2>
+          </div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:22px;min-height:0">
+          <div class="calc-board">
+            <div style="font-size:18px;font-weight:900;color:#CBD5E1">1단계 · 몰 농도와 부피로 용질의 몰수(n) 구하기</div>
+            <div class="calc-formula">
+              <span style="color:var(--lime)">n</span>
+              <span>=</span>
+              <span>M</span>
+              <span class="calc-frac">
+                <span class="cn"><span class="u-keep">mol</span></span>
+                <span class="cd"><span class="u-strike">L</span></span>
+              </span>
+              <span>×</span>
+              <span>V <span class="u-strike">L</span></span>
+              <span>=</span>
+              <span>(M × V) <span class="u-keep">mol</span></span>
+            </div>
+            <div style="font-size:19px;font-weight:800;color:#CBD5E1">분모의 <b style="color:#FDA4AF">L</b>과 곱하는 <b style="color:#FDA4AF">L</b>이 약분되어 용질의 양 <b style="color:var(--lime)">mol</b>만 남는다.</div>
+          </div>
+
+          <div class="two-grid" style="flex:1">
+            <div class="ed-card" style="padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+              <div class="step-badge">2단계 연결 · 질량(g) ↔ 몰수(mol) ↔ 몰 농도(M)</div>
+              <div style="padding:18px 20px;border-radius:16px;background:var(--bg-subtle);border:2.5px solid var(--ink);font-size:23px;font-weight:900;line-height:1.65">
+                질량(g) → 몰수(mol): 질량(<span class="u-strike-light">g</span>) ÷ 몰질량(<span class="u-strike-light">g</span>/mol)<br />
+                필요 질량(g) = M(mol/<span class="u-strike-light">L</span>) × V(<span class="u-strike-light">L</span>) × 몰질량(g/<span class="u-strike-light">mol</span>)
+              </div>
+              <div style="font-size:21px;font-weight:800;color:var(--ink-2)">
+                반드시 <b style="color:var(--unit-ac)">몰질량(g/mol)</b>을 다리로 삼아 질량과 몰수를 먼저 연결한 뒤 부피(L)로 나눈다.
+              </div>
+            </div>
+
+            <div class="ed-card" style="padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+              <div class="step-badge dark">즉석 계산 확인 · NaOH (몰질량 40 g/mol)</div>
+              <div style="font-size:23px;font-weight:900;line-height:1.5">
+                0.1 M NaOH 수용액 1 L를 만들려면?
+              </div>
+              <div style="padding:16px 20px;border-radius:14px;background:var(--unit-soft);border:2.5px solid var(--ink);font-size:23px;font-weight:900;line-height:1.65">
+                ① 필요한 몰수: 0.1 mol/L × 1 L = <span class="blank-pill" data-blank>0.1 mol</span><br />
+                ② 필요한 질량: 0.1 mol × 40 g/mol = <span class="blank-pill" data-blank>4.0 g</span>
+              </div>
+              <div style="font-size:19px;font-weight:800;color:var(--ink-muted)">
+                단위 검증: (mol/L) × L × (g/mol) = g
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 실험·개념 디테일 ①: Q6. 온도가 변하면 몰 농도(M)도 달라질까? ==================== -->
+      <section class="slide" data-title="개념 디테일 · Q6. 온도가 변하면 몰 농도(M)도 달라질까?">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">개념 디테일 · 온도 변화와 몰 농도</div>
+            <h2>Q6. 온도가 변하면 <span class="ac">몰 농도(M)</span>도 달라질까?</h2>
+          </div>
+          <div class="ed-chip">M = n / V · 열팽창과 부피 기준 농도</div>
+        </div>
+
+        <div class="hook-split">
+          <div class="ed-card hook-visual" style="padding:20px 24px">
+            <svg viewBox="0 0 740 480" aria-label="온도 상승 시 용질의 입자 수는 불변이고 용액의 부피만 열팽창하여 몰 농도가 감소하는 비교 도해">
+              <!-- Left: 25°C Beaker -->
+              <rect x="20" y="20" width="300" height="330" rx="22" fill="#F8FAFC" stroke="#141414" stroke-width="3.5"/>
+              <rect x="78" y="36" width="184" height="36" rx="18" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+              <text x="170" y="60" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">저온 · 25 °C (초기)</text>
+              <!-- Thermometer cool -->
+              <rect x="44" y="102" width="18" height="122" rx="9" fill="#FFFFFF" stroke="#141414" stroke-width="2.8"/>
+              <circle cx="53" cy="232" r="15" fill="#2563EB" stroke="#141414" stroke-width="2.8"/>
+              <rect x="49" y="164" width="8" height="62" rx="4" fill="#2563EB"/>
+              <!-- Beaker cool -->
+              <path d="M98 112v188a12 12 0 0 0 12 12h158a12 12 0 0 0 12-12V112" fill="#FFFFFF" stroke="#141414" stroke-width="3.8"/>
+              <path d="M90 112h198" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+              <path d="M100 184h178v114a10 10 0 0 1-10 10H110a10 10 0 0 1-10-10z" fill="#BAE6FD"/>
+              <line x1="100" y1="184" x2="278" y2="184" stroke="#0284C7" stroke-width="3.2"/>
+              <line x1="278" y1="184" x2="306" y2="184" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <text x="296" y="176" text-anchor="middle" font-size="15" font-weight="900" fill="#1D4ED8">V₁</text>
+              <!-- 8 solute dots -->
+              <g fill="#6D28D9" stroke="#FFFFFF" stroke-width="2">
+                <circle cx="132" cy="212" r="9"/><circle cx="176" cy="208" r="9"/><circle cx="220" cy="214" r="9"/><circle cx="254" cy="210" r="9"/>
+                <circle cx="142" cy="264" r="9"/><circle cx="188" cy="272" r="9"/><circle cx="234" cy="262" r="9"/><circle cx="164" cy="240" r="9"/>
+              </g>
+              <text x="170" y="336" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">용질 입자 8개 · 부피 V₁</text>
+
+              <!-- Center Heating Arrow -->
+              <path d="M334 184 L402 184" stroke="#DC2626" stroke-width="5.5" stroke-linecap="round"/>
+              <polygon points="398,172 418,184 398,196" fill="#DC2626"/>
+              <rect x="328" y="128" width="84" height="38" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+              <text x="370" y="153" text-anchor="middle" font-size="17" font-weight="900" fill="#DC2626">가열 ↑</text>
+
+              <!-- Right: 60°C Beaker (Expanded Volume) -->
+              <rect x="420" y="20" width="300" height="330" rx="22" fill="#FFF7ED" stroke="#141414" stroke-width="3.5"/>
+              <rect x="476" y="36" width="188" height="36" rx="18" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+              <text x="570" y="60" text-anchor="middle" font-size="18" font-weight="900" fill="#DC2626">고온 · 온도 상승 ↑</text>
+              <!-- Thermometer hot -->
+              <rect x="444" y="102" width="18" height="122" rx="9" fill="#FFFFFF" stroke="#141414" stroke-width="2.8"/>
+              <circle cx="453" cy="232" r="15" fill="#DC2626" stroke="#141414" stroke-width="2.8"/>
+              <rect x="449" y="118" width="8" height="108" rx="4" fill="#DC2626"/>
+              <!-- Beaker hot -->
+              <path d="M498 112v188a12 12 0 0 0 12 12h158a12 12 0 0 0 12-12V112" fill="#FFFFFF" stroke="#141414" stroke-width="3.8"/>
+              <path d="M490 112h198" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+              <!-- Expanded liquid level -->
+              <path d="M500 144h178v154a10 10 0 0 1-10 10H510a10 10 0 0 1-10-10z" fill="#BAE6FD" opacity="0.82"/>
+              <line x1="500" y1="144" x2="678" y2="144" stroke="#DC2626" stroke-width="3.2"/>
+              <!-- Dashed old V1 line -->
+              <line x1="500" y1="184" x2="678" y2="184" stroke="#64748B" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <text x="698" y="149" text-anchor="middle" font-size="15" font-weight="900" fill="#DC2626">V₂ ↑</text>
+              <!-- Exact same 8 solute dots spread wider -->
+              <g fill="#6D28D9" stroke="#FFFFFF" stroke-width="2">
+                <circle cx="530" cy="172" r="9"/><circle cx="596" cy="166" r="9"/><circle cx="652" cy="178" r="9"/><circle cx="554" cy="218" r="9"/>
+                <circle cx="628" cy="224" r="9"/><circle cx="526" cy="272" r="9"/><circle cx="592" cy="280" r="9"/><circle cx="654" cy="268" r="9"/>
+              </g>
+              <text x="570" y="336" text-anchor="middle" font-size="17" font-weight="900" fill="#DC2626">용질 입자 8개(불변) · 부피 V₂ &gt; V₁</text>
+
+              <!-- Bottom Formula Impact Strip -->
+              <rect x="20" y="372" width="700" height="90" rx="20" fill="#141414"/>
+              <text x="370" y="408" text-anchor="middle" font-size="25" font-weight="900" fill="#FFFFFF">M = n (불변) / V (열팽창으로 증가 ↑)</text>
+              <text x="370" y="444" text-anchor="middle" font-size="21" font-weight="900" fill="#D9FF00">분모 V 증가 → 몰 농도 M 감소 ↓ (부피 기준 농도의 특징)</text>
+            </svg>
+          </div>
+
+          <div class="hook-stack">
+            <div class="ed-card" style="padding:22px 26px;display:flex;flex-direction:column;gap:14px">
+              <div class="step-badge">단계별 논리 추론 (온도 상승 시)</div>
+              <div class="step-list" style="gap:11px">
+                <div class="step-row">
+                  <small>① 용질의 입자 수 (몰수, n)</small>
+                  <div class="step-math" style="font-size:23px">용질을 넣거나 빼지 않으므로 <span class="blank-pill" data-blank>불변</span></div>
+                </div>
+                <div class="step-row">
+                  <small>② 용액 전체의 부피 (V)</small>
+                  <div class="step-math" style="font-size:23px">온도가 올라가면 <span class="blank-pill" data-blank>열팽창으로 증가</span></div>
+                </div>
+                <div class="step-row" style="background:var(--unit-soft)">
+                  <small>③ 몰 농도 (M = n / V) 변화</small>
+                  <div class="step-math" style="font-size:24px">분모가 커지므로 몰 농도(M)는 <span class="blank-pill" data-blank>감소</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ed-card hook-info" style="background:#FFF7ED;padding:20px 26px">
+              <small style="color:#C2410C">핵심 비교 · 퍼센트 농도(%) vs 몰 농도(M)</small>
+              <p style="font-size:21px;line-height:1.58">
+                · <b>퍼센트 농도(%)</b> : 질량 기준 → 온도 변화와 <span class="blank-pill" data-blank>무관 (일정)</span><br />
+                · <b>몰 농도(M)</b> : 부피 기준 → 온도 변화에 따라 <span class="blank-pill" data-blank>달라짐</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: 부피 단위 환산 필수 훈련 (mL ↔ L) ==================== -->
+      <!-- ==================== PhET 가상 실험 ①: 몰 농도 (M = n/V) ==================== -->
+      <section class="slide" data-title="PhET 가상 실험 ① · 몰 농도 (M = n/V)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">PhET 한국어 시뮬레이션</div>
+            <h2>용질 몰수(n)와 용액 부피(V)로 <span class="ac">몰 농도(M) 실시간 조작</span></h2>
+          </div>
+          <div class="phet-bar">
+            <button type="button" class="phet-btn dark" data-phet-fs>전체화면</button>
+            <button type="button" class="phet-btn" data-phet-reset>초기화</button>
+            <a class="phet-btn" href="https://phet.colorado.edu/sims/html/molarity/latest/molarity_ko.html" target="_blank" rel="noopener">새 탭 ↗</a>
+          </div>
+        </div>
+        <div class="phet-shell">
+          <iframe data-phet-src="https://phet.colorado.edu/sims/html/molarity/latest/molarity_ko.html" title="PhET 몰 농도" allowfullscreen></iframe>
+        </div>
+        <div class="phet-tip">
+          <span>수업 활용: <b>수치 표시</b>를 켜고 용질 몰수와 용액 부피 슬라이더를 움직이며 M = n/V 비례·반비례 관계와 포화 한계를 확인해 보세요.</span>
+          <span style="font-size:15px;color:var(--ink-2)">PhET Interactive Simulations · CC-BY 4.0</span>
+        </div>
+      </section>
+
+      <section class="slide" data-title="필수 훈련 · 부피 단위 환산과 2단계 계산">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">계산 기초 체력 · mL ↔ L</div>
+            <h2>부피는 반드시 <span class="ac">L 단위</span>로 고쳐 대입한다</h2>
+          </div>
+          <div class="ed-chip">1 L = 1000 mL</div>
+        </div>
+
+        <div class="vol-strip">
+          <div class="vol-pill">
+            <small>100 mL</small>
+            <b>0.1 L</b>
+            <div class="vol-bar"><i style="width:10%"></i></div>
+          </div>
+          <div class="vol-pill">
+            <small>250 mL (1/4 L)</small>
+            <b>0.25 L</b>
+            <div class="vol-bar"><i style="width:25%"></i></div>
+          </div>
+          <div class="vol-pill">
+            <small>500 mL (1/2 L)</small>
+            <b>0.5 L</b>
+            <div class="vol-bar"><i style="width:50%"></i></div>
+          </div>
+          <div class="vol-pill">
+            <small>1000 mL</small>
+            <b>1.0 L</b>
+            <div class="vol-bar"><i style="width:100%"></i></div>
+          </div>
+        </div>
+
+        <div style="flex:1;display:flex;align-items:center;min-height:0">
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th style="width:36%">용액 조건</th>
+                <th style="width:21%">부피 환산 (L)</th>
+                <th style="width:22%">용질의 몰수 (mol)</th>
+                <th style="width:21%">몰 농도 (M)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="text-align:left">NaOH 4 g (40 g/mol) · 수용액 500 mL</td>
+                <td><span class="blank-pill" data-blank>0.5 L</span></td>
+                <td><span class="blank-pill" data-blank>0.1 mol</span></td>
+                <td><span class="blank-pill" data-blank>0.2 M</span></td>
+              </tr>
+              <tr>
+                <td style="text-align:left">포도당 18 g (180 g/mol) · 수용액 250 mL</td>
+                <td><span class="blank-pill" data-blank>0.25 L</span></td>
+                <td><span class="blank-pill" data-blank>0.1 mol</span></td>
+                <td><span class="blank-pill" data-blank>0.4 M</span></td>
+              </tr>
+              <tr>
+                <td style="text-align:left">0.2 M 설탕 수용액 100 mL</td>
+                <td><span class="blank-pill" data-blank>0.1 L</span></td>
+                <td><span class="blank-pill" data-blank>0.02 mol</span></td>
+                <td>0.2 M (주어짐)</td>
+              </tr>
+              <tr>
+                <td style="text-align:left">0.05 M CuSO<sub>4</sub>·5H<sub>2</sub>O (250 g/mol) 500 mL</td>
+                <td><span class="blank-pill" data-blank>0.5 L</span></td>
+                <td><span class="blank-pill" data-blank>0.025 mol</span></td>
+                <td>필요 질량 <span class="blank-pill" data-blank>6.25 g</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: 표준 용액 제조 필수 기구 3가지 (선발문) ==================== -->
+      <section class="slide" data-title="실험 기구 탐색 · 표준 용액 제조 기구">
+        <div class="center-stage">
+          <div class="kicker-pill unit">표준 용액 제조 준비 · 실험 기구 탐색</div>
+          <div class="prompt-q">정확한 농도의 <span class="ac">표준 용액</span>을 만들려면 어떤 기구가 꼭 필요할까?</div>
+          <div class="icon-trio">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 140 140">
+                <rect x="20" y="76" width="100" height="44" rx="10" fill="#EDE9FE"/>
+                <rect x="34" y="88" width="48" height="20" rx="5" fill="#141414"/>
+                <circle cx="100" cy="98" r="7" fill="#D9FF00"/>
+                <line x1="70" y1="58" x2="70" y2="76"/>
+                <rect x="28" y="48" width="84" height="10" rx="5" fill="#fff"/>
+                <path d="M48 48c8-12 36-12 44 0" fill="#38BDF8"/>
+              </svg>
+              <b>전자저울</b>
+            </div>
+
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 140 140">
+                <path d="M58 18h24v38l30 50a14 14 0 0 1-12 21H40a14 14 0 0 1-12-21l30-50V18z" fill="#DBEAFE"/>
+                <path d="M54 18h32" stroke-width="4"/>
+                <line x1="56" y1="42" x2="84" y2="42" stroke="#E11D48" stroke-width="4.5"/>
+                <path d="M40 94h60l10 17a10 10 0 0 1-9 14H39a10 10 0 0 1-9-14z" fill="#38BDF8" opacity="0.65" stroke="none"/>
+              </svg>
+              <b>부피 플라스크</b>
+            </div>
+
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 140 140">
+                <path d="M36 32c0-10 16-10 16 0v14H36V32z" fill="#EDE9FE"/>
+                <path d="M40 46h8v46l-4 18-4-18V46z" fill="#fff"/>
+                <path d="M44 118c0 5-5 8-5 4s5-4 5-4z" fill="#0284C7" stroke="#0284C7"/>
+                <rect x="72" y="54" width="38" height="62" rx="8" fill="#E0F2FE"/>
+                <path d="M84 54V42h14v12"/>
+                <path d="M91 42c0-14 18-18 28-8"/>
+              </svg>
+              <b>스포이트 · 씻기병</b>
+            </div>
+          </div>
+          <div style="font-size:22px;font-weight:800;color:var(--ink-2)">
+            부피 플라스크는 목이 가늘고 <b style="color:var(--unit-ac)">표선(눈금선)이 단 1개</b>만 있어 지정된 부피를 가장 정밀하게 맞출 수 있다.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: 표준 용액 제조 5단계 (1/2) ==================== -->
+      <section class="slide" data-title="표준 용액 제조 (1/2) · 계산 · 측량 · 용해">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실험 절차 ① ~ ② · 0.05 M CuSO₄ 수용액 500 mL 만들기</div>
+            <h2>1단계 계산하고, 2단계 <span class="ac">비커에 먼저 녹인다</span></h2>
+          </div>
+          <div class="ed-chip">CuSO<sub>4</sub>·5H<sub>2</sub>O 몰질량 = 250 g/mol</div>
+        </div>
+
+        <div class="two-grid" style="flex:1">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-violet" style="height:220px">
+              <span class="tri-origin">STEP ① 필요 질량 계산</span>
+              <div class="frac-box" style="font-size:26px;padding:16px 24px;box-shadow:none;background:#fff">
+                <span>n = 0.05 M × 0.5 L =</span>
+                <span class="blank-pill" data-blank>0.025 mol</span>
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:34px">필요한 시약의 질량 계산</h3>
+              <p style="font-size:23px">
+                목표 농도(0.05 M)와 목표 부피(500 mL = 0.5 L)로 용질의 몰수를 구한 뒤 몰질량을 곱한다.
+              </p>
+              <div class="tri-eq">
+                질량 = 0.025 mol × 250 g/mol = <span class="blank-pill" data-blank>6.25 g</span>
+              </div>
+            </div>
+            <div class="tri-foot">참고 · 0.1 M NaOH(40 g/mol) 500 mL는 0.05 mol → 2.0 g 필요</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue" style="height:220px">
+              <span class="tri-origin">STEP ② 전자저울 측량 &amp; 비커 용해</span>
+              <svg viewBox="0 0 380 180" style="width:350px;height:170px">
+                <!-- Scale -->
+                <rect x="24" y="102" width="124" height="54" rx="10" fill="#fff" stroke="#141414" stroke-width="3.2"/>
+                <rect x="38" y="114" width="70" height="26" rx="5" fill="#141414"/>
+                <text x="73" y="132" text-anchor="middle" font-size="16" font-weight="900" fill="#D9FF00">6.25 g</text>
+                <rect x="34" y="88" width="104" height="10" rx="4" fill="#E2E8F0" stroke="#141414" stroke-width="2.5"/>
+                <path d="M56 88c10-16 50-16 60 0" fill="#0284C7" stroke="#141414" stroke-width="2.5"/>
+                <text x="86" y="42" text-anchor="middle" font-size="15" font-weight="900" fill="#141414">시약포지 영점(Tare)</text>
+                <!-- Arrow -->
+                <path d="M166 108h42" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                <path d="M198 98l12 10-12 10" stroke="#141414" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <!-- Beaker -->
+                <path d="M236 46v98a12 12 0 0 0 12 12h86a12 12 0 0 0 12-12V46" fill="#fff" stroke="#141414" stroke-width="3.2"/>
+                <path d="M238 92h106v50a10 10 0 0 1-10 10h-86a10 10 0 0 1-10-10z" fill="#38BDF8" opacity="0.65"/>
+                <line x1="258" y1="30" x2="316" y2="142" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+                <text x="291" y="174" text-anchor="middle" font-size="15" font-weight="900" fill="#0369A1">소량의 증류수에 완전 용해</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:34px">영점 맞추고 소량의 물에 완전 용해</h3>
+              <p style="font-size:23px">
+                전자저울에 시약포지를 올리고 <b>영점(Tare)</b>을 맞춘 뒤 6.25 g을 재어, <b>소량의 증류수(약 150 mL)</b>가 담긴 비커에서 유리막대로 완전히 녹인다.
+              </p>
+            </div>
+            <div class="tri-foot soft">NaOH 실험 시: 조해성으로 신속 측량 + 용해열 발생 시 실온 냉각 필수</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: 표준 용액 제조 5단계 (2/2) ==================== -->
+      <section class="slide" data-title="표준 용액 제조 (2/2) · 이송 · 표선 · 혼합">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실험 절차 ③ ~ ⑤ · 부피 플라스크 정밀 조작</div>
+            <h2>이송 → <span class="ac">표선(눈높이) 맞추기</span> → 마개 닫고 혼합</h2>
+          </div>
+        </div>
+
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-blue">
+              <span class="tri-origin">STEP ③ 이송 &amp; 헹굼</span>
+              <svg viewBox="0 0 240 200" style="width:220px;height:180px">
+                <!-- Funnel -->
+                <path d="M90 48h60l-22 30v20h-16V78L90 48z" fill="#fff" stroke="#141414" stroke-width="3"/>
+                <!-- Flask -->
+                <path d="M108 92h24v26l30 46a12 12 0 0 1-10 18H88a12 12 0 0 1-10-18l30-46V92z" fill="#fff" stroke="#141414" stroke-width="3.2"/>
+                <path d="M88 156h64l8 12a9 9 0 0 1-8 12H88a9 9 0 0 1-8-12z" fill="#38BDF8" opacity="0.75"/>
+                <!-- Pouring stream -->
+                <path d="M52 24l36 22" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                <path d="M84 44c14 6 24 14 36 32" stroke="#0284C7" stroke-width="4" stroke-dasharray="6 4" fill="none"/>
+                <text x="120" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#0369A1">비커·유리막대 헹굼물 포함</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:32px">부피 플라스크 이송</h3>
+              <p style="font-size:21px">깔때기로 용액을 옮기고, 비커와 유리막대를 증류수로 2~3회 헹군 물까지 모두 플라스크에 넣는다.</p>
+            </div>
+            <div class="tri-foot">이유: <span class="blank-pill" data-blank style="min-width:160px">용질 손실 방지</span></div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-violet">
+              <span class="tri-origin">STEP ④ 표선 맞추기</span>
+              <svg viewBox="0 0 260 200" style="width:240px;height:185px">
+                <!-- Zoomed neck -->
+                <rect x="86" y="22" width="60" height="156" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+                <!-- Liquid with concave meniscus -->
+                <path d="M88 94 Q116 112 144 94 L144 176 L88 176 Z" fill="#38BDF8" opacity="0.75"/>
+                <!-- Calibration mark right at meniscus bottom (y=103) -->
+                <line x1="74" y1="103" x2="158" y2="103" stroke="#E11D48" stroke-width="4"/>
+                <text x="164" y="108" font-size="16" font-weight="900" fill="#E11D48">표선</text>
+                <!-- Eye level dashed line -->
+                <line x1="20" y1="103" x2="72" y2="103" stroke="#141414" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <!-- Eye icon -->
+                <path d="M16 103c8-11 22-11 30 0-8 11-22 11-30 0z" fill="#fff" stroke="#141414" stroke-width="2.5"/>
+                <circle cx="31" cy="103" r="4.5" fill="#141414"/>
+                <!-- Dropper drop -->
+                <path d="M116 32c0 8-7 13-7 17a7 7 0 0 0 14 0c0-4-7-9-7-17z" fill="#0284C7"/>
+                <text x="196" y="142" font-size="14" font-weight="900" fill="#141414">오목면 최하단</text>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:32px">스포이트 &amp; 눈높이</h3>
+              <p style="font-size:21px">표선 근처까지 물을 채운 뒤, 마지막은 <b>스포이트</b>로 떨어뜨려 <b>눈높이에서 메니스커스 최하단</b>을 표선에 맞춘다.</p>
+            </div>
+            <div class="tri-foot">표선을 넘기면? <span class="blank-pill" data-blank style="min-width:150px">처음부터 다시 제조</span></div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual soft-mint">
+              <span class="tri-origin">STEP ⑤ 마개 닫고 혼합</span>
+              <svg viewBox="0 0 240 200" style="width:220px;height:180px">
+                <g transform="rotate(-18 120 105)">
+                  <rect x="108" y="24" width="24" height="16" rx="4" fill="#141414"/>
+                  <path d="M108 40h24v38l30 50a14 14 0 0 1-12 21H90a14 14 0 0 1-12-21l30-50V40z" fill="#38BDF8" fill-opacity="0.6" stroke="#141414" stroke-width="3.2"/>
+                  <line x1="106" y1="62" x2="134" y2="62" stroke="#E11D48" stroke-width="3.5"/>
+                </g>
+                <path d="M56 76 A66 66 0 0 1 88 34" fill="none" stroke="#6D28D9" stroke-width="4" stroke-linecap="round"/>
+                <path d="M80 28l11 5-6 11" fill="none" stroke="#6D28D9" stroke-width="4" stroke-linecap="round"/>
+                <path d="M184 128 A66 66 0 0 1 152 170" fill="none" stroke="#6D28D9" stroke-width="4" stroke-linecap="round"/>
+                <path d="M160 176l-11-5 6-11" fill="none" stroke="#6D28D9" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="tri-body">
+              <h3 style="font-size:32px">위아래로 흔들어 균일화</h3>
+              <p style="font-size:21px">마개를 꼭 닫고 손으로 잡은 채 위아래로 여러 번 뒤집어 용액 전체의 농도가 균일해지도록 섞는다.</p>
+            </div>
+            <div class="tri-foot soft">완성: 0.05 M CuSO<sub>4</sub> 표준 용액 500 mL</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 실험·개념 디테일 ②: 메니스커스 수평 시선 & 부피 플라스크 직접 용해 금지 ==================== -->
+      <section class="slide" data-title="실험 정밀도 · 메니스커스 시선 &amp; 부피 플라스크 직접 용해 금지">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">실험 정밀도 디테일 · 오차 방지 2대 원칙</div>
+            <h2>메니스커스 <span class="ac">수평 시선</span> &amp; 부피 플라스크에 <span class="ac">고체를 직접 녹이지 않는 이유</span></h2>
+          </div>
+          <div class="ed-chip">표준 용액 제조 정밀 조작</div>
+        </div>
+
+        <div class="two-grid" style="flex:1">
+          <!-- Left: Meniscus & Parallax Error -->
+          <div class="ed-card vs-card">
+            <div class="vs-head unit">
+              <span>① 메니스커스(Meniscus) 수평 시선</span>
+              <span style="font-size:18px">시차 오차 차단</span>
+            </div>
+            <div class="vs-body" style="gap:14px">
+              <div class="vs-svg-wrap" style="height:290px;background:#FFFFFF">
+                <svg viewBox="0 0 640 275" style="max-height:275px" aria-label="부피 플라스크 표선에서 위쪽 시선, 수평 시선, 아래쪽 시선에 따른 메니스커스 판독 오차 비교">
+                  <!-- Magnified Flask Neck -->
+                  <rect x="242" y="18" width="112" height="238" fill="#F8FAFC" stroke="#141414" stroke-width="4"/>
+                  <!-- Liquid with Concave Meniscus -->
+                  <path d="M245 120 Q298 152 351 120 L351 253 L245 253 Z" fill="#38BDF8" opacity="0.72"/>
+                  <path d="M245 120 Q298 152 351 120" fill="none" stroke="#0369A1" stroke-width="3.5"/>
+                  <!-- Calibration Mark exactly at bottom of meniscus y=136 -->
+                  <line x1="220" y1="136" x2="378" y2="136" stroke="#DC2626" stroke-width="4.5"/>
+                  <text x="386" y="142" font-size="18" font-weight="900" fill="#DC2626">표선</text>
+
+                  <!-- Top Eye (Looking Down) -->
+                  <g transform="translate(76, 52)">
+                    <path d="M-24 0 C-12 -14, 12 -14, 24 0 C12 14, -12 14, -24 0 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="6" fill="#DC2626"/>
+                  </g>
+                  <line x1="104" y1="56" x2="294" y2="134" stroke="#DC2626" stroke-width="2.8" stroke-dasharray="6 4"/>
+                  <rect x="444" y="28" width="182" height="58" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+                  <text x="535" y="53" text-anchor="middle" font-size="16" font-weight="900" fill="#B91C1C">위에서 내려다봄 (X)</text>
+                  <text x="535" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#141414">실제 V 작음 → M ↑</text>
+
+                  <!-- Level Eye (Correct!) -->
+                  <g transform="translate(76, 136)">
+                    <path d="M-26 0 C-13 -15, 13 -15, 26 0 C13 15, -13 15, -26 0 Z" fill="#D9FF00" stroke="#141414" stroke-width="3.2"/>
+                    <circle cx="0" cy="0" r="6.5" fill="#141414"/>
+                  </g>
+                  <line x1="106" y1="136" x2="218" y2="136" stroke="#059669" stroke-width="4"/>
+                  <rect x="444" y="106" width="182" height="58" rx="12" fill="#D1FAE5" stroke="#059669" stroke-width="3"/>
+                  <text x="535" y="131" text-anchor="middle" font-size="16" font-weight="900" fill="#065F46">수평 시선 (정확 O)</text>
+                  <text x="535" y="153" text-anchor="middle" font-size="14" font-weight="800" fill="#141414">오목한 아랫면 일치</text>
+
+                  <!-- Bottom Eye (Looking Up) -->
+                  <g transform="translate(76, 220)">
+                    <path d="M-24 0 C-12 -14, 12 -14, 24 0 C12 14, -12 14, -24 0 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="6" fill="#2563EB"/>
+                  </g>
+                  <line x1="104" y1="216" x2="294" y2="138" stroke="#2563EB" stroke-width="2.8" stroke-dasharray="6 4"/>
+                  <rect x="444" y="186" width="182" height="58" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+                  <text x="535" y="211" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">아래에서 올려다봄 (X)</text>
+                  <text x="535" y="233" text-anchor="middle" font-size="14" font-weight="800" fill="#141414">실제 V 큼 → M ↓</text>
+                </svg>
+              </div>
+
+              <div class="step-list" style="gap:10px">
+                <div class="step-row" style="padding:13px 18px">
+                  <small>올바른 눈금 판독 기준</small>
+                  <div class="step-math" style="font-size:21px">표선과 액체 메니스커스의 <span class="blank-pill" data-blank>오목한 아랫면</span>을 <span class="blank-pill" data-blank>수평 시선</span>으로 일치</div>
+                </div>
+                <div class="step-row" style="padding:13px 18px;background:var(--bg-subtle)">
+                  <small>시선 위치에 따른 부피 오차</small>
+                  <div class="step-math" style="font-size:20px">위에서 보면 <span class="blank-pill" data-blank>적게 채움 (M ↑)</span> · 아래에서 보면 <span class="blank-pill" data-blank>많이 채움 (M ↓)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Why NOT dissolve solid directly in volumetric flask -->
+          <div class="ed-card vs-card">
+            <div class="vs-head warm">
+              <span>② 부피 플라스크에 고체를 직접 녹이지 않는 이유</span>
+              <span style="font-size:18px">비커 선용해 필수</span>
+            </div>
+            <div class="vs-body" style="gap:14px">
+              <div class="vs-svg-wrap" style="height:290px;background:#FFFFFF">
+                <svg viewBox="0 0 640 275" style="max-height:275px" aria-label="부피 플라스크에 고체를 직접 넣을 때의 좁은 목 문제와 용해열에 의한 부피 팽창 오차 설명">
+                  <!-- Left Wrong: Direct solid into narrow neck -->
+                  <rect x="20" y="18" width="276" height="240" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="3"/>
+                  <text x="158" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#B91C1C">직접 투입 (X)</text>
+                  <!-- Narrow neck flask -->
+                  <path d="M138 66h40v52l42 74a14 14 0 0 1-12 22H108a14 14 0 0 1-12-22l42-74V66z" fill="#FFFFFF" stroke="#141414" stroke-width="3.2"/>
+                  <!-- Solid stuck in neck & bottom -->
+                  <circle cx="156" cy="84" r="7" fill="#F97316" stroke="#141414" stroke-width="1.8"/>
+                  <circle cx="166" cy="96" r="6" fill="#F97316" stroke="#141414" stroke-width="1.8"/>
+                  <path d="M126 196 Q158 182 190 196 L198 208 H118 Z" fill="#F97316" opacity="0.85"/>
+                  <!-- Heat waves -->
+                  <path d="M74 166 Q66 150 74 134 M242 166 Q250 150 242 134" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+                  <text x="158" y="242" text-anchor="middle" font-size="15" font-weight="900" fill="#B91C1C">목이 좁아 젓기 곤란 · 용해열 팽창</text>
+
+                  <!-- Arrow -->
+                  <path d="M308 138 L340 138" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+                  <polygon points="336,128 352,138 336,148" fill="#141414"/>
+
+                  <!-- Right Good: Beaker dissolve -> cool -> transfer -->
+                  <rect x="358" y="18" width="262" height="240" rx="18" fill="#ECFDF5" stroke="#059669" stroke-width="3"/>
+                  <text x="489" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#065F46">비커 선용해 · 냉각 후 이송 (O)</text>
+                  <!-- Beaker -->
+                  <path d="M412 88v104a12 12 0 0 0 12 12h96a12 12 0 0 0 12-12V88" fill="#FFFFFF" stroke="#141414" stroke-width="3.2"/>
+                  <path d="M414 132h116v58a10 10 0 0 1-10 10h-96a10 10 0 0 1-10-10z" fill="#BAE6FD"/>
+                  <!-- Glass stirring rod -->
+                  <line x1="436" y1="68" x2="500" y2="188" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+                  <!-- 25°C badge -->
+                  <rect x="540" y="106" width="66" height="36" rx="10" fill="#D9FF00" stroke="#141414" stroke-width="2.4"/>
+                  <text x="573" y="130" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">25 °C</text>
+                  <text x="489" y="242" text-anchor="middle" font-size="15" font-weight="900" fill="#065F46">완전 용해 + 실온 냉각 뒤 플라스크 이송</text>
+                </svg>
+              </div>
+
+              <div class="step-list" style="gap:10px">
+                <div class="step-row" style="padding:13px 18px">
+                  <small>이유 1 · 기구 구조적 한계</small>
+                  <div class="step-math" style="font-size:21px"><span class="blank-pill" data-blank>좁은 목 구조</span> 때문에 고체 투입·유리막대 교반이 어려워 미용해 오차 발생</div>
+                </div>
+                <div class="step-row" style="padding:13px 18px;background:var(--unit-soft)">
+                  <small>이유 2 · 열에 의한 부피 오차</small>
+                  <div class="step-math" style="font-size:20px">용해 시 <span class="blank-pill" data-blank>발열·흡열</span>로 온도가 변하면 용액·유리 부피 오차 발생 (실온 냉각 필수)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: 핵심 오개념 · 물 500 mL를 먼저 넣으면? ==================== -->
+      <section class="slide" data-title="핵심 오개념 · 증류수 500 mL를 먼저 넣으면 안 되는 이유">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill" style="background:var(--err);color:#fff">최빈출 오개념 차단</div>
+            <h2>처음부터 <span style="color:var(--err)">증류수 500 mL</span>를 넣으면 왜 안 될까?</h2>
+          </div>
+        </div>
+
+        <div class="two-grid" style="flex:1;margin-bottom:18px">
+          <div class="ed-card vs-card">
+            <div class="vs-head bad">
+              <span>잘못된 제조법 (X)</span>
+              <span>물 500 mL + 용질 0.025 mol</span>
+            </div>
+            <div class="vs-body">
+              <div class="vs-svg-wrap">
+                <svg viewBox="0 0 420 210">
+                  <path d="M188 18h44v56l44 76a16 16 0 0 1-14 24H158a16 16 0 0 1-14-24l44-76V18z" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+                  <!-- Liquid OVER the mark -->
+                  <path d="M190 36h40v38l44 76a14 14 0 0 1-12 22H158a14 14 0 0 1-12-22l44-76V36z" fill="#FDA4AF" opacity="0.72"/>
+                  <line x1="172" y1="58" x2="248" y2="58" stroke="#141414" stroke-width="4"/>
+                  <text x="256" y="63" font-size="16" font-weight="900" fill="#141414">500 mL 표선</text>
+                  <line x1="178" y1="36" x2="244" y2="36" stroke="#E11D48" stroke-width="3" stroke-dasharray="5 3"/>
+                  <text x="256" y="41" font-size="16" font-weight="900" fill="#E11D48">표선 초과 (V &gt; 0.5 L)</text>
+                  <text x="210" y="198" text-anchor="middle" font-size="17" font-weight="900" fill="#E11D48">용질 자체의 부피만큼 액면이 올라감</text>
+                </svg>
+              </div>
+              <div style="font-size:23px;font-weight:900;line-height:1.5">
+                용질 부피 때문에 전체 부피 <b style="color:var(--err)">V &gt; 0.5 L</b><br />
+                M = n / V 반비례 → 실제 몰 농도 <span class="blank-pill" data-blank>0.05 M보다 낮아짐</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card vs-card">
+            <div class="vs-head good">
+              <span>올바른 제조법 (O)</span>
+              <span>소량의 물에 녹인 뒤 500 mL 맞춤</span>
+            </div>
+            <div class="vs-body">
+              <div class="vs-svg-wrap">
+                <svg viewBox="0 0 420 210">
+                  <path d="M188 18h44v56l44 76a16 16 0 0 1-14 24H158a16 16 0 0 1-14-24l44-76V18z" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+                  <!-- Liquid EXACTLY on mark -->
+                  <path d="M190 58h40v16l44 76a14 14 0 0 1-12 22H158a14 14 0 0 1-12-22l44-76V58z" fill="#38BDF8" opacity="0.72"/>
+                  <line x1="172" y1="58" x2="248" y2="58" stroke="#059669" stroke-width="4.5"/>
+                  <text x="256" y="63" font-size="16" font-weight="900" fill="#065F46">정확히 500 mL 표선</text>
+                  <text x="210" y="198" text-anchor="middle" font-size="17" font-weight="900" fill="#065F46">용질 + 용매 = 용액 전체 부피 0.5 L</text>
+                </svg>
+              </div>
+              <div style="font-size:23px;font-weight:900;line-height:1.5">
+                용질 0.025 mol 포함 전체 부피 <b style="color:var(--ok)">V = 0.5 L</b><br />
+                M = 0.025 mol / 0.5 L = <span class="blank-pill" data-blank>정확히 0.05 M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-box" data-flip-card>
+          <div class="rv-body">
+            <b>확장 질문:</b> 0.2 M 포도당 수용액 1 L에 고체 포도당 0.2 mol(36 g)을 더 녹이면 0.4 M가 될까? → <b>아니요!</b> 고체 포도당의 부피만큼 전체 부피가 1 L보다 커지므로 0.4 M보다 작아진다.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: 인터랙티브 시뮬레이터 (표준 용액 제조 & 희석) ==================== -->
+      <section class="slide" data-title="인터랙티브 실험실 · 표준 용액 제조 &amp; 희석 시뮬레이터">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">가상 화학 실험실 · 실시간 입자 밀도 &amp; 농도 계산</div>
+            <h2>표준 용액 제조 &amp; <span class="ac">용액의 희석</span> 시뮬레이터</h2>
+          </div>
+          <div class="sim-mode-bar" id="simModeBtns">
+            <button class="pill-btn on" data-mode="prep">모드 1 · 표준 용액 제조</button>
+            <button class="pill-btn" data-mode="dilute">모드 2 · 용액의 희석 (M₁V₁ = M₂V₂)</button>
+          </div>
+        </div>
+
+        <div class="sim-split">
+          <div class="ed-card sim-panel">
+            <canvas id="molarityCanvas" class="sim-canvas" width="840" height="560"></canvas>
+            <div class="stat-row">
+              <div class="stat-box">
+                <small id="statLbl1">용질의 몰수 (n)</small>
+                <b id="statVal1">0.025 mol</b>
+              </div>
+              <div class="stat-box">
+                <small id="statLbl2">용액 전체 부피 (V)</small>
+                <b id="statVal2">0.500 L</b>
+              </div>
+              <div class="stat-box" style="background:var(--lime)">
+                <small id="statLbl3" style="color:var(--ink)">몰 농도 (M = n / V)</small>
+                <b id="statVal3" style="color:var(--ink)">0.050 M</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card sim-panel" style="justify-content:space-between">
+            <!-- Mode 1 Controls -->
+            <div id="prepControls" style="display:flex;flex-direction:column;gap:14px">
+              <div class="ctrl-group">
+                <div class="ctrl-label">
+                  <span>1. 용질 선택 (몰질량 확인)</span>
+                  <strong id="prepMmVal">250 g/mol</strong>
+                </div>
+                <div class="ctrl-row" id="soluteBtns">
+                  <button class="pill-btn on" data-sol="CuSO4">CuSO<sub>4</sub>·5H<sub>2</sub>O</button>
+                  <button class="pill-btn" data-sol="NaOH">NaOH</button>
+                  <button class="pill-btn" data-sol="NaCl">NaCl</button>
+                  <button class="pill-btn" data-sol="Glucose">포도당</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label">
+                  <span>2. 녹이는 용질의 질량 (g)</span>
+                  <strong id="prepMassVal">6.25 g</strong>
+                </div>
+                <div class="range-row">
+                  <span style="font-size:16px">최소</span>
+                  <input id="prepMassRange" type="range" min="1" max="50" step="0.25" value="6.25" />
+                  <span id="prepMassMax" style="font-size:16px">50 g</span>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label">
+                  <span>3. 부피 플라스크 규격 (용액 전체 부피)</span>
+                  <strong id="prepVolVal">500 mL (0.5 L)</strong>
+                </div>
+                <div class="ctrl-row" id="flaskVolBtns">
+                  <button class="pill-btn" data-vol="100">100 mL</button>
+                  <button class="pill-btn" data-vol="250">250 mL</button>
+                  <button class="pill-btn on" data-vol="500">500 mL</button>
+                  <button class="pill-btn" data-vol="1000">1000 mL</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 2 Controls -->
+            <div id="diluteControls" style="display:none;flex-direction:column;gap:14px">
+              <div class="ctrl-group">
+                <div class="ctrl-label">
+                  <span>1. 진한 원액 조건 (M₁, V₁)</span>
+                  <strong id="dilStockLabel">1.0 M · 100 mL</strong>
+                </div>
+                <div class="ctrl-row" id="stockPresetBtns">
+                  <button class="pill-btn on" data-stock="s1">1.0 M · 100 mL (n = 0.10 mol)</button>
+                  <button class="pill-btn" data-stock="s2">2.0 M · 200 mL (n = 0.40 mol)</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label">
+                  <span>2. 추가하는 증류수의 양 (V₂ − V₁)</span>
+                  <strong id="dilWaterVal">+ 0 mL</strong>
+                </div>
+                <div class="range-row">
+                  <span style="font-size:16px">0 mL</span>
+                  <input id="dilWaterRange" type="range" min="0" max="600" step="25" value="0" />
+                  <span style="font-size:16px">600 mL</span>
+                </div>
+              </div>
+
+              <div class="ctrl-group" style="background:var(--ok-soft);border-color:var(--ok)">
+                <div class="ctrl-label" style="color:#065F46">
+                  <span>핵심 관찰 · 용질 입자 수(몰수)</span>
+                  <strong id="dilConstBadge" style="color:#065F46">0.100 mol (100% 불변)</strong>
+                </div>
+                <div style="font-size:18px;font-weight:800;color:#065F46;line-height:1.45">
+                  증류수를 아무리 추가해도 용액 속 용질 입자는 단 1개도 변하지 않으며, 부피에 반비례해 몰 농도만 묽어진다.
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-eq-live" id="simEqLive">
+              n = 6.25 g ÷ 250 g/mol = <b>0.025 mol</b><br />
+              M = 0.025 mol ÷ 0.500 L = <b>0.050 M</b>
+            </div>
+            <div class="sim-note-box" id="simNoteBox">
+              푸른색 Cu²⁺ 이온 덕분에 몰 농도가 높을수록 용액의 푸른색이 진해지고 단위 부피당 입자 밀도가 높아집니다.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: 용액의 희석 원리 (M₁V₁ = M₂V₂) ==================== -->
+      <section class="slide" data-title="용액의 희석 · 용질 몰수 보존과 M₁V₁ = M₂V₂">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 개념 3 · 용액의 희석(묽힘)</div>
+            <h2>증류수를 더 넣어도 <span class="ac">변하지 않는 양</span>은 무엇일까?</h2>
+          </div>
+        </div>
+
+        <div class="two-grid" style="flex:1">
+          <div class="ed-card" style="padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+            <div class="step-badge">미시 입자 모형 비교</div>
+            <svg viewBox="0 0 640 310" style="width:100%;height:300px">
+              <!-- Before dilution -->
+              <rect x="24" y="18" width="236" height="270" rx="20" fill="#F8FAFC" stroke="#141414" stroke-width="3"/>
+              <text x="142" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">희석 전 (M₁, V₁)</text>
+              <path d="M72 128v126a10 10 0 0 0 10 10h120a10 10 0 0 0 10-10V128" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+              <rect x="74" y="176" width="136" height="86" rx="6" fill="#0284C7" opacity="0.58"/>
+              <!-- 8 solute dots -->
+              <g fill="#1D4ED8" stroke="#fff" stroke-width="2">
+                <circle cx="98" cy="198" r="8"/><circle cx="132" cy="194" r="8"/><circle cx="164" cy="200" r="8"/><circle cx="188" cy="194" r="8"/>
+                <circle cx="106" cy="232" r="8"/><circle cx="142" cy="236" r="8"/><circle cx="174" cy="230" r="8"/><circle cx="122" cy="216" r="8"/>
+              </g>
+              <text x="142" y="102" text-anchor="middle" font-size="17" font-weight="900" fill="#0369A1">용질 입자 8개 (진함)</text>
+
+              <!-- Plus water arrow -->
+              <path d="M274 156h86" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M348 144l14 12-14 12" stroke="#141414" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              <rect x="272" y="102" width="94" height="36" rx="10" fill="#D9FF00" stroke="#141414" stroke-width="2.5"/>
+              <text x="319" y="126" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">+ 증류수</text>
+
+              <!-- After dilution -->
+              <rect x="380" y="18" width="236" height="270" rx="20" fill="#F8FAFC" stroke="#141414" stroke-width="3"/>
+              <text x="498" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">희석 후 (M₂, V₂)</text>
+              <path d="M428 96v158a10 10 0 0 0 10 10h120a10 10 0 0 0 10-10V96" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+              <rect x="430" y="114" width="136" height="148" rx="6" fill="#38BDF8" opacity="0.32"/>
+              <!-- EXACT same 8 solute dots spread out -->
+              <g fill="#1D4ED8" stroke="#fff" stroke-width="2">
+                <circle cx="454" cy="134" r="8"/><circle cx="516" cy="140" r="8"/><circle cx="546" cy="166" r="8"/><circle cx="470" cy="176" r="8"/>
+                <circle cx="512" cy="196" r="8"/><circle cx="452" cy="224" r="8"/><circle cx="544" cy="230" r="8"/><circle cx="496" cy="244" r="8"/>
+              </g>
+              <text x="498" y="82" text-anchor="middle" font-size="17" font-weight="900" fill="#059669">용질 입자 8개 (동일!)</text>
+            </svg>
+            <div style="font-size:21px;font-weight:800;color:var(--ink-2);line-height:1.5">
+              용액의 부피가 늘어나 입자 간 거리는 멀어지지만, 용질을 추가하거나 빼지 않았으므로 <b style="color:var(--unit-ac)">용질의 몰수(n)는 보존</b>된다.
+            </div>
+          </div>
+
+          <div class="ed-card" style="padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+            <div class="step-badge dark">희석 공식 단계별 유도</div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>① 희석 전 용액에 녹아 있는 용질의 몰수</small>
+                <div class="step-math">n<sub>1</sub> = <span class="blank-pill" data-blank>M₁ × V₁</span></div>
+              </div>
+              <div class="step-row">
+                <small>② 희석 후 용액에 녹아 있는 용질의 몰수</small>
+                <div class="step-math">n<sub>2</sub> = <span class="blank-pill" data-blank>M₂ × V₂</span></div>
+              </div>
+              <div class="step-row" style="background:var(--unit-soft)">
+                <small>③ 용질의 몰수 보존 (n₁ = n₂)</small>
+                <div class="step-math" style="font-size:32px"><span class="blank-pill" data-blank style="min-width:220px">M₁V₁ = M₂V₂</span></div>
+              </div>
+            </div>
+            <div style="padding:14px 18px;border-radius:14px;background:var(--bg-subtle);border:2px solid var(--ink);font-size:19px;font-weight:800;line-height:1.48">
+              <b>단위 팁:</b> M₁V₁ = M₂V₂에서는 양변의 부피 단위만 <b style="color:var(--unit-ac)">mL끼리 또는 L끼리 통일</b>하면 그대로 계산할 수 있다. (단, 실제 mol 값을 구할 때는 L 사용!)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: 정밀 희석 조작 & 대표 함정 (V₂ vs V₂ - V₁) ==================== -->
+      <section class="slide" data-title="희석 실험 &amp; 함정 · 전체 부피 vs 추가할 물의 양">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실험 조작 &amp; 오개념 차단</div>
+            <h2>V<sub>2</sub>는 <span class="ac">전체 부피</span>, 더 넣을 물은 <span style="color:var(--unit-warm)">V<sub>2</sub> − V<sub>1</sub></span></h2>
+          </div>
+        </div>
+
+        <div class="two-grid" style="flex:1">
+          <div class="ed-card" style="padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+            <div class="step-badge">실험실 정밀 희석 3단계</div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · 원액 정밀 취출</small>
+                <div class="step-math" style="font-size:21px"><b>피펫(눈금 피펫·부피 피펫)</b>으로 진한 원액 V<sub>1</sub>을 정확히 덜어낸다.</div>
+              </div>
+              <div class="step-row">
+                <small>2단계 · 목표 부피 플라스크 이송</small>
+                <div class="step-math" style="font-size:21px">최종 부피 <b>V<sub>2</sub> 규격의 부피 플라스크</b>에 취한 원액을 옮겨 담는다.</div>
+              </div>
+              <div class="step-row">
+                <small>3단계 · 표선 맞추기 및 혼합</small>
+                <div class="step-math" style="font-size:21px">증류수를 표선까지 채우고(마지막은 스포이트·눈높이), 마개를 닫아 흔들어 섞는다.</div>
+              </div>
+            </div>
+            <div style="padding:14px 18px;border-radius:14px;background:var(--unit-soft);font-size:19px;font-weight:900">
+              예: 1.0 M 염산 100 mL를 500 mL로 희석 → 부피 5배 → 몰 농도 <span class="blank-pill" data-blank>0.2 M</span>
+            </div>
+          </div>
+
+          <div class="ed-card vs-card">
+            <div class="vs-head warm">
+              <span>최다 오답 함정 체크</span>
+              <span>추가 증류수 양 구하기</span>
+            </div>
+            <div class="vs-body">
+              <div style="font-size:22px;font-weight:900;line-height:1.45">
+                2.0 M NaCl 수용액 200 mL를 희석하여 0.5 M로 만들 때, <b>추가로 필요한 증류수의 양</b>은?
+              </div>
+              <div class="vs-svg-wrap" style="height:175px">
+                <svg viewBox="0 0 460 155">
+                  <rect x="26" y="42" width="102" height="72" rx="10" fill="#6D28D9" stroke="#141414" stroke-width="3"/>
+                  <text x="77" y="74" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">원액 V₁</text>
+                  <text x="77" y="98" text-anchor="middle" font-size="18" font-weight="900" fill="#D9FF00">200 mL</text>
+
+                  <rect x="132" y="42" width="302" height="72" rx="10" fill="#BAE6FD" stroke="#141414" stroke-width="3"/>
+                  <text x="283" y="74" text-anchor="middle" font-size="17" font-weight="900" fill="#0369A1">추가 증류수 (V₂ − V₁)</text>
+                  <text x="283" y="99" text-anchor="middle" font-size="20" font-weight="900" fill="#141414">800 − 200 = 600 mL</text>
+
+                  <path d="M26 28h408" stroke="#141414" stroke-width="3"/>
+                  <line x1="26" y1="20" x2="26" y2="34" stroke="#141414" stroke-width="3"/>
+                  <line x1="434" y1="20" x2="434" y2="34" stroke="#141414" stroke-width="3"/>
+                  <text x="230" y="20" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">최종 전체 부피 V₂ = 800 mL</text>
+                  <text x="230" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="#E11D48">주의: M₁V₁ = M₂V₂로 구한 값은 추가 물이 아니라 전체 부피 V₂!</text>
+                </svg>
+              </div>
+              <div style="font-size:22px;font-weight:900;line-height:1.55">
+                ① 전체 부피 V<sub>2</sub>: 2.0 × 200 = 0.5 × V<sub>2</sub> → V<sub>2</sub> = <span class="blank-pill" data-blank>800 mL</span><br />
+                ② 추가 증류수: V<sub>2</sub> − V<sub>1</sub> = 800 − 200 = <span class="blank-pill" data-blank>600 mL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 14: 두 용액의 혼합 & 균일 용액 덜어내기 ==================== -->
+      <!-- ==================== PhET 가상 실험 ②: 용액의 농도와 희석 ==================== -->
+      <section class="slide" data-title="PhET 가상 실험 ② · 용액 제조 · 희석 · 증발">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">PhET 한국어 시뮬레이션</div>
+            <h2>분말 투입 · 물 추가 · 증발 — <span class="ac">농도 센서로 직접 측정</span></h2>
+          </div>
+          <div class="phet-bar">
+            <button type="button" class="phet-btn dark" data-phet-fs>전체화면</button>
+            <button type="button" class="phet-btn" data-phet-reset>초기화</button>
+            <a class="phet-btn" href="https://phet.colorado.edu/sims/html/concentration/latest/concentration_ko.html" target="_blank" rel="noopener">새 탭 ↗</a>
+          </div>
+        </div>
+        <div class="phet-shell">
+          <iframe data-phet-src="https://phet.colorado.edu/sims/html/concentration/latest/concentration_ko.html" title="PhET 용액의 농도" allowfullscreen></iframe>
+        </div>
+        <div class="phet-tip">
+          <span>수업 활용: 보라색 농도 측정 프로브를 용액에 담그고 황산 구리(Ⅱ) 분말 투입·수도꼭지 희석·배수(덜어내기)·증발 시 농도 변화를 비교해 보세요.</span>
+          <span style="font-size:15px;color:var(--ink-2)">PhET Interactive Simulations · CC-BY 4.0</span>
+        </div>
+      </section>
+
+      <section class="slide" data-title="두 용액의 혼합과 덜어내기 원리">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 개념 4 · 용액의 혼합 &amp; 덜어내기</div>
+            <h2>두 용액을 섞어도 <span class="ac">총 용질의 몰수 합</span>은 보존된다</h2>
+          </div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:22px;min-height:0">
+          <div class="ed-card" style="padding:24px 32px;display:flex;align-items:center;justify-content:space-between;gap:28px">
+            <svg viewBox="0 0 620 185" style="width:620px;height:175px;flex-shrink:0">
+              <!-- Beaker 1 -->
+              <rect x="16" y="42" width="118" height="114" rx="12" fill="#EDE9FE" stroke="#141414" stroke-width="3"/>
+              <rect x="20" y="88" width="110" height="64" rx="8" fill="#8B5CF6" opacity="0.45"/>
+              <text x="75" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">용액 1</text>
+              <text x="75" y="116" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">M₁, V₁</text>
+              <text x="75" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="#6D28D9">n₁ = M₁V₁</text>
+              <text x="164" y="110" text-anchor="middle" font-size="36" font-weight="900" fill="#141414">+</text>
+              <!-- Beaker 2 -->
+              <rect x="192" y="42" width="118" height="114" rx="12" fill="#DBEAFE" stroke="#141414" stroke-width="3"/>
+              <rect x="196" y="88" width="110" height="64" rx="8" fill="#3B82F6" opacity="0.45"/>
+              <text x="251" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">용액 2</text>
+              <text x="251" y="116" text-anchor="middle" font-size="18" font-weight="900" fill="#141414">M₂, V₂</text>
+              <text x="251" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">n₂ = M₂V₂</text>
+              <!-- Arrow -->
+              <path d="M332 98h56" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+              <path d="M376 88l14 10-14 10" stroke="#141414" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <!-- Mixed Beaker -->
+              <rect x="412" y="24" width="188" height="132" rx="14" fill="#D1FAE5" stroke="#141414" stroke-width="3.5"/>
+              <rect x="416" y="56" width="180" height="96" rx="10" fill="#10B981" opacity="0.35"/>
+              <text x="506" y="46" text-anchor="middle" font-size="18" font-weight="900" fill="#065F46">혼합 용액 (V₁ + V₂)</text>
+              <text x="506" y="96" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">총 몰수 = n₁ + n₂</text>
+              <text x="506" y="128" text-anchor="middle" font-size="19" font-weight="900" fill="#065F46">= M₁V₁ + M₂V₂</text>
+            </svg>
+
+            <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+              <div class="step-badge">혼합 용액의 몰 농도 공식</div>
+              <div class="frac-box dark" style="font-size:28px;padding:18px 26px">
+                <span style="color:var(--lime)">M<sub>혼합</sub></span>
+                <span>=</span>
+                <span class="frac">
+                  <span class="frac-num"><span class="blank-pill" data-blank style="min-width:170px">M₁V₁ + M₂V₂</span></span>
+                  <span class="frac-den"><span class="blank-pill" data-blank style="min-width:140px">V₁ + V₂</span></span>
+                </span>
+              </div>
+              <div style="font-size:19px;font-weight:800;color:var(--ink-2)">
+                (단, 같은 용질의 두 수용액을 혼합하며 혼합 후 부피는 V<sub>1</sub> + V<sub>2</sub>로 가정)
+              </div>
+            </div>
+          </div>
+
+          <div class="two-grid" style="flex:1">
+            <div class="ed-card" style="padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px">
+              <div class="step-badge dark">핵심 원리 · 균일 용액에서 일부를 덜어내면?</div>
+              <div style="font-size:25px;font-weight:900;line-height:1.5">
+                2.5 M NaOH 수용액 100 mL에서 50 mL만 덜어내면,<br />
+                덜어낸 50 mL의 몰 농도는 <span class="blank-pill" data-blank>2.5 M 그대로</span>이다!
+              </div>
+              <div style="font-size:20px;font-weight:700;color:var(--ink-2)">
+                농도는 용액의 양에 무관한 <b>세기 성질</b>이므로, 버리거나 덜어내어도 농도는 변하지 않고 <b>용질의 몰수만 부피에 비례해</b> 나뉜다.
+              </div>
+            </div>
+
+            <div class="ed-card" style="padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:var(--unit-soft)">
+              <div class="step-badge">즉석 비교 · 세 가지 상황 한눈에</div>
+              <div style="font-size:21px;font-weight:900;line-height:1.65">
+                · <b>증류수 추가(희석):</b> 용질 몰수 n 일정, 부피 V ↑ → 농도 M ↓<br />
+                · <b>용액 일부 덜어냄:</b> 농도 M 일정, 부피 V ↓ → 용질 몰수 n ↓<br />
+                · <b>물만 증발시킴:</b> 용질 몰수 n 일정, 부피 V ↓ → 농도 M ↑
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: 실전 예제 1 · 퍼센트 농도(%) → 몰 농도(M) ==================== -->
+      <section class="slide" data-title="실전 예제 1 · 퍼센트 농도(%) → 몰 농도(M) 환산">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 예제 1 · 농도 환산</div>
+            <h2>퍼센트 농도(%)를 <span class="ac">몰 농도(M)</span>로 바꾸기</h2>
+          </div>
+          <div class="ed-chip">핵심 전략: 기준을 용액 1 L (= 1000 mL)로 잡기</div>
+        </div>
+
+        <div class="two-grid" style="flex:1">
+          <div class="ed-card prob-card">
+            <div class="step-badge">문제</div>
+            <div class="prob-q">
+              밀도가 <b>1.2 g/mL</b>인 <b>20%</b> 수산화 나트륨(NaOH) 수용액의 몰 농도(M)는?<br />
+              <span style="font-size:20px;font-weight:800;color:var(--ink-2)">(단, NaOH의 몰질량은 40 g/mol이다.)</span>
+            </div>
+
+            <div style="padding:20px 22px;border-radius:16px;background:var(--bg-subtle);border:2.5px solid var(--ink);display:flex;flex-direction:column;gap:10px;margin-top:auto">
+              <div style="font-size:19px;font-weight:900;color:var(--unit-ac)">왜 용액 1 L (= 1000 mL)를 기준으로 잡을까?</div>
+              <div style="font-size:20px;font-weight:800;line-height:1.5;color:var(--ink-2)">
+                몰 농도는 <b>용액 1 L 속 용질의 몰수</b>이므로, 처음부터 용액 1 L의 질량을 구해 그 안의 용질 몰수만 찾으면 곧바로 몰 농도가 된다!
+              </div>
+              <div style="font-size:18px;font-weight:900;color:var(--ink);padding-top:6px;border-top:2px dashed var(--border-soft)">
+                공식 검산: M = (10 × d × %) / 몰질량 = (10 × 1.2 × 20) / 40 = 6 M
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card prob-card">
+            <div class="step-badge dark">단계별 풀이 (단위 약분 확인)</div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · 용액 1 L (= 1000 mL)의 질량 구하기</small>
+                <div class="step-math">1000 <span class="u-strike-light">mL</span> × 1.2 g/<span class="u-strike-light">mL</span> = <span class="blank-pill" data-blank>1200 g</span></div>
+              </div>
+              <div class="step-row">
+                <small>2단계 · 그 속에 녹아 있는 용질(NaOH)의 질량 (20%)</small>
+                <div class="step-math">1200 g × (20 / 100) = <span class="blank-pill" data-blank>240 g</span></div>
+              </div>
+              <div class="step-row">
+                <small>3단계 · 용질의 몰수(n)와 몰 농도(M = n / V)</small>
+                <div class="step-math">
+                  n = 240 g ÷ 40 g/mol = <span class="blank-pill" data-blank>6 mol</span><br />
+                  M = 6 mol / 1 L = <span class="blank-pill" data-blank>6 M</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: 실전 예제 2 · 표준 용액 질량 & 단계별 희석 ==================== -->
+      <section class="slide" data-title="실전 예제 2 · 표준 용액 질량과 연속 희석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 예제 2 · 표준 용액 제조 &amp; 덜어내기 희석</div>
+            <h2>표준 용액 질량 계산과 <span class="ac">연속 희석</span> 풀이</h2>
+          </div>
+        </div>
+
+        <div class="two-grid" style="flex:1">
+          <div class="ed-card prob-card">
+            <div class="step-badge">예제 2-1 · 표준 용액 제조 질량</div>
+            <div class="prob-q">
+              <b>0.2 M</b> 포도당(C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, 몰질량 180 g/mol) 수용액 <b>250 mL</b>를 만들 때 필요한 포도당의 질량은?
+            </div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · 부피 단위 환산 (mL → L)</small>
+                <div class="step-math">V = 250 mL = <span class="blank-pill" data-blank>0.25 L</span></div>
+              </div>
+              <div class="step-row">
+                <small>2단계 · 필요한 용질의 몰수 (n = M × V)</small>
+                <div class="step-math">n = 0.2 mol/L × 0.25 L = <span class="blank-pill" data-blank>0.05 mol</span></div>
+              </div>
+              <div class="step-row" style="background:var(--unit-soft)">
+                <small>3단계 · 필요한 포도당의 질량 (n × 몰질량)</small>
+                <div class="step-math">0.05 mol × 180 g/mol = <span class="blank-pill" data-blank>9 g</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card prob-card">
+            <div class="step-badge dark">예제 2-2 · 덜어내기 + 희석 연속 조작</div>
+            <div class="prob-q">
+              (가) <b>2.5 M NaOH(aq) 100 mL</b> 제조 → (나) 이 중 <b>50 mL만 취함</b> → (다) 증류수를 넣어 <b>500 mL</b>로 희석. (다)의 몰 농도는?
+            </div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · (나) 덜어낸 50 mL의 몰 농도</small>
+                <div class="step-math">덜어내어도 몰 농도는 <span class="blank-pill" data-blank>2.5 M</span> 유지 (n = 0.125 mol)</div>
+              </div>
+              <div class="step-row">
+                <small>2단계 · (다) 희석 공식 적용 (M₁V₁ = M₂V₂)</small>
+                <div class="step-math">2.5 M × 50 mL = M<sub>2</sub> × 500 mL</div>
+              </div>
+              <div class="step-row" style="background:var(--unit-soft)">
+                <small>3단계 · 부피 10배 증가 → 몰 농도 1/10</small>
+                <div class="step-math">M<sub>2</sub> = <span class="blank-pill" data-blank>0.25 M</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: 실전 예제 3 · 희석 원액 부피 & 두 용액 혼합 ==================== -->
+      <section class="slide" data-title="실전 예제 3 · 희석 원액 부피와 혼합 용액 농도">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 예제 3 · 희석 &amp; 혼합 정량 계산</div>
+            <h2>필요한 <span class="ac">원액 부피</span>와 <span class="ac">혼합 몰 농도</span> 구하기</h2>
+          </div>
+        </div>
+
+        <div class="two-grid" style="flex:1">
+          <div class="ed-card prob-card">
+            <div class="step-badge">예제 3-1 · 희석 시 필요한 원액의 부피</div>
+            <div class="prob-q">
+              <b>2.0 M HCl</b> 원액을 희석하여 <b>0.4 M HCl</b> 수용액 <b>500 mL</b>를 만들 때, 피펫으로 취해야 할 원액의 부피(V<sub>1</sub>)는?
+            </div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · 희석 전후 용질 몰수 보존 (M₁V₁ = M₂V₂)</small>
+                <div class="step-math">2.0 M × V<sub>1</sub> = 0.4 M × 500 mL</div>
+              </div>
+              <div class="step-row" style="background:var(--unit-soft)">
+                <small>2단계 · 필요한 원액의 부피 V₁</small>
+                <div class="step-math">V<sub>1</sub> = <span class="blank-pill" data-blank>100 mL</span></div>
+              </div>
+              <div class="step-row">
+                <small>3단계 · 실제 실험 조작 확인</small>
+                <div class="step-math" style="font-size:21px">원액 100 mL를 500 mL 부피 플라스크에 넣고 표선까지 증류수를 채움 (추가 물 약 <span class="blank-pill" data-blank>400 mL</span>)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card prob-card">
+            <div class="step-badge dark">예제 3-2 · 두 용액 혼합 후 몰 농도</div>
+            <div class="prob-q">
+              <b>0.2 M NaCl(aq) 300 mL</b>와 <b>0.6 M NaCl(aq) 100 mL</b>를 혼합한 용액의 몰 농도는? (혼합 후 전체 부피는 400 mL)
+            </div>
+            <div class="step-list">
+              <div class="step-row">
+                <small>1단계 · 각 용액 속 용질의 몰수 (n = M × V)</small>
+                <div class="step-math">n<sub>1</sub> = 0.2 × 0.3 = <span class="blank-pill" data-blank>0.06 mol</span>, n<sub>2</sub> = 0.6 × 0.1 = <span class="blank-pill" data-blank>0.06 mol</span></div>
+              </div>
+              <div class="step-row">
+                <small>2단계 · 총 몰수와 혼합 후 전체 부피</small>
+                <div class="step-math">n<sub>전체</sub> = <span class="blank-pill" data-blank>0.12 mol</span>, V<sub>전체</sub> = <span class="blank-pill" data-blank>0.4 L</span></div>
+              </div>
+              <div class="step-row" style="background:var(--unit-soft)">
+                <small>3단계 · 혼합 용액의 몰 농도 (M = n / V)</small>
+                <div class="step-math">M<sub>혼합</sub> = 0.12 mol / 0.4 L = <span class="blank-pill" data-blank>0.3 M</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 18: 사고력 형성평가 · 0.2 M → 0.4 M 만들기 ==================== -->
+      <section class="slide" data-title="사고력 형성평가 · 수용액의 농도를 2배로 만드는 방법">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">사고력 형성평가 · 조건별 정밀 검증</div>
+            <h2>0.2 M 포도당 수용액 1 L를 <span class="ac">정확히 0.4 M</span>로 만들려면?</h2>
+          </div>
+          <div class="ed-chip">포도당 몰질량 = 180 g/mol (초기 용질 0.2 mol = 36 g)</div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:20px;min-height:0">
+          <div class="tri-grid" style="flex:1">
+            <div class="ed-card" style="padding:24px 26px;display:flex;flex-direction:column;gap:16px">
+              <div class="step-badge dark">보기 ㄱ</div>
+              <div style="font-size:27px;font-weight:900;line-height:1.4">
+                고체 포도당 <b>36 g</b>을<br />더 넣어 녹인다.
+              </div>
+              <div class="reveal-box" data-flip-card style="margin-top:auto;min-height:175px">
+                <div class="rv-body" style="font-size:21px;line-height:1.5">
+                  <b style="color:var(--err)">거짓!</b><br />
+                  용질은 0.4 mol이 되지만, 고체 부피 때문에 전체 부피 V &gt; 1 L가 되어 M &lt; 0.4 M이다.
+                </div>
+              </div>
+            </div>
+
+            <div class="ed-card" style="padding:24px 26px;display:flex;flex-direction:column;gap:16px">
+              <div class="step-badge dark">보기 ㄴ</div>
+              <div style="font-size:27px;font-weight:900;line-height:1.4">
+                수용액 <b>500 mL를 버려</b><br />절반만 남겨 둔다.
+              </div>
+              <div class="reveal-box" data-flip-card style="margin-top:auto;min-height:175px">
+                <div class="rv-body" style="font-size:21px;line-height:1.5">
+                  <b style="color:var(--err)">거짓!</b><br />
+                  균일 용액을 덜어내도 몰 농도는 세기 성질이므로 0.2 M 그대로 유지된다.
+                </div>
+              </div>
+            </div>
+
+            <div class="ed-card" style="padding:24px 26px;display:flex;flex-direction:column;gap:16px">
+              <div class="step-badge dark">보기 ㄷ</div>
+              <div style="font-size:27px;font-weight:900;line-height:1.4">
+                <b>물만 증발시켜</b> 용액의<br />부피를 500 mL로 만든다.
+              </div>
+              <div class="reveal-box" data-flip-card style="margin-top:auto;min-height:175px">
+                <div class="rv-body" style="font-size:21px;line-height:1.5">
+                  <b style="color:var(--ok)">참!</b><br />
+                  용질 0.2 mol 유지, V = 0.5 L → M = 0.2 mol / 0.5 L = 0.4 M가 정확히 성립한다.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card" style="padding:18px 28px;display:flex;align-items:center;justify-content:space-between;background:var(--unit-soft)">
+            <span style="font-size:23px;font-weight:900">최종 결론 · 정확히 0.4 M가 되는 올바른 보기는?</span>
+            <span style="font-size:26px;font-weight:900">정답: <span class="blank-pill" data-blank style="min-width:150px">ㄷ (③)</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 19: 핵심 정리 & O/X 형성평가 ==================== -->
+      <section class="slide" data-title="핵심 정리 &amp; O/X 형성평가">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">Ⅳ-1-1 마무리 · 핵심 정리 &amp; O/X 확인</div>
+            <h2>오늘 배운 <span class="ac">몰 농도</span> 핵심 점검</h2>
+          </div>
+        </div>
+
+        <div class="two-grid" style="flex:1">
+          <div class="ed-card" style="padding:24px 28px;display:flex;flex-direction:column;gap:14px">
+            <div class="step-badge">Ⅳ-1-1 핵심 공식 4줄 요약</div>
+            <div class="recap-list">
+              <div class="recap-item">
+                <div class="recap-num">1</div>
+                <div>
+                  <h4>몰 농도 정의: M = n (mol) / V (L)</h4>
+                  <p>분모는 <b>용액 전체 부피(L)</b>이며, 부피 기준이므로 온도가 변하면 몰 농도 값이 달라질 수 있다.</p>
+                </div>
+              </div>
+              <div class="recap-item">
+                <div class="recap-num">2</div>
+                <div>
+                  <h4>몰수 &amp; 질량 연결: n = M × V</h4>
+                  <p>필요 질량(g) = M(mol/L) × V(L) × 몰질량(g/mol) · 단위 약분으로 검증!</p>
+                </div>
+              </div>
+              <div class="recap-item">
+                <div class="recap-num">3</div>
+                <div>
+                  <h4>표준 용액 제조 5단계</h4>
+                  <p>계산 → 영점 측량·소량 용해 → 부피 플라스크 이송·헹굼 → 표선(스포이트·눈높이) → 혼합</p>
+                </div>
+              </div>
+              <div class="recap-item">
+                <div class="recap-num">4</div>
+                <div>
+                  <h4>희석 &amp; 혼합: 용질의 몰수 보존</h4>
+                  <p>희석 M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> (추가 물 = V<sub>2</sub> − V<sub>1</sub>) · 혼합 M<sub>혼합</sub> = (M<sub>1</sub>V<sub>1</sub> + M<sub>2</sub>V<sub>2</sub>) / (V<sub>1</sub> + V<sub>2</sub>)</p>
+                </div>
+              </div>
+            </div>
+            <div style="padding:12px 18px;border-radius:14px;background:var(--unit-soft);font-size:18px;font-weight:900">
+              다음 차시 · Ⅳ-1-2 물의 자동 이온화와 pH
+            </div>
+          </div>
+
+          <div class="ed-card" style="padding:24px 28px;display:flex;flex-direction:column;gap:12px">
+            <div class="step-badge dark">최종 O/X 형성평가</div>
+            <div class="ox-list">
+              <div class="ox-item" data-ox="X"
+                   data-ok="정답 (X) · 설탕의 부피로 전체 부피가 1 L보다 커져 몰 농도는 1 M보다 작아집니다."
+                   data-no="다시 확인 · 분모는 물 1 L가 아니라 용액 전체 부피입니다. (정답: X)">
+                <p>1. 물 1 L에 설탕 1 mol을 녹인 수용액의 몰 농도는 정확히 1 M이다.</p>
+                <div class="ox-row">
+                  <button class="ox-btn" data-pick="O">O</button>
+                  <button class="ox-btn" data-pick="X">X</button>
+                  <span class="ox-fb">O 또는 X 선택</span>
+                </div>
+              </div>
+
+              <div class="ox-item" data-ox="O"
+                   data-ok="정답 (O) · 몰 농도는 부피 기준이므로 온도에 따라 부피가 변하면 값도 달라집니다."
+                   data-no="다시 확인 · 온도가 오르면 용액 부피가 팽창해 몰 농도가 달라질 수 있습니다. (정답: O)">
+                <p>2. 몰 농도는 부피 기준이므로 온도가 변하면 몰 농도 값이 달라질 수 있다.</p>
+                <div class="ox-row">
+                  <button class="ox-btn" data-pick="O">O</button>
+                  <button class="ox-btn" data-pick="X">X</button>
+                  <span class="ox-fb">O 또는 X 선택</span>
+                </div>
+              </div>
+
+              <div class="ox-item" data-ox="X"
+                   data-ok="정답 (X) · 최종 부피가 800 mL이므로 추가로 넣을 증류수는 800 − 200 = 600 mL입니다."
+                   data-no="다시 확인 · 800 mL는 희석 후 전체 부피이며, 추가 증류수는 600 mL입니다. (정답: X)">
+                <p>3. 2.0 M NaCl 수용액 200 mL를 0.5 M로 희석하려면 증류수 800 mL를 더 넣어야 한다.</p>
+                <div class="ox-row">
+                  <button class="ox-btn" data-pick="O">O</button>
+                  <button class="ox-btn" data-pick="X">X</button>
+                  <span class="ox-fb">O 또는 X 선택</span>
+                </div>
+              </div>
+
+              <div class="ox-item" data-ox="O"
+                   data-ok="정답 (O) · 몰 농도는 세기 성질이므로 일부를 덜어내어도 2.5 M로 유지됩니다."
+                   data-no="다시 확인 · 균일 용액을 덜어내면 용질 몰수는 절반이 되지만 몰 농도는 그대로입니다. (정답: O)">
+                <p>4. 2.5 M NaOH 수용액 100 mL에서 50 mL를 덜어내어도 덜어낸 용액은 2.5 M이다.</p>
+                <div class="ox-row">
+                  <button class="ox-btn" data-pick="O">O</button>
+                  <button class="ox-btn" data-pick="X">X</button>
+                  <span class="ox-fb">O 또는 X 선택</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 공통 모듈 -->
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+
+  <!-- 4-1 인터랙션 스크립트 -->
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      /* ===== SLIDE 1 (index 0): AMBIENT VOLUMETRIC FLASK & SOLUTE PARTICLES CANVAS ===== */
+      const cCanvas = document.getElementById('coverCanvas');
+      if (cCanvas) {
+        const cCtx = cCanvas.getContext('2d');
+        const flasks = [
+          { x: 250, y: 740, s: 1.15, phase: 0.2, hue: 'rgba(14, 116, 224, 0.20)', dot: 'rgba(2, 132, 199, 0.55)' },
+          { x: 1660, y: 720, s: 1.25, phase: 1.8, hue: 'rgba(109, 40, 217, 0.16)', dot: 'rgba(109, 40, 217, 0.52)' },
+          { x: 1580, y: 240, s: 0.78, phase: 3.1, hue: 'rgba(15, 118, 110, 0.16)', dot: 'rgba(15, 118, 110, 0.48)' },
+          { x: 310, y: 230, s: 0.72, phase: 4.4, hue: 'rgba(14, 116, 224, 0.16)', dot: 'rgba(29, 78, 216, 0.46)' }
+        ];
+        const ambientDots = [];
+        for (let i = 0; i < 34; i++) {
+          ambientDots.push({
+            x: Math.random() * 1920,
+            y: Math.random() * 1080,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: -0.25 - Math.random() * 0.4,
+            r: 4 + Math.random() * 6,
+            isBlue: i % 2 === 0
+          });
+        }
+
+        function drawMiniFlask(ctx, fx, fy, sc, t, hue, dotCol) {
+          ctx.save();
+          ctx.translate(fx, fy + Math.sin(t * 0.018) * 10);
+          ctx.scale(sc, sc);
+          // Flask outline path
+          ctx.beginPath();
+          ctx.moveTo(-18, -125);
+          ctx.lineTo(18, -125);
+          ctx.lineTo(18, -42);
+          ctx.lineTo(74, 48);
+          ctx.quadraticCurveTo(84, 72, 60, 78);
+          ctx.lineTo(-60, 78);
+          ctx.quadraticCurveTo(-84, 72, -74, 48);
+          ctx.lineTo(-18, -42);
+          ctx.closePath();
+
+          ctx.save();
+          ctx.clip();
+          ctx.fillStyle = hue;
+          ctx.fillRect(-90, -76, 180, 165);
+          // Solute particles drifting inside flask
+          ctx.fillStyle = dotCol;
+          for (let k = 0; k < 10; k++) {
+            const ang = t * 0.015 + k * 0.85;
+            const px = Math.cos(ang + k) * (18 + (k % 3) * 14);
+            const py = 14 + Math.sin(ang * 1.2 + k * 1.7) * 42;
+            ctx.beginPath();
+            ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // Stroke flask glass
+          ctx.strokeStyle = 'rgba(20, 20, 20, 0.22)';
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          // Calibration mark
+          ctx.beginPath();
+          ctx.moveTo(-24, -76);
+          ctx.lineTo(24, -76);
+          ctx.strokeStyle = 'rgba(225, 29, 72, 0.45)';
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        window.ChemWidgets.createManagedLoop(Array.from(document.querySelectorAll('.slide')).indexOf(cCanvas.closest('.slide')), function (frame) {
+          cCtx.clearRect(0, 0, 1920, 1080);
+          ambientDots.forEach(function (d) {
+            d.x += d.vx; d.y += d.vy;
+            if (d.y < -20) { d.y = 1100; d.x = Math.random() * 1920; }
+            if (d.x < -20) d.x = 1940;
+            if (d.x > 1940) d.x = -20;
+            cCtx.beginPath();
+            cCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            cCtx.fillStyle = d.isBlue ? 'rgba(2, 132, 199, 0.20)' : 'rgba(109, 40, 217, 0.18)';
+            cCtx.fill();
+          });
+          flasks.forEach(function (fl) {
+            drawMiniFlask(cCtx, fl.x, fl.y, fl.s, frame + fl.phase * 60, fl.hue, fl.dot);
+          });
+        });
+      }
+
+      /* ===== SLIDE 11 (index 10): STANDARD SOLUTION PREP & DILUTION SIMULATOR ===== */
+      const simCanvas = document.getElementById('molarityCanvas');
+      if (simCanvas) {
+        const ctx = simCanvas.getContext('2d');
+        const W = simCanvas.width;
+        const H = simCanvas.height;
+
+        const SOLUTES = {
+          CuSO4: {
+            label: 'CuSO₄·5H₂O',
+            mm: 250,
+            min: 1.25,
+            max: 50,
+            step: 0.25,
+            def: 6.25,
+            rgb: [14, 116, 224],
+            dot: '#0369A1',
+            ring: '#E0F2FE',
+            colored: true,
+            note: '푸른색 Cu²⁺ 이온 덕분에 몰 농도가 높을수록 용액의 푸른색이 진해지고 단위 부피당 입자 밀도가 높아집니다.'
+          },
+          NaOH: {
+            label: 'NaOH',
+            mm: 40,
+            min: 0.5,
+            max: 20,
+            step: 0.5,
+            def: 2.0,
+            rgb: [109, 40, 217],
+            dot: '#6D28D9',
+            ring: '#EDE9FE',
+            colored: false,
+            note: '실제 NaOH 수용액은 무색 투명합니다. 입자 밀도 비교를 위해 Na⁺·OH⁻ 입자를 보라색으로 시각화했습니다.'
+          },
+          NaCl: {
+            label: 'NaCl',
+            mm: 58.5,
+            min: 1.0,
+            max: 29.25,
+            step: 0.25,
+            def: 5.85,
+            rgb: [15, 118, 110],
+            dot: '#0F766E',
+            ring: '#CCFBF1',
+            colored: false,
+            note: '실제 NaCl 수용액은 무색 투명합니다. 몰질량(58.5 g/mol)으로 나눈 몰수에 비례해 입자 수가 정해집니다.'
+          },
+          Glucose: {
+            label: '포도당 (C₆H₁₂O₆)',
+            mm: 180,
+            min: 1.5,
+            max: 90,
+            step: 1.5,
+            def: 18.0,
+            rgb: [217, 119, 6],
+            dot: '#B45309',
+            ring: '#FEF3C7',
+            colored: false,
+            note: '실제 포도당 수용액은 무색 투명합니다. 몰질량(180 g/mol)이 크므로 같은 질량이어도 NaOH보다 몰수가 작습니다.'
+          }
+        };
+
+        const STOCKS = {
+          s1: { m1: 1.0, v1: 100, count: 44, label: '1.0 M · 100 mL' },
+          s2: { m1: 2.0, v1: 200, count: 76, label: '2.0 M · 200 mL' }
+        };
+
+        let mode = 'prep';
+        let solKey = 'CuSO4';
+        let prepMass = 6.25;
+        let prepVolMl = 500;
+        let stockKey = 's1';
+        let addedWaterMl = 0;
+
+        // Particle pools
+        const prepParticles = [];
+        const dilParticles = [];
+
+        function rebuildPrepParticles() {
+          const sp = SOLUTES[solKey];
+          const n = prepMass / sp.mm;
+          const vL = prepVolMl / 1000;
+          const m = n / vL;
+          // Visual particle count reflects molarity inside the fixed flask silhouette
+          const targetCount = Math.max(8, Math.min(130, Math.round(m * 110)));
+          while (prepParticles.length < targetCount) {
+            const ang = Math.random() * Math.PI * 2;
+            prepParticles.push({
+              nx: (Math.random() - 0.5) * 1.4,
+              ny: Math.random(),
+              vx: Math.cos(ang) * 0.0055,
+              vy: Math.sin(ang) * 0.0045
+            });
+          }
+          prepParticles.length = targetCount;
+        }
+
+        function rebuildDilParticles() {
+          const st = STOCKS[stockKey];
+          dilParticles.length = 0;
+          for (let i = 0; i < st.count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            dilParticles.push({
+              rx: 0.08 + Math.random() * 0.84,
+              ry: 0.06 + Math.random() * 0.88,
+              vx: Math.cos(ang) * 0.0045,
+              vy: Math.sin(ang) * 0.0045
+            });
+          }
+        }
+
+        function fmtFixed(val, d) {
+          return val.toFixed(d);
+        }
+
+        function updateUI() {
+          const isPrep = mode === 'prep';
+          document.getElementById('prepControls').style.display = isPrep ? 'flex' : 'none';
+          document.getElementById('diluteControls').style.display = isPrep ? 'none' : 'flex';
+          document.querySelectorAll('#simModeBtns .pill-btn').forEach(function (b) {
+            b.classList.toggle('on', b.dataset.mode === mode);
+          });
+
+          if (isPrep) {
+            const sp = SOLUTES[solKey];
+            const n = prepMass / sp.mm;
+            const vL = prepVolMl / 1000;
+            const M = n / vL;
+
+            document.getElementById('prepMmVal').textContent = sp.mm + ' g/mol';
+            document.getElementById('prepMassVal').textContent = prepMass.toFixed(2).replace(/\.00$/, '') + ' g';
+            document.getElementById('prepVolVal').textContent = prepVolMl + ' mL (' + vL + ' L)';
+
+            document.getElementById('statLbl1').textContent = '용질의 몰수 (n)';
+            document.getElementById('statVal1').textContent = fmtFixed(n, 3) + ' mol';
+            document.getElementById('statLbl2').textContent = '용액 전체 부피 (V)';
+            document.getElementById('statVal2').textContent = fmtFixed(vL, 3) + ' L';
+            document.getElementById('statLbl3').textContent = '몰 농도 (M = n / V)';
+            document.getElementById('statVal3').textContent = fmtFixed(M, 3) + ' M';
+
+            document.getElementById('simEqLive').innerHTML =
+              'n = ' + prepMass.toFixed(2).replace(/\.00$/, '') + ' g ÷ ' + sp.mm + ' g/mol = <b>' + fmtFixed(n, 3) + ' mol</b><br />' +
+              'M = ' + fmtFixed(n, 3) + ' mol ÷ ' + vL + ' L = <b>' + fmtFixed(M, 3) + ' M</b>';
+            document.getElementById('simNoteBox').textContent = sp.note;
+
+            document.querySelectorAll('#soluteBtns .pill-btn').forEach(function (b) {
+              b.classList.toggle('on', b.dataset.sol === solKey);
+            });
+            document.querySelectorAll('#flaskVolBtns .pill-btn').forEach(function (b) {
+              b.classList.toggle('on', parseInt(b.dataset.vol, 10) === prepVolMl);
+            });
+            rebuildPrepParticles();
+          } else {
+            const st = STOCKS[stockKey];
+            const v2Ml = st.v1 + addedWaterMl;
+            const nConst = st.m1 * (st.v1 / 1000);
+            const m2 = (st.m1 * st.v1) / v2Ml;
+
+            document.getElementById('dilStockLabel').textContent = st.label;
+            document.getElementById('dilWaterVal').textContent = '+ ' + addedWaterMl + ' mL';
+            document.getElementById('dilConstBadge').textContent = fmtFixed(nConst, 3) + ' mol (100% 불변)';
+
+            document.getElementById('statLbl1').textContent = '용질 몰수 n (불변)';
+            document.getElementById('statVal1').textContent = fmtFixed(nConst, 3) + ' mol';
+            document.getElementById('statLbl2').textContent = '전체 부피 V₂';
+            document.getElementById('statVal2').textContent = v2Ml + ' mL';
+            document.getElementById('statLbl3').textContent = '희석 후 몰 농도 M₂';
+            document.getElementById('statVal3').textContent = fmtFixed(m2, 3) + ' M';
+
+            document.getElementById('simEqLive').innerHTML =
+              'M₁V₁ = ' + st.m1.toFixed(1) + ' M × ' + st.v1 + ' mL = <b>' + (st.m1 * st.v1).toFixed(0) + ' mmol</b> (불변)<br />' +
+              'M₂ = ' + (st.m1 * st.v1).toFixed(0) + ' mmol ÷ ' + v2Ml + ' mL = <b>' + fmtFixed(m2, 3) + ' M</b>';
+            document.getElementById('simNoteBox').textContent =
+              '전체 부피 V₂ = ' + v2Ml + ' mL (원액 ' + st.v1 + ' mL + 추가 증류수 ' + addedWaterMl + ' mL) · 부피 ' +
+              (v2Ml / st.v1).toFixed(2) + '배 → 몰 농도 1/' + (v2Ml / st.v1).toFixed(2) + '배';
+
+            document.querySelectorAll('#stockPresetBtns .pill-btn').forEach(function (b) {
+              b.classList.toggle('on', b.dataset.stock === stockKey);
+            });
+          }
+        }
+
+        function drawPrepScene() {
+          const sp = SOLUTES[solKey];
+          const n = prepMass / sp.mm;
+          const vL = prepVolMl / 1000;
+          const M = n / vL;
+
+          // Flask scale subtly adjusts with chosen flask size (100..1000 mL)
+          const sizeMap = { 100: 0.74, 250: 0.86, 500: 0.96, 1000: 1.06 };
+          const sc = sizeMap[prepVolMl] || 0.96;
+          const cx = 295;
+          const baseY = 485;
+          const bulbH = 195 * sc;
+          const bulbW = 148 * sc;
+          const neckW = 28 * sc;
+          const neckTopY = baseY - bulbH - 185 * sc;
+          const markY = neckTopY + 72 * sc;
+
+          // Table line
+          ctx.fillStyle = '#E2E8F0';
+          ctx.fillRect(0, baseY + 6, W, H - baseY);
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, baseY + 6);
+          ctx.lineTo(W, baseY + 6);
+          ctx.stroke();
+
+          // Define volumetric flask path
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(cx - neckW, neckTopY);
+          ctx.lineTo(cx + neckW, neckTopY);
+          ctx.lineTo(cx + neckW, baseY - bulbH);
+          ctx.bezierCurveTo(cx + neckW, baseY - bulbH + 45 * sc, cx + bulbW, baseY - 90 * sc, cx + bulbW, baseY - 24 * sc);
+          ctx.quadraticCurveTo(cx + bulbW, baseY, cx + bulbW - 28 * sc, baseY);
+          ctx.lineTo(cx - bulbW + 28 * sc, baseY);
+          ctx.quadraticCurveTo(cx - bulbW, baseY, cx - bulbW, baseY - 24 * sc);
+          ctx.bezierCurveTo(cx - bulbW, baseY - 90 * sc, cx - neckW, baseY - bulbH + 45 * sc, cx - neckW, baseY - bulbH);
+          ctx.closePath();
+
+          // Clip & fill liquid up to calibration mark
+          ctx.save();
+          ctx.clip();
+          const alpha = sp.colored
+            ? Math.min(0.88, 0.14 + Math.min(M, 1.2) * 0.62)
+            : Math.min(0.32, 0.08 + Math.min(M, 1.5) * 0.16);
+          ctx.fillStyle = 'rgba(' + sp.rgb[0] + ',' + sp.rgb[1] + ',' + sp.rgb[2] + ',' + alpha.toFixed(3) + ')';
+          ctx.fillRect(cx - bulbW - 10, markY, (bulbW + 10) * 2, baseY - markY + 10);
+
+          // Meniscus curve at markY
+          ctx.beginPath();
+          ctx.moveTo(cx - neckW - 2, markY - 6);
+          ctx.quadraticCurveTo(cx, markY + 7, cx + neckW + 2, markY - 6);
+          ctx.strokeStyle = 'rgba(' + sp.rgb[0] + ',' + sp.rgb[1] + ',' + sp.rgb[2] + ',0.9)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Animate dissolved particles inside bulb area
+          const bulbTop = baseY - bulbH + 16 * sc;
+          const bulbSpan = bulbH - 28 * sc;
+          prepParticles.forEach(function (p) {
+            p.nx += p.vx;
+            p.ny += p.vy;
+            if (p.ny < 0.04 || p.ny > 0.96) { p.vy *= -1; p.ny = Math.max(0.04, Math.min(0.96, p.ny)); }
+            const halfW = 0.22 + Math.sin(p.ny * Math.PI * 0.88) * 0.72;
+            if (p.nx < -halfW || p.nx > halfW) { p.vx *= -1; p.nx = Math.max(-halfW, Math.min(halfW, p.nx)); }
+            const px = cx + p.nx * (bulbW * 0.86);
+            const py = bulbTop + p.ny * bulbSpan;
+
+            ctx.beginPath();
+            ctx.arc(px, py, 5.2, 0, Math.PI * 2);
+            ctx.fillStyle = sp.dot;
+            ctx.fill();
+            ctx.strokeStyle = sp.ring;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          });
+          ctx.restore();
+
+          // Glass outline
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          // Flask rim
+          ctx.beginPath();
+          ctx.moveTo(cx - neckW - 10, neckTopY);
+          ctx.lineTo(cx + neckW + 10, neckTopY);
+          ctx.lineWidth = 5;
+          ctx.stroke();
+
+          // Calibration mark
+          ctx.beginPath();
+          ctx.moveTo(cx - neckW - 14, markY);
+          ctx.lineTo(cx + neckW + 14, markY);
+          ctx.strokeStyle = '#E11D48';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+          ctx.restore();
+
+          // Labels on flask
+          ctx.fillStyle = '#E11D48';
+          ctx.font = '900 18px Pretendard, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('표선 (' + prepVolMl + ' mL)', cx + neckW + 22, markY + 6);
+
+          ctx.fillStyle = '#141414';
+          ctx.font = '900 20px Pretendard, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(prepVolMl + ' mL 부피 플라스크', cx, baseY + 38);
+
+          if (!sp.colored) {
+            ctx.fillStyle = '#475569';
+            ctx.font = '800 15px Pretendard, sans-serif';
+            ctx.fillText('(실제 용액: 무색 투명 · 입자 시각화)', cx, 36);
+          }
+
+          // Right side: Unit Volume Zoom Lens showing density (M)
+          const zx = 670, zy = 245, zr = 116;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(zx, zy, zr, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.clip();
+          const zoomAlpha = sp.colored ? Math.min(0.85, 0.14 + Math.min(M, 1.2) * 0.6) : 0.12;
+          ctx.fillStyle = 'rgba(' + sp.rgb[0] + ',' + sp.rgb[1] + ',' + sp.rgb[2] + ',' + zoomAlpha.toFixed(3) + ')';
+          ctx.fillRect(zx - zr, zy - zr, zr * 2, zr * 2);
+          // Particles in zoom lens proportional strictly to M
+          const zoomDots = Math.max(2, Math.min(44, Math.round(M * 40)));
+          for (let k = 0; k < zoomDots; k++) {
+            const ang = k * 2.39996 + (Date.now() * 0.00045 * (k % 2 === 0 ? 1 : -1));
+            const rad = Math.sqrt((k + 0.5) / Math.max(zoomDots, 1)) * (zr - 18);
+            const dx = zx + Math.cos(ang) * rad;
+            const dy = zy + Math.sin(ang) * rad;
+            ctx.beginPath();
+            ctx.arc(dx, dy, 6.5, 0, Math.PI * 2);
+            ctx.fillStyle = sp.dot;
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Connector dashed line from bulb to zoom lens
+          ctx.setLineDash([7, 6]);
+          ctx.strokeStyle = '#6D28D9';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(cx + bulbW * 0.55, baseY - bulbH * 0.45);
+          ctx.lineTo(zx - zr, zy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#141414';
+          ctx.font = '900 18px Pretendard, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('단위 부피당 입자 밀도', zx, zy - zr - 16);
+          ctx.fillStyle = '#6D28D9';
+          ctx.font = '900 22px Pretendard, sans-serif';
+          ctx.fillText('M = ' + fmtFixed(M, 3) + ' mol/L', zx, zy + zr + 32);
+          ctx.restore();
+        }
+
+        function drawDiluteScene() {
+          const st = STOCKS[stockKey];
+          const v2Ml = st.v1 + addedWaterMl;
+          const maxCap = 800;
+          const m2 = (st.m1 * st.v1) / v2Ml;
+
+          const vx = 145, vw = 250, vTop = 64, vBot = 486;
+          const vh = vBot - vTop;
+          const liqH = (v2Ml / maxCap) * (vh - 20);
+          const liqTop = vBot - liqH;
+          const origH = (st.v1 / maxCap) * (vh - 20);
+          const origTop = vBot - origH;
+
+          // Table
+          ctx.fillStyle = '#E2E8F0';
+          ctx.fillRect(0, vBot + 6, W, H - vBot);
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, vBot + 6);
+          ctx.lineTo(W, vBot + 6);
+          ctx.stroke();
+
+          // Vessel background
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(vx, vTop, vw, vh);
+
+          // Liquid fill (blue color pales inversely as M2 drops)
+          const alpha = Math.min(0.84, 0.14 + Math.min(m2, 2.0) * 0.36);
+          ctx.fillStyle = 'rgba(14, 116, 224,' + alpha.toFixed(3) + ')';
+          ctx.fillRect(vx + 2, liqTop, vw - 4, vBot - liqTop);
+
+          // Subtle dashed line showing original V1 level
+          if (addedWaterMl > 0) {
+            ctx.save();
+            ctx.setLineDash([6, 5]);
+            ctx.strokeStyle = 'rgba(20, 20, 20, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(vx + 4, origTop);
+            ctx.lineTo(vx + vw - 4, origTop);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Animate FIXED number of solute particles across the entire current liquid height
+          dilParticles.forEach(function (p) {
+            p.rx += p.vx;
+            p.ry += p.vy;
+            if (p.rx < 0.06 || p.rx > 0.94) { p.vx *= -1; p.rx = Math.max(0.06, Math.min(0.94, p.rx)); }
+            if (p.ry < 0.06 || p.ry > 0.94) { p.vy *= -1; p.ry = Math.max(0.06, Math.min(0.94, p.ry)); }
+            const px = vx + 10 + p.rx * (vw - 20);
+            const py = liqTop + 8 + p.ry * Math.max(16, liqH - 16);
+
+            ctx.beginPath();
+            ctx.arc(px, py, 5.4, 0, Math.PI * 2);
+            ctx.fillStyle = '#1D4ED8';
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          });
+
+          // Liquid top line
+          ctx.strokeStyle = '#0369A1';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(vx + 2, liqTop);
+          ctx.lineTo(vx + vw - 2, liqTop);
+          ctx.stroke();
+
+          // Graduated ticks (100..800 mL)
+          ctx.strokeStyle = '#141414';
+          ctx.fillStyle = '#334155';
+          ctx.font = '800 14px Pretendard, sans-serif';
+          ctx.textAlign = 'right';
+          for (let ml = 100; ml <= 800; ml += 100) {
+            const ty = vBot - (ml / maxCap) * (vh - 20);
+            ctx.lineWidth = ml % 200 === 0 ? 2.5 : 1.5;
+            ctx.beginPath();
+            ctx.moveTo(vx, ty);
+            ctx.lineTo(vx + (ml % 200 === 0 ? 22 : 13), ty);
+            ctx.stroke();
+            if (ml % 200 === 0) {
+              ctx.fillText(ml + ' mL', vx - 10, ty + 5);
+            }
+          }
+
+          // Beaker outline
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(vx - 8, vTop);
+          ctx.lineTo(vx, vTop);
+          ctx.lineTo(vx, vBot);
+          ctx.lineTo(vx + vw, vBot);
+          ctx.lineTo(vx + vw, vTop);
+          ctx.lineTo(vx + vw + 8, vTop);
+          ctx.stroke();
+
+          // Volume breakdown brackets on right of beaker
+          const bx = vx + vw + 22;
+          ctx.fillStyle = '#141414';
+          ctx.font = '900 17px Pretendard, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('V₂ = ' + v2Ml + ' mL', bx, liqTop + 6);
+
+          if (addedWaterMl > 0) {
+            ctx.fillStyle = '#0284C7';
+            ctx.font = '800 16px Pretendard, sans-serif';
+            ctx.fillText('추가 물 +' + addedWaterMl + ' mL', bx, (liqTop + origTop) / 2 + 5);
+          }
+          ctx.fillStyle = '#6D28D9';
+          ctx.font = '800 16px Pretendard, sans-serif';
+          ctx.fillText('원액 V₁ ' + st.v1 + ' mL', bx, (origTop + vBot) / 2 + 5);
+
+          // Right side: Constant Particle Count & Unit Density Readout
+          const rx = 640, ry = 250, rr = 112;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(rx, ry, rr, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+          ctx.save();
+          ctx.clip();
+          ctx.fillStyle = 'rgba(14, 116, 224,' + alpha.toFixed(3) + ')';
+          ctx.fillRect(rx - rr, ry - rr, rr * 2, rr * 2);
+          const zoomN = Math.max(3, Math.min(44, Math.round(m2 * 20)));
+          for (let k = 0; k < zoomN; k++) {
+            const ang = k * 2.39996 + (Date.now() * 0.0004 * (k % 2 === 0 ? 1 : -1));
+            const rad = Math.sqrt((k + 0.5) / Math.max(zoomN, 1)) * (rr - 18);
+            ctx.beginPath();
+            ctx.arc(rx + Math.cos(ang) * rad, ry + Math.sin(ang) * rad, 6.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#1D4ED8';
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          ctx.fillStyle = '#141414';
+          ctx.font = '900 18px Pretendard, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('단위 부피 확대 (농도)', rx, ry - rr - 16);
+
+          // Fixed solute count badge (universal rounded rect path)
+          const bx1 = rx - 132, by1 = ry + rr + 24, bw1 = 264, bh1 = 52, br1 = 14;
+          ctx.fillStyle = '#D1FAE5';
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(bx1 + br1, by1);
+          ctx.lineTo(bx1 + bw1 - br1, by1);
+          ctx.quadraticCurveTo(bx1 + bw1, by1, bx1 + bw1, by1 + br1);
+          ctx.lineTo(bx1 + bw1, by1 + bh1 - br1);
+          ctx.quadraticCurveTo(bx1 + bw1, by1 + bh1, bx1 + bw1 - br1, by1 + bh1);
+          ctx.lineTo(bx1 + br1, by1 + bh1);
+          ctx.quadraticCurveTo(bx1, by1 + bh1, bx1, by1 + bh1 - br1);
+          ctx.lineTo(bx1, by1 + br1);
+          ctx.quadraticCurveTo(bx1, by1, bx1 + br1, by1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#065F46';
+          ctx.font = '900 18px Pretendard, sans-serif';
+          ctx.fillText('총 입자 수: ' + st.count + '개 (불변)', rx, ry + rr + 56);
+          ctx.restore();
+        }
+
+        // Bind Mode Buttons
+        document.querySelectorAll('#simModeBtns .pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            mode = btn.dataset.mode;
+            updateUI();
+          });
+        });
+
+        // Bind Solute Buttons
+        document.querySelectorAll('#soluteBtns .pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            solKey = btn.dataset.sol;
+            const sp = SOLUTES[solKey];
+            const range = document.getElementById('prepMassRange');
+            range.min = sp.min;
+            range.max = sp.max;
+            range.step = sp.step;
+            prepMass = sp.def;
+            range.value = prepMass;
+            document.getElementById('prepMassMax').textContent = sp.max + ' g';
+            updateUI();
+          });
+        });
+
+        // Bind Mass Slider
+        document.getElementById('prepMassRange').addEventListener('input', function () {
+          prepMass = parseFloat(this.value);
+          updateUI();
+        });
+
+        // Bind Flask Volume Buttons
+        document.querySelectorAll('#flaskVolBtns .pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            prepVolMl = parseInt(btn.dataset.vol, 10);
+            updateUI();
+          });
+        });
+
+        // Bind Stock Preset Buttons
+        document.querySelectorAll('#stockPresetBtns .pill-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            stockKey = btn.dataset.stock;
+            addedWaterMl = 0;
+            document.getElementById('dilWaterRange').value = 0;
+            rebuildDilParticles();
+            updateUI();
+          });
+        });
+
+        // Bind Water Slider
+        document.getElementById('dilWaterRange').addEventListener('input', function () {
+          addedWaterMl = parseInt(this.value, 10);
+          updateUI();
+        });
+
+        rebuildDilParticles();
+        updateUI();
+
+        // Managed Canvas Loop for Simulator Slide
+        window.ChemWidgets.createManagedLoop(Array.from(document.querySelectorAll('.slide')).indexOf(simCanvas.closest('.slide')), function () {
+          ctx.clearRect(0, 0, W, H);
+          if (mode === 'prep') {
+            drawPrepScene();
+          } else {
+            drawDiluteScene();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

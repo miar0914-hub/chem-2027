@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅰ-1-1 기체의 성질 · 2022 개정 물질과 에너지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="1-1">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅰ-1-1 기체의 성질">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅰ. 물질의 세 가지 상태 · 미래엔 p.8~17</div>
+          <h1 class="cover-title">1-1 <span class="ac">기체의 성질</span></h1>
+          <p class="cover-desc">기체의 압력(P), 부피(V), 온도(T), 기체의 양(n) 사이의 정량적 관계와 이상 기체 방정식(PV = nRT)을 입자 충돌 모형으로 해석합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>보일 법칙, 샤를 법칙, 아보가드로 법칙을 기체의 입자 운동과 연결하여 설명할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>이상 기체 방정식(PV = nRT)을 적용하여 기체의 부피·압력·양(mol)·몰질량을 계산할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12물에01-01]</span>
+            <span class="cover-tag">학습지 I-1-1 연동</span>
+            <span class="cover-tag">Space / → 순차 공개</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>거대한 <span class="ac">증기 기관차</span>를 움직인 힘의 비밀은?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="산업 혁명을 이끈 증기 기관차와 기체의 팽창력">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-1_motive.webp" alt="산업 혁명을 이끈 증기 기관차와 기체의 팽창력" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">산업 혁명을 이끈 증기 기관차와 기체의 팽창력</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>18세기 산업 혁명 시대, 무거운 강철 기차를 움직이게 만든 기체(수증기)에는 어떤 성질이 숨어 있을까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 고체·액체와 달리 기체는 분자 사이 거리가 매우 멀어 <span class="blank-pill" data-blank>온도·압력 변화</span>에 따라 부피가 크게 변한다.</p>
+              <p>• 가열된 수증기가 팽창하며 실린더 벽면을 강하게 밀어내는 <span class="blank-pill" data-blank>기체의 압력</span>이 동력이 된다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: 기체의 <strong>P · V · T · n</strong> 관계를 하나의 법칙 <strong>PV = nRT</strong>로 통합해 봅시다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 압력과 입자 충돌 -->
+      <section class="slide" data-title="기체의 압력과 단위">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 기체의 압력</div>
+            <h2>기체의 <span class="ac">압력(P)</span>은 무엇 때문에 생길까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="info-stack">
+            <div class="ed-card info-card soft">
+              <small>기체 압력의 원인</small>
+              <h3>기체 입자의 끊임없는 벽면 충돌</h3>
+              <p>기체 입자가 용기 벽면에 충돌할 때 단위 면적당 작용하는 <span class="blank-pill" data-blank>힘(F/A)</span>이 바로 기체의 압력이다.</p>
+            </div>
+            <div class="ed-card info-card">
+              <small>대기압의 표준 단위</small>
+              <p>1 <span class="blank-pill" data-blank>atm</span> = <span class="blank-pill" data-blank>760</span> mmHg = 76 cmHg ≈ 1013 hPa</p>
+              <p style="font-size:19px;color:var(--ink-muted)">토리첼리 실험에서 1 기압은 수은 기둥 760 mm가 누르는 압력과 같다.</p>
+            </div>
+          </div>
+          <div class="ed-card visual-stage">
+            <svg viewBox="0 0 560 360" aria-label="기체 압력과 토리첼리 수은 기둥">
+              <rect x="24" y="34" width="230" height="270" rx="18" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+              <text x="139" y="68" text-anchor="middle" font-size="19" font-weight="900" fill="#1D4ED8">용기 벽면 충돌 = 압력</text>
+              <circle cx="80" cy="130" r="14" fill="#1D4ED8" stroke="#141414" stroke-width="2.5"/>
+              <line x1="80" y1="130" x2="36" y2="112" stroke="#DC2626" stroke-width="3"/>
+              <circle cx="195" cy="180" r="14" fill="#1D4ED8" stroke="#141414" stroke-width="2.5"/>
+              <line x1="195" y1="180" x2="244" y2="170" stroke="#DC2626" stroke-width="3"/>
+              <circle cx="130" cy="235" r="14" fill="#1D4ED8" stroke="#141414" stroke-width="2.5"/>
+              <line x1="130" y1="235" x2="145" y2="288" stroke="#DC2626" stroke-width="3"/>
+              <circle cx="165" cy="118" r="14" fill="#3B82F6" stroke="#141414" stroke-width="2.5"/>
+              <text x="139" y="330" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">충돌 횟수↑ · 세기↑ → 압력↑</text>
+
+              <rect x="296" y="34" width="240" height="270" rx="18" fill="#FAF8F2" stroke="#141414" stroke-width="3"/>
+              <text x="416" y="68" text-anchor="middle" font-size="19" font-weight="900" fill="#141414">1 atm = 760 mmHg</text>
+              <rect x="336" y="236" width="160" height="52" fill="#CBD5E1" stroke="#141414" stroke-width="2.5"/>
+              <rect x="398" y="92" width="36" height="175" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+              <rect x="400" y="132" width="32" height="135" fill="#94A3B8"/>
+              <text x="416" y="116" text-anchor="middle" font-size="13" font-weight="900" fill="#64748B">진공</text>
+              <line x1="452" y1="132" x2="452" y2="236" stroke="#DC2626" stroke-width="2.5"/>
+              <text x="492" y="188" text-anchor="middle" font-size="15" font-weight="900" fill="#DC2626">760 mm</text>
+              <text x="416" y="330" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">외부 대기압이 수은면을 누름</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 보일 법칙 -->
+      <section class="slide" data-title="보일 법칙 (P와 V의 관계)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 보일 법칙</div>
+            <h2>온도가 일정할 때 <span class="ac">압력(P)과 부피(V)</span>의 관계</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-55-45">
+          <div class="info-stack">
+            <div class="formula-bar">
+              <span>P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub> = <span class="blank-pill" data-blank>일정 (k)</span></span>
+            </div>
+            <div class="ed-card info-card">
+              <small>조건: 일정한 온도(T)와 기체의 양(n)</small>
+              <ul>
+                <li>기체의 부피(V)는 압력(P)에 <span class="blank-pill" data-blank>반비례</span>한다.</li>
+                <li>부피가 1/2배로 줄어들면 단위 부피당 입자 수가 2배가 되어 벽면 충돌 횟수가 <span class="blank-pill" data-blank>2배</span> → 압력 2배!</li>
+                <li>사례: 하늘로 올라가는 풍선 팽창, 잠수부 공기 방울 상승 시 부피 증가</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ed-card visual-stage">
+            <svg viewBox="0 0 460 340" aria-label="보일 법칙 P-V 곡선">
+              <line x1="60" y1="290" x2="420" y2="290" stroke="#141414" stroke-width="3"/>
+              <line x1="60" y1="290" x2="60" y2="36" stroke="#141414" stroke-width="3"/>
+              <text x="410" y="322" text-anchor="end" font-size="18" font-weight="900">부피 V</text>
+              <text x="24" y="54" font-size="18" font-weight="900">압력 P</text>
+              <path d="M 105 62 Q 165 215 390 256" fill="none" stroke="#1D4ED8" stroke-width="5"/>
+              <path d="M 145 50 Q 210 185 405 224" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-dasharray="9 6"/>
+              <text x="392" y="214" text-anchor="end" font-size="17" font-weight="900" fill="#FF5A1F">높은 온도 T₂</text>
+              <text x="392" y="274" text-anchor="end" font-size="17" font-weight="900" fill="#1D4ED8">낮은 온도 T₁</text>
+              <circle cx="145" cy="146" r="7" fill="#1D4ED8"/>
+              <circle cx="265" cy="222" r="7" fill="#1D4ED8"/>
+              <text x="158" y="138" font-size="15" font-weight="900" fill="#141414">(V₁, P₁)</text>
+              <text x="275" y="212" font-size="15" font-weight="900" fill="#141414">(V₂, P₂)</text>
+            </svg>
+            <div class="visual-cap">온도가 높을수록 PV 곱이 커져 곡선이 원점에서 멀어진다 (T₁ &lt; T₂)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 샤를 법칙 -->
+      <section class="slide" data-title="샤를 법칙 (T와 V의 관계)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 3 · 샤를 법칙</div>
+            <h2>압력이 일정할 때 <span class="ac">절대 온도(T)와 부피(V)</span>의 관계</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-55-45">
+          <div class="info-stack">
+            <div class="formula-bar">
+              <span>V<sub>1</sub> / T<sub>1</sub> = V<sub>2</sub> / T<sub>2</sub> = <span class="blank-pill" data-blank>일정</span></span>
+            </div>
+            <div class="ed-card info-card">
+              <small>조건: 일정한 압력(P)과 기체의 양(n)</small>
+              <ul>
+                <li>온도가 1 ℃ 올라갈 때마다 0 ℃ 부피(V<sub>0</sub>)의 <span class="blank-pill" data-blank>1/273</span>씩 증가한다.</li>
+                <li>절대 온도: T(K) = t(℃) + <span class="blank-pill" data-blank>273</span>  (기체 부피는 절대 온도에 <span class="blank-pill" data-blank>정비례</span>)</li>
+                <li>사례: 찌그러진 탁구공 뜨거운 물에 넣기, 열기구 부양, 여름철 타이어 팽창</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ed-card visual-stage">
+            <svg viewBox="0 0 460 340" aria-label="샤를 법칙 V-T 그래프">
+              <line x1="40" y1="286" x2="430" y2="286" stroke="#141414" stroke-width="3"/>
+              <line x1="210" y1="286" x2="210" y2="36" stroke="#141414" stroke-width="2.5"/>
+              <text x="424" y="318" text-anchor="end" font-size="17" font-weight="900">온도 t (℃)</text>
+              <text x="220" y="54" font-size="17" font-weight="900">부피 V</text>
+              <line x1="70" y1="286" x2="210" y2="188" stroke="#1D4ED8" stroke-width="4" stroke-dasharray="8 6"/>
+              <line x1="210" y1="188" x2="395" y2="58" stroke="#1D4ED8" stroke-width="5"/>
+              <circle cx="70" cy="286" r="8" fill="#DC2626"/>
+              <text x="70" y="318" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">-273 ℃ (0 K)</text>
+              <text x="210" y="318" text-anchor="middle" font-size="16" font-weight="900">0 ℃</text>
+              <circle cx="210" cy="188" r="6" fill="#1D4ED8"/>
+              <text x="198" y="180" text-anchor="end" font-size="16" font-weight="900" fill="#1D4ED8">V₀</text>
+            </svg>
+            <div class="visual-cap">기체의 종류에 관계없이 연장선은 모두 -273 ℃ (절대 영도, 0 K)에서 만난다</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 아보가드로 법칙 -->
+      <section class="slide" data-title="아보가드로 법칙">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 4 · 아보가드로 법칙</div>
+            <h2>같은 온도·압력에서 기체의 부피와 <span class="ac">입자 수(n)</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="grid-3">
+          <div class="ed-card info-card soft">
+            <small>핵심 원리</small>
+            <h3>V ∝ <span class="blank-pill" data-blank>n</span></h3>
+            <p>일정한 온도와 압력에서 기체의 부피는 기체의 종류에 관계없이 기체의 <span class="blank-pill" data-blank>양(mol)</span>에 비례한다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>표준 상태 (0 ℃, 1 atm)</small>
+            <h3>1 mol = <span class="blank-pill" data-blank>22.4 L</span></h3>
+            <p>수소(H<sub>2</sub>), 산소(O<sub>2</sub>), 이산화 탄소(CO<sub>2</sub>) 모두 0 ℃·1 atm에서 1 mol의 부피는 약 22.4 L로 같다.</p>
+          </div>
+          <div class="ed-card info-card sand">
+            <small>실제 기체와의 차이</small>
+            <h3>왜 기체 종류가 무관할까?</h3>
+            <p>기체 분자 자체의 크기에 비해 분자 사이의 <span class="blank-pill" data-blank>거리</span>가 매우 멀어, 분자 크기보다 입자 수가 부피를 결정한다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: INTERACTIVE LAB - IDEAL GAS PISTON SIMULATOR -->
+      <section class="slide" data-title="가상 실험실 · 이상 기체 피스톤 시뮬레이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">INTERACTIVE LAB · PV = nRT</div>
+            <h2>피스톤 <span class="ac">이상 기체</span> 실시간 시뮬레이터</h2>
+          </div>
+          <span class="lab-pill" id="gasLawTag">보일 · 샤를 · 아보가드로 통합</span>
+        </div>
+        <div class="lab-grid">
+          <div class="ed-card lab-canvas-card">
+            <div class="lab-hd">
+              <b>실린더 내부 기체 입자 운동 (부피 V 자동 조절)</b>
+              <span class="lab-pill" id="gasVBadge">V = 24.6 L</span>
+            </div>
+            <canvas id="gasSimCanvas" class="lab-canvas" width="900" height="520"></canvas>
+          </div>
+          <div class="ed-card lab-ctrl-card">
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>외부 압력 P (atm)</span><span class="ctrl-val" id="gasPVal">1.0 atm</span></div>
+              <input id="gasP" class="ctrl-range" type="range" min="0.5" max="4.0" step="0.1" value="1.0" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>절대 온도 T (K)</span><span class="ctrl-val" id="gasTVal">300 K (27 ℃)</span></div>
+              <input id="gasT" class="ctrl-range" type="range" min="180" max="600" step="10" value="300" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>기체의 양 n (mol)</span><span class="ctrl-val" id="gasNVal">1.0 mol</span></div>
+              <input id="gasN" class="ctrl-range" type="range" min="0.5" max="2.5" step="0.1" value="1.0" />
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>계산된 부피 V = nRT / P</small><strong id="gasOutV">24.6 L</strong></div>
+              <div class="readout-box"><small>PV / nT (= R)</small><strong id="gasOutR">0.082</strong></div>
+            </div>
+            <div class="btn-row">
+              <button class="seg-btn" id="gasPresetSTP">표준 상태 (273K, 1atm)</button>
+              <button class="seg-btn" id="gasPresetBoyle">압력 2배 (보일)</button>
+              <button class="seg-btn" id="gasPresetCharles">온도 2배 (샤를)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 이상 기체 방정식 & 응용 -->
+      <section class="slide" data-title="이상 기체 방정식과 몰질량·밀도">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 5 · 이상 기체 방정식</div>
+            <h2>세 법칙의 통합 : <span class="ac">PV = nRT</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="info-stack">
+            <div class="formula-bar dark">
+              <span>PV = nRT</span>
+              <span style="font-size:20px;color:#FFFFFF">(R = 0.082 atm·L/(mol·K))</span>
+            </div>
+            <div class="ed-card info-card">
+              <small>유도 과정</small>
+              <p>V ∝ 1/P (보일), V ∝ T (샤를), V ∝ n (아보가드로)<br/>→ V ∝ nT / P  ⇒  <strong>PV = nRT</strong></p>
+              <p style="font-size:20px;color:var(--ink-muted)">0 ℃(273 K), 1 atm, 1 mol, 22.4 L 대입 시 R = (1×22.4)/(1×273) ≈ 0.082</p>
+            </div>
+          </div>
+          <div class="info-stack">
+            <div class="ed-card info-card soft">
+              <small>응용 1 · 미지 기체의 몰질량(M) 구하기</small>
+              <h3>n = w / M 대입</h3>
+              <p>PV = (w / M)RT  ⇒  <strong>M = <span class="blank-pill" data-blank>wRT / PV</span></strong></p>
+            </div>
+            <div class="ed-card info-card">
+              <small>응용 2 · 기체의 밀도(d = w / V) 관계</small>
+              <h3>P·M = d·R·T</h3>
+              <p>d = <span class="blank-pill" data-blank>PM / RT</span> → 같은 T, P에서 기체의 밀도는 <span class="blank-pill" data-blank>몰질량(M)</span>에 비례한다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: 학습지 연동 정량 계산 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 그래프 · 실생활 적용</div>
+            <h2>샤를 법칙 그래프와 <span class="ac">이상 기체 방정식</span> 활용</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="섭씨온도(℃) vs 절대 온도(K)에 따른 기체의 부피 그래프 (−273 ℃ 외삽)">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-1_fig1.svg" alt="섭씨온도(℃) vs 절대 온도(K)에 따른 기체의 부피 그래프 (−273 ℃ 외삽)" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">섭씨온도(℃) vs 절대 온도(K)에 따른 기체의 부피 그래프 (−273 ℃ 외삽)</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="겨울철 자동차 타이어 공기압 경고등(TPMS)과 열기구 비행">
+            <div class="media-img-wrap">
+              <img src="../assets/media/1-1_fig2.webp" alt="겨울철 자동차 타이어 공기압 경고등(TPMS)과 열기구 비행" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">겨울철 자동차 타이어 공기압 경고등(TPMS)과 열기구 비행</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="학습지 연동 계산 연습">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">문제 풀이 · 학습지 Q1~Q2</div>
+            <h2>이상 기체 방정식으로 <span class="ac">몰질량과 부피</span> 계산하기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 공개 / 숨기기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card">
+            <small>연습 1 · 샤를 법칙</small>
+            <h3>27 ℃, 1 atm에서 부피가 3 L인 기체를 압력 일정하게 127 ℃로 가열하면?</h3>
+            <p>① 절대 온도 변환: T<sub>1</sub> = <span class="blank-pill" data-blank>300 K</span>, T<sub>2</sub> = <span class="blank-pill" data-blank>400 K</span></p>
+            <p>② V<sub>1</sub>/T<sub>1</sub> = V<sub>2</sub>/T<sub>2</sub> → 3 / 300 = V<sub>2</sub> / 400</p>
+            <p>③ 나중 부피 V<sub>2</sub> = <span class="blank-pill" data-blank>4 L</span></p>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>연습 2 · 미지 기체 몰질량</small>
+            <h3>27 ℃(300 K), 1 atm에서 2.46 L 용기에 기체 A 4.4 g이 들어 있다. A의 몰질량은?</h3>
+            <p>① PV = (w/M)RT → 1 × 2.46 = (4.4 / M) × 0.082 × 300</p>
+            <p>② 0.082 × 300 = <span class="blank-pill" data-blank>24.6</span> → n = 2.46 / 24.6 = <span class="blank-pill" data-blank>0.1 mol</span></p>
+            <p>③ 몰질량 M = 4.4 g / 0.1 mol = <span class="blank-pill" data-blank>44 g/mol</span> (CO<sub>2</sub>)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: QUIZ -->
+      <section class="slide" data-title="대표 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 확인 퀴즈</div>
+            <h2>실린더 속 기체의 <span class="ac">상태 변화</span> 판단하기</h2>
+          </div>
+        </div>
+        <div class="ed-card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px" data-quiz>
+          <h3 style="font-size:28px;font-weight:900;line-height:1.45">
+            일정한 양의 이상 기체가 들어 있는 실린더에서 절대 온도(T)를 2배로 높이고, 외부 압력(P)도 2배로 높였을 때 기체의 부피(V)와 기체 분자의 평균 운동 에너지는 어떻게 변하는가?
+          </h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false" data-explain="V = nRT/P에서 T와 P가 모두 2배가 되므로 부피 V는 일정하게 유지됩니다.">① 부피는 2배 증가하고, 평균 운동 에너지는 일정하다.</button>
+            <button class="quiz-opt" data-correct="true" data-explain="V = nRT/P에서 T와 P가 동시에 2배가 되므로 부피는 변하지 않으며, 절대 온도가 2배이므로 평균 운동 에너지는 2배 증가합니다.">② 부피는 변하지 않고, 평균 운동 에너지는 2배 증가한다.</button>
+            <button class="quiz-opt" data-correct="false" data-explain="기체 분자의 평균 운동 에너지는 절대 온도(T)에 비례하므로 2배 증가합니다.">③ 부피와 평균 운동 에너지 모두 변하지 않는다.</button>
+            <button class="quiz-opt" data-correct="false" data-explain="부피는 (2/2)=1배로 유지됩니다.">④ 부피는 1/2배 감소하고, 평균 운동 에너지는 2배 증가한다.</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CLOSING + OX -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>이상 기체 방정식으로 미지 기체의 몰질량 구하기</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">27 ℃(300 K), 1 atm에서 미지 기체 X 4.4 g의 부피가 2.46 L였다. 기체 X의 몰질량(g/mol)은? (R = 0.082)</p>
+            <div class="step-box"><strong>STEP 1</strong> : PV = (w/M)RT → M = wRT / PV 공식 정리</div>
+              <div class="step-box"><strong>STEP 2</strong> : M = (4.4 × 0.082 × 300) / (1 × 2.46) = <span class="blank-pill" data-blank>44 g/mol</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : 몰질량 44 g/mol → CO₂ 또는 프로페인(C₃H₈)에 해당!</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">273 K, 0.5 atm에서 부피가 4.48 L인 기체 X 3.2 g이 있다. 온도를 819 K, 압력을 2 atm으로 바꿀 때 이 기체의 부피는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 1.12 L</button>
+              <button class="q-opt" data-opt="1">② 2.24 L</button>
+              <button class="q-opt" data-opt="2">③ 3.36 L</button>
+              <button class="q-opt" data-opt="3">④ 4.48 L</button>
+            </div>
+            <div class="q-feedback">정답 ③! P₁V₁/T₁ = P₂V₂/T₂ → (0.5×4.48)/273 = (2×V₂)/819 이므로 V₂ = 0.5×4.48×3/2 = 3.36 L 입니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">마무리 · 학습지 확인 문제</div>
+            <h2>Ⅰ-1-1 <span class="ac">기체의 성질</span> 핵심 정리</h2>
+          </div>
+        </div>
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <div class="summary-item"><small>핵심 1 · 세 기체 법칙</small>보일(P∝1/V), 샤를(V∝T), 아보가드로(V∝n)</div>
+            <div class="summary-item"><small>핵심 2 · 이상 기체 방정식</small>PV = nRT  (R = 0.082 atm·L/(mol·K))</div>
+            <div class="summary-item"><small>핵심 3 · 몰질량과 밀도</small>M = wRT/PV,  d = PM/RT (같은 T·P에서 d ∝ M)</div>
+            <div class="next-banner">다음 차시 → Ⅰ-1-2 혼합 기체의 부분 압력과 몰분율</div>
+          </div>
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="X" data-ok="정답 · 기체의 부피는 섭씨 온도(℃)가 아니라 절대 온도(K)에 정비례합니다." data-no="오답 · 10 ℃에서 20 ℃는 283 K → 293 K이므로 부피가 2배가 되지 않습니다.">
+              <p>1. 압력이 일정할 때 기체의 부피는 섭씨 온도(℃)에 정비례하므로 10 ℃에서 20 ℃가 되면 부피가 2배가 된다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · d = PM/RT이므로 같은 온도·압력에서 밀도는 몰질량(M)에 비례합니다." data-no="오답 · 같은 온도·압력에서 같은 부피에 같은 몰수가 들어 있으므로 밀도는 몰질량에 비례합니다.">
+              <p>2. 같은 온도와 압력에서 기체의 밀도는 기체의 몰질량(M)에 비례한다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 기체 분자 자체 부피 무시, 분자 간 상호작용 무시, 완전 탄성 충돌을 가정한 이상 기체에 정확히 성립합니다." data-no="오답 · 이상 기체는 분자 크기와 분자 간 인력을 무시한 모델입니다.">
+              <p>3. 이상 기체 방정식(PV = nRT)은 기체 분자 자체의 부피와 분자 간 인력을 무시한 모델에서 유도된다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const cv = document.getElementById('gasSimCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const pEl = document.getElementById('gasP');
+      const tEl = document.getElementById('gasT');
+      const nEl = document.getElementById('gasN');
+      const pVal = document.getElementById('gasPVal');
+      const tVal = document.getElementById('gasTVal');
+      const nVal = document.getElementById('gasNVal');
+      const vBadge = document.getElementById('gasVBadge');
+      const outV = document.getElementById('gasOutV');
+
+      let P = 1.0, T = 300, n = 1.0;
+      const particles = [];
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: 160 + Math.random() * 520,
+          y: 240 + Math.random() * 210,
+          vx: (Math.random() - 0.5) * 4,
+          vy: (Math.random() - 0.5) * 4
+        });
+      }
+
+      function syncReadouts() {
+        P = parseFloat(pEl.value);
+        T = parseFloat(tEl.value);
+        n = parseFloat(nEl.value);
+        const V = (n * 0.082 * T) / P;
+        pVal.textContent = P.toFixed(1) + ' atm';
+        tVal.textContent = Math.round(T) + ' K (' + Math.round(T - 273) + ' ℃)';
+        nVal.textContent = n.toFixed(1) + ' mol';
+        vBadge.textContent = 'V = ' + V.toFixed(1) + ' L';
+        outV.textContent = V.toFixed(1) + ' L';
+      }
+
+      [pEl, tEl, nEl].forEach(function (el) { el.addEventListener('input', syncReadouts); });
+      document.getElementById('gasPresetSTP').addEventListener('click', function () {
+        pEl.value = 1.0; tEl.value = 270; nEl.value = 1.0; syncReadouts();
+      });
+      document.getElementById('gasPresetBoyle').addEventListener('click', function () {
+        pEl.value = 2.0; tEl.value = 300; nEl.value = 1.0; syncReadouts();
+      });
+      document.getElementById('gasPresetCharles').addEventListener('click', function () {
+        pEl.value = 1.0; tEl.value = 600; nEl.value = 1.0; syncReadouts();
+      });
+      syncReadouts();
+
+      const slideIdx = Array.from(document.querySelectorAll('.slide')).indexOf(cv.closest('.slide'));
+      window.ChemWidgets.createManagedLoop(slideIdx, function () {
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        const V = (n * 0.082 * T) / P;
+        const cylL = 120, cylR = 720, cylBot = 475, cylTopMin = 70;
+        const maxV = 95;
+        const frac = Math.max(0.14, Math.min(1.0, V / maxV));
+        const pistonY = cylBot - frac * (cylBot - cylTopMin - 40);
+
+        // Chamber fill
+        const tempRatio = (T - 180) / 420;
+        ctx.fillStyle = 'rgba(' + Math.round(215 + 40 * tempRatio) + ',' + Math.round(238 - 45 * tempRatio) + ',255,0.45)';
+        ctx.fillRect(cylL, pistonY, cylR - cylL, cylBot - pistonY);
+
+        // Active particles
+        const count = Math.max(10, Math.round(n * 24));
+        const speedScale = Math.sqrt(T / 300) * 1.45;
+        for (let i = 0; i < count; i++) {
+          const p = particles[i];
+          p.x += p.vx * speedScale;
+          p.y += p.vy * speedScale;
+          if (p.x < cylL + 12) { p.x = cylL + 12; p.vx = Math.abs(p.vx); }
+          if (p.x > cylR - 12) { p.x = cylR - 12; p.vx = -Math.abs(p.vx); }
+          if (p.y < pistonY + 12) { p.y = pistonY + 12; p.vy = Math.abs(p.vy); }
+          if (p.y > cylBot - 12) { p.y = cylBot - 12; p.vy = -Math.abs(p.vy); }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+          ctx.fillStyle = tempRatio > 0.55 ? '#EF4444' : '#1D4ED8';
+          ctx.fill();
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Cylinder walls
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(cylL, cylTopMin);
+        ctx.lineTo(cylL, cylBot);
+        ctx.lineTo(cylR, cylBot);
+        ctx.lineTo(cylR, cylTopMin);
+        ctx.stroke();
+
+        // Piston slab & pressure arrows
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(cylL + 3, pistonY - 22, cylR - cylL - 6, 22);
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(cylL + 3, pistonY - 22, cylR - cylL - 6, 22);
+
+        // External pressure weights / arrows
+        const nWeights = Math.max(1, Math.round(P * 2));
+        for (let w = 0; w < nWeights; w++) {
+          const wx = cylL + 60 + w * 68;
+          if (wx < cylR - 50) {
+            ctx.fillStyle = '#F59E0B';
+            ctx.fillRect(wx, pistonY - 46, 46, 22);
+            ctx.strokeRect(wx, pistonY - 46, 46, 22);
+          }
+        }
+
+        // Volume scale on right
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cylR + 28, cylBot);
+        ctx.lineTo(cylR + 28, pistonY);
+        ctx.stroke();
+        ctx.fillStyle = '#1D4ED8';
+        ctx.font = '900 22px Pretendard, sans-serif';
+        ctx.fillText('V = ' + V.toFixed(1) + ' L', cylR + 40, (cylBot + pistonY) / 2 + 6);
+        ctx.fillStyle = '#141414';
+        ctx.font = '800 18px Pretendard, sans-serif';
+        ctx.fillText('입자 수 ∝ ' + n.toFixed(1) + ' mol  |  속력 ∝ √T', cylL + 10, cylBot + 32);
+      });
+    });
+
+  </script>
+</body>
+</html>

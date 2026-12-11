@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="발열 반응과 흡열 반응의 엔탈피 변화 도표">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="#141414">발열 반응(ΔH &lt; 0) vs 흡열 반응(ΔH &gt; 0) 엔탈피 도표</text>
+  <!-- Left: Exothermic -->
+  <rect x="28" y="64" width="378" height="428" rx="20" fill="#FEF2F2" stroke="#141414" stroke-width="3"/>
+  <text x="217" y="100" text-anchor="middle" font-size="21" font-weight="900" fill="#DC2626">발열 반응 (ΔH &lt; 0)</text>
+  <line x1="82" y1="392" x2="82" y2="128" stroke="#141414" stroke-width="3.5"/>
+  <polygon points="82,118 75,132 89,132" fill="#141414"/>
+  <text x="64" y="144" text-anchor="end" font-size="16" font-weight="900">H</text>
+  <!-- Reactant high -->
+  <line x1="112" y1="184" x2="236" y2="184" stroke="#141414" stroke-width="5"/>
+  <text x="174" y="170" text-anchor="middle" font-size="18" font-weight="900">반응물 (H반응물)</text>
+  <!-- Product low -->
+  <line x1="234" y1="336" x2="364" y2="336" stroke="#141414" stroke-width="5"/>
+  <text x="299" y="366" text-anchor="middle" font-size="18" font-weight="900">생성물 (H생성물)</text>
+  <!-- Down arrow -->
+  <line x1="235" y1="188" x2="235" y2="322" stroke="#DC2626" stroke-width="6"/>
+  <polygon points="235,334 224,316 246,316" fill="#DC2626"/>
+  <rect x="252" y="226" width="132" height="58" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="318" y="252" text-anchor="middle" font-size="17" font-weight="900" fill="#DC2626">열 방출</text>
+  <text x="318" y="274" text-anchor="middle" font-size="15" font-weight="900" fill="#141414">ΔH &lt; 0</text>
+  <rect x="50" y="414" width="334" height="58" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="217" y="440" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">주위 온도 상승 (↑)</text>
+  <text x="217" y="462" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">연소, 중화 반응, 핫팩 산화</text>
+
+  <!-- Right: Endothermic -->
+  <rect x="434" y="64" width="378" height="428" rx="20" fill="#EFF6FF" stroke="#141414" stroke-width="3"/>
+  <text x="623" y="100" text-anchor="middle" font-size="21" font-weight="900" fill="#1D4ED8">흡열 반응 (ΔH &gt; 0)</text>
+  <line x1="488" y1="392" x2="488" y2="128" stroke="#141414" stroke-width="3.5"/>
+  <polygon points="488,118 481,132 495,132" fill="#141414"/>
+  <text x="470" y="144" text-anchor="end" font-size="16" font-weight="900">H</text>
+  <!-- Reactant low -->
+  <line x1="518" y1="336" x2="642" y2="336" stroke="#141414" stroke-width="5"/>
+  <text x="580" y="366" text-anchor="middle" font-size="18" font-weight="900">반응물 (H반응물)</text>
+  <!-- Product high -->
+  <line x1="640" y1="184" x2="770" y2="184" stroke="#141414" stroke-width="5"/>
+  <text x="705" y="170" text-anchor="middle" font-size="18" font-weight="900">생성물 (H생성물)</text>
+  <!-- Up arrow -->
+  <line x1="641" y1="332" x2="641" y2="198" stroke="#1D4ED8" stroke-width="6"/>
+  <polygon points="641,186 630,204 652,204" fill="#1D4ED8"/>
+  <rect x="658" y="226" width="132" height="58" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5"/>
+  <text x="724" y="252" text-anchor="middle" font-size="17" font-weight="900" fill="#1D4ED8">열 흡수</text>
+  <text x="724" y="274" text-anchor="middle" font-size="15" font-weight="900" fill="#141414">ΔH &gt; 0</text>
+  <rect x="456" y="414" width="334" height="58" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+  <text x="623" y="440" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">주위 온도 하강 (↓)</text>
+  <text x="623" y="462" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">질산 암모늄 용해(냉찜질팩), 광합성</text>
+
+</svg>

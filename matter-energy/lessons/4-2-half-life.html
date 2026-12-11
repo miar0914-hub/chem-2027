@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅳ-1-2 일차 반응의 반감기 · 2022 개정 물질과 에너지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="4-2">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅳ-1-2 일차 반응의 반감기">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅳ. 반응 속도 · 미래엔 p.102~105</div>
+          <h1 class="cover-title">4-2 <span class="ac">일차 반응의 반감기</span></h1>
+          <p class="cover-desc">일정한 온도에서 반응물의 초기 농도와 무관하게 항상 일정한 일차 반응의 반감기(t₁/₂) 특징과 연대 측정·의료 PET 활용을 학습합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>반감기의 의미를 알고, 일정한 온도에서 일차 반응의 반감기가 항상 일정함을 설명할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>방사성 탄소 연대 측정과 의료용 PET 진단 등 일차 반응 반감기의 활용 사례를 설명할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12물에04-02]</span>
+            <span class="cover-tag">학습지 IV-1-2 연동</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>수천 년 된 유물의 나이를 <span class="ac">탄소 원자</span>로 어떻게 맞힐까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="방사성 탄소(¹⁴C)를 이용한 고대 유물의 연대 측정">
+            <div class="media-img-wrap">
+              <img src="../assets/media/4-2_motive.webp" alt="방사성 탄소(¹⁴C)를 이용한 고대 유물의 연대 측정" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">방사성 탄소(¹⁴C)를 이용한 고대 유물의 연대 측정</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>기록도 남아 있지 않은 선사 시대 유물이나 미라의 연대를 과학자들이 정확히 계산해 내는 화학적 시계의 원리는 무엇일까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 방사성 탄소(¹⁴C) 붕괴는 <span class="blank-pill" data-blank>일차 반응</span>으로, 양이 절반으로 줄어드는 시간(<span class="blank-pill" data-blank>반감기</span> = 5,730년)이 항상 일정하다!</p>
+              <p>• 초기 농도가 얼마였든 반감기가 1번 지날 때마다 남은 양은 <strong>1/2 → 1/4 → 1/8</strong>로 규칙적으로 줄어든다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: 초기 농도에 무관한 <strong>일차 반응의 일정한 반감기(t₁/₂)</strong>와 연대 측정·PET 활용을 배웁니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 반감기의 정의와 일차 반응의 특징 -->
+      <section class="slide" data-title="일차 반응 반감기의 핵심 특징">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 반감기(t₁/₂)</div>
+            <h2>일차 반응의 반감기는 왜 <span class="ac">항상 일정</span>할까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="info-stack">
+            <div class="ed-card info-card soft">
+              <small>반감기 (t₁/₂)의 정의</small>
+              <h3>반응물 농도가 <span class="blank-pill" data-blank>절반(1/2)</span>이 되는 시간</h3>
+              <p>일정한 온도에서 일차 반응(v = k[A])은 반응물의 <span class="blank-pill" data-blank>초기 농도</span>에 관계없이 반감기가 항상 일정하다!</p>
+            </div>
+            <div class="formula-bar dark">
+              <span>n회 반감기 후 농도 : [A] = [A]<sub>0</sub> × <span class="blank-pill" data-blank>(1/2)<sup>n</sup></span></span>
+            </div>
+          </div>
+          <div class="ed-card info-card">
+            <small>미래엔 p.102 탐구 · NH₄NO₂ 분해</small>
+            <table class="ed-table" style="box-shadow:none;margin-top:8px">
+              <thead><tr><th>시간(h)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+              <tbody><tr><td>[NH₄NO₂]</td><td>0.100</td><td>0.050</td><td>0.025</td><td>0.0125</td><td>0.0063</td></tr></tbody>
+            </table>
+            <p style="margin-top:10px">0.100→0.050(1h), 0.050→0.025(1h)로 반감기가 <span class="blank-pill" data-blank>1시간</span>으로 일정하므로 <strong>일차 반응</strong>이다!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: INTERACTIVE LAB - HALF-LIFE DECAY SIMULATOR -->
+      <section class="slide" data-title="가상 실험실 · 일차 반응 반감기 붕괴 시뮬레이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">INTERACTIVE LAB · [A] = [A]₀(1/2)ⁿ</div>
+            <h2>일차 반응 <span class="ac">반감기 붕괴 곡선 &amp; 입자 카운터</span></h2>
+          </div>
+          <span class="lab-pill" id="hlPill">경과 시간 = 100 s (반감기 1회)</span>
+        </div>
+        <div class="lab-grid">
+          <div class="ed-card lab-canvas-card">
+            <div class="lab-hd">
+              <b>왼쪽: 64개 입자 붕괴 현황 &nbsp;|&nbsp; 오른쪽: 농도-시간 붕괴 곡선</b>
+              <span class="lab-pill" id="hlRemainBadge">잔존율: 50.0%</span>
+            </div>
+            <canvas id="hlCanvas" class="lab-canvas" width="900" height="500"></canvas>
+          </div>
+          <div class="ed-card lab-ctrl-card">
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>초기 농도 [A]<sub>0</sub> (M)</span><span class="ctrl-val" id="hlC0Val">0.100 M</span></div>
+              <input id="hlC0" class="ctrl-range" type="range" min="0.04" max="0.20" step="0.02" value="0.10" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>경과 반감기 횟수 (n회)</span><span class="ctrl-val" id="hlNVal">1.0 회 (100 s)</span></div>
+              <input id="hlN" class="ctrl-range" type="range" min="0" max="5" step="0.5" value="1" />
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>현재 농도 [A]</small><strong id="hlOutC">0.0500 M</strong></div>
+              <div class="readout-box"><small>반감기 t<sub>1/2</sub></small><strong id="hlOutT">100 s (일정!)</strong></div>
+            </div>
+            <div class="ed-card info-card soft" style="padding:14px 16px;box-shadow:none">
+              <p style="font-size:18px">초기 농도 [A]<sub>0</sub>를 0.04 M에서 0.20 M까지 바꿔 보세요! 시작 높이는 달라져도 절반이 되는 시간(t<sub>1/2</sub> = 100 s)은 절대 변하지 않습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 반감기의 활용 사례 -->
+      <section class="slide" data-title="일차 반응 반감기의 활용 사례">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생활·의료·고고학 · 미래엔 p.104~105</div>
+            <h2>일정한 반감기로 <span class="ac">시간을 역추적</span>하는 첨단 활용</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="grid-3">
+          <div class="ed-card info-card soft">
+            <small>1 · 방사성 탄소 연대 측정</small>
+            <h3><sup>14</sup>C 반감기 ≈ <span class="blank-pill" data-blank>5730년</span></h3>
+            <p>고대 유물에 남은 <sup>14</sup>C 비율을 대기와 비교해 수천 년 전 유물의 제작 연대를 측정한다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>2 · 가짜 포도주 감별</small>
+            <h3>생산 연도 진위 판별</h3>
+            <p>포도주 속 방사성 탄소 농도를 정밀 분석해 빈티지를 속인 가짜 포도주를 가려낸다.</p>
+          </div>
+          <div class="ed-card info-card sand">
+            <small>3 · 의료용 PET 암 진단</small>
+            <h3><sup>68</sup>Ga (68분) &amp; <sup>68</sup>Ge (270일)</h3>
+            <p>체내 투여용 <sup>68</sup>Ga는 반감기가 짧아 안전하며, 원료 <sup>68</sup>Ge는 반감기가 길어 장기 보관이 가능하다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 학습지 연동 연습 문제 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 그래프 &amp; 실험 자료</div>
+            <h2>N₂O₅ <span class="ac">일차 반응 반감기</span> 곡선과 농도 변화표</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="오산화 이질소(N₂O₅) 분해 곡선: 100초마다 농도가 정확히 절반(0.08→0.04→0.02→0.01 M)으로 감소!">
+            <div class="media-img-wrap">
+              <img src="../assets/media/4-2_fig1.svg" alt="오산화 이질소(N₂O₅) 분해 곡선: 100초마다 농도가 정확히 절반(0.08→0.04→0.02→0.01 M)으로 감소!" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">오산화 이질소(N₂O₅) 분해 곡선: 100초마다 농도가 정확히 절반(0.08→0.04→0.02→0.01 M)으로 감소!</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="아질산 암모늄(NH₄NO₂) 분해 실험 시간별 농도 측정표">
+            <div class="media-img-wrap">
+              <img src="../assets/media/4-2_fig2.svg" alt="아질산 암모늄(NH₄NO₂) 분해 실험 시간별 농도 측정표" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">아질산 암모늄(NH₄NO₂) 분해 실험 시간별 농도 측정표</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="학습지 연동 계산 연습 (Q1~Q2)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">문제 풀이 · 학습지 Q1~Q2</div>
+            <h2>반감기 자료 해석과 <span class="ac">연대 계산</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 공개 / 숨기기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card">
+            <small>Q1 · 미래엔 p.103 연습해 보기 (A → B)</small>
+            <p>0 s(0.064 M) → 50 s(0.032 M) → 100 s(0.016 M)</p>
+            <p>① 반감기 t<sub>1/2</sub> = <span class="blank-pill" data-blank>50 s</span> (일정) → <span class="blank-pill" data-blank>일차 반응</span> (v = k[A])</p>
+            <p>② 150 s 후(반감기 3회): 0.064 × (1/2)<sup>3</sup> = <span class="blank-pill" data-blank>0.008 M</span></p>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>Q2 · 방사성 탄소 유물 연대 측정</small>
+            <h3>목재 유물 속 <sup>14</sup>C 농도가 대기의 1/4이라면 몇 년 전 유물일까? (t<sub>1/2</sub> = 5730년)</h3>
+            <p>① 1/4 = (1/2)<sup>2</sup> 이므로 반감기가 <span class="blank-pill" data-blank>2회</span> 경과</p>
+            <p>② 경과 시간 = 5730 × 2 = <span class="blank-pill" data-blank>11460년 전</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: QUIZ -->
+      <section class="slide" data-title="대표 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 확인 퀴즈</div>
+            <h2>일차 반응 <span class="ac">반감기 특성</span> 점검</h2>
+          </div>
+        </div>
+        <div class="ed-card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px" data-quiz>
+          <h3 style="font-size:28px;font-weight:900;line-height:1.45">
+            일정한 온도에서 일차 반응 A(g) → B(g)의 반감기가 20분이다. 초기 농도가 0.8 M인 A가 0.1 M이 될 때까지 걸리는 시간과, 초기 농도를 1.6 M으로 2배 높였을 때의 반감기는?
+          </h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false" data-explain="일차 반응의 반감기는 초기 농도에 무관하게 항상 20분으로 일정합니다.">① 걸리는 시간 60분, &nbsp; 반감기 40분</button>
+            <button class="quiz-opt" data-correct="true" data-explain="0.8 → 0.4 → 0.2 → 0.1 M은 반감기 3회이므로 20×3 = 60분이며, 일차 반응의 반감기는 초기 농도에 관계없이 20분으로 일정합니다.">② 걸리는 시간 60분, &nbsp; 반감기 20분</button>
+            <button class="quiz-opt" data-correct="false" data-explain="0.8 → 0.1은 1/8 = (1/2)³이므로 반감기 3회(60분)가 필요합니다.">③ 걸리는 시간 40분, &nbsp; 반감기 20분</button>
+            <button class="quiz-opt" data-correct="false" data-explain="일차 반응은 초기 농도를 2배 높여도 반감기가 절반이 되지 않고 일정합니다.">④ 걸리는 시간 60분, &nbsp; 반감기 10분</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CLOSING + OX -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>일차 반응 반감기 연속 경과 농도 계산</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">일차 반응 A → B에서 [A]₀ = 0.80 M이고 20분 후 [A] = 0.20 M이 되었다. 40분 후 [A]와 [B]는?</p>
+            <div class="step-box"><strong>STEP 1</strong> : 0.80 → 0.40 → 0.20 (반감기 2회 = 20분) ⇒ t₁/₂ = <span class="blank-pill" data-blank>10분</span></div>
+              <div class="step-box"><strong>STEP 2</strong> : 40분 = 반감기 4회 → 남은 [A] = 0.80 × (1/2)⁴ = <span class="blank-pill" data-blank>0.05 M</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : 생성된 [B] = 0.80 − 0.05 = <span class="blank-pill" data-blank>0.75 M</span></div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="2">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">반감기가 5,730년인 방사성 탄소(¹⁴C) 함량이 현재 살아 있는 나무의 1/8로 측정된 고대 유물의 추정 연대는?</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 5,730년</button>
+              <button class="q-opt" data-opt="1">② 11,460년</button>
+              <button class="q-opt" data-opt="2">③ 17,190년</button>
+              <button class="q-opt" data-opt="3">④ 22,920년</button>
+            </div>
+            <div class="q-feedback">정답 ③! 1 → 1/2 → 1/4 → 1/8 로 반감기가 3회 경과했으므로 5,730 × 3 = 17,190년 입니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">마무리 · 학습지 확인 문제</div>
+            <h2>Ⅳ-1-2 <span class="ac">일차 반응의 반감기</span> 핵심 정리</h2>
+          </div>
+        </div>
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <div class="summary-item"><small>핵심 1 · 일차 반응 판별</small>일정 온도에서 반감기(t₁/₂)가 농도와 무관하게 일정하면 일차 반응!</div>
+            <div class="summary-item"><small>핵심 2 · 지수 감소 공식</small>n회 반감기 경과 시 [A] = [A]₀ × (1/2)ⁿ</div>
+            <div class="summary-item"><small>핵심 3 · 실생활 활용</small>¹⁴C 연대 측정(5730년), 가짜 포도주 감별, PET 동위원소(⁶⁸Ga)</div>
+            <div class="next-banner">다음 차시 → Ⅳ-1-3 유효 충돌과 활성화 에너지</div>
+          </div>
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="X" data-ok="정답 · 일정한 온도에서 일차 반응의 반감기는 초기 농도에 관계없이 항상 일정합니다." data-no="오답 · 초기 농도를 2배 높여도 초기 속도도 2배가 되므로 절반이 되는 시간(반감기)은 변하지 않습니다.">
+              <p>1. 일차 반응에서 반응물의 초기 농도를 2배로 높이면 반감기도 2배로 길어진다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 반감기가 일정하므로 잔존 농도 비율을 통해 반응이 일어난 경과 시간을 역산할 수 있습니다." data-no="오답 · 이것이 방사성 탄소 연대 측정의 핵심 원리입니다.">
+              <p>2. 일차 반응은 반감기가 일정하므로 반응물의 잔존 농도를 측정하면 경과 시간을 알 수 있다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 체내 주입용 ⁶⁸Ga는 반감기가 약 68분으로 짧아 진단 후 빠르게 사라져 안전합니다." data-no="오답 · 의료 영상용 동위원소는 진단 후 체내 피폭을 줄이기 위해 반감기가 짧은 것을 사용합니다.">
+              <p>3. 의료용 PET 진단에 쓰이는 방사성 갈륨(<sup>68</sup>Ga)은 반감기가 짧아 체내 주입 후 빠르게 사라지므로 안전도가 높다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const cv = document.getElementById('hlCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const c0El = document.getElementById('hlC0');
+      const nEl = document.getElementById('hlN');
+      const c0Val = document.getElementById('hlC0Val');
+      const nVal = document.getElementById('hlNVal');
+      const pill = document.getElementById('hlPill');
+      const remBadge = document.getElementById('hlRemainBadge');
+      const outC = document.getElementById('hlOutC');
+
+      function draw() {
+        const c0 = parseFloat(c0El.value);
+        const n = parseFloat(nEl.value);
+        const frac = Math.pow(0.5, n);
+        const curC = c0 * frac;
+        const tCur = n * 100;
+
+        c0Val.textContent = c0.toFixed(3) + ' M';
+        nVal.textContent = n.toFixed(1) + ' 회 (' + Math.round(tCur) + ' s)';
+        pill.textContent = '경과 시간 = ' + Math.round(tCur) + ' s (반감기 ' + n.toFixed(1) + '회)';
+        remBadge.textContent = '잔존율: ' + (frac * 100).toFixed(1) + '%';
+        outC.textContent = curC.toFixed(4) + ' M';
+
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+
+        // Left: 8x8 = 64 particles grid
+        ctx.fillStyle = '#FAF8F2';
+        ctx.fillRect(24, 34, 360, 420);
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+        ctx.strokeRect(24, 34, 360, 420);
+        const alive = Math.round(64 * frac);
+        ctx.fillStyle = '#141414'; ctx.font = '900 18px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('남은 반응물 입자: ' + alive + ' / 64개', 204, 68);
+        for (let i = 0; i < 64; i++) {
+          const r = Math.floor(i / 8), c = i % 8;
+          const px = 64 + c * 40, py = 104 + r * 42;
+          ctx.beginPath(); ctx.arc(px, py, 13, 0, Math.PI * 2);
+          ctx.fillStyle = i < alive ? '#6D28D9' : '#E2E8F0';
+          ctx.fill();
+          ctx.strokeStyle = i < alive ? '#141414' : '#94A3B8';
+          ctx.lineWidth = 2; ctx.stroke();
+        }
+
+        // Right: Decay Curve
+        const gx0 = 450, gx1 = 870, gy0 = 430, gy1 = 56;
+        const tx = function (t) { return gx0 + (t / 500) * (gx1 - gx0); };
+        const cy = function (c) { return gy0 - (c / 0.22) * (gy0 - gy1); };
+
+        // Half-life vertical guides
+        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+        [100, 200, 300, 400, 500].forEach(function (tk) {
+          ctx.beginPath(); ctx.moveTo(tx(tk), gy1); ctx.lineTo(tx(tk), gy0); ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        // Curve
+        ctx.strokeStyle = '#6D28D9'; ctx.lineWidth = 5;
+        ctx.beginPath();
+        for (let t = 0; t <= 500; t += 4) {
+          const val = c0 * Math.pow(0.5, t / 100);
+          if (t === 0) ctx.moveTo(tx(t), cy(val));
+          else ctx.lineTo(tx(t), cy(val));
+        }
+        ctx.stroke();
+
+        // Mark 0, 100, 200, 300 points
+        [0, 100, 200, 300].forEach(function (tk) {
+          const val = c0 * Math.pow(0.5, tk / 100);
+          ctx.beginPath(); ctx.arc(tx(tk), cy(val), 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#0F766E'; ctx.fill();
+        });
+
+        // Current point
+        ctx.beginPath(); ctx.arc(tx(tCur), cy(curC), 12, 0, Math.PI * 2);
+        ctx.fillStyle = '#D9FF00'; ctx.fill();
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 3.5; ctx.stroke();
+
+        // Axes
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(gx0, gy1); ctx.lineTo(gx0, gy0); ctx.lineTo(gx1, gy0); ctx.stroke();
+        ctx.fillStyle = '#141414'; ctx.font = '800 15px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        [0, 100, 200, 300, 400, 500].forEach(function (tk) { ctx.fillText(tk + 's', tx(tk), gy0 + 24); });
+        ctx.textAlign = 'right';
+        [0.05, 0.10, 0.15, 0.20].forEach(function (ck) { ctx.fillText(ck.toFixed(2), gx0 - 8, cy(ck) + 5); });
+      }
+
+      c0El.addEventListener('input', draw);
+      nEl.addEventListener('input', draw);
+      draw();
+    });
+
+  </script>
+</body>
+</html>

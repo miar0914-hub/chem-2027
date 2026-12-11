@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅲ-1-2 화학 평형과 평형 상수</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <style>
+    /* ================= LESSON 3-2 SPECIFIC STYLES ================= */
+    #coverCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: 0.68;
+    }
+    .cover-front { position: relative; z-index: 1; }
+
+    /* Publication-grade chemical fraction */
+    .chem-frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; margin: 0 8px; line-height: 1.18;
+    }
+    .chem-frac .f-top {
+      padding: 2px 14px 8px; border-bottom: 3.5px solid var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-width: 140px; text-align: center;
+    }
+    .chem-frac .f-bot {
+      padding: 8px 14px 2px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-width: 140px; text-align: center;
+    }
+    .chem-frac.lg .f-top, .chem-frac.lg .f-bot {
+      min-width: 220px; padding-left: 22px; padding-right: 22px;
+    }
+    .chem-frac.sm .f-top { padding: 0 8px 5px; border-bottom-width: 2.5px; min-width: 90px; }
+    .chem-frac.sm .f-bot { padding: 5px 8px 0; min-width: 90px; }
+
+    /* Role color tokens for stoichiometry & equations */
+    .c-react { color: var(--u1-ac); }
+    .c-prod { color: var(--u3-ac); }
+    .c-ok { color: var(--ok); }
+    .c-exp {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 1px 7px; border-radius: 7px; font-size: 0.72em; font-weight: 900;
+      vertical-align: super; line-height: 1.1; margin-left: 2px;
+    }
+    .c-exp.prod { background: var(--u3-soft); color: var(--u3-ac); border: 1.5px solid var(--u3-ac); }
+    .c-exp.react { background: var(--u1-soft); color: var(--u1-ac); border: 1.5px solid var(--u1-ac); }
+
+    /* Compact table variant for data & ICE grids */
+    .chem-table.compact th, .chem-table.compact td {
+      padding: 13px 16px; font-size: 21px;
+    }
+    .chem-table.compact th { font-size: 19px; }
+    .chem-table td.hi-col { background: var(--lime); color: var(--ink); font-weight: 900; }
+    .chem-table td.soft-col { background: var(--bg-subtle); }
+    .chem-table td.eq-row { background: var(--u3-soft); font-weight: 900; }
+    .chem-table td.chg-neg { color: var(--u1-ac); font-weight: 900; }
+    .chem-table td.chg-pos { color: var(--u3-ac); font-weight: 900; }
+    .chem-table .blank-pill { min-width: 96px; padding: 3px 12px; font-size: 20px; }
+
+    /* Formula cards & step grids */
+    .formula-stage {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; min-height: 0;
+    }
+    .formula-hero {
+      background: #fff; border: 4px solid var(--ink); border-radius: 26px;
+      box-shadow: 10px 10px 0 var(--ink); padding: 30px 44px;
+      display: flex; align-items: center; justify-content: center; gap: 44px; flex-wrap: wrap;
+    }
+    .formula-eq-left {
+      font-size: 40px; font-weight: 900; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .formula-arrow-big {
+      width: 64px; height: 64px; border-radius: 18px; background: var(--lime);
+      border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center;
+      font-size: 34px; font-weight: 900; box-shadow: 4px 4px 0 var(--ink); flex-shrink: 0;
+    }
+    .formula-k-right {
+      font-size: 44px; font-weight: 900; display: flex; align-items: center; gap: 10px;
+    }
+
+    .rule-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .rule-card {
+      padding: 24px 26px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .rule-card .rc-num {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 17px; font-weight: 900; color: var(--unit-ac);
+    }
+    .rule-card h3 { font-size: 28px; font-weight: 900; line-height: 1.3; }
+    .rule-card p { font-size: 21px; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
+
+    /* Practice cards */
+    .prac-card {
+      padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .prac-rxn {
+      padding: 18px 22px; border-radius: 16px; background: var(--bg-subtle);
+      border: 2.5px solid var(--ink); font-size: 30px; font-weight: 900; text-align: center;
+    }
+    .prac-ans {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      font-size: 32px; font-weight: 900; padding: 14px 0;
+    }
+    .prac-note {
+      padding: 14px 18px; border-radius: 14px; background: var(--ink); color: var(--lime);
+      font-size: 19px; font-weight: 800; line-height: 1.45;
+    }
+    .prac-strip {
+      margin-top: 22px; padding: 20px 28px; border-radius: 20px;
+      background: #fff; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+
+    /* Tri-visual custom graphic helpers */
+    .tri-visual.warm { background: var(--u3-soft); }
+    .tri-visual.blue { background: var(--u1-soft); }
+    .tri-visual.mint { background: var(--u2-soft); }
+    .tri-visual.sand { background: #F6EEDB; }
+    .tri-visual svg { width: 100%; height: 100%; max-height: 210px; }
+
+    /* Property 1 & 3 split panels */
+    .info-card {
+      padding: 28px 32px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .info-card h3 {
+      font-size: 32px; font-weight: 900; padding-bottom: 14px;
+      border-bottom: 3px solid var(--ink); display: flex; align-items: center; justify-content: space-between;
+    }
+    .info-card p { font-size: 23px; font-weight: 700; line-height: 1.56; color: var(--ink-2); }
+    .tag-pill {
+      padding: 6px 14px; border-radius: 10px; font-size: 16px; font-weight: 900;
+      background: var(--ink); color: var(--lime); white-space: nowrap;
+    }
+    .tag-pill.warm { background: var(--u3-ac); color: #fff; }
+    .tag-pill.blue { background: var(--u1-ac); color: #fff; }
+    .tag-pill.ok { background: var(--ok); color: #fff; }
+
+    .state-badge {
+      display: inline-block; padding: 2px 9px; border-radius: 8px;
+      font-size: 0.72em; font-weight: 900; margin-left: 3px; vertical-align: middle;
+    }
+    .state-badge.skip { background: var(--err-soft); color: var(--err); border: 2px solid var(--err); text-decoration: line-through; }
+    .state-badge.keep { background: var(--ok-soft); color: var(--ok); border: 2px solid var(--ok); }
+
+    /* Slide 13: Interactive ICE & K Lab */
+    .lab-grid {
+      flex: 1; display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 28px; min-height: 0; align-items: stretch;
+    }
+    .lab-panel {
+      padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 0;
+    }
+    .lab-sliders {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px;
+      padding: 14px 18px; border-radius: 16px; background: var(--bg-subtle); border: 2px solid var(--border-soft);
+    }
+    .sl-item { display: flex; flex-direction: column; gap: 5px; }
+    .sl-item.full { grid-column: 1 / -1; padding-top: 6px; border-top: 1.5px dashed #CFC7B8; }
+    .sl-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 16px; font-weight: 900;
+    }
+    .sl-top b { font-size: 18px; font-variant-numeric: tabular-nums; color: var(--unit-ac); }
+    .sl-item input[type="range"] { width: 100%; height: 8px; accent-color: var(--unit-ac); cursor: pointer; }
+    #iceCanvas {
+      width: 100%; flex: 1; min-height: 250px; background: #F8FAFC;
+      border: 2.5px solid var(--ink); border-radius: 16px; display: block;
+    }
+    .k-verify-bar {
+      padding: 14px 20px; border-radius: 16px; border: 3px solid var(--ink);
+      background: var(--lime); box-shadow: 5px 5px 0 var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .k-verify-bar .kv-eq { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .k-verify-bar .kv-tag {
+      padding: 6px 14px; border-radius: 10px; background: var(--ink); color: var(--lime);
+      font-size: 16px; font-weight: 900; white-space: nowrap;
+    }
+    .lab-rxn-banner {
+      padding: 12px 18px; border-radius: 14px; background: var(--ink); color: #fff;
+      font-size: 24px; font-weight: 900; display: flex; align-items: center; justify-content: space-between;
+    }
+    .lab-rxn-banner small { color: var(--lime); font-size: 16px; }
+    .lab-note-box {
+      padding: 16px 20px; border-radius: 16px; border: 2.5px solid var(--ink);
+      background: #fff; display: flex; flex-direction: column; gap: 8px;
+    }
+    .lab-note-box b { font-size: 20px; font-weight: 900; color: var(--ink); }
+    .lab-note-box p { font-size: 18px; font-weight: 700; line-height: 1.48; color: var(--ink-2); }
+
+    /* Worked Example Layout */
+    .work-problem {
+      padding: 18px 26px; border-radius: 18px; background: #fff;
+      border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+      font-size: 24px; font-weight: 800; line-height: 1.52; margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .work-grid {
+      flex: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 28px; min-height: 0; align-items: stretch;
+    }
+    .work-box {
+      padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .work-box h3 { font-size: 25px; font-weight: 900; color: var(--unit-ac); }
+    .calc-line {
+      padding: 16px 20px; border-radius: 16px; background: var(--bg-subtle);
+      border: 2px solid var(--border-soft); font-size: 25px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+    }
+
+    /* 4-card summary grid */
+    .quad-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; min-height: 0;
+    }
+    .quad-card {
+      padding: 24px 30px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
+    }
+    .quad-card .q-hd {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .quad-card .q-num {
+      width: 38px; height: 38px; border-radius: 11px; background: var(--unit-ac); color: #fff;
+      font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .quad-card h3 { font-size: 28px; font-weight: 900; }
+    .quad-card p { font-size: 22px; font-weight: 700; line-height: 1.55; color: var(--ink-2); }
+
+    /* 5-item compact O/X check */
+    .ox-list.five { gap: 12px; }
+    .ox-list.five .ox-item { padding: 15px 22px; gap: 10px; }
+    .ox-list.five .ox-item p { font-size: 21px; }
+    .ox-list.five .ox-btn { width: 62px; height: 42px; font-size: 19px; }
+
+    /* Motivation Hook & Spreadsheet/AI Inquiry Slides */
+    .hook-split {
+      flex: 1; display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 32px; min-height: 0; align-items: stretch;
+    }
+    .hook-visual {
+      padding: 24px 28px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      gap: 16px; background: #FFFFFF; min-height: 0;
+    }
+    .hook-stack {
+      display: flex; flex-direction: column; justify-content: center; gap: 20px; min-height: 0;
+    }
+    .hook-q-card {
+      padding: 26px 30px; background: var(--unit-soft); display: flex; flex-direction: column; gap: 12px;
+    }
+    .hook-q-card .hq-tag {
+      font-size: 16px; font-weight: 900; color: var(--unit-ac); letter-spacing: 0.04em;
+    }
+    .hook-q-card h3 {
+      font-size: 30px; font-weight: 900; line-height: 1.4; color: var(--ink);
+    }
+    .hook-step {
+      padding: 22px 26px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .hook-step small {
+      font-size: 16px; font-weight: 900; color: var(--ink-muted);
+    }
+    .hook-step p {
+      font-size: 22px; font-weight: 700; line-height: 1.56; color: var(--ink-2);
+    }
+
+    .sheet-split {
+      flex: 1; display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 28px; min-height: 0; align-items: stretch;
+    }
+    .sheet-wrap {
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-height: 0; background: #FFFFFF;
+    }
+    .sheet-tabs {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .sheet-tab {
+      height: 42px; padding: 0 16px; border-radius: 12px; border: 2.5px solid var(--ink);
+      background: #FFFFFF; color: var(--ink); font-size: 16px; font-weight: 900;
+      box-shadow: 3px 3px 0 var(--ink); transition: all 0.14s;
+    }
+    .sheet-tab:hover { transform: translateY(-2px); box-shadow: 5px 5px 0 var(--ink); }
+    .sheet-tab.on { background: var(--ink); color: var(--lime); box-shadow: 3px 3px 0 var(--unit-ac); }
+    .sheet-fx-bar {
+      display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+      border-radius: 12px; border: 2.5px solid var(--ink); background: #F8FAFC;
+      font-family: var(--font-mono); font-size: 18px; font-weight: 800; color: var(--ink);
+    }
+    .sheet-fx-bar .fx-cell {
+      padding: 3px 10px; border-radius: 7px; background: var(--bg-subtle); border: 2px solid var(--ink);
+      font-size: 15px; font-weight: 900; color: var(--ink);
+    }
+    .sheet-fx-bar .fx-badge {
+      padding: 3px 10px; border-radius: 7px; background: var(--ink); color: var(--lime);
+      font-family: var(--font-sans); font-size: 15px; font-weight: 900;
+    }
+    .sheet-table th, .sheet-table td {
+      padding: 10px 10px; font-size: 18px; font-variant-numeric: tabular-nums;
+    }
+    .sheet-table th { font-size: 16px; line-height: 1.32; }
+    .sheet-table tr.col-letters th {
+      background: #E5E7EB; color: #374151; font-size: 13px; font-weight: 900; padding: 5px 8px;
+    }
+    .sheet-table td.col-focus, .sheet-table th.col-focus {
+      background: var(--lime); color: var(--ink); font-weight: 900;
+    }
+    .sheet-table td.col-dim, .sheet-table th.col-dim {
+      opacity: 0.36;
+    }
+    .sheet-table .blank-pill { min-width: 78px; padding: 2px 10px; font-size: 18px; }
+    .ai-prompt-card {
+      padding: 22px 24px; background: var(--ink); color: #FFFFFF;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .ai-prompt-card .ai-kicker {
+      display: inline-flex; width: fit-content; padding: 5px 12px; border-radius: 8px;
+      background: var(--lime); color: var(--ink); font-size: 14px; font-weight: 900;
+    }
+    .ai-prompt-card .ai-quote {
+      font-size: 18px; font-weight: 800; line-height: 1.5; color: #FAFAFA;
+      padding: 12px 15px; border-radius: 12px; background: rgba(255, 255, 255, 0.09);
+      border-left: 4px solid var(--lime);
+    }
+    .ai-prompt-card .ai-sub {
+      font-size: 16px; font-weight: 700; line-height: 1.52; color: #D4D4D8;
+    }
+    .hypo-card {
+      padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between;
+    }
+    .hypo-card h3 { font-size: 23px; font-weight: 900; color: var(--ink); }
+    .hypo-row {
+      padding: 10px 14px; border-radius: 12px; border: 2px solid var(--border-soft);
+      background: var(--bg-subtle); font-size: 17px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .hypo-row.win {
+      border: 2.5px solid var(--ink); background: var(--unit-soft);
+    }
+    .hypo-badge {
+      padding: 3px 10px; border-radius: 8px; font-size: 14px; font-weight: 900; white-space: nowrap;
+      background: #E4E4E7; color: #3F3F46;
+    }
+    .hypo-badge.ok { background: var(--ok); color: #FFFFFF; }
+
+    /* Mobile / Study Mode Overrides */
+    body.study-mode #coverCanvas { display: none; }
+    body.study-mode .rule-strip,
+    body.study-mode .lab-grid,
+    body.study-mode .work-grid,
+    body.study-mode .quad-grid,
+    body.study-mode .lab-sliders,
+    body.study-mode .hook-split,
+    body.study-mode .sheet-split { grid-template-columns: 1fr; gap: 16px; }
+    body.study-mode .hook-q-card h3 { font-size: 22px; }
+    body.study-mode .sheet-table th,
+    body.study-mode .sheet-table td { padding: 7px 6px; font-size: 14px; }
+    body.study-mode .sheet-fx-bar { font-size: 14px; flex-wrap: wrap; }
+    body.study-mode .formula-hero { padding: 20px; gap: 18px; }
+    body.study-mode .formula-eq-left,
+    body.study-mode .formula-k-right { font-size: 24px; }
+    body.study-mode .chem-frac .f-top,
+    body.study-mode .chem-frac .f-bot { min-width: 86px; padding-left: 8px; padding-right: 8px; }
+    body.study-mode .work-problem { flex-direction: column; align-items: flex-start; font-size: 18px; }
+    body.study-mode #iceCanvas { height: 240px; }
+    body.study-mode .k-verify-bar { flex-direction: column; align-items: flex-start; }
+    body.study-mode .prac-rxn { font-size: 20px; }
+    body.study-mode .prac-ans { font-size: 22px; }
+  </style>
+</head>
+<body data-lesson-id="3-2">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide active" data-title="표지 · 화학 평형과 평형 상수">
+        <canvas id="coverCanvas" width="1920" height="1080"></canvas>
+        <div class="center-stage cover-front">
+          <div class="kicker-pill unit">Ⅲ-1-2 · 화학 평형과 평형 상수</div>
+          <h1 class="h-title" style="font-size:74px;margin-top:0">
+            초기 농도가 완전히 달라도,<br />
+            <span class="ac">평형에 숨어 있는 불변의 숫자</span>
+          </h1>
+          <div class="chem-eq" style="font-size:32px">
+            <span class="c-react">aA + bB</span>
+            <span style="color:var(--unit-ac)">⇄</span>
+            <span class="c-prod">cC + dD</span>
+            <span style="color:var(--ink-muted)">|</span>
+            <span>K = <span style="color:var(--unit-ac)">일정</span> <span class="chem-state">(일정한 온도)</span></span>
+          </div>
+          <div class="cover-goals">
+            <div class="goal-pill"><i>1</i><span>화학 평형 상태에서 반응물과 생성물의 농도 자료를 분석하여 농도비의 규칙성을 찾을 수 있다.</span></div>
+            <div class="goal-pill"><i>2</i><span>평형 상수(K)의 의미를 설명하고, 화학 반응식으로부터 평형 상수식을 나타낼 수 있다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: MOTIVATION HOOK — CARBONATED DRINK SOLUBILITY LIMIT ==================== -->
+      <section class="slide" data-title="동기유발 · 탄산음료 속 기체 용해의 한계">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">동기유발 · 일상 속 화학 평형</div>
+            <h2>탄산음료 속 <span class="ac">기체 용해의 한계</span></h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">전체 확인</button>
+        </div>
+
+        <div class="hook-split">
+          <div class="ed-card hook-visual">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+              <span class="kicker-pill">밀폐 고압 용기 모형</span>
+              <span style="font-size:17px;font-weight:900;color:var(--ink-muted)">고압 CO<sub>2</sub> 주입 공정</span>
+            </div>
+            <svg viewBox="0 0 540 420" width="100%" style="max-height:420px">
+              <!-- High-pressure CO2 injector nozzle -->
+              <rect x="206" y="10" width="128" height="36" rx="10" fill="#141414"/>
+              <text x="270" y="34" text-anchor="middle" font-size="16" font-weight="900" fill="#D9FF00">고압 CO₂ 주입</text>
+              <line x1="270" y1="46" x2="270" y2="76" stroke="#FF5A1F" stroke-width="5"/>
+              <path d="M259 64 l11 12 l11 -12" fill="none" stroke="#FF5A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Pressure gauge on left -->
+              <circle cx="96" cy="96" r="38" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+              <path d="M72 104 A26 26 0 0 1 120 104" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+              <path d="M96 96 L114 78" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="96" cy="96" r="5" fill="#141414"/>
+              <text x="96" y="152" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">고압 유지</text>
+              <line x1="134" y1="96" x2="226" y2="96" stroke="#141414" stroke-width="3" stroke-dasharray="6 5"/>
+
+              <!-- Sealed bottle outline -->
+              <rect x="232" y="82" width="76" height="22" rx="6" fill="#FF5A1F" stroke="#141414" stroke-width="3.5"/>
+              <path d="M242 104 L242 142 C242 158, 178 176, 178 214 L178 386 C178 400, 190 408, 204 408 L336 408 C350 408, 362 400, 362 386 L362 214 C362 176, 298 158, 298 142 L298 104 Z" fill="#F8FAFC" stroke="#141414" stroke-width="4"/>
+
+              <!-- Carbonated liquid inside bottle -->
+              <path d="M182 238 Q226 228 270 238 T358 238 L358 384 C358 396, 348 404, 336 404 L204 404 C192 404, 182 396, 182 384 Z" fill="#DBEAFE"/>
+              <path d="M182 238 Q226 228 270 238 T358 238" fill="none" stroke="#1D4ED8" stroke-width="3.5"/>
+
+              <!-- Headspace CO2(g) particles -->
+              <circle cx="230" cy="186" r="13" fill="#FF5A1F" stroke="#141414" stroke-width="2.5"/>
+              <text x="230" y="191" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">CO₂</text>
+              <circle cx="282" cy="172" r="13" fill="#FF5A1F" stroke="#141414" stroke-width="2.5"/>
+              <text x="282" y="177" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">CO₂</text>
+              <circle cx="318" cy="198" r="13" fill="#FF5A1F" stroke="#141414" stroke-width="2.5"/>
+              <text x="318" y="203" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">CO₂</text>
+
+              <!-- Dynamic equilibrium arrows across meniscus -->
+              <path d="M236 210 V268 M227 257 l9 11 l9 -11" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M304 268 V210 M295 221 l9 -11 l9 11" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Dissolved H2CO3(aq) badges & fizz micro-bubbles -->
+              <rect x="200" y="294" width="140" height="36" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5"/>
+              <text x="270" y="318" text-anchor="middle" font-size="18" font-weight="900" fill="#1D4ED8">H₂CO₃(aq)</text>
+              <circle cx="212" cy="360" r="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+              <circle cx="256" cy="374" r="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+              <circle cx="314" cy="354" r="9" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+              <circle cx="332" cy="380" r="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+
+              <!-- Right callouts -->
+              <rect x="386" y="170" width="142" height="58" rx="12" fill="#FFE7DC" stroke="#141414" stroke-width="2.5"/>
+              <text x="457" y="195" text-anchor="middle" font-size="15" font-weight="900" fill="#C2410C">기체 공간</text>
+              <text x="457" y="217" text-anchor="middle" font-size="15" font-weight="800" fill="#141414">CO₂(g) 기화 ↑</text>
+
+              <rect x="386" y="276" width="142" height="58" rx="12" fill="#E6ECFF" stroke="#141414" stroke-width="2.5"/>
+              <text x="457" y="301" text-anchor="middle" font-size="15" font-weight="900" fill="#1D4ED8">수용액 내부</text>
+              <text x="457" y="323" text-anchor="middle" font-size="15" font-weight="800" fill="#141414">용해 진행 ↓</text>
+            </svg>
+            <div class="chem-eq" style="font-size:25px;padding:12px 24px;box-shadow:5px 5px 0 var(--ink)">
+              <span class="c-react">CO<sub>2</sub>(g) + H<sub>2</sub>O(l)</span>
+              <span style="color:var(--unit-ac)">⇄</span>
+              <span class="c-prod">H<sub>2</sub>CO<sub>3</sub>(aq)</span>
+            </div>
+          </div>
+
+          <div class="hook-stack">
+            <div class="ed-card hook-q-card">
+              <div class="hq-tag">선발문 · 탐구 질문</div>
+              <h3>
+                탄산음료에 CO<sub>2</sub>를 계속 주입하면 무한정 녹을까?<br />
+                밀폐 조건에서 평형을 이루는 <span class="ac">일정한 한계점(수학적 규칙성)</span>이 있을까?
+              </h3>
+            </div>
+
+            <div class="ed-card hook-step">
+              <small>STEP 1 · 밀폐 용기 속 동적 한계</small>
+              <p>
+                일정한 온도에서 기체가 녹는 속도(정반응)와 빠져나오는 속도(역반응)가 같아지면
+                더 이상 순용해가 일어나지 않고 <span class="blank-pill" data-blank>화학 평형</span> 상태에 도달한다.
+              </p>
+            </div>
+
+            <div class="ed-card hook-step">
+              <small>STEP 2 · 정량적 규칙성 탐색</small>
+              <p>
+                초기 주입량을 달리해도 일정한 온도에서 평형에 도달한 기체와 용존 물질의 농도 사이에는
+                항상 일정한 값을 유지하는 <span class="blank-pill" data-blank>평형 상수(K)</span>라는 수학적 규칙성이 존재한다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: PREVIOUS LESSON LINK ==================== -->
+      <section class="slide" data-title="도입 · 평형 상태에 도달한 뒤의 의문">
+        <div class="center-stage">
+          <div class="kicker-pill">이전 학습 연계</div>
+          <div class="icon-trio">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <rect x="14" y="10" width="36" height="44" rx="6" />
+                <line x1="20" y1="24" x2="44" y2="24" />
+                <circle cx="25" cy="34" r="3.5" fill="#FF5A1F" stroke="none" />
+                <circle cx="38" cy="39" r="3.5" fill="#FF5A1F" stroke="none" />
+                <circle cx="30" cy="45" r="3.5" fill="#1D4ED8" stroke="none" />
+              </svg>
+              <b>서로 다른 초기 농도</b>
+            </div>
+            <div class="icon-arrow">→</div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <path d="M12 24h40l-9-8" />
+                <path d="M52 40H12l9 8" />
+                <circle cx="32" cy="32" r="3" fill="#FF5A1F" stroke="none" />
+              </svg>
+              <b>동적 평형 도달</b>
+            </div>
+            <div class="icon-arrow">→</div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <line x1="12" y1="50" x2="54" y2="50" />
+                <line x1="12" y1="50" x2="12" y2="12" />
+                <path d="M12 18 C24 22, 32 34, 52 34" stroke="#1D4ED8" stroke-width="3" />
+                <path d="M12 46 C24 42, 32 24, 52 24" stroke="#FF5A1F" stroke-width="3" />
+              </svg>
+              <b>일정한 농도 비율?</b>
+            </div>
+          </div>
+          <div class="prompt-q">
+            처음에 넣은 반응물의 양이 완전히 달라도,<br />
+            평형에 도달한 농도들 사이에 <span class="ac">항상 똑같은 값</span>이 나오는 비율이 있을까?
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: HOOK DATA TABLE (H2 + I2 <-> 2HI) ==================== -->
+      <section class="slide" data-title="탐구 · 초기 농도가 다른 세 실험 데이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">탐구 데이터 · 450 °C 밀폐 용기</div>
+            <h2>초기 농도는 제각각, <span class="ac">평형 농도는?</span></h2>
+          </div>
+          <div class="chem-eq" style="font-size:26px;padding:12px 22px">
+            <span class="c-react">H<sub>2</sub>(g) + I<sub>2</sub>(g)</span>
+            <span style="color:var(--unit-ac)">⇄</span>
+            <span class="c-prod">2HI(g)</span>
+          </div>
+        </div>
+
+        <div class="formula-stage" style="gap:24px">
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th rowspan="2">실험</th>
+                <th rowspan="2">출발 조건</th>
+                <th colspan="3">초기 농도 (M)</th>
+                <th colspan="3">평형 농도 (M)</th>
+              </tr>
+              <tr>
+                <th>[H<sub>2</sub>]<sub>0</sub></th>
+                <th>[I<sub>2</sub>]<sub>0</sub></th>
+                <th>[HI]<sub>0</sub></th>
+                <th>[H<sub>2</sub>]</th>
+                <th>[I<sub>2</sub>]</th>
+                <th>[HI]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>실험 1</b></td>
+                <td>반응물만 (동량)</td>
+                <td class="soft-col">0.90</td>
+                <td class="soft-col">0.90</td>
+                <td class="soft-col">0.00</td>
+                <td>0.20</td>
+                <td>0.20</td>
+                <td class="c-prod"><b>1.40</b></td>
+              </tr>
+              <tr>
+                <td><b>실험 2</b></td>
+                <td>반응물만 (비대칭)</td>
+                <td class="soft-col">1.50</td>
+                <td class="soft-col">1.25</td>
+                <td class="soft-col">0.00</td>
+                <td>0.45</td>
+                <td>0.20</td>
+                <td class="c-prod"><b>2.10</b></td>
+              </tr>
+              <tr>
+                <td><b>실험 3</b></td>
+                <td>생성물 HI만 투입</td>
+                <td class="soft-col">0.00</td>
+                <td class="soft-col">0.00</td>
+                <td class="soft-col">0.90</td>
+                <td>0.10</td>
+                <td>0.10</td>
+                <td class="c-prod"><b>0.70</b></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="ed-card" style="padding:26px 34px;display:flex;align-items:center;justify-content:space-between;gap:28px">
+            <div style="font-size:28px;font-weight:900;line-height:1.45">
+              Q. 세 실험의 평형 농도 숫자들은 모두 다르다.<br />
+              <span style="color:var(--unit-ac)">[H<sub>2</sub>], [I<sub>2</sub>], [HI]를 어떻게 조합하면 세 실험 모두 똑같은 값이 나올까?</span>
+            </div>
+            <div class="reveal-box" data-flip-card style="min-width:410px">
+              <div class="rv-body" style="font-size:26px">
+                <span class="chem-frac sm">
+                  <span class="f-top c-prod">[HI]<sup>2</sup></span>
+                  <span class="f-bot c-react">[H<sub>2</sub>][I<sub>2</sub>]</span>
+                </span>
+                = 49.0 (항상 일정)
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: DATA ANALYSIS & COEFFICIENT DISCOVERY ==================== -->
+      <section class="slide" data-title="분석 · 어떤 농도비가 일정한 값을 만들까?">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">데이터 검증</div>
+            <h2>계수를 <span class="ac">지수</span>로 올릴 때 나타나는 규칙</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">전체 확인</button>
+        </div>
+
+        <div class="two-grid" style="grid-template-columns:1.18fr 0.82fr">
+          <div style="display:flex;flex-direction:column;gap:20px;justify-content:center">
+            <table class="chem-table compact">
+              <thead>
+                <tr>
+                  <th>실험</th>
+                  <th>㉠ 단순 농도비<br />[HI] / ([H<sub>2</sub>][I<sub>2</sub>])</th>
+                  <th>㉡ 계수 제곱 반영<br />[HI]<sup>2</sup> / ([H<sub>2</sub>][I<sub>2</sub>])</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>실험 1</b></td>
+                  <td>35.0</td>
+                  <td class="hi-col"><span class="blank-pill" data-blank>49.0</span></td>
+                </tr>
+                <tr>
+                  <td><b>실험 2</b></td>
+                  <td>23.3</td>
+                  <td class="hi-col"><span class="blank-pill" data-blank>49.0</span></td>
+                </tr>
+                <tr>
+                  <td><b>실험 3</b></td>
+                  <td>70.0</td>
+                  <td class="hi-col"><span class="blank-pill" data-blank>49.0</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="ed-card" style="padding:20px 26px;background:var(--bg-subtle)">
+              <div style="font-size:21px;font-weight:900;color:var(--ink);margin-bottom:6px">
+                25 °C · 2NO<sub>2</sub>(g) ⇄ N<sub>2</sub>O<sub>4</sub>(g) 5회 실험 분석에서도 동일한 결과
+              </div>
+              <div style="font-size:20px;font-weight:700;color:var(--ink-2);line-height:1.5">
+                [N<sub>2</sub>O<sub>4</sub>] / [NO<sub>2</sub>] 는 9.5 ~ 11.2로 불규칙하지만,
+                <b style="color:var(--unit-ac)">[N<sub>2</sub>O<sub>4</sub>] / [NO<sub>2</sub>]<sup>2</sup> ≈ 211.5</b>로 5회 모두 수렴
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card info-card" style="justify-content:space-between">
+            <div>
+              <h3>규칙성 발견 <span class="tag-pill warm">핵심</span></h3>
+              <p style="margin-top:18px">
+                <b>H<sub>2</sub> + I<sub>2</sub> ⇄ <span class="c-prod">2</span>HI</b> 에서는 [HI]를 제곱할 때,<br />
+                <b><span class="c-react">2</span>NO<sub>2</sub> ⇄ N<sub>2</sub>O<sub>4</sub></b> 에서는 [NO<sub>2</sub>]를 제곱할 때만 값이 일정해졌다.
+              </p>
+            </div>
+
+            <div class="reveal-box" data-flip-card>
+              <div class="rv-body">
+                화학 반응식의 <span style="color:var(--unit-ac)">계수</span>가 평형 몰농도의 <span style="color:var(--unit-ac)">지수</span>로 올라가고,<br />
+                (생성물) ÷ (반응물)의 비가 일정한 상수가 된다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: TOOLS EXTENSION — SPREADSHEET & AI HYPOTHESIS TEST ==================== -->
+      <section class="slide" data-title="도구의 확장 · 스프레드시트 & AI로 3가지 농도 관계식 가설 검증">
+        <div class="slide-head" style="margin-bottom:20px">
+          <div>
+            <div class="kicker-pill unit">도구의 확장 · 스프레드시트 &amp; AI 데이터 탐구</div>
+            <h2>2NO<sub>2</sub>(g) ⇄ N<sub>2</sub>O<sub>4</sub>(g) · <span class="ac">3가지 가설 검증</span></h2>
+          </div>
+          <button type="button" class="ed-btn" data-blank-all="toggle">전체 확인</button>
+        </div>
+
+        <div class="sheet-split">
+          <div class="ed-card sheet-wrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div class="sheet-tabs" id="sheetTabs">
+                <button type="button" class="sheet-tab on" data-hypo="all">전체 비교</button>
+                <button type="button" class="sheet-tab" data-hypo="1">가설 ① =C3/B3</button>
+                <button type="button" class="sheet-tab" data-hypo="2">가설 ② =C3/B3^2</button>
+                <button type="button" class="sheet-tab" data-hypo="3">가설 ③ =C3/(2*B3)</button>
+              </div>
+              <span style="font-size:15px;font-weight:900;color:var(--ink-muted)">25 °C · 5회 평형 실험</span>
+            </div>
+
+            <div class="sheet-fx-bar">
+              <span class="fx-cell" id="sheetCellRef">E3</span>
+              <span class="fx-badge">fx</span>
+              <span id="sheetFxText">=C3/B3^2  →  [N₂O₄] / [NO₂]² (계수 2를 지수로 반영)</span>
+            </div>
+
+            <table class="chem-table sheet-table" id="no2SheetTable" style="box-shadow:4px 4px 0 var(--ink)">
+              <thead>
+                <tr class="col-letters">
+                  <th>A</th><th>B</th><th>C</th><th data-hcol="1">D</th><th data-hcol="2">E</th><th data-hcol="3">F</th>
+                </tr>
+                <tr>
+                  <th>실험</th>
+                  <th>[NO<sub>2</sub>]<br />(M)</th>
+                  <th>[N<sub>2</sub>O<sub>4</sub>]<br />(M)</th>
+                  <th data-hcol="1">가설 ①<br />[N<sub>2</sub>O<sub>4</sub>]/[NO<sub>2</sub>]</th>
+                  <th data-hcol="2" class="col-focus">가설 ②<br />[N<sub>2</sub>O<sub>4</sub>]/[NO<sub>2</sub>]<sup>2</sup></th>
+                  <th data-hcol="3">가설 ③<br />[N<sub>2</sub>O<sub>4</sub>]/(2×[NO<sub>2</sub>])</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>실험 1</b></td>
+                  <td>0.0470</td>
+                  <td>0.467</td>
+                  <td data-hcol="1">9.94</td>
+                  <td data-hcol="2" class="col-focus"><span class="blank-pill" data-blank>211.4</span></td>
+                  <td data-hcol="3">4.97</td>
+                </tr>
+                <tr>
+                  <td><b>실험 2</b></td>
+                  <td>0.0510</td>
+                  <td>0.551</td>
+                  <td data-hcol="1">10.80</td>
+                  <td data-hcol="2" class="col-focus"><span class="blank-pill" data-blank>211.8</span></td>
+                  <td data-hcol="3">5.40</td>
+                </tr>
+                <tr>
+                  <td><b>실험 3</b></td>
+                  <td>0.0460</td>
+                  <td>0.448</td>
+                  <td data-hcol="1">9.74</td>
+                  <td data-hcol="2" class="col-focus"><span class="blank-pill" data-blank>211.7</span></td>
+                  <td data-hcol="3">4.87</td>
+                </tr>
+                <tr>
+                  <td><b>실험 4</b></td>
+                  <td>0.0480</td>
+                  <td>0.487</td>
+                  <td data-hcol="1">10.15</td>
+                  <td data-hcol="2" class="col-focus"><span class="blank-pill" data-blank>211.4</span></td>
+                  <td data-hcol="3">5.07</td>
+                </tr>
+                <tr>
+                  <td><b>실험 5</b></td>
+                  <td>0.0530</td>
+                  <td>0.595</td>
+                  <td data-hcol="1">11.23</td>
+                  <td data-hcol="2" class="col-focus"><span class="blank-pill" data-blank>211.8</span></td>
+                  <td data-hcol="3">5.61</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+            <div class="ed-card ai-prompt-card">
+              <span class="ai-kicker">AI · 스프레드시트 탐구 전략</span>
+              <div class="ai-quote">
+                "실험 1~5의 [NO<sub>2</sub>], [N<sub>2</sub>O<sub>4</sub>] 평형 농도 표에서 5회 모두 일정한 상수로 수렴하는 관계식을 찾고, 스프레드시트 수식으로 검증해 줘."
+              </div>
+              <div class="ai-sub">
+                구체적 수식을 미리 몰라도, <b>데이터 표와 탐구 목표</b>를 제시하면 숨겨진 규칙을 빠르게 탐색·검증할 수 있다.
+              </div>
+            </div>
+
+            <div class="ed-card hypo-card">
+              <h3>3가지 가설 판정 결과</h3>
+              <div class="hypo-row">
+                <span>① <code>=C3/B3</code> · 단순 비</span>
+                <span class="hypo-badge">9.74~11.23 불규칙</span>
+              </div>
+              <div class="hypo-row win">
+                <span>② <code>=C3/B3^2</code> · 제곱 비</span>
+                <span class="blank-pill" data-blank style="min-width:130px;padding:3px 12px;font-size:15px">약 211.5 수렴</span>
+              </div>
+              <div class="hypo-row">
+                <span>③ <code>=C3/(2*B3)</code> · 계수 곱</span>
+                <span class="hypo-badge">4.87~5.61 불규칙</span>
+              </div>
+              <div style="font-size:18px;font-weight:900;color:var(--ink);padding-top:4px">
+                결론 · 계수 2는 곱셈이 아니라 <span class="blank-pill" data-blank>지수(제곱)</span>로 들어간다!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: LAW OF CHEMICAL EQUILIBRIUM & K DEFINITION ==================== -->
+      <section class="slide" data-title="개념 · 화학 평형 법칙과 평형 상수(K)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 개념</div>
+            <h2>화학 평형 법칙과 <span class="ac">평형 상수(K)</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 전체 열기</button>
+        </div>
+
+        <div class="formula-stage">
+          <div class="formula-hero">
+            <div class="formula-eq-left">
+              <span class="c-react"><span style="text-decoration:underline">a</span>A + <span style="text-decoration:underline">b</span>B</span>
+              <span style="color:var(--unit-ac)">⇄</span>
+              <span class="c-prod"><span style="text-decoration:underline">c</span>C + <span style="text-decoration:underline">d</span>D</span>
+            </div>
+            <div class="formula-arrow-big">→</div>
+            <div class="formula-k-right">
+              <span>K =</span>
+              <span class="chem-frac lg">
+                <span class="f-top c-prod">[C]<span class="c-exp prod">c</span> [D]<span class="c-exp prod">d</span></span>
+                <span class="f-bot c-react">[A]<span class="c-exp react">a</span> [B]<span class="c-exp react">b</span></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="rule-strip">
+            <div class="ed-card rule-card">
+              <div class="rc-num">RULE 01 · 위치</div>
+              <h3>분자에는 <span class="blank-pill" data-blank>생성물</span></h3>
+              <p>분모에는 <span class="blank-pill" data-blank>반응물</span>의 평형 몰농도를 곱하여 적는다.</p>
+            </div>
+            <div class="ed-card rule-card">
+              <div class="rc-num">RULE 02 · 지수</div>
+              <h3>지수는 반응식의 <span class="blank-pill" data-blank>계수</span></h3>
+              <p>각 물질 앞의 계수 a, b, c, d를 각 몰농도의 거듭제곱 지수로 올린다.</p>
+            </div>
+            <div class="ed-card rule-card">
+              <div class="rc-num">RULE 03 · 농도와 단위</div>
+              <h3>대괄호 [ ] = <span class="blank-pill" data-blank>몰농도(M)</span></h3>
+              <p>평형 상태의 몰농도를 대입하며, K는 관례상 <b>단위 없이</b> 수치만 적는다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: WRITING K EXPRESSIONS PRACTICE ==================== -->
+      <section class="slide" data-title="연습 · 화학 반응식에서 평형 상수식 세우기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">작성 연습</div>
+            <h2>반응식을 보고 <span class="ac">평형 상수식</span> 세우기</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">정답 전체 확인</button>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+          <div class="two-grid">
+            <div class="ed-card prac-card">
+              <div>
+                <div class="kicker-pill" style="margin-bottom:14px">연습 1 · 암모니아 합성</div>
+                <div class="prac-rxn">
+                  <span class="c-react">N<sub>2</sub>(g) + 3H<sub>2</sub>(g)</span> ⇄ <span class="c-prod">2NH<sub>3</sub>(g)</span>
+                </div>
+              </div>
+              <div class="prac-ans">
+                <span>K =</span>
+                <span class="chem-frac lg">
+                  <span class="f-top"><span class="blank-pill" data-blank>[NH<sub>3</sub>]<sup>2</sup></span></span>
+                  <span class="f-bot"><span class="blank-pill" data-blank>[N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup></span></span>
+                </span>
+              </div>
+              <div class="prac-note">NH<sub>3</sub> 계수 2 → 분자 제곱 · H<sub>2</sub> 계수 3 → 분모 세제곱</div>
+            </div>
+
+            <div class="ed-card prac-card">
+              <div>
+                <div class="kicker-pill" style="margin-bottom:14px">연습 2 · 이산화 질소 생성</div>
+                <div class="prac-rxn">
+                  <span class="c-react">2NO(g) + O<sub>2</sub>(g)</span> ⇄ <span class="c-prod">2NO<sub>2</sub>(g)</span>
+                </div>
+              </div>
+              <div class="prac-ans">
+                <span>K =</span>
+                <span class="chem-frac lg">
+                  <span class="f-top"><span class="blank-pill" data-blank>[NO<sub>2</sub>]<sup>2</sup></span></span>
+                  <span class="f-bot"><span class="blank-pill" data-blank>[NO]<sup>2</sup>[O<sub>2</sub>]</span></span>
+                </span>
+              </div>
+              <div class="prac-note">NO<sub>2</sub> 계수 2 → 분자 제곱 · NO 계수 2 → 분모 제곱</div>
+            </div>
+          </div>
+
+          <div class="prac-strip">
+            <div style="font-size:25px;font-weight:900">
+              연습 3 · <span class="c-react">2SO<sub>2</sub>(g) + O<sub>2</sub>(g)</span> ⇄ <span class="c-prod">2SO<sub>3</sub>(g)</span>
+            </div>
+            <div style="font-size:26px;font-weight:900;display:flex;align-items:center;gap:10px">
+              <span>K =</span>
+              <span class="chem-frac sm">
+                <span class="f-top"><span class="blank-pill" data-blank>[SO<sub>3</sub>]<sup>2</sup></span></span>
+                <span class="f-bot"><span class="blank-pill" data-blank>[SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>]</span></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: 3 PROPERTIES OVERVIEW ==================== -->
+      <section class="slide" data-title="성질 · 평형 상수(K)의 3대 성질">
+        <div class="center-stage">
+          <div class="kicker-pill unit">평형 상수(K)의 3대 성질</div>
+          <div class="icon-trio">
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <path d="M27 12a5 5 0 0 1 10 0v22.5a11 11 0 1 1-10 0V12Z" />
+                <circle cx="32" cy="43" r="5.5" fill="#FF5A1F" stroke="none" />
+                <line x1="32" y1="22" x2="32" y2="39" stroke="#FF5A1F" stroke-width="3.5" />
+                <line x1="41" y1="18" x2="47" y2="18" />
+                <line x1="41" y1="25" x2="45" y2="25" />
+                <line x1="41" y1="32" x2="47" y2="32" />
+              </svg>
+              <b>① 온도(T) 의존</b>
+            </div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <path d="M14 22h34l-8-8" />
+                <path d="M50 42H16l8 8" />
+                <text x="27" y="36" font-size="14" font-weight="900" fill="#FF5A1F" stroke="none">Kⁿ</text>
+              </svg>
+              <b>② 반응식 변형</b>
+            </div>
+            <div class="icon-box mystery" data-flip-card>
+              <svg viewBox="0 0 64 64">
+                <polygon points="32,12 50,22 50,42 32,52 14,42 14,22" />
+                <line x1="14" y1="14" x2="50" y2="50" stroke="#E11D48" stroke-width="3.5" />
+              </svg>
+              <b>③ 고체·액체 제외</b>
+            </div>
+          </div>
+          <div class="prompt-q">
+            평형 상수 K를 다룰 때 반드시 지켜야 하는 <span class="ac">세 가지 핵심 원칙</span>은 무엇일까?
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: PROPERTY 1 — TEMPERATURE ONLY ==================== -->
+      <section class="slide" data-title="성질 ① · 오직 온도(T)에만 의존한다">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">성질 ① · 온도 의존성</div>
+            <h2>평형 상수 K는 오직 <span class="ac">온도(T)</span>에만 의존한다</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 전체 열기</button>
+        </div>
+
+        <div class="two-grid">
+          <div class="ed-card info-card">
+            <h3>변하지 않는 조건 <span class="tag-pill ok">K 일정</span></h3>
+            <div style="display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center">
+              <div class="ed-chip" style="font-size:22px;padding:16px 20px;border-color:var(--ink)">
+                <b>1. 초기 농도 변화</b> · 반응물만 넣든 생성물만 넣든 K는 <span class="blank-pill" data-blank>일정</span>
+              </div>
+              <div class="ed-chip" style="font-size:22px;padding:16px 20px;border-color:var(--ink)">
+                <b>2. 압력·부피 변화</b> · 평형 농도는 달라져도 비율 K는 <span class="blank-pill" data-blank>일정</span>
+              </div>
+              <div class="ed-chip" style="font-size:22px;padding:16px 20px;border-color:var(--ink)">
+                <b>3. 촉매 첨가</b> · 평형 도달 시간만 단축, K는 <span class="blank-pill" data-blank>일정</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-card info-card">
+            <h3>온도에 따른 K 변화 <span class="tag-pill warm">N<sub>2</sub>O<sub>4</sub>(g) ⇄ 2NO<sub>2</sub>(g)</span></h3>
+            <table class="chem-table compact">
+              <thead>
+                <tr>
+                  <th>온도 (°C)</th>
+                  <th>평형 상수 K = [NO<sub>2</sub>]<sup>2</sup> / [N<sub>2</sub>O<sub>4</sub>]</th>
+                  <th>용기 색깔</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>25 °C</b></td>
+                  <td>4.7 × 10<sup>-3</sup></td>
+                  <td>옅은 적갈색</td>
+                </tr>
+                <tr>
+                  <td><b>100 °C</b></td>
+                  <td class="hi-col">2.1 × 10<sup>-1</sup> (약 45배)</td>
+                  <td>진한 적갈색</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="reveal-box" data-flip-card style="margin-top:auto">
+              <div class="rv-body" style="font-size:22px">
+                온도가 달라지면 정반응과 역반응의 평형 비율 자체가 변하므로,<br />
+                평형 상수 K를 적을 때는 항상 <span style="color:var(--unit-ac)">온도 조건</span>을 함께 표시한다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: PROPERTY 2 — EQUATION MANIPULATION ==================== -->
+      <section class="slide" data-title="성질 ② · 화학 반응식 변형과 K' 규칙">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">성질 ② · 반응식 변형 규칙</div>
+            <h2>반응식을 바꾸면 <span class="ac">K'</span>는 어떻게 바뀔까?</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 전체 열기</button>
+        </div>
+
+        <div class="tri-grid">
+          <div class="ed-card tri-card">
+            <div class="tri-visual warm">
+              <span class="tri-origin">변형 1 · 역반응</span>
+              <div style="font-size:28px;font-weight:900;text-align:center;line-height:1.5">
+                <span class="c-react">aA + bB</span> ⇄ <span class="c-prod">cC + dD</span> (K)<br />
+                <span style="color:var(--unit-ac);font-size:30px">↓ 좌우 뒤집기</span><br />
+                <span class="c-prod">cC + dD</span> ⇄ <span class="c-react">aA + bB</span>
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>역반응의 K'</h3>
+              <p>반응물과 생성물의 자리가 서로 바뀌므로 분자와 분모가 뒤집힌다.</p>
+              <div class="tri-eq" style="text-align:center">
+                K' = <span class="blank-pill" data-blank>1 / K</span>
+              </div>
+            </div>
+            <div class="tri-foot">정반응 K와 역반응 K'는 서로 역수 관계</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual blue">
+              <span class="tri-origin">변형 2 · 계수 n배</span>
+              <div style="font-size:28px;font-weight:900;text-align:center;line-height:1.5">
+                aA + bB ⇄ cC + dD (K)<br />
+                <span style="color:var(--u1-ac);font-size:30px">↓ 전체 계수 × n</span><br />
+                naA + nbB ⇄ ncC + ndD
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>계수를 n배 할 때</h3>
+              <p>모든 지수가 n배 되므로 전체 평형 상수가 n제곱 된다. (½배 → √K)</p>
+              <div class="tri-eq" style="text-align:center">
+                K' = <span class="blank-pill" data-blank>K<sup>n</sup></span>
+              </div>
+            </div>
+            <div class="tri-foot">계수를 곱하면 K는 거듭제곱, 나누면 제곱근</div>
+          </div>
+
+          <div class="ed-card tri-card">
+            <div class="tri-visual mint">
+              <span class="tri-origin">변형 3 · 반응식 합</span>
+              <div style="font-size:26px;font-weight:900;text-align:center;line-height:1.5">
+                반응 ① : A ⇄ B (K<sub>1</sub>)<br />
+                + 반응 ② : B ⇄ C (K<sub>2</sub>)<br />
+                <span style="color:var(--u2-ac)">전체 : A ⇄ C</span>
+              </div>
+            </div>
+            <div class="tri-body">
+              <h3>두 반응을 더할 때</h3>
+              <p>중간 물질 B가 약분되면서 두 평형 상수식의 곱으로 합쳐진다.</p>
+              <div class="tri-eq" style="text-align:center">
+                K<sub>전체</sub> = <span class="blank-pill" data-blank>K<sub>1</sub> × K<sub>2</sub></span>
+              </div>
+            </div>
+            <div class="tri-foot">반응식을 더하면 평형 상수는 서로 곱한다</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: PROPERTY 2 DRILL ==================== -->
+      <section class="slide" data-title="연습 · 반응식 계수 변형 실전 계산">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">변형 훈련</div>
+            <h2>기준 반응 <span class="ac">K = 49</span>로 4가지 변형 구하기</h2>
+          </div>
+          <div class="chem-eq" style="font-size:25px;padding:12px 22px">
+            <span>H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇄ 2HI(g)</span>
+            <span style="color:var(--unit-ac)">(K = 49, 450 °C)</span>
+          </div>
+        </div>
+
+        <div class="formula-stage" style="gap:20px">
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th>변형된 화학 반응식</th>
+                <th>변형 방법</th>
+                <th>평형 상수 관계식</th>
+                <th>계산 값</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>2HI(g) ⇄ H<sub>2</sub>(g) + I<sub>2</sub>(g)</b></td>
+                <td>역반응</td>
+                <td><span class="blank-pill" data-blank>1 / K</span></td>
+                <td class="hi-col"><span class="blank-pill" data-blank>1 / 49</span></td>
+              </tr>
+              <tr>
+                <td><b>½H<sub>2</sub>(g) + ½I<sub>2</sub>(g) ⇄ HI(g)</b></td>
+                <td>계수 × ½</td>
+                <td><span class="blank-pill" data-blank>K<sup>1/2</sup> = √K</span></td>
+                <td class="hi-col"><span class="blank-pill" data-blank>7</span></td>
+              </tr>
+              <tr>
+                <td><b>2H<sub>2</sub>(g) + 2I<sub>2</sub>(g) ⇄ 4HI(g)</b></td>
+                <td>계수 × 2</td>
+                <td><span class="blank-pill" data-blank>K<sup>2</sup></span></td>
+                <td class="hi-col"><span class="blank-pill" data-blank>2401</span></td>
+              </tr>
+              <tr>
+                <td><b>HI(g) ⇄ ½H<sub>2</sub>(g) + ½I<sub>2</sub>(g)</b></td>
+                <td>역반응 + 계수 × ½</td>
+                <td><span class="blank-pill" data-blank>1 / √K</span></td>
+                <td class="hi-col"><span class="blank-pill" data-blank>1 / 7</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="display:flex;justify-content:flex-end">
+            <button class="ed-btn" data-blank-all="toggle">정답 전체 열기 / 닫기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: PROPERTY 3 — HETEROGENEOUS EQUILIBRIA ==================== -->
+      <section class="slide" data-title="성질 ③ · 순수한 고체(s)와 액체(l) 제외">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">성질 ③ · 불균일 평형</div>
+            <h2>순수한 <span class="ac">고체(s)·액체(l)</span>는 식에서 제외한다</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 전체 열기</button>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:22px;min-height:0">
+          <div class="ed-card" style="padding:22px 32px;background:var(--unit-soft);display:flex;align-items:center;justify-content:space-between;gap:24px">
+            <div style="font-size:25px;font-weight:900;line-height:1.45">
+              왜 제외할까? 순수한 고체나 액체는 양이 변해도 단위 부피당 입자 수(밀도·농도)가
+              <span class="blank-pill" data-blank>일정</span>하므로 평형 상수 K에 포함시켜 생략한다.
+            </div>
+            <div class="tag-pill">기체(g) · 수용액(aq)만 표기</div>
+          </div>
+
+          <div class="two-grid">
+            <div class="ed-card prac-card">
+              <div>
+                <div class="kicker-pill" style="margin-bottom:14px">예시 1 · 석회석의 열분해</div>
+                <div class="prac-rxn" style="font-size:27px">
+                  CaCO<sub>3</sub><span class="state-badge skip">(s)</span> ⇄
+                  CaO<span class="state-badge skip">(s)</span> +
+                  CO<sub>2</sub><span class="state-badge keep">(g)</span>
+                </div>
+              </div>
+              <div class="prac-ans">
+                <span>K =</span>
+                <span class="blank-pill" data-blank style="min-width:170px">[CO<sub>2</sub>]</span>
+              </div>
+              <div class="prac-note">고체 CaCO<sub>3</sub>와 CaO의 양을 더 넣어도 평형 [CO<sub>2</sub>]는 일정</div>
+            </div>
+
+            <div class="ed-card prac-card">
+              <div>
+                <div class="kicker-pill" style="margin-bottom:14px">예시 2 · 탄산음료 속 CO<sub>2</sub> 용해</div>
+                <div class="prac-rxn" style="font-size:27px">
+                  CO<sub>2</sub><span class="state-badge keep">(g)</span> +
+                  H<sub>2</sub>O<span class="state-badge skip">(l)</span> ⇄
+                  H<sub>2</sub>CO<sub>3</sub><span class="state-badge keep">(aq)</span>
+                </div>
+              </div>
+              <div class="prac-ans">
+                <span>K =</span>
+                <span class="chem-frac sm">
+                  <span class="f-top"><span class="blank-pill" data-blank>[H<sub>2</sub>CO<sub>3</sub>]</span></span>
+                  <span class="f-bot"><span class="blank-pill" data-blank>[CO<sub>2</sub>]</span></span>
+                </span>
+              </div>
+              <div class="prac-note">용매인 순수한 액체 H<sub>2</sub>O(l)는 평형 상수식에서 제외</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 12: MAGNITUDE OF K ==================== -->
+      <section class="slide" data-title="해석 · 평형 상수(K)의 크기가 알려 주는 것">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">크기 해석</div>
+            <h2>K 값의 크기로 <span class="ac">우세한 물질</span> 판단하기</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 전체 열기</button>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:20px;min-height:0">
+          <div class="tri-grid">
+            <div class="ed-card tri-card">
+              <div class="tri-visual warm">
+                <span class="tri-origin">K ≫ 1 (예: K &gt; 10³)</span>
+                <svg viewBox="0 0 280 150">
+                  <line x1="20" y1="126" x2="260" y2="126" stroke="#141414" stroke-width="3" />
+                  <rect x="46" y="102" width="66" height="24" rx="6" fill="#1D4ED8" stroke="#141414" stroke-width="3" />
+                  <rect x="164" y="24" width="66" height="102" rx="6" fill="#FF5A1F" stroke="#141414" stroke-width="3" />
+                  <text x="79" y="145" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">반응물</text>
+                  <text x="197" y="145" text-anchor="middle" font-size="16" font-weight="900" fill="#FF5A1F">생성물</text>
+                </svg>
+              </div>
+              <div class="tri-body">
+                <h3>K ≫ 1</h3>
+                <p>분자(생성물)가 분모(반응물)보다 훨씬 크다. 정반응이 거의 완결된 상태.</p>
+                <div class="tri-eq" style="text-align:center">
+                  평형 시 <span class="blank-pill" data-blank>생성물</span> 우세
+                </div>
+              </div>
+              <div class="tri-foot">정반응이 매우 많이 진행된 평형</div>
+            </div>
+
+            <div class="ed-card tri-card">
+              <div class="tri-visual sand">
+                <span class="tri-origin">K ≈ 1 (10⁻³ ~ 10³)</span>
+                <svg viewBox="0 0 280 150">
+                  <line x1="20" y1="126" x2="260" y2="126" stroke="#141414" stroke-width="3" />
+                  <rect x="46" y="56" width="66" height="70" rx="6" fill="#1D4ED8" stroke="#141414" stroke-width="3" />
+                  <rect x="164" y="50" width="66" height="76" rx="6" fill="#FF5A1F" stroke="#141414" stroke-width="3" />
+                  <text x="79" y="145" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">반응물</text>
+                  <text x="197" y="145" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">생성물</text>
+                </svg>
+              </div>
+              <div class="tri-body">
+                <h3>K ≈ 1</h3>
+                <p>평형 상태에서 반응물과 생성물이 모두 상당량 공존한다.</p>
+                <div class="tri-eq" style="text-align:center">
+                  반응물·생성물 <span class="blank-pill" data-blank>공존</span>
+                </div>
+              </div>
+              <div class="tri-foot">전형적인 가역 평형 혼합물</div>
+            </div>
+
+            <div class="ed-card tri-card">
+              <div class="tri-visual blue">
+                <span class="tri-origin">K ≪ 1 (예: K &lt; 10⁻³)</span>
+                <svg viewBox="0 0 280 150">
+                  <line x1="20" y1="126" x2="260" y2="126" stroke="#141414" stroke-width="3" />
+                  <rect x="46" y="24" width="66" height="102" rx="6" fill="#1D4ED8" stroke="#141414" stroke-width="3" />
+                  <rect x="164" y="104" width="66" height="22" rx="6" fill="#FF5A1F" stroke="#141414" stroke-width="3" />
+                  <text x="79" y="145" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">반응물</text>
+                  <text x="197" y="145" text-anchor="middle" font-size="16" font-weight="900" fill="#141414">생성물</text>
+                </svg>
+              </div>
+              <div class="tri-body">
+                <h3>K ≪ 1</h3>
+                <p>분모(반응물)가 분자(생성물)보다 훨씬 크다. 정반응이 거의 일어나지 않음.</p>
+                <div class="tri-eq" style="text-align:center">
+                  평형 시 <span class="blank-pill" data-blank>반응물</span> 우세
+                </div>
+              </div>
+              <div class="tri-foot">정반응이 거의 진행되지 않은 평형</div>
+            </div>
+          </div>
+
+          <div class="ed-card" style="padding:16px 26px;background:var(--ink);color:#fff;font-size:22px;font-weight:900;text-align:center">
+            주의 · 평형 상수 K는 평형 도달 <span style="color:var(--lime)">정도(비율)</span>를 나타낼 뿐, 반응의 <span style="color:var(--lime)">속도(빠르기)</span>와는 무관하다.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: INTERACTIVE K & ICE LAB ==================== -->
+      <section class="slide" data-title="실험실 · 평형 상수(K) & ICE 계산 시뮬레이터">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">가상 실험실 · ICE &amp; 평형 상수 검증</div>
+            <h2>초기 농도를 바꿔도 <span class="ac">K는 변하지 않는다</span></h2>
+          </div>
+          <div class="ctrl-row" id="rxnTabs">
+            <button class="pill-btn on" data-rxn="0">H<sub>2</sub> + I<sub>2</sub> ⇄ 2HI</button>
+            <button class="pill-btn" data-rxn="1">N<sub>2</sub>O<sub>4</sub> ⇄ 2NO<sub>2</sub></button>
+            <button class="pill-btn" data-rxn="2">N<sub>2</sub> + 3H<sub>2</sub> ⇄ 2NH<sub>3</sub></button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Left: Controls + Live Bar Chart + K Verification -->
+          <div class="ed-card lab-panel">
+            <div class="lab-sliders">
+              <div class="sl-item" id="slWrap0">
+                <div class="sl-top"><span id="slName0">초기 [H₂]</span><b id="slVal0">0.90 M</b></div>
+                <input type="range" id="sl0" min="0" max="2.00" step="0.05" value="0.90" />
+              </div>
+              <div class="sl-item" id="slWrap1">
+                <div class="sl-top"><span id="slName1">초기 [I₂]</span><b id="slVal1">0.90 M</b></div>
+                <input type="range" id="sl1" min="0" max="2.00" step="0.05" value="0.90" />
+              </div>
+              <div class="sl-item" id="slWrap2">
+                <div class="sl-top"><span id="slName2">초기 [HI]</span><b id="slVal2">0.00 M</b></div>
+                <input type="range" id="sl2" min="0" max="2.00" step="0.05" value="0.00" />
+              </div>
+              <div class="sl-item" id="slWrapK">
+                <div class="sl-top"><span>온도 조건 · 평형 상수 K</span><b id="slValK" style="color:var(--u1-ac)">49.00</b></div>
+                <input type="range" id="slK" min="0" max="1000" step="1" value="897" />
+              </div>
+            </div>
+
+            <canvas id="iceCanvas" width="840" height="330"></canvas>
+
+            <div class="k-verify-bar">
+              <div class="kv-eq" id="kVerifyEq">[HI]² / ([H₂][I₂]) = 49.00</div>
+              <div class="kv-tag" id="kVerifyTag">K = 49.00 일치</div>
+            </div>
+          </div>
+
+          <!-- Right: Presets + Live ICE Table + Interpretation -->
+          <div class="ed-card lab-panel" style="justify-content:space-between">
+            <div class="lab-rxn-banner">
+              <span id="labRxnTitle">H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇄ 2HI(g)</span>
+              <small id="labDirTag">정반응 진행</small>
+            </div>
+
+            <div class="ctrl-row" id="presetRow" style="gap:10px">
+              <button class="pill-btn" data-preset="0" style="height:42px;font-size:16px;flex:1">실험 1 (정반응)</button>
+              <button class="pill-btn" data-preset="1" style="height:42px;font-size:16px;flex:1">실험 2 (비대칭)</button>
+              <button class="pill-btn" data-preset="2" style="height:42px;font-size:16px;flex:1">실험 3 (역반응)</button>
+            </div>
+
+            <table class="chem-table compact" id="liveIceTable">
+              <thead>
+                <tr id="iceHeadRow">
+                  <th>구분 (M)</th>
+                  <th>H<sub>2</sub></th>
+                  <th>I<sub>2</sub></th>
+                  <th>2HI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id="iceInitRow">
+                  <td><b>처음 (I)</b></td>
+                  <td>0.90</td><td>0.90</td><td>0.00</td>
+                </tr>
+                <tr id="iceChgRow">
+                  <td><b>변화 (C)</b></td>
+                  <td class="chg-neg">-0.70</td><td class="chg-neg">-0.70</td><td class="chg-pos">+1.40</td>
+                </tr>
+                <tr id="iceEqRow">
+                  <td class="eq-row"><b>평형 (E)</b></td>
+                  <td class="eq-row">0.20</td><td class="eq-row">0.20</td><td class="eq-row">1.40</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="lab-note-box">
+              <b id="labSummaryTitle">생성물 우세 (K = 49.00 &gt; 1)</b>
+              <p id="labSummaryBody">
+                초기 농도 슬라이더나 실험 1·2·3 조건을 바꿔도, 온도(K)가 고정되어 있으면 평형 농도비 계산값은 항상 K와 정확히 일치합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 14: ICE TABLE 3-STEP STRATEGY ==================== -->
+      <section class="slide" data-title="전략 · ICE(전·반·후) 표 풀이 3단계">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">문제 해결 전략</div>
+            <h2>평형 상수 계산의 정석 · <span class="ac">ICE 표 3단계</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 전체 열기</button>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;gap:22px;min-height:0">
+          <div class="tri-grid">
+            <div class="ed-card tri-card">
+              <div class="tri-visual blue" style="height:210px">
+                <span class="tri-origin">STEP 1</span>
+                <div style="font-size:34px;font-weight:900;color:var(--u1-ac)">
+                  M = <span class="chem-frac sm"><span class="f-top">몰수(mol)</span><span class="f-bot">부피(L)</span></span>
+                </div>
+              </div>
+              <div class="tri-body">
+                <h3>몰농도(M) 환산</h3>
+                <p>주어진 몰수(mol)를 반드시 반응 용기의 <b>부피(L)</b>로 나누어 몰농도로 바꾼다.</p>
+              </div>
+              <div class="tri-foot">V = 1.0 L가 아닐 때 가장 흔한 실수 방지</div>
+            </div>
+
+            <div class="ed-card tri-card">
+              <div class="tri-visual warm" style="height:210px">
+                <span class="tri-origin">STEP 2</span>
+                <div style="font-size:32px;font-weight:900;text-align:center;line-height:1.45">
+                  I (처음) → C (변화) → E (평형)<br />
+                  <span style="font-size:22px;color:var(--unit-ac)">변화량의 비 = 계수비</span>
+                </div>
+              </div>
+              <div class="tri-body">
+                <h3>ICE 표 작성</h3>
+                <p>반응 농도(C) 행에는 화학 반응식의 <span class="blank-pill" data-blank>계수비</span>에 맞춰 반응물은 (−), 생성물은 (+)로 적는다.</p>
+              </div>
+              <div class="tri-foot">평형 농도 = 처음 농도 + 변화량</div>
+            </div>
+
+            <div class="ed-card tri-card">
+              <div class="tri-visual mint" style="height:210px">
+                <span class="tri-origin">STEP 3</span>
+                <div style="font-size:32px;font-weight:900">
+                  K = <span class="chem-frac sm"><span class="f-top c-prod">[생성물]<sup>계수</sup></span><span class="f-bot c-react">[반응물]<sup>계수</sup></span></span>
+                </div>
+              </div>
+              <div class="tri-body">
+                <h3>평형 상수식 대입</h3>
+                <p>ICE 표의 마지막 행인 <b>평형 농도(E)</b>만 대입하고, 최종 K는 <span class="blank-pill" data-blank>단위 없이</span> 쓴다.</p>
+              </div>
+              <div class="tri-foot">계수를 지수로 올렸는지 마지막 확인</div>
+            </div>
+          </div>
+
+          <div class="ed-card" style="padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+            <div style="font-size:23px;font-weight:900">
+              실수 점검 · 부피가 <span style="color:var(--unit-ac)">2.0 L</span>인 용기에 H<sub>2</sub> 기체 0.40 mol이 들어 있다면, 평형 상수식에 대입할 [H<sub>2</sub>]는?
+            </div>
+            <div class="reveal-box" data-flip-card style="min-width:300px;padding:18px 24px">
+              <div class="rv-body" style="font-size:24px">0.40 mol / 2.0 L = <span style="color:var(--unit-ac)">0.20 M</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 15: WORKED EXAMPLE 1 (H2 + I2 <-> 2HI, 2.0 L) ==================== -->
+      <section class="slide" data-title="실전 ① · H₂ + I₂ ⇄ 2HI (2.0 L 용기)">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">ICE 실전 훈련 ①</div>
+            <h2>H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇄ 2HI(g) <span class="ac">평형 상수 구하기</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">풀이 전체 열기</button>
+        </div>
+
+        <div class="work-problem">
+          <div>
+            어떤 온도에서 부피가 <b style="color:var(--unit-ac)">2.0 L</b>인 밀폐 용기에 H<sub>2</sub> 2.0 mol, I<sub>2</sub> 2.0 mol을 넣고 반응시켰더니,
+            평형 상태에서 HI가 <b>3.2 mol</b> 생성되었다. 이 온도에서 평형 상수 K를 구하시오.
+          </div>
+          <div class="tag-pill warm">부피 2.0 L 주의</div>
+        </div>
+
+        <div class="work-grid">
+          <div class="ed-card work-box">
+            <h3>1·2단계 · 몰농도 환산 및 ICE 표 (단위: M)</h3>
+            <table class="chem-table compact">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>H<sub>2</sub>(g)</th>
+                  <th>I<sub>2</sub>(g)</th>
+                  <th>2HI(g)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>처음 (I)</b></td>
+                  <td><span class="blank-pill" data-blank>1.0</span></td>
+                  <td><span class="blank-pill" data-blank>1.0</span></td>
+                  <td>0.0</td>
+                </tr>
+                <tr>
+                  <td><b>변화 (C)</b></td>
+                  <td class="chg-neg"><span class="blank-pill" data-blank>-0.8</span></td>
+                  <td class="chg-neg"><span class="blank-pill" data-blank>-0.8</span></td>
+                  <td class="chg-pos"><span class="blank-pill" data-blank>+1.6</span></td>
+                </tr>
+                <tr>
+                  <td class="eq-row"><b>평형 (E)</b></td>
+                  <td class="eq-row"><span class="blank-pill" data-blank>0.2</span></td>
+                  <td class="eq-row"><span class="blank-pill" data-blank>0.2</span></td>
+                  <td class="eq-row"><span class="blank-pill" data-blank>1.6</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="font-size:19px;font-weight:800;color:var(--ink-2)">
+              초기 [H<sub>2</sub>] = 2.0 / 2.0 = 1.0 M · 평형 [HI] = 3.2 / 2.0 = 1.6 M (계수비 1 : 1 : 2)
+            </div>
+          </div>
+
+          <div class="ed-card work-box">
+            <h3>3단계 · 평형 상수식 대입 및 계산</h3>
+            <div class="calc-line">
+              <span>K =</span>
+              <span class="chem-frac sm">
+                <span class="f-top c-prod">[HI]<sup>2</sup></span>
+                <span class="f-bot c-react">[H<sub>2</sub>][I<sub>2</sub>]</span>
+              </span>
+              <span>=</span>
+              <span class="chem-frac sm">
+                <span class="f-top"><span class="blank-pill" data-blank>(1.6)<sup>2</sup></span></span>
+                <span class="f-bot"><span class="blank-pill" data-blank>0.2 × 0.2</span></span>
+              </span>
+            </div>
+            <div class="calc-line" style="background:var(--lime);border-color:var(--ink)">
+              <span>K =</span>
+              <span class="chem-frac sm">
+                <span class="f-top">2.56</span>
+                <span class="f-bot">0.04</span>
+              </span>
+              <span>=</span>
+              <span class="blank-pill" data-blank style="font-size:30px">64</span>
+            </div>
+            <div style="font-size:20px;font-weight:800;color:var(--ink-2);text-align:center">
+              같은 온도에서 <b>½H<sub>2</sub> + ½I<sub>2</sub> ⇄ HI</b> 의 K' = <span class="blank-pill" data-blank>√64 = 8</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 16: WORKED EXAMPLE 2 (N2O4 <-> 2NO2) ==================== -->
+      <section class="slide" data-title="실전 ② · N₂O₄ ⇄ 2NO₂ 해리 평형">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">ICE 실전 훈련 ②</div>
+            <h2>N<sub>2</sub>O<sub>4</sub>(g) ⇄ 2NO<sub>2</sub>(g) <span class="ac">분해 평형과 역반응 K'</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">풀이 전체 열기</button>
+        </div>
+
+        <div class="work-problem">
+          <div>
+            어떤 온도에서 부피가 <b style="color:var(--u1-ac)">1.0 L</b>인 밀폐 용기에 N<sub>2</sub>O<sub>4</sub> 0.50 mol을 넣었더니,
+            평형에 도달했을 때 NO<sub>2</sub>가 <b>0.20 mol</b> 생성되었다. 평형 상수 K를 구하시오.
+          </div>
+          <div class="tag-pill blue">계수비 1 : 2</div>
+        </div>
+
+        <div class="work-grid">
+          <div class="ed-card work-box">
+            <h3>1·2단계 · ICE 표 작성 (부피 1.0 L → 몰수 = 몰농도)</h3>
+            <table class="chem-table compact">
+              <thead>
+                <tr>
+                  <th>구분 (M)</th>
+                  <th>N<sub>2</sub>O<sub>4</sub>(g)</th>
+                  <th>⇄</th>
+                  <th>2NO<sub>2</sub>(g)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>처음 (I)</b></td>
+                  <td>0.50</td>
+                  <td></td>
+                  <td>0.00</td>
+                </tr>
+                <tr>
+                  <td><b>변화 (C)</b></td>
+                  <td class="chg-neg"><span class="blank-pill" data-blank>-0.10</span></td>
+                  <td></td>
+                  <td class="chg-pos"><span class="blank-pill" data-blank>+0.20</span></td>
+                </tr>
+                <tr>
+                  <td class="eq-row"><b>평형 (E)</b></td>
+                  <td class="eq-row"><span class="blank-pill" data-blank>0.40</span></td>
+                  <td class="eq-row"></td>
+                  <td class="eq-row"><span class="blank-pill" data-blank>0.20</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="font-size:19px;font-weight:800;color:var(--ink-2)">
+              NO<sub>2</sub>가 +0.20 M 생겼으므로, 계수비 1 : 2에 의해 N<sub>2</sub>O<sub>4</sub>는 절반인 −0.10 M 감소
+            </div>
+          </div>
+
+          <div class="ed-card work-box">
+            <h3>3단계 · K 계산 및 역반응 변형</h3>
+            <div class="calc-line">
+              <span>K =</span>
+              <span class="chem-frac sm">
+                <span class="f-top c-prod">[NO<sub>2</sub>]<sup>2</sup></span>
+                <span class="f-bot c-react">[N<sub>2</sub>O<sub>4</sub>]</span>
+              </span>
+              <span>=</span>
+              <span class="chem-frac sm">
+                <span class="f-top"><span class="blank-pill" data-blank>(0.20)<sup>2</sup></span></span>
+                <span class="f-bot"><span class="blank-pill" data-blank>0.40</span></span>
+              </span>
+              <span>=</span>
+              <span class="blank-pill" data-blank style="font-size:28px">0.10</span>
+            </div>
+
+            <div class="ed-card" style="padding:18px 22px;background:var(--u3-soft);box-shadow:none">
+              <div style="font-size:20px;font-weight:900;margin-bottom:8px">확장 질문 · 반응식을 뒤집으면?</div>
+              <div style="font-size:22px;font-weight:800;line-height:1.5">
+                2NO<sub>2</sub>(g) ⇄ N<sub>2</sub>O<sub>4</sub>(g) 의 평형 상수 K' =
+                <span class="blank-pill" data-blank>1 / 0.10 = 10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 17: WORKED EXAMPLE 3 (2SO2 + O2 <-> 2SO3) ==================== -->
+      <section class="slide" data-title="실전 ③ · 2SO₂ + O₂ ⇄ 2SO₃ 교과서 대표 예제">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">ICE 실전 훈련 ③ · 교과서 대표 예제</div>
+            <h2>2SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇄ 2SO<sub>3</sub>(g) <span class="ac">완전 정복</span></h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">풀이 전체 열기</button>
+        </div>
+
+        <div class="work-problem">
+          <div>
+            700 °C에서 부피가 <b>1.0 L</b>인 용기에 SO<sub>2</sub> 0.60 mol과 O<sub>2</sub> 0.20 mol을 넣고 평형에 도달시켰을 때,
+            생성된 SO<sub>3</sub>의 양은 <b>0.20 mol</b>이었다. 평형 상수 K를 구하시오.
+          </div>
+          <div class="tag-pill">계수비 2 : 1 : 2</div>
+        </div>
+
+        <div class="work-grid">
+          <div class="ed-card work-box">
+            <h3>1·2단계 · 양적 관계 ICE 표 (단위: M)</h3>
+            <table class="chem-table compact">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>2SO<sub>2</sub>(g)</th>
+                  <th>O<sub>2</sub>(g)</th>
+                  <th>2SO<sub>3</sub>(g)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>처음 (I)</b></td>
+                  <td>0.60</td>
+                  <td>0.20</td>
+                  <td>0.00</td>
+                </tr>
+                <tr>
+                  <td><b>변화 (C)</b></td>
+                  <td class="chg-neg"><span class="blank-pill" data-blank>-0.20</span></td>
+                  <td class="chg-neg"><span class="blank-pill" data-blank>-0.10</span></td>
+                  <td class="chg-pos"><span class="blank-pill" data-blank>+0.20</span></td>
+                </tr>
+                <tr>
+                  <td class="eq-row"><b>평형 (E)</b></td>
+                  <td class="eq-row"><span class="blank-pill" data-blank>0.40</span></td>
+                  <td class="eq-row"><span class="blank-pill" data-blank>0.10</span></td>
+                  <td class="eq-row"><span class="blank-pill" data-blank>0.20</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="font-size:19px;font-weight:800;color:var(--ink-2)">
+              변화량 비 = −0.20 : −0.10 : +0.20 = 2 : 1 : 2
+            </div>
+          </div>
+
+          <div class="ed-card work-box">
+            <h3>3단계 · K 계산 및 반응식 변형</h3>
+            <div class="calc-line">
+              <span>K =</span>
+              <span class="chem-frac sm">
+                <span class="f-top c-prod">[SO<sub>3</sub>]<sup>2</sup></span>
+                <span class="f-bot c-react">[SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>]</span>
+              </span>
+              <span>=</span>
+              <span class="chem-frac sm">
+                <span class="f-top">(0.20)<sup>2</sup></span>
+                <span class="f-bot">(0.40)<sup>2</sup> × 0.10</span>
+              </span>
+            </div>
+            <div class="calc-line" style="background:var(--lime);border-color:var(--ink)">
+              <span>K =</span>
+              <span class="chem-frac sm">
+                <span class="f-top">0.04</span>
+                <span class="f-bot">0.016</span>
+              </span>
+              <span>=</span>
+              <span class="blank-pill" data-blank style="font-size:30px">2.5</span>
+            </div>
+            <div style="font-size:19px;font-weight:800;color:var(--ink-2);line-height:1.6">
+              • 역반응 2SO<sub>3</sub> ⇄ 2SO<sub>2</sub> + O<sub>2</sub> : K<sub>1</sub> = <span class="blank-pill" data-blank>1/2.5 = 0.40</span><br />
+              • 계수 2배 4SO<sub>2</sub> + 2O<sub>2</sub> ⇄ 4SO<sub>3</sub> : K<sub>2</sub> = <span class="blank-pill" data-blank>(2.5)<sup>2</sup> = 6.25</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 18: KEY SUMMARY ==================== -->
+      <section class="slide" data-title="정리 · 평형 상수(K) 핵심 4원칙 총정리">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 정리</div>
+            <h2>오늘 배운 <span class="ac">평형 상수(K)</span> 4가지 열쇠</h2>
+          </div>
+          <button class="ed-btn" data-blank-all="toggle">빈칸 전체 열기</button>
+        </div>
+
+        <div class="quad-grid">
+          <div class="ed-card quad-card">
+            <div class="q-hd"><div class="q-num">1</div><h3>평형 상수식 작성</h3></div>
+            <p>
+              aA + bB ⇄ cC + dD 에서 분자는 <span class="blank-pill" data-blank>생성물</span>,
+              분모는 <span class="blank-pill" data-blank>반응물</span>의 평형 몰농도 곱이며,
+              반응 계수는 각 농도의 지수로 올린다.
+            </p>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="q-hd"><div class="q-num">2</div><h3>온도 의존성</h3></div>
+            <p>
+              초기 농도·압력·촉매가 달라져도 K는 변하지 않으며,
+              오직 <span class="blank-pill" data-blank>온도(T)</span>에 의해서만 결정된다.
+            </p>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="q-hd"><div class="q-num">3</div><h3>변형 규칙과 불균일 평형</h3></div>
+            <p>
+              역반응은 <b>1/K</b>, 계수 n배는 <b>K<sup>n</sup></b>, 두 반응의 합은 <b>K<sub>1</sub>×K<sub>2</sub></b>.<br />
+              순수한 <span class="blank-pill" data-blank>고체(s)·액체(l)</span>는 식에서 제외한다.
+            </p>
+          </div>
+
+          <div class="ed-card quad-card">
+            <div class="q-hd"><div class="q-num">4</div><h3>K의 크기와 ICE 표</h3></div>
+            <p>
+              <b>K ≫ 1</b>이면 생성물 우세, <b>K ≪ 1</b>이면 반응물 우세(속도와는 무관).<br />
+              계산 시 <b>몰농도(M = n/V)</b>로 환산한 뒤 ICE 표를 세운다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 19: CLOSING O/X CONCEPT CHECK ==================== -->
+      <section class="slide" data-title="확인 · 마무리 개념 점검 O/X">
+        <div class="slide-head" style="margin-bottom:18px">
+          <div>
+            <div class="kicker-pill unit">형성 평가 · O/X</div>
+            <h2>평형 상수(K) <span class="ac">오개념 최종 점검</span></h2>
+          </div>
+          <div class="ed-chip">다음 차시: 반응 지수(Q)와 진행 방향 예측</div>
+        </div>
+
+        <div class="ox-list five">
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O) · 온도가 일정하면 초기 농도가 어떻게 달라져도 평형 상수 K는 변하지 않습니다."
+               data-no="다시 확인 · 평형 상수 K는 초기 농도에 무관하며 오직 온도에만 의존합니다. 정답은 O입니다.">
+            <p>1. 일정한 온도에서 반응물의 초기 농도를 2배로 늘려 반응시켜도, 평형 도달 후의 평형 상수 K는 변하지 않는다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <div class="ox-fb"></div>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X) · 정촉매는 정반응과 역반응 속도를 똑같이 높여 평형 도달 시간만 줄일 뿐, K 값을 바꾸지 않습니다."
+               data-no="다시 확인 · 촉매는 평형 도달 속도만 빠르게 하며 평형 상수 K에는 영향을 주지 않습니다. 정답은 X입니다.">
+            <p>2. 가역 반응에 정촉매를 넣어 평형에 더 빨리 도달시키면 평형 상수 K 값도 함께 커진다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <div class="ox-fb"></div>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X) · 순수한 고체 CaCO₃(s)와 CaO(s)는 농도가 일정하므로 제외하여 K = [CO₂]로 나타냅니다."
+               data-no="다시 확인 · 불균일 평형에서는 순수한 고체(s)와 액체(l)를 제외합니다. 따라서 K = [CO₂]이며 정답은 X입니다.">
+            <p>3. CaCO<sub>3</sub>(s) ⇄ CaO(s) + CO<sub>2</sub>(g) 반응의 평형 상수식은 K = ([CaO][CO<sub>2</sub>]) / [CaCO<sub>3</sub>]이다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <div class="ox-fb"></div>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="O"
+               data-ok="정답(O) · 계수에 n을 곱하면 K' = Kⁿ이므로, 계수를 ½배로 줄이면 K' = K^(1/2) = √K가 됩니다."
+               data-no="다시 확인 · 화학 반응식의 전체 계수를 n배 하면 K는 n제곱이 됩니다(n = 1/2이면 √K). 정답은 O입니다.">
+            <p>4. 일정한 온도에서 화학 반응식의 전체 계수를 ½배로 줄이면 새로운 평형 상수 K'는 √K가 된다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <div class="ox-fb"></div>
+            </div>
+          </div>
+
+          <div class="ox-item" data-ox="X"
+               data-ok="정답(X) · K가 매우 크면 평형 시 생성물이 우세하다는 뜻일 뿐, 평형에 도달하는 반응 속도와는 무관합니다."
+               data-no="다시 확인 · K는 평형 도달 정도(비율)를 나타낼 뿐 반응 속도(빠르기)를 알려 주지 않습니다. 정답은 X입니다.">
+            <p>5. 평형 상수 K 값이 매우 큰 반응은 항상 반응 속도가 매우 빨라 순식간에 평형에 도달한다.</p>
+            <div class="ox-row">
+              <button class="ox-btn" data-pick="O">O</button>
+              <button class="ox-btn" data-pick="X">X</button>
+              <div class="ox-fb"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* ======================================================================
+         SLIDE 1 (index 0): AMBIENT EQUILIBRIUM CONCENTRATION CURVES CANVAS
+         ====================================================================== */
+      var coverCanvas = document.getElementById('coverCanvas');
+      if (coverCanvas && window.ChemWidgets) {
+        var cCtx = coverCanvas.getContext('2d');
+        var tPhase = 0;
+
+        window.ChemWidgets.createManagedLoop(Array.from(document.querySelectorAll('.slide')).indexOf(coverCanvas.closest('.slide')), function () {
+          tPhase += 0.012;
+          cCtx.clearRect(0, 0, 1920, 1080);
+
+          // Subtle coordinate axes framing left & bottom margins
+          cCtx.save();
+          cCtx.strokeStyle = 'rgba(20, 20, 20, 0.08)';
+          cCtx.lineWidth = 2;
+          for (var gy = 180; gy <= 900; gy += 144) {
+            cCtx.beginPath();
+            cCtx.moveTo(120, gy);
+            cCtx.lineTo(1800, gy);
+            cCtx.stroke();
+          }
+
+          // Vertical equilibrium dashed line (t_eq)
+          var eqX = 1040;
+          cCtx.setLineDash([12, 12]);
+          cCtx.strokeStyle = 'rgba(255, 90, 31, 0.22)';
+          cCtx.lineWidth = 3;
+          cCtx.beginPath();
+          cCtx.moveTo(eqX, 130);
+          cCtx.lineTo(eqX, 940);
+          cCtx.stroke();
+          cCtx.setLineDash([]);
+
+          // Helper: exponential approach curve to equilibrium plateau
+          function drawEqCurve(yStart, yEq, rate, color, fillAlpha, phaseOff) {
+            cCtx.beginPath();
+            for (var x = 120; x <= 1800; x += 12) {
+              var u = (x - 120) / 1680;
+              var wave = Math.sin(tPhase + phaseOff) * 5;
+              var y = yEq + (yStart - yEq) * Math.exp(-rate * u) + wave * (1 - Math.exp(-3 * u));
+              if (x === 120) cCtx.moveTo(x, y);
+              else cCtx.lineTo(x, y);
+            }
+            cCtx.strokeStyle = color;
+            cCtx.lineWidth = 5;
+            cCtx.stroke();
+
+            // Moving tracer bead along curve
+            var beadU = ((tPhase * 0.14 + phaseOff * 0.25) % 1);
+            var bx = 120 + beadU * 1680;
+            var waveB = Math.sin(tPhase + phaseOff) * 5;
+            var by = yEq + (yStart - yEq) * Math.exp(-rate * beadU) + waveB * (1 - Math.exp(-3 * beadU));
+            cCtx.beginPath();
+            cCtx.arc(bx, by, 9, 0, Math.PI * 2);
+            cCtx.fillStyle = fillAlpha;
+            cCtx.fill();
+            cCtx.strokeStyle = color;
+            cCtx.lineWidth = 3;
+            cCtx.stroke();
+          }
+
+          // Product rising curves (warm orange) & reactant descending curves (cobalt & emerald)
+          drawEqCurve(890, 265, 5.2, 'rgba(255, 90, 31, 0.30)', 'rgba(255, 90, 31, 0.55)', 0.0);
+          drawEqCurve(210, 740, 5.2, 'rgba(29, 78, 216, 0.26)', 'rgba(29, 78, 216, 0.50)', 1.6);
+          drawEqCurve(330, 815, 4.6, 'rgba(15, 118, 110, 0.22)', 'rgba(15, 118, 110, 0.45)', 3.1);
+
+          cCtx.restore();
+        });
+      }
+
+      /* ======================================================================
+         SLIDE 13 (index 12): INTERACTIVE K & ICE CALCULATION LAB
+         ====================================================================== */
+      var REACTIONS = [
+        {
+          id: 0,
+          html: 'H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇄ 2HI(g)',
+          species: [
+            { name: 'H₂', html: 'H<sub>2</sub>', coeff: -1, color: '#1D4ED8' },
+            { name: 'I₂', html: 'I<sub>2</sub>', coeff: -1, color: '#0F766E' },
+            { name: 'HI', html: '2HI', coeff: 2, color: '#FF5A1F' }
+          ],
+          kMin: 0.10,
+          kMax: 100.0,
+          kDefault: 49.0,
+          presets: [
+            { label: '실험 1 (정반응)', init: [0.90, 0.90, 0.00] },
+            { label: '실험 2 (비대칭)', init: [1.50, 1.25, 0.00] },
+            { label: '실험 3 (역반응)', init: [0.00, 0.00, 0.90] }
+          ],
+          formatEq: function (eq, kVal) {
+            return '[' + eq[2].toFixed(2) + ']² / ([' + eq[0].toFixed(2) + '][' + eq[1].toFixed(2) + ']) = ' + kVal.toFixed(2);
+          }
+        },
+        {
+          id: 1,
+          html: 'N<sub>2</sub>O<sub>4</sub>(g) ⇄ 2NO<sub>2</sub>(g)',
+          species: [
+            { name: 'N₂O₄', html: 'N<sub>2</sub>O<sub>4</sub>', coeff: -1, color: '#1D4ED8' },
+            { name: 'NO₂', html: '2NO<sub>2</sub>', coeff: 2, color: '#FF5A1F' }
+          ],
+          kMin: 0.02,
+          kMax: 10.0,
+          kDefault: 0.10,
+          presets: [
+            { label: '실험 1 (N₂O₄만)', init: [0.50, 0.00] },
+            { label: '실험 2 (혼합 투입)', init: [1.00, 0.60] },
+            { label: '실험 3 (NO₂만)', init: [0.00, 1.00] }
+          ],
+          formatEq: function (eq, kVal) {
+            return '[' + eq[1].toFixed(2) + ']² / [' + eq[0].toFixed(2) + '] = ' + kVal.toFixed(2);
+          }
+        },
+        {
+          id: 2,
+          html: 'N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇄ 2NH<sub>3</sub>(g)',
+          species: [
+            { name: 'N₂', html: 'N<sub>2</sub>', coeff: -1, color: '#1D4ED8' },
+            { name: 'H₂', html: '3H<sub>2</sub>', coeff: -3, color: '#0F766E' },
+            { name: 'NH₃', html: '2NH<sub>3</sub>', coeff: 2, color: '#FF5A1F' }
+          ],
+          kMin: 0.05,
+          kMax: 50.0,
+          kDefault: 4.0,
+          presets: [
+            { label: '실험 1 (정반응)', init: [0.50, 1.50, 0.00] },
+            { label: '실험 2 (H₂ 과잉)', init: [0.40, 2.00, 0.00] },
+            { label: '실험 3 (역반응)', init: [0.00, 0.00, 1.20] }
+          ],
+          formatEq: function (eq, kVal) {
+            return '[' + eq[2].toFixed(2) + ']² / ([' + eq[0].toFixed(2) + '][' + eq[1].toFixed(2) + ']³) = ' + kVal.toFixed(2);
+          }
+        }
+      ];
+
+      var curRxnIdx = 0;
+      var curInit = [0.90, 0.90, 0.00];
+      var curK = 49.0;
+      var animBars = [0.20, 0.20, 1.40];
+      var targetBars = [0.20, 0.20, 1.40];
+
+      var slEls = [
+        document.getElementById('sl0'),
+        document.getElementById('sl1'),
+        document.getElementById('sl2')
+      ];
+      var slWraps = [
+        document.getElementById('slWrap0'),
+        document.getElementById('slWrap1'),
+        document.getElementById('slWrap2')
+      ];
+      var slNames = [
+        document.getElementById('slName0'),
+        document.getElementById('slName1'),
+        document.getElementById('slName2')
+      ];
+      var slVals = [
+        document.getElementById('slVal0'),
+        document.getElementById('slVal1'),
+        document.getElementById('slVal2')
+      ];
+      var slK = document.getElementById('slK');
+      var slValK = document.getElementById('slValK');
+      var iceCanvas = document.getElementById('iceCanvas');
+      var iceCtx = iceCanvas ? iceCanvas.getContext('2d') : null;
+
+      function kToSlider(rxn, kVal) {
+        var ratio = Math.log(kVal / rxn.kMin) / Math.log(rxn.kMax / rxn.kMin);
+        return Math.max(0, Math.min(1000, Math.round(ratio * 1000)));
+      }
+
+      function sliderToK(rxn, sVal) {
+        return rxn.kMin * Math.pow(rxn.kMax / rxn.kMin, sVal / 1000);
+      }
+
+      function solveEquilibrium(rxn, initArr, kVal) {
+        var sp = rxn.species;
+        var xMin = -Infinity;
+        var xMax = Infinity;
+        for (var i = 0; i < sp.length; i++) {
+          if (sp[i].coeff > 0) {
+            xMin = Math.max(xMin, -initArr[i] / sp[i].coeff);
+          } else {
+            xMax = Math.min(xMax, initArr[i] / (-sp[i].coeff));
+          }
+        }
+        if (xMax - xMin < 1e-9) {
+          return {
+            valid: false,
+            x: 0,
+            delta: sp.map(function () { return 0; }),
+            eq: initArr.slice(),
+            kCalc: null
+          };
+        }
+
+        function evalQ(x) {
+          var num = 1;
+          var den = 1;
+          for (var j = 0; j < sp.length; j++) {
+            var c = initArr[j] + sp[j].coeff * x;
+            if (sp[j].coeff > 0) num *= Math.pow(Math.max(1e-12, c), sp[j].coeff);
+            else den *= Math.pow(Math.max(1e-12, c), -sp[j].coeff);
+          }
+          return num / den;
+        }
+
+        var lo = xMin + 1e-12;
+        var hi = xMax - 1e-12;
+        for (var iter = 0; iter < 72; iter++) {
+          var mid = (lo + hi) * 0.5;
+          if (evalQ(mid) < kVal) lo = mid;
+          else hi = mid;
+        }
+        var x = (lo + hi) * 0.5;
+        var delta = [];
+        var eq = [];
+        for (var m = 0; m < sp.length; m++) {
+          delta.push(sp[m].coeff * x);
+          eq.push(Math.max(0, initArr[m] + sp[m].coeff * x));
+        }
+        return {
+          valid: true,
+          x: x,
+          delta: delta,
+          eq: eq,
+          kCalc: evalQ(x)
+        };
+      }
+
+      function fmtSign(v) {
+        if (Math.abs(v) < 0.005) return '0.00';
+        return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+      }
+
+      function renderLabState() {
+        var rxn = REACTIONS[curRxnIdx];
+        var sp = rxn.species;
+        var res = solveEquilibrium(rxn, curInit, curK);
+
+        // Sync slider labels
+        for (var i = 0; i < 3; i++) {
+          if (i < sp.length) {
+            slWraps[i].style.display = 'flex';
+            slNames[i].textContent = '초기 [' + sp[i].name + ']';
+            slVals[i].textContent = curInit[i].toFixed(2) + ' M';
+            slEls[i].value = curInit[i];
+          } else {
+            slWraps[i].style.display = 'none';
+          }
+        }
+        document.getElementById('slWrapK').classList.toggle('full', sp.length === 2);
+        slValK.textContent = curK.toFixed(2);
+
+        // Reaction title & direction tag
+        document.getElementById('labRxnTitle').innerHTML = rxn.html;
+        var dirTag = document.getElementById('labDirTag');
+        if (!res.valid) {
+          dirTag.textContent = '초기 물질 부족';
+        } else if (res.x > 0.002) {
+          dirTag.textContent = '정반응 진행 (→)';
+        } else if (res.x < -0.002) {
+          dirTag.textContent = '역반응 진행 (←)';
+        } else {
+          dirTag.textContent = '이미 평형 상태';
+        }
+
+        // Update ICE Table
+        var headHtml = '<th>구분 (M)</th>';
+        var initHtml = '<td><b>처음 (I)</b></td>';
+        var chgHtml = '<td><b>변화 (C)</b></td>';
+        var eqHtml = '<td class="eq-row"><b>평형 (E)</b></td>';
+
+        for (var j = 0; j < sp.length; j++) {
+          headHtml += '<th>' + sp[j].html + '</th>';
+          initHtml += '<td>' + curInit[j].toFixed(2) + '</td>';
+          var d = res.delta[j];
+          var cls = d < -0.005 ? 'chg-neg' : (d > 0.005 ? 'chg-pos' : '');
+          chgHtml += '<td class="' + cls + '">' + fmtSign(d) + '</td>';
+          eqHtml += '<td class="eq-row">' + res.eq[j].toFixed(2) + '</td>';
+        }
+        document.getElementById('iceHeadRow').innerHTML = headHtml;
+        document.getElementById('iceInitRow').innerHTML = initHtml;
+        document.getElementById('iceChgRow').innerHTML = chgHtml;
+        document.getElementById('iceEqRow').innerHTML = eqHtml;
+
+        // K verification bar
+        var kvEq = document.getElementById('kVerifyEq');
+        var kvTag = document.getElementById('kVerifyTag');
+        if (res.valid) {
+          kvEq.textContent = rxn.formatEq(res.eq, res.kCalc);
+          kvTag.textContent = 'K = ' + curK.toFixed(2) + ' 일정 확인';
+        } else {
+          kvEq.textContent = '반응물 또는 생성물을 0보다 크게 설정하세요';
+          kvTag.textContent = '계산 대기';
+        }
+
+        // Summary dominance card
+        var sTitle = document.getElementById('labSummaryTitle');
+        var sBody = document.getElementById('labSummaryBody');
+        if (curK >= 5) {
+          sTitle.textContent = '생성물 우세 (K = ' + curK.toFixed(2) + ' ≫ 1)';
+          sBody.textContent = 'K가 크므로 평형에서 생성물 비율이 매우 높습니다. 초기 농도를 다르게 바꿔도 같은 온도에서는 평형 농도비가 항상 ' + curK.toFixed(2) + '로 수렴합니다.';
+        } else if (curK <= 0.25) {
+          sTitle.textContent = '반응물 우세 (K = ' + curK.toFixed(2) + ' ≪ 1)';
+          sBody.textContent = 'K가 작으므로 정반응이 적게 진행되어 반응물이 우세합니다. 초기 농도를 바꿔도 같은 온도에서는 평형 농도비가 항상 ' + curK.toFixed(2) + '로 유지됩니다.';
+        } else {
+          sTitle.textContent = '반응물·생성물 공존 (K = ' + curK.toFixed(2) + ' ≈ 1)';
+          sBody.textContent = '평형 상태에서 반응물과 생성물이 모두 상당량 공존합니다. 초기 농도를 바꿔도 온도(K)가 같으면 평형 상수 식의 값은 변하지 않습니다.';
+        }
+
+        // Update bar chart targets
+        targetBars = res.eq.slice();
+        while (animBars.length < targetBars.length) animBars.push(0);
+        if (animBars.length > targetBars.length) animBars.length = targetBars.length;
+      }
+
+      function loadReaction(idx) {
+        curRxnIdx = idx;
+        var rxn = REACTIONS[idx];
+        curK = rxn.kDefault;
+        slK.value = kToSlider(rxn, curK);
+        curInit = rxn.presets[0].init.slice();
+
+        document.querySelectorAll('#rxnTabs .pill-btn').forEach(function (b) {
+          b.classList.toggle('on', parseInt(b.dataset.rxn, 10) === idx);
+        });
+
+        var pBtns = document.querySelectorAll('#presetRow .pill-btn');
+        pBtns.forEach(function (b, pIdx) {
+          b.textContent = rxn.presets[pIdx].label;
+          b.classList.toggle('on', pIdx === 0);
+        });
+
+        renderLabState();
+      }
+
+      // Bind reaction tabs
+      document.querySelectorAll('#rxnTabs .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          loadReaction(parseInt(btn.dataset.rxn, 10));
+        });
+      });
+
+      // Bind preset buttons
+      document.querySelectorAll('#presetRow .pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pIdx = parseInt(btn.dataset.preset, 10);
+          var rxn = REACTIONS[curRxnIdx];
+          curInit = rxn.presets[pIdx].init.slice();
+          document.querySelectorAll('#presetRow .pill-btn').forEach(function (b) {
+            b.classList.toggle('on', b === btn);
+          });
+          renderLabState();
+        });
+      });
+
+      // Bind concentration sliders
+      slEls.forEach(function (el, idx) {
+        el.addEventListener('input', function () {
+          curInit[idx] = parseFloat(el.value);
+          document.querySelectorAll('#presetRow .pill-btn').forEach(function (b) {
+            b.classList.remove('on');
+          });
+          renderLabState();
+        });
+      });
+
+      // Bind K slider
+      slK.addEventListener('input', function () {
+        var rxn = REACTIONS[curRxnIdx];
+        curK = sliderToK(rxn, parseInt(slK.value, 10));
+        renderLabState();
+      });
+
+      // Draw animated concentration bar chart (initial dashed outline vs equilibrium filled bar)
+      if (iceCanvas && iceCtx && window.ChemWidgets) {
+        window.ChemWidgets.createManagedLoop(Array.from(document.querySelectorAll('.slide')).indexOf(iceCanvas.closest('.slide')), function () {
+          var rxn = REACTIONS[curRxnIdx];
+          var sp = rxn.species;
+          var W = iceCanvas.width;
+          var H = iceCanvas.height;
+
+          for (var i = 0; i < sp.length; i++) {
+            animBars[i] += (targetBars[i] - animBars[i]) * 0.18;
+          }
+
+          iceCtx.clearRect(0, 0, W, H);
+
+          // Chart bounds
+          var padL = 78;
+          var padR = 36;
+          var padT = 46;
+          var padB = 56;
+          var plotW = W - padL - padR;
+          var plotH = H - padT - padB;
+
+          var maxVal = 2.2;
+          for (var k = 0; k < sp.length; k++) {
+            if (curInit[k] > maxVal) maxVal = Math.ceil(curInit[k] * 2) / 2 + 0.2;
+            if (targetBars[k] > maxVal) maxVal = Math.ceil(targetBars[k] * 2) / 2 + 0.2;
+          }
+
+          // Horizontal grid lines
+          iceCtx.strokeStyle = '#E2E8F0';
+          iceCtx.lineWidth = 1.5;
+          iceCtx.fillStyle = '#64748B';
+          iceCtx.font = '800 14px Pretendard, sans-serif';
+          iceCtx.textAlign = 'right';
+          var steps = 4;
+          for (var s = 0; s <= steps; s++) {
+            var val = (maxVal / steps) * s;
+            var y = padT + plotH - (val / maxVal) * plotH;
+            iceCtx.beginPath();
+            iceCtx.moveTo(padL, y);
+            iceCtx.lineTo(W - padR, y);
+            iceCtx.stroke();
+            iceCtx.fillText(val.toFixed(1) + ' M', padL - 10, y + 5);
+          }
+
+          // Legend top-right
+          iceCtx.textAlign = 'left';
+          iceCtx.font = '800 14px Pretendard, sans-serif';
+          iceCtx.setLineDash([5, 4]);
+          iceCtx.strokeStyle = '#475569';
+          iceCtx.lineWidth = 2;
+          iceCtx.strokeRect(W - 295, 13, 20, 14);
+          iceCtx.setLineDash([]);
+          iceCtx.fillStyle = '#334155';
+          iceCtx.fillText('초기 농도', W - 268, 25);
+
+          iceCtx.fillStyle = '#FF5A1F';
+          iceCtx.fillRect(W - 175, 13, 20, 14);
+          iceCtx.strokeStyle = '#141414';
+          iceCtx.lineWidth = 2;
+          iceCtx.strokeRect(W - 175, 13, 20, 14);
+          iceCtx.fillStyle = '#141414';
+          iceCtx.fillText('평형 농도', W - 148, 25);
+
+          // Axes
+          iceCtx.strokeStyle = '#141414';
+          iceCtx.lineWidth = 3;
+          iceCtx.beginPath();
+          iceCtx.moveTo(padL, padT);
+          iceCtx.lineTo(padL, padT + plotH);
+          iceCtx.lineTo(W - padR, padT + plotH);
+          iceCtx.stroke();
+
+          // Bars for each species
+          var n = sp.length;
+          var slotW = plotW / n;
+          var barW = Math.min(118, slotW * 0.44);
+
+          for (var idx = 0; idx < n; idx++) {
+            var cx = padL + slotW * (idx + 0.5);
+            var role = sp[idx].coeff < 0 ? '반응물' : '생성물';
+
+            // Initial concentration ghost bar
+            var hInit = (curInit[idx] / maxVal) * plotH;
+            var yInit = padT + plotH - hInit;
+            if (curInit[idx] > 0.005) {
+              iceCtx.save();
+              iceCtx.setLineDash([7, 5]);
+              iceCtx.strokeStyle = '#64748B';
+              iceCtx.lineWidth = 2.5;
+              iceCtx.fillStyle = 'rgba(148, 163, 184, 0.16)';
+              iceCtx.fillRect(cx - barW * 0.62, yInit, barW * 1.24, hInit);
+              iceCtx.strokeRect(cx - barW * 0.62, yInit, barW * 1.24, hInit);
+              iceCtx.restore();
+            }
+
+            // Equilibrium solid bar
+            var eqVal = Math.max(0, animBars[idx]);
+            var hEq = (eqVal / maxVal) * plotH;
+            var yEq = padT + plotH - hEq;
+            iceCtx.fillStyle = sp[idx].color;
+            iceCtx.fillRect(cx - barW * 0.5, yEq, barW, hEq);
+            iceCtx.strokeStyle = '#141414';
+            iceCtx.lineWidth = 3;
+            iceCtx.strokeRect(cx - barW * 0.5, yEq, barW, hEq);
+
+            // Numeric label above equilibrium bar
+            iceCtx.textAlign = 'center';
+            iceCtx.fillStyle = '#141414';
+            iceCtx.font = '900 18px Pretendard, sans-serif';
+            iceCtx.fillText(eqVal.toFixed(2) + ' M', cx, Math.max(padT + 14, yEq - 10));
+
+            // X-axis label
+            iceCtx.fillStyle = sp[idx].color;
+            iceCtx.font = '900 19px Pretendard, sans-serif';
+            iceCtx.fillText('[' + sp[idx].name + '] (' + role + ')', cx, padT + plotH + 34);
+          }
+        });
+      }
+
+      /* ======================================================================
+         SPREADSHEET & AI 3-HYPOTHESIS TABLE SWITCHER
+         ====================================================================== */
+      var sheetTabs = document.querySelectorAll('#sheetTabs .sheet-tab');
+      var sheetTable = document.getElementById('no2SheetTable');
+      var sheetCellRef = document.getElementById('sheetCellRef');
+      var sheetFxText = document.getElementById('sheetFxText');
+      var HYPO_META = {
+        all: { cell: 'E3', fx: '=C3/B3^2  →  [N₂O₄] / [NO₂]² (3가지 가설 동시 비교)' },
+        '1': { cell: 'D3', fx: '=C3/B3  →  단순 농도비 (9.74 ~ 11.23 불규칙)' },
+        '2': { cell: 'E3', fx: '=C3/B3^2  →  계수 2를 지수로 반영 (약 211.5로 수렴!)' },
+        '3': { cell: 'F3', fx: '=C3/(2*B3)  →  계수 2를 곱셈으로 반영 (4.87 ~ 5.61 불규칙)' }
+      };
+      if (sheetTabs.length && sheetTable) {
+        sheetTabs.forEach(function (tab) {
+          tab.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var h = tab.dataset.hypo;
+            sheetTabs.forEach(function (t) { t.classList.toggle('on', t === tab); });
+            var meta = HYPO_META[h] || HYPO_META.all;
+            if (sheetCellRef) sheetCellRef.textContent = meta.cell;
+            if (sheetFxText) sheetFxText.textContent = meta.fx;
+            sheetTable.querySelectorAll('[data-hcol]').forEach(function (cell) {
+              var col = cell.dataset.hcol;
+              cell.classList.remove('col-focus', 'col-dim');
+              if (h === 'all') {
+                if (col === '2') cell.classList.add('col-focus');
+              } else if (col === h) {
+                cell.classList.add('col-focus');
+              } else {
+                cell.classList.add('col-dim');
+              }
+            });
+          });
+        });
+      }
+
+      loadReaction(0);
+    });
+  </script>
+</body>
+</html>

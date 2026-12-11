@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-label="다이크로뮴산 칼륨 음주 측정 원리 도식">
+  <style>
+    text { font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif; }
+  </style>
+  <rect width="840" height="520" rx="18" fill="#FFFFFF" />
+
+  <text x="420" y="40" text-anchor="middle" font-size="23" font-weight="900" fill="#141414">음주 측정기의 화학 원리: 에탄올의 산화와 크로뮴 이온의 색 변화</text>
+  <!-- Breath tube flow -->
+  <rect x="34" y="90" width="214" height="236" rx="20" fill="#FFF7ED" stroke="#141414" stroke-width="3"/>
+  <text x="141" y="132" text-anchor="middle" font-size="19" font-weight="900" fill="#EA580C">측정 전 (산화제)</text>
+  <circle cx="141" cy="212" r="56" fill="#F97316" stroke="#141414" stroke-width="4"/>
+  <text x="141" y="206" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">Cr₂O₇²⁻</text>
+  <text x="141" y="234" text-anchor="middle" font-size="16" font-weight="900" fill="#FEF3C7">(주황색)</text>
+  <text x="141" y="302" text-anchor="middle" font-size="16" font-weight="900" fill="#9A3412">Cr 산화수 = +6</text>
+
+  <!-- Center reaction arrow -->
+  <path d="M 258 212 L 568 212" stroke="#141414" stroke-width="6"/>
+  <polygon points="582,212 562,200 562,224" fill="#141414"/>
+  <rect x="284" y="126" width="268" height="72" rx="14" fill="#D9FF00" stroke="#141414" stroke-width="3"/>
+  <text x="418" y="156" text-anchor="middle" font-size="17" font-weight="900" fill="#141414">날숨 속 에탄올(CH₃CH₂OH) 유입</text>
+  <text x="418" y="184" text-anchor="middle" font-size="16" font-weight="900" fill="#DC2626">에탄올 → 아세트산(산화!)</text>
+  <text x="418" y="246" text-anchor="middle" font-size="16" font-weight="900" fill="#0F766E">Cr₂O₇²⁻는 전자 얻어 환원!</text>
+
+  <!-- After: Cr3+ green -->
+  <rect x="592" y="90" width="214" height="236" rx="20" fill="#ECFDF5" stroke="#141414" stroke-width="3"/>
+  <text x="699" y="132" text-anchor="middle" font-size="19" font-weight="900" fill="#059669">측정 후 (음주 양성)</text>
+  <circle cx="699" cy="212" r="56" fill="#0D9488" stroke="#141414" stroke-width="4"/>
+  <text x="699" y="206" text-anchor="middle" font-size="24" font-weight="900" fill="#FFFFFF">Cr³⁺</text>
+  <text x="699" y="234" text-anchor="middle" font-size="16" font-weight="900" fill="#CCFBF1">(청록색)</text>
+  <text x="699" y="302" text-anchor="middle" font-size="16" font-weight="900" fill="#065F46">Cr 산화수 = +3</text>
+
+  <!-- Summary bottom box -->
+  <rect x="34" y="356" width="772" height="132" rx="18" fill="#141414"/>
+  <text x="420" y="396" text-anchor="middle" font-size="20" font-weight="900" fill="#D9FF00">색 변화가 크고 빠르게 진행될수록 혈중 알코올 농도 높음!</text>
+  <text x="420" y="432" text-anchor="middle" font-size="16.5" font-weight="700" fill="#E2E8F0">• 화학적 음주 측정관: K₂Cr₂O₇(주황) → Cr³⁺(청록) 색 변화 이용</text>
+  <text x="420" y="464" text-anchor="middle" font-size="16.5" font-weight="700" fill="#CBD5E1">• 최신 디지털 음주 측정기: 백금 전극에서 에탄올 산화 전류량(연료 전지 원리) 측정</text>
+
+</svg>

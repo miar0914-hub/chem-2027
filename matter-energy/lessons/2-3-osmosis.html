@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ⅱ-1-3 삼투 현상 · 2022 개정 물질과 에너지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/deck-engine.css" />
+  <link rel="stylesheet" href="../shared/lesson-layouts.css" />
+  
+</head>
+<body data-lesson-id="2-3">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active cover-slide" data-title="표지 · Ⅱ-1-3 삼투 현상">
+        <div class="cover-hero">
+          <div class="kicker-pill unit">Ⅱ. 용액의 성질 · 미래엔 p.58~61</div>
+          <h1 class="cover-title">2-3 <span class="ac">삼투 현상</span></h1>
+          <p class="cover-desc">반투막을 경계로 일어나는 용매의 선택적 이동(삼투 현상), 삼투압(π = CRT), 묽은 용액의 총괄성과 생명·일상 사례를 탐구합니다.</p>
+          <div class="goal-grid">
+            <div class="goal-card"><div class="goal-num">1</div><p>반투막을 사이에 둔 두 용액의 농도 차이에 따른 삼투 현상과 삼투압을 설명할 수 있다.</p></div>
+            <div class="goal-card"><div class="goal-num">2</div><p>과일청, 배추 절임, 적혈구와 생리식염수 등 일상·생명 속 삼투 사례를 설명할 수 있다.</p></div>
+          </div>
+          <div class="cover-meta">
+            <span class="cover-tag">[12물에02-03]</span>
+            <span class="cover-tag">학습지 II-1-3 연동</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEDIA_MOTIVE_START -->
+      <section class="slide" data-title="동기유발 · 생각 열기">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생각 열기 · 동기유발</div>
+            <h2>과일에 설탕만 뿌렸는데 <span class="ac">달콤한 과즙</span>이 왜 쏟아질까?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">단서 열기 / 닫기</button>
+        </div>
+        <div class="motive-grid">
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="과일에 설탕을 버무려 두면 과즙이 빠져나와 과일청이 되는 현상">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-3_motive.webp" alt="과일에 설탕을 버무려 두면 과즙이 빠져나와 과일청이 되는 현상" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">과일에 설탕을 버무려 두면 과즙이 빠져나와 과일청이 되는 현상</span>
+              <span class="media-zoom-hint">🔍 클릭 확대</span>
+            </div>
+          </div>
+          <div class="motive-panel">
+            <div class="ed-card motive-q-card">
+              <small>생각 열기 질문</small>
+              <h3>김장 배추에 소금을 뿌리거나 매실에 설탕을 재워 두면 물이 저절로 빠져나오는 까닭은 무엇일까?</h3>
+            </div>
+            <div class="ed-card motive-clues">
+              <small>탐구 단서 (클릭하여 확인)</small>
+              <p>• 세포막 같은 <span class="blank-pill" data-blank>반투막</span>은 작은 물 분자는 통과시키지만 큰 용질 입자는 막는다.</p>
+              <p>• 물(용매)이 농도가 <span class="blank-pill" data-blank>낮은 쪽에서 높은 쪽</span>으로 순이동하는 현상이 바로 <strong>삼투 현상</strong>이다.</p>
+            </div>
+            <div class="motive-bridge">오늘의 핵심: 반투막과 <strong>삼투압 공식(π = CRT)</strong>으로 생명 현상과 묽은 용액의 총괄성을 완성합니다!</div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_MOTIVE_END -->
+
+      <!-- SLIDE 2: 반투막과 삼투 현상 -->
+      <section class="slide" data-title="반투막과 삼투 현상">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 1 · 삼투 현상</div>
+            <h2>과일청에 즙을 안 넣었는데 왜 <span class="ac">물(즙)이 생길까</span>?</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>반투막 (Semi-permeable membrane)</small>
+            <h3>작은 <span class="blank-pill" data-blank>용매 입자</span>만 선택 통과</h3>
+            <p>물 분자처럼 작은 용매 입자는 통과시키지만, 설탕처럼 큰 <span class="blank-pill" data-blank>용질 입자</span>는 통과시키지 못하는 막</p>
+            <p style="font-size:19px;color:var(--ink-muted)">예: 세포막, 셀로판지, 달걀 속껍질</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>삼투 현상과 농도 차이</small>
+            <h3><span class="blank-pill" data-blank>저농도</span> → <span class="blank-pill" data-blank>고농도</span>로 용매 알짜 이동</h3>
+            <p>양쪽에서 물 분자가 오가지만, 저농도 쪽에서 고농도 쪽으로 이동하는 속도가 더 크므로 결과적으로 용매가 고농도 쪽으로 순이동한다.</p>
+            <p style="font-size:19px;color:var(--unit-ac)"><strong>농도 차이가 클수록 삼투 현상이 더 잘 일어난다!</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 삼투압과 판트호프 법칙 -->
+      <section class="slide" data-title="삼투압과 판트호프 법칙">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 2 · 삼투압(π) &amp; 총괄성</div>
+            <h2>삼투압의 크기와 <span class="ac">판트호프 법칙</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="info-stack">
+            <div class="formula-bar dark">
+              <span>π = <span class="blank-pill" data-blank>C R T</span></span>
+            </div>
+            <div class="ed-card info-card">
+              <small>기호 의미</small>
+              <p>• <strong>π</strong> : 삼투압 (atm) — 양쪽 수면을 같게 맞추기 위해 용액 쪽에 가하는 압력</p>
+              <p>• <strong>C</strong> : 몰농도 (mol/L), &nbsp; <strong>R</strong> = 0.082, &nbsp; <strong>T</strong> : 절대 온도 (K)</p>
+            </div>
+          </div>
+          <div class="ed-card info-card soft">
+            <small>Ⅱ단원 총정리 · 묽은 용액의 총괄성</small>
+            <h3>오직 <span class="blank-pill" data-blank>용질 입자 수(농도)</span>에만 비례!</h3>
+            <ul>
+              <li>① 증기 압력 내림 (ΔP = P<sub>용매</sub>·X<sub>용질</sub>)</li>
+              <li>② 끓는점 오름 (ΔT<sub>b</sub> = K<sub>b</sub>·m)</li>
+              <li>③ 어는점 내림 (ΔT<sub>f</sub> = K<sub>f</sub>·m)</li>
+              <li>④ 삼투압 (π = C·R·T)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE LAB - U-TUBE OSMOSIS & CELL TONICITY -->
+      <section class="slide" data-title="가상 실험실 · U자관 삼투압 & 적혈구 시뮬레이터">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill">INTERACTIVE LAB · π = CRT</div>
+            <h2>U자관 <span class="ac">삼투 평형</span> &amp; 적혈구 삼투 시뮬레이터</h2>
+          </div>
+          <span class="lab-pill" id="osPill">π = 2.46 atm</span>
+        </div>
+        <div class="lab-grid">
+          <div class="ed-card lab-canvas-card">
+            <div class="lab-hd">
+              <b>왼쪽: U자관 수면 높이차(h) &nbsp;|&nbsp; 오른쪽: 적혈구 변화</b>
+              <span class="lab-pill" id="osCellPill">등장액 (정상 모양)</span>
+            </div>
+            <canvas id="osCanvas" class="lab-canvas" width="900" height="500"></canvas>
+          </div>
+          <div class="ed-card lab-ctrl-card">
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>외부(오른쪽) 용액 몰농도 C</span><span class="ctrl-val" id="osCVal">0.15 M</span></div>
+              <input id="osC" class="ctrl-range" type="range" min="0.0" max="0.6" step="0.01" value="0.15" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-row"><span>절대 온도 T (K)</span><span class="ctrl-val" id="osTVal">300 K</span></div>
+              <input id="osT" class="ctrl-range" type="range" min="273" max="330" step="1" value="300" />
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><small>삼투압 π = CRT</small><strong id="osOutPi">3.69 atm</strong></div>
+              <div class="readout-box"><small>물 이동 방향</small><strong id="osOutDir">평형</strong></div>
+            </div>
+            <div class="btn-row">
+              <button class="seg-btn" id="osBtnHypo">저장액 (0.02 M)</button>
+              <button class="seg-btn on" id="osBtnIso">등장액 (0.15 M)</button>
+              <button class="seg-btn" id="osBtnHyper">고장액 (0.45 M)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 일상과 생명 현상 속 삼투 -->
+      <section class="slide" data-title="일상과 생명 속 삼투 현상">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">생활 속 화학 · 미래엔 p.60~61</div>
+            <h2>일상과 생명 현상에서 만나는 <span class="ac">삼투 현상</span></h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">빈칸 열기 / 닫기</button>
+        </div>
+        <div class="grid-2x2">
+          <div class="ed-card info-card soft">
+            <small>김장 배추 절임 · 과일청</small>
+            <h3>배추·과일 내부 → 외부로 <span class="blank-pill" data-blank>물 빠져나감</span></h3>
+            <p>소금·설탕 쪽의 농도가 높아 수분이 빠져나가므로 숨이 죽고 과일즙이 생긴다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>식물 비료 과다 시들음</small>
+            <h3>뿌리 내부 → 토양으로 수분 유출</h3>
+            <p>토양 농도가 뿌리 세포보다 높아지면 반대로 물이 빠져나가 식물이 말라 죽는다.</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>역삼투 · 해수 담수화 &amp; 정수기</small>
+            <h3>삼투압(π)보다 <span class="blank-pill" data-blank>큰 외부 압력</span> 가하기</h3>
+            <p>고농도(바닷물) → 저농도(담수) 쪽으로 물을 강제 이동시켜 식수를 얻는다. (※ 꿀 속 세균 탈수는 정삼투!)</p>
+          </div>
+          <div class="ed-card info-card sand">
+            <small>병원 수액 (0.9% 생리식염수)</small>
+            <h3>혈액과 삼투압이 같은 <span class="blank-pill" data-blank>등장액</span></h3>
+            <p>저장액에서는 적혈구가 팽창해 터지고(용혈), 고장액에서는 쪼그라든다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 학습지 연동 정량 계산 -->
+      <!-- MEDIA_DUO_START -->
+      <section class="slide" data-title="핵심 도식 · 자료 분석">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">핵심 실험 도식 &amp; 생활 속 삼투</div>
+            <h2><span class="ac">삼투 실험 장치</span>와 일상생활 속 삼투 현상</h2>
+          </div>
+          <span class="media-zoom-hint" style="font-size:16px;padding:8px 14px">🔍 이미지를 클릭하면 전체 화면으로 확대됩니다</span>
+        </div>
+        <div class="media-duo">
+          <div class="ed-card media-frame" data-zoom data-source="핵심 도식" data-caption="반투막 튜브와 빨대를 이용한 삼투 현상(수면 상승) 실험 장치">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-3_fig1.svg" alt="반투막 튜브와 빨대를 이용한 삼투 현상(수면 상승) 실험 장치" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">핵심 도식</span>
+              <span class="media-cap-text">반투막 튜브와 빨대를 이용한 삼투 현상(수면 상승) 실험 장치</span>
+            </div>
+          </div>
+          <div class="ed-card media-frame" data-zoom data-source="참고 사진" data-caption="배추김치 소금 절임(수분 유출)과 시든 화초에 물 주기(수분 유입)">
+            <div class="media-img-wrap">
+              <img src="../assets/media/2-3_fig2.webp" alt="배추김치 소금 절임(수분 유출)과 시든 화초에 물 주기(수분 유입)" loading="lazy" />
+            </div>
+            <div class="media-cap-bar">
+              <span class="media-src-pill">참고 사진</span>
+              <span class="media-cap-text">배추김치 소금 절임(수분 유출)과 시든 화초에 물 주기(수분 유입)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- MEDIA_DUO_END -->
+
+      <section class="slide" data-title="학습지 연동 계산 연습 (Q2)">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">문제 풀이 · 학습지 Q2</div>
+            <h2>판트호프 법칙으로 <span class="ac">삼투압(π)</span> 계산하기</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 공개 / 숨기기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card info-card soft">
+            <small>계산 연습 · 27 ℃ 포도당 수용액 (학습지 Q2)</small>
+            <h3>포도당(M = 180) 18 g을 물에 녹여 1 L 수용액 제조 시 삼투압(π)은?</h3>
+            <p>① 양(n) = 18 / 180 = <span class="blank-pill" data-blank>0.1 mol</span> ⇒ C = <span class="blank-pill" data-blank>0.1 M</span></p>
+            <p>② 절대 온도 T = 27 + 273 = <span class="blank-pill" data-blank>300 K</span></p>
+            <p>③ π = C·R·T = 0.1 × R × 300 = <span class="blank-pill" data-blank>30 R atm</span> (약 2.46 atm)</p>
+          </div>
+          <div class="ed-card info-card">
+            <small>심화 응용 · 고분자 몰질량(M) 정밀 측정</small>
+            <h3>왜 단백질·고분자 몰질량은 삼투압으로 구할까?</h3>
+            <div class="formula-bar dark" style="padding:12px 16px;font-size:20px"><span>M = w·R·T / (π·V)</span></div>
+            <p>• 아주 묽은 용액(0.001 M)에서도 끓는점 오름(0.0005 ℃)은 재기 어렵지만, 삼투압은 약 <span class="blank-pill" data-blank>19 mmHg(수주 25 cm)</span>로 정밀 측정이 가능하다!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: QUIZ -->
+      <section class="slide" data-title="대표 확인 퀴즈">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">개념 확인 퀴즈</div>
+            <h2>삼투 현상과 <span class="ac">삼투압</span> 이해 점검</h2>
+          </div>
+        </div>
+        <div class="ed-card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px" data-quiz>
+          <h3 style="font-size:28px;font-weight:900;line-height:1.45">
+            반투막을 사이에 두고 왼쪽에는 순수한 물, 오른쪽에는 설탕물을 넣은 U자관을 충분히 방치했을 때의 설명으로 옳은 것은?
+          </h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false" data-explain="설탕 분자는 크기가 커서 반투막을 통과할 수 없습니다.">① 설탕 분자가 반투막을 통과하여 왼쪽 물 쪽으로 이동한다.</button>
+            <button class="quiz-opt" data-correct="false" data-explain="물 분자가 저농도(물)에서 고농도(설탕물) 쪽으로 더 많이 이동하므로 오른쪽 설탕물 수면이 높아집니다.">② 충분한 시간이 지나면 왼쪽 물의 수면이 오른쪽보다 높아진다.</button>
+            <button class="quiz-opt" data-correct="true" data-explain="두 용액의 농도 차이가 클수록 삼투압이 커져 평형 시 양쪽 수면의 높이 차(h)가 더 커집니다.">③ 설탕물의 농도가 더 진할수록 평형 도달 시 양쪽 수면의 높이 차(h)가 더 커진다.</button>
+            <button class="quiz-opt" data-correct="false" data-explain="평형 상태에서도 물 분자는 양쪽으로 같은 속도로 끊임없이 이동(동적 평형)합니다.">④ 삼투 평형에 도달하면 물 분자는 반투막을 전혀 통과하지 않는다.</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CLOSING + OX -->
+<!-- DRILL_ENRICH_START -->
+      <section class="slide" data-title="실전 심화 · 대표 예제 & 수능형 도전">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">실전 보강 · 학습지 심화 페이지 연동</div>
+            <h2>대표 예제 <span class="ac">단계별 풀이</span> &amp; 수능형 도전</h2>
+          </div>
+          <button class="ed-btn ghost" data-blank-all="toggle">풀이 빈칸 열기 / 닫기</button>
+        </div>
+        <div class="split-50">
+          <div class="ed-card step-card">
+            <div class="q-badge">대표 예제</div>
+            <h3>삼투압(π = CRT)으로 단백질의 몰질량 측정하기</h3>
+            <p style="font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.45">27 ℃(300 K)에서 단백질 10.0 g을 녹인 수용액 1.0 L의 삼투압이 0.0246 atm일 때 몰질량은? (R = 0.082)</p>
+            <div class="step-box"><strong>STEP 1</strong> : π = CRT → 0.0246 = C × 0.082 × 300  ⇒  C = <span class="blank-pill" data-blank>0.001 M</span></div>
+              <div class="step-box"><strong>STEP 2</strong> : 1.0 L 속 단백질 양 = <span class="blank-pill" data-blank>0.001 mol</span></div>
+              <div class="step-box"><strong>STEP 3</strong> : M = 10.0 / 0.001 = <span class="blank-pill" data-blank>10,000 g/mol</span> (고분자 몰질량 측정에 최적!)</div>
+          </div>
+          <div class="ed-card quiz-card" data-quiz data-answer="3">
+            <div class="q-badge">수능형 도전</div>
+            <p class="q-stem">25 ℃에서 같은 0.1 M 수용액 중 삼투압이 가장 크게 측정되는 용액은? (단, 전해질은 100% 이온화)</p>
+            <div class="quiz-opts">
+              <button class="q-opt" data-opt="0">① 0.1 M 포도당</button>
+              <button class="q-opt" data-opt="1">② 0.1 M 설탕</button>
+              <button class="q-opt" data-opt="2">③ 0.1 M NaCl</button>
+              <button class="q-opt" data-opt="3">④ 0.1 M CaCl₂</button>
+            </div>
+            <div class="q-feedback">정답 ④! 총괄성은 입자 수에 비례하므로 이온 3개(Ca²⁺ + 2Cl⁻)로 해리되는 CaCl₂의 삼투압이 가장 큽니다.</div>
+          </div>
+        </div>
+      </section>
+      <!-- DRILL_ENRICH_END -->
+
+      <section class="slide" data-title="핵심 정리 및 O/X 확인">
+        <div class="slide-head">
+          <div>
+            <div class="kicker-pill unit">마무리 · 학습지 확인 문제</div>
+            <h2>Ⅱ-1-3 <span class="ac">삼투 현상</span> 핵심 정리</h2>
+          </div>
+        </div>
+        <div class="closing-grid">
+          <div class="ed-card summary-col">
+            <div class="summary-item"><small>핵심 1 · 삼투의 방향</small>반투막 경계로 저농도 → 고농도로 용매 알짜 이동</div>
+            <div class="summary-item"><small>핵심 2 · 판트호프 법칙</small>π = CRT (몰농도 C와 절대 온도 T에 비례)</div>
+            <div class="summary-item"><small>핵심 3 · 묽은 용액의 총괄성</small>증기압 내림·끓는점 오름·어는점 내림·삼투압 모두 입자 수에 비례!</div>
+            <div class="next-banner">다음 대단원 → Ⅲ-1-1 화학 반응과 엔탈피</div>
+          </div>
+          <div class="ox-list compact">
+            <div class="ox-item" data-ox="X" data-ok="정답 · 고농도→저농도로도 소량의 용매가 이동하지만, 저농도→고농도 이동량이 더 많습니다." data-no="오답 · 용매 분자는 양방향으로 모두 이동하며, 알짜 이동이 저농도→고농도입니다.">
+              <p>1. 삼투 현상이 일어날 때 반투막을 통해 용매 입자는 고농도에서 저농도로는 전혀 이동하지 않는다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 0.9% 생리식염수는 혈액과 삼투압이 같은 등장액입니다." data-no="오답 · 혈액과 삼투압이 같아야 적혈구가 손상되지 않습니다.">
+              <p>2. 병원에서 사용하는 생리식염수는 혈액과 삼투압이 같도록 농도를 맞춘 등장액이다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+            <div class="ox-item" data-ox="O" data-ok="정답 · 비전해질 수용액의 삼투압은 용질의 종류와 무관하게 몰농도와 절대 온도에만 의존합니다." data-no="오답 · 포도당과 설탕 모두 비전해질이므로 같은 몰농도·온도에서 삼투압이 같습니다.">
+              <p>3. 같은 온도에서 몰농도가 같은 포도당 수용액과 설탕 수용액의 삼투압은 서로 같다.</p>
+              <div class="ox-row"><button class="ox-btn" data-pick="O">O</button><button class="ox-btn" data-pick="X">X</button><span class="ox-fb">O 또는 X 선택</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script defer src="../data/curriculum.js"></script>
+  <script defer src="../shared/widgets.js"></script>
+  <script defer src="../shared/deck-engine.js"></script>
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const cv = document.getElementById('osCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const cEl = document.getElementById('osC');
+      const tEl = document.getElementById('osT');
+      const cVal = document.getElementById('osCVal');
+      const tVal = document.getElementById('osTVal');
+      const pill = document.getElementById('osPill');
+      const cellPill = document.getElementById('osCellPill');
+      const outPi = document.getElementById('osOutPi');
+      const outDir = document.getElementById('osOutDir');
+
+      function draw() {
+        const C = parseFloat(cEl.value);
+        const T = parseFloat(tEl.value);
+        const pi = C * 0.082 * T;
+        cVal.textContent = C.toFixed(2) + ' M';
+        tVal.textContent = T + ' K';
+        pill.textContent = 'π = ' + pi.toFixed(2) + ' atm';
+        outPi.textContent = pi.toFixed(2) + ' atm';
+
+        // Compare with blood isotonic ~0.15 M (NaCl 0.15M -> ~0.30 osM, here simplified single-solute 0.15 M)
+        let tonic = 'iso';
+        if (C < 0.12) {
+          tonic = 'hypo';
+          cellPill.textContent = '저장액 · 적혈구 팽창(용혈 위험)';
+          outDir.textContent = '외부 → 세포 안';
+        } else if (C > 0.18) {
+          tonic = 'hyper';
+          cellPill.textContent = '고장액 · 적혈구 쪼그라듦';
+          outDir.textContent = '세포 안 → 외부';
+        } else {
+          tonic = 'iso';
+          cellPill.textContent = '등장액 · 적혈구 정상 형태 유지';
+          outDir.textContent = '유입 = 유출 (평형)';
+        }
+
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+
+        // Left: U-tube (pure water left, C molar solution right)
+        const baseH = 180;
+        const dh = Math.min(115, pi * 7.5);
+        const hL = baseH - dh * 0.35;
+        const hR = baseH + dh * 0.65;
+        const uy = 420;
+        ctx.fillStyle = '#DBEAFE';
+        ctx.fillRect(90, uy - hL, 90, hL);
+        ctx.fillStyle = '#99F6E4';
+        ctx.fillRect(260, uy - hR, 90, hR);
+        ctx.fillRect(90, uy - 45, 260, 45);
+
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(90, 90); ctx.lineTo(90, uy); ctx.lineTo(350, uy); ctx.lineTo(350, 90);
+        ctx.moveTo(180, 90); ctx.lineTo(180, uy - 45); ctx.lineTo(260, uy - 45); ctx.lineTo(260, 90);
+        ctx.stroke();
+
+        // Semi-permeable membrane
+        ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 5; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(220, uy - 45); ctx.lineTo(220, uy); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Height difference h bracket
+        if (dh > 6) {
+          ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(372, uy - hL); ctx.lineTo(372, uy - hR); ctx.stroke();
+          ctx.fillStyle = '#DC2626'; ctx.font = '900 18px Pretendard, sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText('h (∝ π)', 382, uy - (hL + hR) / 2 + 6);
+        }
+        ctx.fillStyle = '#141414'; ctx.font = '900 18px Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('순수한 물', 135, 74);
+        ctx.fillText(C.toFixed(2) + ' M 용액', 305, 74);
+        ctx.fillText('반투막', 220, uy + 28);
+
+        // Right: Red Blood Cell in solution C
+        const bx = 670, by = 265;
+        ctx.fillStyle = '#F0FDFA';
+        ctx.fillRect(495, 75, 355, 365);
+        ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+        ctx.strokeRect(495, 75, 355, 365);
+        ctx.fillStyle = '#141414'; ctx.font = '900 20px Pretendard, sans-serif';
+        ctx.fillText('용액(' + C.toFixed(2) + ' M) 속 적혈구', bx, 110);
+
+        ctx.save();
+        ctx.translate(bx, by);
+        if (tonic === 'iso') {
+          ctx.beginPath(); ctx.ellipse(0, 0, 88, 60, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#EF4444'; ctx.fill(); ctx.strokeStyle = '#7F1D1D'; ctx.lineWidth = 4; ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(0, 0, 40, 22, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#DC2626'; ctx.fill();
+        } else if (tonic === 'hypo') {
+          ctx.beginPath(); ctx.arc(0, 0, 102, 0, Math.PI * 2);
+          ctx.fillStyle = '#F87171'; ctx.fill(); ctx.strokeStyle = '#7F1D1D'; ctx.lineWidth = 4; ctx.stroke();
+          ctx.fillStyle = '#FFFFFF'; ctx.font = '900 20px Pretendard, sans-serif';
+          ctx.fillText('물 유입 → 팽창!', 0, 7);
+        } else {
+          // Crenated (shrunk spiky cell)
+          ctx.beginPath();
+          for (let i = 0; i < 16; i++) {
+            const a = (i * Math.PI) / 8;
+            const r = i % 2 === 0 ? 64 : 42;
+            if (i === 0) ctx.moveTo(r * Math.cos(a), r * Math.sin(a));
+            else ctx.lineTo(r * Math.cos(a), r * Math.sin(a));
+          }
+          ctx.closePath();
+          ctx.fillStyle = '#B91C1C'; ctx.fill(); ctx.strokeStyle = '#450A0A'; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.fillStyle = '#FFFFFF'; ctx.font = '900 18px Pretendard, sans-serif';
+          ctx.fillText('탈수 쪼그라듦', 0, 6);
+        }
+        ctx.restore();
+      }
+
+      [cEl, tEl].forEach(function (el) { el.addEventListener('input', draw); });
+      document.getElementById('osBtnHypo').addEventListener('click', function () { cEl.value = 0.02; draw(); });
+      document.getElementById('osBtnIso').addEventListener('click', function () { cEl.value = 0.15; draw(); });
+      document.getElementById('osBtnHyper').addEventListener('click', function () { cEl.value = 0.45; draw(); });
+      draw();
+    });
+
+  </script>
+</body>
+</html>
